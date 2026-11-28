@@ -87,7 +87,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   then each team's stats page -> internal_data/old_seasons/<season>/<slug>.html + .json; 30 a run, Fetcher pacing, stops at
   the first refusal / rate-limit page, resumes). Each page: every player's season line with his class (Fr/So), the
   conference split and the team's game-by-game team stats (both sides); no individual box scores. scrape_old_team.py
-  reads one team page (--view gamelog etc.) as a test. Not parsed into the site yet.
+  reads one team page (--view gamelog etc.) as a test. parse_old_season.py turns the team pages into players (with
+  class), team game logs and ratings (work in progress). scrape_old_boxes.py reads the box scores the team pages link
+  (30 a run, resumes, stops at the first refusal / 3 unreadable pages) -> boxes/<id>.json in parse_boxscore's format.
 - Box score screenshots read on the PC (no site, no AI): `2026-27 Box Score Screenshots/<Month>/<MMDD>/<Team MMDD>.png`,
   one per team box (images stay out of git; the folders are kept). python3 read_screenshots.py [--date 1031] reads them
   with the tracker's Tesseract in Chrome, checks points/rebounds/TOTALS/minutes, writes a CSV beside each (edit it to
