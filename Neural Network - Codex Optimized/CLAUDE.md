@@ -83,6 +83,11 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   installed Chrome (Playwright, `pip install playwright`, no browser download; `--browser` from the start). A Chrome
   window opens minimized during the run. Gentle by design: 25-45s between pages, 40 pages a run at most, text only
   (no images/fonts/video), and the run stops at the first refusal, rate limit or bot check (never retries).
+- Old seasons (before 2017-18), one page per team: python3 scrape_old_season.py --season 2016-17 (the team list page once,
+  then each team's stats page -> internal_data/old_seasons/<season>/<slug>.html + .json; 30 a run, Fetcher pacing, stops at
+  the first refusal / rate-limit page, resumes). Each page: every player's season line with his class (Fr/So), the
+  conference split and the team's game-by-game team stats (both sides); no individual box scores. scrape_old_team.py
+  reads one team page (--view gamelog etc.) as a test. Not parsed into the site yet.
 - Box score screenshots read on the PC (no site, no AI): `2026-27 Box Score Screenshots/<Month>/<MMDD>/<Team MMDD>.png`,
   one per team box (images stay out of git; the folders are kept). python3 read_screenshots.py [--date 1031] reads them
   with the tracker's Tesseract in Chrome, checks points/rebounds/TOTALS/minutes, writes a CSV beside each (edit it to
