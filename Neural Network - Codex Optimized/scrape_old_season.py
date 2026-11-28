@@ -18,6 +18,28 @@ from scrape_old_team import SITE, Tables
 RATE = re.compile(r"rate limited|bot traffic|too many requests|access denied", re.I)
 
 
+COOL_FILE = Path("internal_data/old_seasons/.cooldown")      # written at any STOPPED; no reading for COOL_HOURS after
+
+
+def cooldown_left(hours=24):
+    """Hours left of the cool-down after the last STOPPED (0 = free to run)."""
+    import time
+    try:
+        t0 = float(COOL_FILE.read_text().split()[0])
+    except Exception:
+        return 0
+    return max(0, hours - (time.time() - t0) / 3600)
+
+
+def start_cooldown(why, page=None):
+    """Every STOPPED: 24 hours with no requests, and the page that came back kept to look at (no new request)."""
+    import time
+    COOL_FILE.parent.mkdir(parents=True, exist_ok=True)
+    COOL_FILE.write_text(f"{time.time()} {why}\n")
+    if page is not None:
+        (COOL_FILE.parent / "last_refusal.html").write_text(page, encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="2016-17")
@@ -26,6 +48,9 @@ def main():
     a.max = min(a.max, 35)
     out = Path("internal_data/old_seasons") / a.season
     out.mkdir(parents=True, exist_ok=True)
+    left_h = cooldown_left()
+    if left_h:
+        raise SystemExit(f"COOL-DOWN: the site refused the last run. No requests for {left_h:.0f} more hour(s). Nothing read.")
     f = Fetcher(max_requests=a.max, browser=True)
     done = 0
     try:
@@ -34,6 +59,7 @@ def main():
             print(f"Reading the {a.season} team list (one page)")
             html = f.get(f"{SITE}/{a.season}/teams?jsRendering=true")
             if RATE.search(html[:30000]):
+                start_cooldown("rate-limit page", html)
                 raise SystemExit("STOPPED: the site shows its rate-limit page. Nothing saved; wait a day.")
             idx.write_text(html, encoding="utf-8")
         slugs = sorted(set(re.findall(rf"/sports/mbkb/{re.escape(a.season)}/teams/([a-z0-9\-]+)", idx.read_text(encoding="utf-8"))))
@@ -48,7 +74,8 @@ def main():
                 print("STOPPED: the site shows its rate-limit page. Nothing more read tonight; wait a day.")
                 break
             if "Basketball Statistics" not in html:
-                print(f"STOPPED: {s}'s page isn't a stats page (not saved). Send this message to Claude.")
+                print(f"STOPPED: {s}'s page isn't a stats page (kept as last_refusal.html). Wait a day; push it.")
+                start_cooldown("not a stats page", html)
                 break
             p = Tables()
             p.feed(html)
@@ -60,6 +87,7 @@ def main():
         print(f"Done for tonight ({a.max} pages). Run it again tomorrow night.")
     except Throttled as e:
         print(f"STOPPED: {e}. Nothing more read; wait a day.")
+        start_cooldown(str(e))
     finally:
         f.close()
     if (out / "teams.html").exists():
