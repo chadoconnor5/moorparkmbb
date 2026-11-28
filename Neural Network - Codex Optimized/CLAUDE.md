@@ -141,7 +141,11 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
 - Misc -> Records (record_book.py, rbInit / rbRender): Statewide or one team, All-time (2017-18 on) or one season,
   eight groups: Individual single game / season / season per game / career / career per game (career: all-time only),
   Team single game / season / season per game. Every basic box-score stat (PTS, FGM, FGA, 3PM, 3PA, FTM, FTA, OREB, DREB,
-  REB, AST, STL, BLK, TO, PF) and minutes (individual only, from sides whose minutes were kept: 150-300 in all, not all 1s,
+  REB, AST, STL, BLK, TO, PF) and minutes (fouls: no single-game or team lists (SKIP_CATS), a player's season / career fouls kept; turnovers and fouls are listed,
+  never a record tag or a "New records" entry: their lists carry a red DUBIOUS label (Misc -> Records and the Hall's
+  Records), and a school / state turnover-record game shows as a red ROUGH NIGHT line on plaques, Best Seasons and jersey
+  cards (hall_of_fame BAD, RAW.bad); single game: minutes 41+ only
+  (IG_MIN_FLOOR: a full 40 is standard)) (individual only, from sides whose minutes were kept: 150-300 in all, not all 1s,
   not an even split; a line never past the game's length; season / career minutes and per game over those games, G =
   how many), FG% / 3P% / FT% for seasons and careers, team wins, win %, points allowed, margin. Columns: stat, player, team (statewide), opponent and date (games) or season / games. Top 10,
   every tie at the cut listed (to 25); this season's entries highlighted in the all-time view. Season = summed box-score
@@ -183,7 +187,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   (hall_of_fame_heights.json typed in by hand, else the 2025-26 roster pages); career tiles include double-doubles / triple-doubles (CCCAA games); By Resume / By Class views (class = his last season: 2022-23 -> Class of 2023); Awards view (hall_of_fame awards: Past Champions table + Region POYs across seasons, then each season's state tournament, Region POYs, All-State 1st / HM and every conference's champion, awards and All-Conference teams; our picks; ★ Hall of Famer); Records view (the leaderboard's Misc -> Records lists, statewide or a team, all-time or a season, every group;
   season_data/records_*.js loaded when picked, versioned through the parent page's __sdv; ★ Hall of Famers); Best Seasons view (one season of a career graded against every season since 2017-18: impact 35% (PRPG! + BPM
   within his season, an estimate capped at EST_CAP), winning 25%, that season's honors 20%, big games 20%; pool = seasons with
-  an honor or top-10% impact, BEST_N = 100 listed, season filter); Retired Jerseys view (school picker, jerseys in school colors with only last name + number; a tap opens his resume card: every Hall of Famer plus every finished career with All-State (any), a Player of the Year award, two All-Conference 1st Teams or a state title at that school, no cap, ordered by resume; number = the one worn in the most games, a tie the later season's), State All-Tournament Team (the 5 best of the tournament, Elite Eight on, MVP aside;
+  an honor or top-10% impact, BEST_N = 100 listed, season filter; each a plaque: stat tiles, full line, team record /
+  conference / net rank / postseason, honors, statewide ranks that season, badges, records, his 3 best games); Retired Jerseys view (school picker, jerseys in school colors with only last name + number; a tap opens his resume card: every Hall of Famer plus every finished career with All-State (any), a Player of the Year award, two All-Conference 1st Teams or a state title at that school, no cap, ordered by resume; number = the one worn in the most games, a tie the later season's), State All-Tournament Team (the 5 best of the tournament, Elite Eight on, MVP aside;
   same blend, no spreading across teams), Conference Freshman of the Year (inferred: name not seen before; FRESHMAN_NOT
   for confirmed sophomores, 2022-23 Javohn Garcia), Most Improved Player (statewide and per conference: the biggest jump in the resume's impact
   percentile from the season before at the same school, both seasons qualified; tie: points a game jump; FOY and conference

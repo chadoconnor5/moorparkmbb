@@ -32,7 +32,7 @@ COY_W = (.60, .15, .15, .10)     # Coach of the Year: over-achievement, WAB, con
 SCORER_PPG = 19.8                  # a top-1% scoring season (pooled 10+ game careers, 2017-18 to 2025-26)
 FLOOR_PPG = 10.4                   # a top-25% scoring season
 RESUME_CUT = 43.2                  # resume score to get in: the top 2% of players (134 of 6,716) through 2025-26; kept fixed
-FRESHMAN_NOT = {("2223", "Javohn Garcia"), ("2122", "Jonathan Ogugua"), ("2122", "Conner Jackson"), ("2122", "Scott Ator"), ("2223", "Sebastian Mendoza"), ("2324", "Alex Crawford"), ("2425", "Tyler Isaak"), ("2324", "KJay Bradley"), ("2425", "Zoe Holman"), ("2526", "Yoda Oke"), ("2526", "Leo Ricketts"), ("2526", "Dayvon Gates"), ("2526", "Mason Dorsey"), ("2526", "Snookey Wigington"), ("2425", "Alessandro Perotti"), ("2526", "Olivier Borgol")}   # confirmed not freshmen that season
+FRESHMAN_NOT = {("2223", "Javohn Garcia"), ("2122", "Jonathan Ogugua"), ("2122", "Conner Jackson"), ("2122", "Scott Ator"), ("2223", "Sebastian Mendoza"), ("2324", "Alex Crawford"), ("2425", "Tyler Isaak"), ("2324", "KJay Bradley"), ("2425", "Zoe Holman"), ("2526", "Yoda Oke"), ("2526", "Leo Ricketts"), ("2526", "Dayvon Gates"), ("2526", "Mason Dorsey"), ("2526", "Snookey Wigington"), ("2425", "Alessandro Perotti"), ("2526", "Olivier Borgol"), ("2526", "Baron Bellamy")}   # confirmed not freshmen that season
 CROSS_NOT = {"Terrell Brown", "Thomas Nelson"}   # same name at two schools, two different players: never one career
 STORE = Path(__file__).with_name("hall_of_fame.json")
 GS = lambda r: (r["pts"] + 0.4 * r["fgm"] - 0.7 * r["fga"] - 0.4 * (r["fta"] - r["ftm"]) + 0.7 * r["or"] + 0.3 * r["dr"]
@@ -579,6 +579,18 @@ def build(season_files):
     except Exception:
         pass
 
+    # rough nights: a school / state record for turnovers in a game, shown in red, never counted for him
+    BAD = defaultdict(list)          # (name|school, date) -> ["State record: 14 turnovers vs Cerritos, 12/3/2021"]
+    for fn, js in season_files.items():
+        if fn.startswith("records_") and not fn.endswith("_cur.js") and fn.endswith(".js"):
+            lab = "State record" if fn == "records_state.js" else "School record"
+            tl = tops(_obj(js)["lists"].get("all", {}).get("ig_TO", []))
+            for x in tl:
+                BAD[(M(x[1]) + "|" + x[2], x[4])].append(f"{'Tied ' + lab.lower() if len(tl) > 1 else lab}: {x[0]} turnovers vs {x[3]}, {x[4]}")
+    def bad_of(k, season=None):
+        ks_ = [k] + C.get(k, [])
+        dates = None if season is None else {g["d"] for kk in ks_ for g in GAMES.get(kk, []) if g["s"] == season}
+        return sorted({x for (kk, d), v in BAD.items() if kk in ks_ and (dates is None or d in dates) for x in v})
     for ck, ks in C.items():        # records too
         for D_ in (REC, RECOPP):
             for (kk, d), v_ in list(D_.items()):
@@ -763,7 +775,7 @@ def build(season_files):
         ps = [(p_.get("gp") or 0, s, p_.get("pos")) for s, p_ in v["seasons"].items() if p_.get("pos")]
         return {"k": k, "name": name, "j": nums.most_common(1)[0][0] if nums else "", "hof": C_OF.get(k, k) in K,
                 "ht": height(k, v), "pos": max(ps)[2] if ps else "",
-                "yrs": sorted(v["seasons"]), "why": parts, "recs": recs, "best": best, "score": round(sc_of.get(k, 0), 1),
+                "yrs": sorted(v["seasons"]), "why": parts, "recs": recs, "bad": bad_of(k), "best": best, "score": round(sc_of.get(k, 0), 1),
                 "tot": {f: sum(g[f] for g in gl) for f in ("pts", "reb", "ast", "stl", "blk", "tpm")} | {"gp": gp},
                 "line": (f"{sum(g['pts'] for g in gl) / gp:.1f} pts, {sum(g['reb'] for g in gl) / gp:.1f} reb, "
                          f"{sum(g['ast'] for g in gl) / gp:.1f} ast") if gp else ""}
@@ -985,29 +997,30 @@ def build(season_files):
             for b in bd:
                 if b[0] in AWV:
                     hn += AWV[b[0]]
-                    aw.append({"poy": f"{p.get('region') or ''} Region Player of the Year".strip(), "cpoy": f"{ab(b)} Player of the Year",
-                               "copoy": f"{ab(b)} Offensive POY", "cdpoy": f"{ab(b)} Defensive POY", "c6moy": f"{ab(b)} Sixth Man"}[b[0]])
+                    aw.append([b[0], {"poy": f"{p.get('region') or ''} Region Player of the Year".strip(), "cpoy": f"{ab(b)} Player of the Year",
+                               "copoy": f"{ab(b)} Offensive Player of the Year", "cdpoy": f"{ab(b)} Defensive Player of the Year",
+                               "c6moy": f"{ab(b)} Sixth Man of the Year"}[b[0]]])
                 elif b[0] == "allstate":
                     hn += 4 if b[1] >= 3 else 2
-                    aw.append("All-State 1st Team" if b[1] >= 3 else "All-State Honorable Mention")
+                    aw.append(["as", "All-State 1st Team" if b[1] >= 3 else "All-State Honorable Mention"])
                 elif b[0] == "allconf":
                     hn += 2 if b[1] >= 3 else 1
-                    aw.append(f"All-{conf} {'1st' if b[1] >= 3 else '2nd'} Team")
+                    aw.append(["ac", f"All-{conf} {'1st' if b[1] >= 3 else '2nd'} Team"])
             if (s, k) in FOY:
                 hn += 1
-                aw.append(f"{FOY[(s, k)]} Freshman of the Year")
+                aw.append(["cfoy", f"{FOY[(s, k)]} Freshman of the Year"])
             if MIP_ST.get(s) == k:
                 hn += 2
-                aw.append("State Most Improved Player")
+                aw.append(["mip", "State Most Improved Player"])
             elif (s, k) in MIP:
                 hn += 1
-                aw.append(f"{MIP[(s, k)]} Most Improved")
+                aw.append(["mip", f"{MIP[(s, k)]} Most Improved Player"])
             if s in MVP and MVP[s]["name"] + "|" + MVP[s]["team"] == k:
                 hn += 4
-                aw.insert(0, "State Tournament MVP")
+                aw.insert(0, ["mvp", "State Tournament MVP"])
             elif k in ALLT.get(s, []):
                 hn += 2
-                aw.append("State All-Tournament Team")
+                aw.append(["allt", "State All-Tournament Team"])
             if not hn and imp < .9:
                 continue
             tm = TEAM.get((s, p["school"]), {"wp": .5, "netp": .5})
@@ -1031,7 +1044,8 @@ def build(season_files):
             pool.append({"k": k, "s": s, "imp": impc, "win": win, "hon": hn, "qval": qval, "bgs": bgs, "n12": n12,
                          "aw": aw, "team": [x for x in (team_row.get("record"), stage, ctl[0] if ctl else "") if x],
                          "line": [p.get("gp"), p.get("ppg"), p.get("rpg"), p.get("apg"), p.get("bpm")],
-                         "q": {q: Q[q][:2] for q in Q}, "pos": p.get("pos"),
+                         "q": {q: Q[q][:2] for q in Q}, "pos": p.get("pos"), "_p": p, "crec": team_row.get("conf"),
+                         "tnet": team_row.get("net_rtg"),
                          "hof": C_OF.get(k, k) in K})
     for c in ("imp", "win", "hon", "qval", "bgs"):
         f = _pct_fn([r[c] for r in pool])
@@ -1045,11 +1059,36 @@ def build(season_files):
         r["big_p"] = fb(r["big"])
         r["score"] = 100 * (.35 * r["imp_p"] + .25 * r["win_p"] + .20 * r["hon_p"] + .20 * r["big_p"])
     pool.sort(key=lambda r: -r["score"])
-    best = [{"k": r["k"], "s": r["s"], "score": round(r["score"], 1), "imp": round(100 * r["imp_p"]), "win": round(100 * r["win_p"]),
-             "hon": round(100 * r["hon_p"]), "big": round(100 * r["big_p"]), "aw": r["aw"], "team": r["team"], "line": r["line"],
-             "q": r["q"], "pos": r["pos"], "hof": r["hof"]} for r in pool[:BEST_N]]
+    # ranks within his season (qualified players), his three best games, the records he set, his season's badges
+    SRK = {}
+    for s in past:
+        q_ = [p_ for p_ in players[s] if p_.get("q") and (s, M(p_["name"]) + "|" + p_["school"]) in IMP]
+        for f_, key_ in (("imp", lambda p_: IMP[(s, M(p_["name"]) + "|" + p_["school"])][0]), ("ppg", lambda p_: p_.get("ppg") or 0),
+                         ("porp", lambda p_: p_.get("porp") if p_.get("porp") is not None else (p_.get("porp_est") or 0))):
+            for i_, p_ in enumerate(sorted(q_, key=lambda x: -key_(x))):
+                SRK[(s, M(p_["name"]) + "|" + p_["school"], f_)] = (i_ + 1, len(q_))
+    AWARD_CODES = {"allstate", "allconf", "poy", "cpoy", "copoy", "cdpoy", "c6moy"}
+    best = []
+    for r in pool[:BEST_N]:
+        p_, k, s = r["_p"], r["k"], r["s"]
+        gl = [g for g in GAMES.get(k, []) if g["s"] == s and g["ccc"]]
+        top = sorted(gl, key=lambda g: -g["gs"])[:3]
+        keep = ("s", "d", "opp", "net", "rk", "N", "w", "score", "gs", "bpm", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga")
+        rk_, n_ = RANK[s][0].get(p_["school"]), RANK[s][1]
+        best.append({"k": k, "s": s, "score": round(r["score"], 1), "imp": round(100 * r["imp_p"]), "win": round(100 * r["win_p"]),
+                     "hon": round(100 * r["hon_p"]), "big": round(100 * r["big_p"]), "aw": r["aw"], "team": r["team"],
+                     "crec": r["crec"], "tnet": r["tnet"], "tnrk": [rk_, n_] if rk_ else None,
+                     "q": r["q"], "pos": p_.get("pos"), "hof": r["hof"], "ht": height(k, P[k]) if k in P else None,
+                     "st": {f_: p_.get(f_) for f_ in ("gp", "mpg", "ppg", "rpg", "apg", "spg", "bpg", "topg", "fgp", "tpp", "ftp", "ts_pct",
+                                                       "efg_pct", "usage_pct", "ind_ortg", "porp", "porp_est", "bpm", "obpm", "dbpm", "per", "fm")},
+                     "srk": {f_: SRK.get((s, k, f_)) for f_ in ("imp", "ppg", "porp")},
+                     "bdg": [list(b[:2]) for b in (p_.get("bdg") or []) if b[0] not in AWARD_CODES],
+                     "games": [dict({f_: g[f_] for f_ in keep}, tags=list(dict.fromkeys(REC.get((k, g["d"]), [])))) for g in top],
+                     "bad": bad_of(k, s),
+                     "recs": sorted({f"{tg} vs {RECOPP.get((k, g['d']), '?')}, {g['d']}" for g in gl for tg in REC.get((k, g["d"]), [])
+                                     if tg.startswith(("School record", "Tied school", "State record", "Tied state"))})})
 
-    return {"best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
+    return {"bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 
