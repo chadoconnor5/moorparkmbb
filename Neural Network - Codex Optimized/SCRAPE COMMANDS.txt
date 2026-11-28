@@ -125,6 +125,16 @@ pip install playwright
 python scrape.py master --from-typed
 
 
+11. OLD SEASON TEST -- ONE PAGE ONLY (2016-17 Citrus)
+----------------------------------------------------
+Reads ONE page (Citrus's 2016-17 team stats) through Chrome, saves it, prints the tables it found.
+Stops by itself if the site shows its rate-limit / bot-traffic page (nothing saved -- wait a day).
+Run it once, then send me what it printed. Do not loop it or run it for other teams yet.
+
+cd "%USERPROFILE%\Documents\GitHub\moorparkmbb\Neural Network - Codex Optimized"
+python scrape_old_team.py --season 2016-17 --team citrus
+
+
 RULES TO STAY SAFE WITH THE WEBSITE
 -----------------------------------
 - Run the nightly ONCE a night. Never twice in a row.
