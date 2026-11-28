@@ -51,6 +51,8 @@ SANE_TEAM = {"PTS": 170, "FGM": 70, "FGA": 120, "3PM": 30, "3PA": 70, "FTM": 60,
 # team turnovers / fouls: a season's record is the FEWEST per game (no season totals: they grow with games played), over
 # the games whose box recorded them (a box with 0 for everyone didn't), which must be 90%+ of the team's games
 LOW_TEAM = ("TO", "PF")
+IG_SKIP = ("PF",)        # single-game fouls aren't a record (five is the most, and every game has someone at five)
+IG_MIN_FLOOR = 41        # single-game minutes: 41+ only (a full 40 is standard)
 MIN_G_SEASON = 10        # all-time per-game season records; a season's own list pro-rates it
 MIN_G_CAREER = 20
 MIN_G_TEAM = 15
@@ -132,7 +134,8 @@ def _cats():
     c = []
     c.append(("ig_MIN", "Individual · Single game", "Minutes"))
     for s in STATS:
-        c.append(("ig_" + s, "Individual · Single game", LABEL[s]))
+        if s not in IG_SKIP:
+            c.append(("ig_" + s, "Individual · Single game", LABEL[s]))
     c.append(("is_MIN", "Individual · Season", "Minutes"))
     for s in STATS:
         c.append(("is_" + s, "Individual · Season", LABEL[s]))
@@ -236,14 +239,15 @@ def build():
                 if not pk:
                     continue
                 for s in STATS:
-                    if ln[s] > 0:
+                    if ln[s] > 0 and s not in IG_SKIP:
                         put("ig_" + s, tm, season, ln[s], [nm, tm, opp, date])
                 ps = pseason[(tm, pk)]
                 ps["G"] += 1
                 ps["name"] = ps["name"] or nm
                 mn = _i((r.get("stats") or {}).get("MIN"))
                 if min_ok and 0 < mn <= min(55, sum(mins) / 5 + 1):     # never more than the game's length
-                    put("ig_MIN", tm, season, mn, [nm, tm, opp, date])
+                    if mn >= IG_MIN_FLOOR:        # a full 40 is every night: only an overtime game's 41+ is a record
+                        put("ig_MIN", tm, season, mn, [nm, tm, opp, date])
                     ps["MIN"] += mn
                     ps["MG"] += 1
                 for s in STATS:
