@@ -579,6 +579,18 @@ def build(season_files):
     except Exception:
         pass
 
+    # rough nights: a school / state record for turnovers in a game, shown in red, never counted for him
+    BAD = defaultdict(list)          # (name|school, date) -> ["State record: 14 turnovers vs Cerritos, 12/3/2021"]
+    for fn, js in season_files.items():
+        if fn.startswith("records_") and not fn.endswith("_cur.js") and fn.endswith(".js"):
+            lab = "State record" if fn == "records_state.js" else "School record"
+            tl = tops(_obj(js)["lists"].get("all", {}).get("ig_TO", []))
+            for x in tl:
+                BAD[(M(x[1]) + "|" + x[2], x[4])].append(f"{'Tied ' + lab.lower() if len(tl) > 1 else lab}: {x[0]} turnovers vs {x[3]}, {x[4]}")
+    def bad_of(k, season=None):
+        ks_ = [k] + C.get(k, [])
+        dates = None if season is None else {g["d"] for kk in ks_ for g in GAMES.get(kk, []) if g["s"] == season}
+        return sorted({x for (kk, d), v in BAD.items() if kk in ks_ and (dates is None or d in dates) for x in v})
     for ck, ks in C.items():        # records too
         for D_ in (REC, RECOPP):
             for (kk, d), v_ in list(D_.items()):
@@ -763,7 +775,7 @@ def build(season_files):
         ps = [(p_.get("gp") or 0, s, p_.get("pos")) for s, p_ in v["seasons"].items() if p_.get("pos")]
         return {"k": k, "name": name, "j": nums.most_common(1)[0][0] if nums else "", "hof": C_OF.get(k, k) in K,
                 "ht": height(k, v), "pos": max(ps)[2] if ps else "",
-                "yrs": sorted(v["seasons"]), "why": parts, "recs": recs, "best": best, "score": round(sc_of.get(k, 0), 1),
+                "yrs": sorted(v["seasons"]), "why": parts, "recs": recs, "bad": bad_of(k), "best": best, "score": round(sc_of.get(k, 0), 1),
                 "tot": {f: sum(g[f] for g in gl) for f in ("pts", "reb", "ast", "stl", "blk", "tpm")} | {"gp": gp},
                 "line": (f"{sum(g['pts'] for g in gl) / gp:.1f} pts, {sum(g['reb'] for g in gl) / gp:.1f} reb, "
                          f"{sum(g['ast'] for g in gl) / gp:.1f} ast") if gp else ""}
@@ -1072,10 +1084,11 @@ def build(season_files):
                      "srk": {f_: SRK.get((s, k, f_)) for f_ in ("imp", "ppg", "porp")},
                      "bdg": [list(b[:2]) for b in (p_.get("bdg") or []) if b[0] not in AWARD_CODES],
                      "games": [dict({f_: g[f_] for f_ in keep}, tags=list(dict.fromkeys(REC.get((k, g["d"]), [])))) for g in top],
+                     "bad": bad_of(k, s),
                      "recs": sorted({f"{tg} vs {RECOPP.get((k, g['d']), '?')}, {g['d']}" for g in gl for tg in REC.get((k, g["d"]), [])
                                      if tg.startswith(("School record", "Tied school", "State record", "Tied state"))})})
 
-    return {"best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
+    return {"bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 

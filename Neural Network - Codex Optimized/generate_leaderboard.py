@@ -6667,6 +6667,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   @media (max-width: 1024px) {{ .rb-body {{ grid-template-columns:1fr; }} .rb-card {{ overflow-x:auto; }} }}
   .rb-card {{ background:#fff; border:1px solid #e3e6ea; border-radius:8px; overflow:hidden; }}
   .rb-card h4 {{ margin:0; padding:7px 10px; font-size:0.85rem; background:#f4f6f9; border-bottom:1px solid #e3e6ea; }}
+  .rb-card.rb-dub {{ border-color:#e5a3a3; }} .rb-card.rb-dub h4 {{ background:#fdf0f0; color:#9b2c2c; }} .rb-dubl {{ margin-left:6px; padding:1px 6px; border-radius:4px; background:#c53030; color:#fff; font-size:0.65rem; letter-spacing:.06em; vertical-align:1px; }}
   .rb-card table {{ width:100%; border-collapse:collapse; font-size:0.78rem; }}
   .rb-card td, .rb-card th {{ padding:3px 8px; border-bottom:1px solid #f1f2f4; vertical-align:top; text-align:left; white-space:nowrap; }}
   .rb-card th {{ font-size:0.7rem; color:#888; font-weight:600; }}
@@ -14943,7 +14944,7 @@ function rbRender() {{
         const isCur = per === 'all' && r.some(x => x === cur || rbSeasonOf(x) === cur);
         return `<tr class="${{isCur ? 'rb-cur' : ''}}"><td class="rb-n">${{rank}}</td><td class="rb-v">${{rbFmt(cat, r[0])}}</td>${{cols.map(c => `<td>${{c[1](r)}}</td>`).join('')}}</tr>`;
       }}).join('');
-      return `<div class="rb-card"><h4>${{label}}</h4><table><thead><tr><th class="rb-n">#</th><th class="rb-v">Stat</th>${{cols.map(c => `<th>${{c[0]}}</th>`).join('')}}</tr></thead><tbody>${{trs}}</tbody></table></div>`;
+      const dub = /_(TO|PF)$/.test(cat) && !cat.includes('_low_'); return `<div class="rb-card${{dub ? ' rb-dub' : ''}}"><h4>${{label}}${{dub ? ' <span class="rb-dubl">DUBIOUS</span>' : ''}}</h4><table><thead><tr><th class="rb-n">#</th><th class="rb-v">Stat</th>${{cols.map(c => `<th>${{c[0]}}</th>`).join('')}}</tr></thead><tbody>${{trs}}</tbody></table></div>`;
     }}).join('');
     document.getElementById('rb-body').innerHTML = cards || '<div style="padding:20px;color:#888">No records for this choice.</div>';
   }});

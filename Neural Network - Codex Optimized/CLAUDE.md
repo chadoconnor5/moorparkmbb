@@ -142,7 +142,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   eight groups: Individual single game / season / season per game / career / career per game (career: all-time only),
   Team single game / season / season per game. Every basic box-score stat (PTS, FGM, FGA, 3PM, 3PA, FTM, FTA, OREB, DREB,
   REB, AST, STL, BLK, TO, PF) and minutes (fouls: no single-game or team lists (SKIP_CATS), a player's season / career fouls kept; turnovers and fouls are listed,
-  never a record tag or a "New records" entry; single game: minutes 41+ only
+  never a record tag or a "New records" entry: their lists carry a red DUBIOUS label (Misc -> Records and the Hall's
+  Records), and a school / state turnover-record game shows as a red ROUGH NIGHT line on plaques, Best Seasons and jersey
+  cards (hall_of_fame BAD, RAW.bad); single game: minutes 41+ only
   (IG_MIN_FLOOR: a full 40 is standard)) (individual only, from sides whose minutes were kept: 150-300 in all, not all 1s,
   not an even split; a line never past the game's length; season / career minutes and per game over those games, G =
   how many), FG% / 3P% / FT% for seasons and careers, team wins, win %, points allowed, margin. Columns: stat, player, team (statewide), opponent and date (games) or season / games. Top 10,
