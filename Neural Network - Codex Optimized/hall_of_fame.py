@@ -981,34 +981,34 @@ def build(season_files):
             bd = p.get("bdg") or []
             conf = p.get("conference") or "Conference"
             ab = lambda b: b[3] if len(b) > 3 and b[3] else conf
-            aw, hon = [], 0
+            aw, hn = [], 0
             for b in bd:
                 if b[0] in AWV:
-                    hon += AWV[b[0]]
+                    hn += AWV[b[0]]
                     aw.append({"poy": f"{p.get('region') or ''} Region Player of the Year".strip(), "cpoy": f"{ab(b)} Player of the Year",
                                "copoy": f"{ab(b)} Offensive POY", "cdpoy": f"{ab(b)} Defensive POY", "c6moy": f"{ab(b)} Sixth Man"}[b[0]])
                 elif b[0] == "allstate":
-                    hon += 4 if b[1] >= 3 else 2
+                    hn += 4 if b[1] >= 3 else 2
                     aw.append("All-State 1st Team" if b[1] >= 3 else "All-State Honorable Mention")
                 elif b[0] == "allconf":
-                    hon += 2 if b[1] >= 3 else 1
+                    hn += 2 if b[1] >= 3 else 1
                     aw.append(f"All-{conf} {'1st' if b[1] >= 3 else '2nd'} Team")
             if (s, k) in FOY:
-                hon += 1
+                hn += 1
                 aw.append(f"{FOY[(s, k)]} Freshman of the Year")
             if MIP_ST.get(s) == k:
-                hon += 2
+                hn += 2
                 aw.append("State Most Improved Player")
             elif (s, k) in MIP:
-                hon += 1
+                hn += 1
                 aw.append(f"{MIP[(s, k)]} Most Improved")
             if s in MVP and MVP[s]["name"] + "|" + MVP[s]["team"] == k:
-                hon += 4
+                hn += 4
                 aw.insert(0, "State Tournament MVP")
             elif k in ALLT.get(s, []):
-                hon += 2
+                hn += 2
                 aw.append("State All-Tournament Team")
-            if not hon and imp < .9:
+            if not hn and imp < .9:
                 continue
             tm = TEAM.get((s, p["school"]), {"wp": .5, "netp": .5})
             r_ = runs(s, p["school"])
@@ -1028,7 +1028,7 @@ def build(season_files):
             team_row = next((x for x in teams[s] if x["team"] == p["school"]), {})
             stage = ("State Champions" if "state" in r_ else "State Runner-up" if "fin" in r_ else "Final Four" if "f4" in r_
                      else "Elite Eight" if "e8" in r_ else "")
-            pool.append({"k": k, "s": s, "imp": impc, "win": win, "hon": hon, "qval": qval, "bgs": bgs, "n12": n12,
+            pool.append({"k": k, "s": s, "imp": impc, "win": win, "hon": hn, "qval": qval, "bgs": bgs, "n12": n12,
                          "aw": aw, "team": [x for x in (team_row.get("record"), stage, ctl[0] if ctl else "") if x],
                          "line": [p.get("gp"), p.get("ppg"), p.get("rpg"), p.get("apg"), p.get("bpm")],
                          "q": {q: Q[q][:2] for q in Q}, "pos": p.get("pos"),
