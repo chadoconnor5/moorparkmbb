@@ -1,6 +1,7 @@
 """One team's season stats page from an old season (before 2017-18), as a test before deciding on older seasons.
 
     python3 scrape_old_team.py --season 2015-16 --team citrus
+    python3 scrape_old_team.py --season 2016-17 --team citrus --view gamelog    (the page's &view=... variant)
 
 One page, one request, read through the installed Chrome like scrape.py's browser mode (the site refuses scripts).
 Saves the page as served and every table on it (header + rows) to internal_data/old_seasons/<season>/<team>.html /
@@ -64,8 +65,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="2015-16")
     ap.add_argument("--team", default="citrus", help="the team's slug in the site's address (teams/<slug>)")
+    ap.add_argument("--view", default="", help="the page's view (e.g. gamelog): adds &view=<view>, saved as <team>_<view>")
     a = ap.parse_args()
-    url = f"{SITE}/{a.season}/teams/{a.team}?jsRendering=true"
+    url = f"{SITE}/{a.season}/teams/{a.team}?jsRendering=true" + (f"&view={a.view}" if a.view else "")
+    stem = a.team + (f"_{a.view}" if a.view else "")
     out = Path("internal_data/old_seasons") / a.season
     out.mkdir(parents=True, exist_ok=True)
     f = Fetcher(max_requests=1, browser=True)
@@ -74,11 +77,11 @@ def main():
     if re.search(r"rate limited|bot traffic|too many requests", html[:20000], re.I):   # stop: never push through it
         f.close()
         raise SystemExit("The site says it's rate limiting (heavy bot traffic). Nothing saved; wait a day before trying again.")
-    (out / f"{a.team}.html").write_text(html, encoding="utf-8")
+    (out / f"{stem}.html").write_text(html, encoding="utf-8")
     p = Tables()
     p.feed(html)
-    (out / f"{a.team}.json").write_text(json.dumps({"url": url, "tables": p.tables}, indent=1), encoding="utf-8")
-    print(f"Saved {out / (a.team + '.html')} ({len(html) // 1024} KB) and {len(p.tables)} tables:")
+    (out / f"{stem}.json").write_text(json.dumps({"url": url, "tables": p.tables}, indent=1), encoding="utf-8")
+    print(f"Saved {out / (stem + '.html')} ({len(html) // 1024} KB) and {len(p.tables)} tables:")
     for t in p.tables:
         print(f"  {t['title'][:50]!r}: {len(t['rows'])} rows | {' '.join(t['header'][:14])}")
     f.close()

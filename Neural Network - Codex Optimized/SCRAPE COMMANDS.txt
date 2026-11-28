@@ -134,6 +134,9 @@ Run it once, then send me what it printed. Do not loop it or run it for other te
 cd "%USERPROFILE%\Documents\GitHub\moorparkmbb\Neural Network - Codex Optimized"
 python scrape_old_team.py --season 2016-17 --team citrus
 
+The same team's game-log view (also ONE page):
+python scrape_old_team.py --season 2016-17 --team citrus --view gamelog
+
 
 RULES TO STAY SAFE WITH THE WEBSITE
 -----------------------------------
