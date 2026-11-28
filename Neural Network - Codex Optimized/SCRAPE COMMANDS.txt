@@ -138,6 +138,19 @@ The same team's game-log view (also ONE page):
 python scrape_old_team.py --season 2016-17 --team citrus --view gamelog
 
 
+12. 2016-17 SEASON -- ONE PAGE PER TEAM, ONE RUN A NIGHT
+-------------------------------------------------------
+About 100 team pages in all: 30 a run, so about 4 nights. Each run picks up where the last stopped (Citrus is saved).
+It stops by itself at the first refusal or rate-limit page -- if it says STOPPED, wait a day.
+Never on the same night as another scrape. Then push what it saved (lines 3-5).
+
+cd "%USERPROFILE%\Documents\GitHub\moorparkmbb\Neural Network - Codex Optimized"
+python scrape_old_season.py --season 2016-17
+git add internal_data/old_seasons
+git commit -m "2016-17 team pages"
+git push
+
+
 RULES TO STAY SAFE WITH THE WEBSITE
 -----------------------------------
 - Run the nightly ONCE a night. Never twice in a row.
