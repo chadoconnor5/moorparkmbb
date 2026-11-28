@@ -28,6 +28,7 @@ LOCKED = True                      # True: once in, always in (hall_of_fame.json
 EST_CAP = 0.90                     # an estimated impact (no real minutes) ranks no higher than this percentile, for the order
 JERSEYS_MAX = 999
 BEST_N = 100                     # Best Seasons: how many listed
+BEST_TEAMS = 50                  # Best Teams: how many listed
 COY_W = (.60, .15, .15, .10)     # Coach of the Year: over-achievement, WAB, conference (strength), run                  # Retired Jerseys: no cap a school (everyone who qualifies; every Hall of Famer too)
 SCORER_PPG = 19.8                  # a top-1% scoring season (pooled 10+ game careers, 2017-18 to 2025-26)
 FLOOR_PPG = 10.4                   # a top-25% scoring season
@@ -182,6 +183,7 @@ def build(season_files):
 
     # --- per-game rows from the box scores (CCCAA opponents get a rank, a tier and a quad) ---
     GAMES = defaultdict(list)      # name|school -> rows
+    TGAMES = defaultdict(list)     # (season, team) -> its games (Best Teams)
     all_gs, all_bpm = [], []
     for s, bx in BX.items():
         rk, N = RANK[s]
@@ -199,6 +201,9 @@ def build(season_files):
                     tier = "A" if adj <= 15 else "B" if adj <= 30 else None
                     quad = next((q for q in ("1A", "1", "2", "3") if r0 <= N * QTH[q][0 if home else 1] / 353), "4")
                 won = len(sc) == 2 and sc.get(team, 0) > sc.get(opp, 0)
+                if len(sc) == 2:
+                    TGAMES[(s, team)].append({"d": g["d"], "opp": opp, "quad": quad, "w": won, "rk": r0, "N": N,
+                                              "score": f"{sc.get(team)}-{sc.get(opp)}", "home": home})
                 for row in tb["__r"]:
                     r = dict(zip(tb["__c"], row))
                     if not (r.get("min") or r["fga"] or r["pts"] or r["or"] + r["dr"]):
@@ -1088,7 +1093,64 @@ def build(season_files):
                      "recs": sorted({f"{tg} vs {RECOPP.get((k, g['d']), '?')}, {g['d']}" for g in gl for tg in REC.get((k, g["d"]), [])
                                      if tg.startswith(("School record", "Tied school", "State record", "Tied state"))})})
 
-    return {"bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
+    # --- Best Teams (the Hall page's Best Teams view): every team-season since 2017-18 graded against every other.
+    # Dominance 35% (net rating), winning 25% (win %, conference win %), the postseason 20% (state title / title game /
+    # Final Four / Elite Eight, conference title), schedule 20% (strength of schedule and quality wins: Q1A-Q2 results);
+    # percentiles over all team-seasons; the top BEST_TEAMS listed ---
+    tpool = []
+    for s in past:
+        sy = "20" + s[:2] + "-" + s[2:]
+        for tr in teams[s]:
+            tm = tr["team"]
+            if not (tr.get("ortg") or 0) or (tr.get("gp") or 0) < 15:
+                continue
+            w, l = rec(tr.get("record"))
+            cw, cl = rec(tr.get("conf"))
+            r_ = runs(s, tm)
+            ctl = [x[1] for x in TITLES.get(s, {}).get(tm, []) if x[0] == "conf"]
+            run = (1 if "state" in r_ else .7 if "fin" in r_ else .5 if "f4" in r_ else .3 if "e8" in r_ else 0) + .1 * bool(ctl)
+            TG = TGAMES.get((s, tm), [])
+            Q = {q: [0, 0] for q in ("1A", "1", "2", "3", "4")}
+            for g in TG:
+                if g["quad"]:
+                    Q[g["quad"]][0 if g["w"] else 1] += 1
+            qual = sum(Q[q][0] * QWIN[q] - Q[q][1] * QLOSS[q] for q in Q)
+            roster = [p_ for p_ in players[s] if p_["school"] == tm]
+            hofs = [p_["name"] for p_ in roster if C_OF.get(M(p_["name"]) + "|" + tm, M(p_["name"]) + "|" + tm) in K]
+            as1 = [p_["name"] for p_ in roster if any(b[0] == "allstate" and b[1] >= 3 for b in p_.get("bdg") or [])]
+            ashm = [p_["name"] for p_ in roster if any(b[0] == "allstate" and b[1] == 2 for b in p_.get("bdg") or [])]
+            aw = [[b[0], p_["name"]] for p_ in roster for b in (p_.get("bdg") or []) if b[0] in ("poy", "cpoy", "copoy", "cdpoy", "c6moy")]
+            top = max(roster, key=lambda p_: IMP.get((s, M(p_["name"]) + "|" + tm), (0, 9, 0))[0], default=None)
+            wins = sorted([g for g in TG if g["w"] and g["rk"]], key=lambda g: g["rk"])[:4]
+            stage = ("State Champions" if "state" in r_ else "State Runner-up" if "fin" in r_ else "Final Four" if "f4" in r_
+                     else "Elite Eight" if "e8" in r_ else "")
+            rk_ = RANK[s][0].get(tm)
+            tpool.append({"k": tm + "|" + s, "team": tm, "s": s, "net": tr.get("net_rtg") or 0, "wpv": .7 * (w / (w + l) if w + l else 0) + .3 * (cw / (cw + cl) if cw + cl else 0),
+                          "run": run, "sos": tr.get("sos") or 0, "qual": qual,
+                          "out": {"team": tm, "s": s, "record": tr.get("record"), "crec": tr.get("conf"), "conf": tr.get("conference"),
+                                  "net": tr.get("net_rtg"), "ortg": tr.get("ortg"), "drtg": tr.get("drtg"), "sos": tr.get("sos"),
+                                  "tempo": tr.get("tempo"), "nrk": [rk_, RANK[s][1]] if rk_ else None, "stage": stage,
+                                  "ctitle": ctl[0] if ctl else "", "coach": (COACH.get(tm) or {}).get(sy) or "",
+                                  "coy": [g_ for g_, x_ in (COY.get(s, {}).get("region", {}) | COY.get(s, {}).get("conf", {})).items() if x_["team"] == tm],
+                                  "hofs": hofs, "as1": as1, "ashm": ashm, "aw": aw,
+                                  "top": [top["name"], top.get("ppg"), top.get("rpg"), top.get("apg")] if top else None,
+                                  "q": Q, "wins": [{f_: g[f_] for f_ in ("d", "opp", "rk", "N", "score", "home")} for g in wins],
+                                  "mvp": MVP[s]["name"] if s in MVP and MVP[s]["team"] == tm else ""}})
+    for c in ("net", "wpv", "run", "sos", "qual"):
+        f = _pct_fn([r[c] for r in tpool])
+        for r in tpool:
+            r[c + "_p"] = f(r[c])
+    for r in tpool:
+        r["sch"] = .5 * r["sos_p"] + .5 * r["qual_p"]
+    fs = _pct_fn([r["sch"] for r in tpool])
+    for r in tpool:
+        r["sch_p"] = fs(r["sch"])
+        r["score"] = 100 * (.35 * r["net_p"] + .25 * r["wpv_p"] + .20 * r["run_p"] + .20 * r["sch_p"])
+    tpool.sort(key=lambda r: -r["score"])
+    best_teams = [dict(r["out"], score=round(r["score"], 1), dom=round(100 * r["net_p"]), win=round(100 * r["wpv_p"]),
+                       post=round(100 * r["run_p"]), sched=round(100 * r["sch_p"])) for r in tpool[:BEST_TEAMS]]
+
+    return {"best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 
