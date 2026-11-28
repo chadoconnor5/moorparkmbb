@@ -151,6 +151,22 @@ git commit -m "2016-17 team pages"
 git push
 
 
+13. 2016-17 BOX SCORES -- ONE RUN A NIGHT (after section 12 is finished)
+-----------------------------------------------------------------------
+About 1,400 box scores, 30 a run (about 7 weeks of nights). Picks up where it stopped; stops by itself at the first
+refusal or rate-limit page, or after 3 pages that don't read as box scores. To stop it yourself: Ctrl+C (all saved
+box scores stay saved). The FIRST time use --max 3 and send Claude what it prints.
+
+cd "%USERPROFILE%\Documents\GitHub\moorparkmbb\Neural Network - Codex Optimized"
+python scrape_old_boxes.py --season 2016-17 --max 3
+python scrape_old_boxes.py --season 2016-17
+git add internal_data/old_seasons
+git commit -m "2016-17 box scores"
+git push
+
+(Line 2 is the first time only; after that, line 3.)
+
+
 RULES TO STAY SAFE WITH THE WEBSITE
 -----------------------------------
 - Run the nightly ONCE a night. Never twice in a row.
