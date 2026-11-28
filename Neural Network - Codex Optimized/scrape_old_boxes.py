@@ -27,6 +27,28 @@ BOX_URL = "https://cccmbca.org/sports/mbkb/{season}/boxscores/{gid}.xml"
 RATE = re.compile(r"rate limited|bot traffic|too many requests|access denied", re.I)
 
 
+COOL_FILE = Path("internal_data/old_seasons/.cooldown")      # written at any STOPPED; no reading for COOL_HOURS after
+
+
+def cooldown_left(hours=24):
+    """Hours left of the cool-down after the last STOPPED (0 = free to run)."""
+    import time
+    try:
+        t0 = float(COOL_FILE.read_text().split()[0])
+    except Exception:
+        return 0
+    return max(0, hours - (time.time() - t0) / 3600)
+
+
+def start_cooldown(why, page=None):
+    """Every STOPPED: 24 hours with no requests, and the page that came back kept to look at (no new request)."""
+    import time
+    COOL_FILE.parent.mkdir(parents=True, exist_ok=True)
+    COOL_FILE.write_text(f"{time.time()} {why}\n")
+    if page is not None:
+        (COOL_FILE.parent / "last_refusal.html").write_text(page, encoding="utf-8")
+
+
 def box_ids(d: Path, only=None):
     ids = set()
     for f in d.glob("*.html"):
@@ -46,6 +68,9 @@ def main():
     out, bad = d / "boxes", d / "boxes" / "unreadable"
     out.mkdir(parents=True, exist_ok=True)
     only = set(CONF_SLUGS[a.conf]) if a.conf else None
+    left_h = cooldown_left()
+    if left_h:
+        raise SystemExit(f"COOL-DOWN: the site refused the last run. No requests for {left_h:.0f} more hour(s). Nothing read.")
     f = Fetcher(max_requests=a.max, browser=True)
     done, miss = 0, 0
     try:
@@ -56,9 +81,11 @@ def main():
             html = f.get(url)
             if RATE.search(html[:30000]):
                 print("STOPPED: the site shows its rate-limit page. Nothing more read; wait a day.")
+                start_cooldown("rate-limit page", html)
                 return f.close()
             if "Basketball Statistics" not in html:
-                print(f"STOPPED: {s}'s team page isn't a stats page (not saved). Send this to Claude.")
+                print(f"STOPPED: {s}'s team page isn't a stats page (kept as last_refusal.html). Wait a day; push it.")
+                start_cooldown("not a stats page", html)
                 return f.close()
             tb = Tables()
             tb.feed(html)
@@ -73,6 +100,7 @@ def main():
             html = f.get(BOX_URL.format(season=a.season, gid=g))
             if RATE.search(html[:30000]):
                 print("STOPPED: the site shows its rate-limit page. Nothing more read; wait a day.")
+                start_cooldown("rate-limit page", html)
                 break
             box = parse_boxscore(html)
             n = sum(len(v) for v in box.get("teams", {}).values())
@@ -83,6 +111,7 @@ def main():
                 print(f"  {g}: didn't read as a box score ({n} players) -- kept in boxes/unreadable/")
                 if miss >= 3:
                     print("STOPPED: 3 pages in a row didn't read as box scores. Push and send this to Claude.")
+                    start_cooldown("3 unreadable box scores", html)
                     break
                 continue
             miss = 0
@@ -94,6 +123,7 @@ def main():
         print(f"Done for tonight ({a.max} pages).")
     except Throttled as e:
         print(f"STOPPED: {e}. Nothing more read; wait a day.")
+        start_cooldown(str(e))
     finally:
         f.close()
     ids = box_ids(d, only)

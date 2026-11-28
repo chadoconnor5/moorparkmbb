@@ -173,6 +173,9 @@ It still stops by itself at the first rate-limit page or after 3 pages that don'
 
 RULES TO STAY SAFE WITH THE WEBSITE
 -----------------------------------
+- The 2016-17 scrapers lock themselves for 24 hours after any STOPPED (internal_data/old_seasons/.cooldown) and say
+  how long is left. Don't delete that file to get around it.
+- To check the cool-down at any time (no requests): type   cooldown   in the Neural Network - Codex Optimized folder.
 - Run the nightly ONCE a night. Never twice in a row.
 - Never use --force.
 - If it ever says STOPPED, wait until tomorrow and use screenshots.
