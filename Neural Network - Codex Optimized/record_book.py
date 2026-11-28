@@ -51,7 +51,11 @@ SANE_TEAM = {"PTS": 170, "FGM": 70, "FGA": 120, "3PM": 30, "3PA": 70, "FTM": 60,
 # team turnovers / fouls: a season's record is the FEWEST per game (no season totals: they grow with games played), over
 # the games whose box recorded them (a box with 0 for everyone didn't), which must be 90%+ of the team's games
 LOW_TEAM = ("TO", "PF")
-IG_SKIP = ("PF",)        # fouls are no record anywhere: five is the most in a game, and "fewest" rewards not playing
+IG_SKIP = ("PF",)        # kept for the single-game loop below
+# fouls: no single-game list (five is the most, every game has one) and no team lists ("fewest" rewards not playing);
+# a player's most fouls in a season / career stay, for curiosity. Turnovers and fouls are never a record tag (hall_of_fame
+# REC_CATS) or a "New records" entry (recent): they're listed, never celebrated.
+SKIP_CATS = {"ig_PF", "tg_PF", "tspg_low_PF"}
 IG_MIN_FLOOR = 41        # single-game minutes: 41+ only (a full 40 is standard)
 MIN_G_SEASON = 10        # all-time per-game season records; a season's own list pro-rates it
 MIN_G_CAREER = 20
@@ -131,7 +135,7 @@ class Top:
 
 
 def _cats():
-    return [x for x in _cats_all() if not x[0].endswith(tuple("_" + s for s in IG_SKIP))]
+    return [x for x in _cats_all() if x[0] not in SKIP_CATS]
 
 
 def _cats_all():
@@ -182,7 +186,7 @@ def build():
     lists = defaultdict(Top)          # (scope, period, cat) -> Top; scope "" = statewide
 
     def put(cat, tm, period, val, row, periods=None):
-        if cat.endswith(tuple("_" + s for s in IG_SKIP)):
+        if cat in SKIP_CATS:
             return
         for scope in ("", tm):
             for per in periods or (("all", period) if period else ("all",)):
