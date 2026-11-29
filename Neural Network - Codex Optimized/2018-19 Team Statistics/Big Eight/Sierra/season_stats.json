@@ -1,6 +1,6 @@
 {
   "team_name": "Sierra",
-  "generated": "2026-06-11T21:34:48.351383",
+  "generated": "2026-11-29T13:06:43.910453",
   "games_played": 28,
   "record": {
     "Overall (.393)": "11-17",
@@ -109,7 +109,8 @@
         "BLK": 4,
         "TO": 64,
         "PF": 73,
-        "PTS": 409
+        "PTS": 409,
+        "GS": 27
       },
       "averages": {
         "games": 28,
@@ -129,6 +130,7 @@
         "TO": 2.3,
         "PF": 2.6,
         "PTS": 14.6,
+        "GS": 1.0,
         "FG%": 57.0,
         "3P%": 15.4,
         "FT%": 65.5
@@ -153,7 +155,8 @@
         "BLK": 3,
         "TO": 60,
         "PF": 49,
-        "PTS": 401
+        "PTS": 401,
+        "GS": 26
       },
       "averages": {
         "games": 27,
@@ -173,6 +176,7 @@
         "TO": 2.2,
         "PF": 1.8,
         "PTS": 14.9,
+        "GS": 1.0,
         "FG%": 52.2,
         "3P%": 38.5,
         "FT%": 75.0
@@ -197,7 +201,8 @@
         "BLK": 0,
         "TO": 60,
         "PF": 51,
-        "PTS": 305
+        "PTS": 305,
+        "GS": 28
       },
       "averages": {
         "games": 28,
@@ -217,6 +222,7 @@
         "TO": 2.1,
         "PF": 1.8,
         "PTS": 10.9,
+        "GS": 1.0,
         "FG%": 46.5,
         "3P%": 35.4,
         "FT%": 65.9
@@ -241,7 +247,8 @@
         "BLK": 2,
         "TO": 39,
         "PF": 44,
-        "PTS": 267
+        "PTS": 267,
+        "GS": 16
       },
       "averages": {
         "games": 24,
@@ -261,6 +268,7 @@
         "TO": 1.6,
         "PF": 1.8,
         "PTS": 11.1,
+        "GS": 0.7,
         "FG%": 40.4,
         "3P%": 37.9,
         "FT%": 75.0
@@ -285,7 +293,8 @@
         "BLK": 15,
         "TO": 44,
         "PF": 48,
-        "PTS": 266
+        "PTS": 266,
+        "GS": 12
       },
       "averages": {
         "games": 28,
@@ -305,6 +314,7 @@
         "TO": 1.6,
         "PF": 1.7,
         "PTS": 9.5,
+        "GS": 0.4,
         "FG%": 41.0,
         "3P%": 39.8,
         "FT%": 63.3
@@ -329,7 +339,8 @@
         "BLK": 3,
         "TO": 35,
         "PF": 31,
-        "PTS": 145
+        "PTS": 145,
+        "GS": 14
       },
       "averages": {
         "games": 24,
@@ -349,6 +360,7 @@
         "TO": 1.5,
         "PF": 1.3,
         "PTS": 6.0,
+        "GS": 0.6,
         "FG%": 34.3,
         "3P%": 20.0,
         "FT%": 52.5
@@ -373,7 +385,8 @@
         "BLK": 2,
         "TO": 27,
         "PF": 40,
-        "PTS": 121
+        "PTS": 121,
+        "GS": 1
       },
       "averages": {
         "games": 28,
@@ -393,6 +406,7 @@
         "TO": 1.0,
         "PF": 1.4,
         "PTS": 4.3,
+        "GS": 0.0,
         "FG%": 42.6,
         "3P%": 8.3,
         "FT%": 66.7
@@ -417,7 +431,8 @@
         "BLK": 3,
         "TO": 28,
         "PF": 53,
-        "PTS": 66
+        "PTS": 66,
+        "GS": 16
       },
       "averages": {
         "games": 28,
@@ -437,6 +452,7 @@
         "TO": 1.0,
         "PF": 1.9,
         "PTS": 2.4,
+        "GS": 0.6,
         "FG%": 35.3,
         "3P%": 20.6,
         "FT%": 64.7
@@ -808,7 +824,7 @@
       "date": "11/17/2018",
       "visitor": "Sequoias",
       "home": "Sierra",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Sequoias",
       "team_score": 63,
       "opponent_score": 73,
@@ -900,7 +916,7 @@
       "date": "12/1/2018",
       "visitor": "Sierra",
       "home": "Skyline",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Skyline",
       "team_score": 72,
       "opponent_score": 64,
@@ -946,7 +962,7 @@
       "date": "12/2/2018",
       "visitor": "San Jose",
       "home": "Sierra",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "San Jose",
       "team_score": 84,
       "opponent_score": 79,
@@ -1084,7 +1100,7 @@
       "date": "12/15/2018",
       "visitor": "Sierra",
       "home": "Reedley",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Reedley",
       "team_score": 89,
       "opponent_score": 76,
@@ -1130,7 +1146,7 @@
       "date": "12/16/2018",
       "visitor": "Sierra",
       "home": "Butte",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Butte",
       "team_score": 69,
       "opponent_score": 74,
@@ -1182,7 +1198,7 @@
       "opponent_score": 84,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 31,
         "FGA": 69,
@@ -1228,7 +1244,7 @@
       "opponent_score": 72,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 27,
         "FGA": 55,
@@ -1274,7 +1290,7 @@
       "opponent_score": 91,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 41,
         "FGA": 72,
@@ -1320,7 +1336,7 @@
       "opponent_score": 76,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 25,
         "FGA": 59,
@@ -1366,7 +1382,7 @@
       "opponent_score": 95,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 32,
         "FGA": 63,
@@ -1412,7 +1428,7 @@
       "opponent_score": 79,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 33,
         "FGA": 62,
@@ -1458,7 +1474,7 @@
       "opponent_score": 61,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 23,
         "FGA": 52,
@@ -1504,7 +1520,7 @@
       "opponent_score": 80,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 26,
         "FGA": 65,
@@ -1550,7 +1566,7 @@
       "opponent_score": 83,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 17,
         "FGA": 52,
@@ -1596,7 +1612,7 @@
       "opponent_score": 89,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 25,
         "FGA": 63,
@@ -1642,7 +1658,7 @@
       "opponent_score": 75,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 31,
         "FGA": 63,
@@ -1688,7 +1704,7 @@
       "opponent_score": 79,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 31,
         "FGA": 62,
@@ -1734,7 +1750,7 @@
       "opponent_score": 51,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 26,
         "FGA": 58,
@@ -1780,7 +1796,7 @@
       "opponent_score": 88,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 31,
         "FGA": 62,
@@ -1826,7 +1842,7 @@
       "opponent_score": 90,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 25,
         "FGA": 71,
@@ -1872,7 +1888,7 @@
       "opponent_score": 95,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 36,
         "FGA": 78,

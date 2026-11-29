@@ -51,7 +51,7 @@
       "date": "11/8/2018",
       "visitor": "Modesto",
       "home": "Gavilan",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Gavilan",
       "team_score": 62,
       "opponent_score": 93,
@@ -97,7 +97,7 @@
       "date": "11/10/2018",
       "visitor": "Modesto",
       "home": "Ohlone",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Ohlone",
       "team_score": 79,
       "opponent_score": 86,
@@ -143,7 +143,7 @@
       "date": "11/15/2018",
       "visitor": "Modesto",
       "home": "Redwoods",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Redwoods",
       "team_score": 80,
       "opponent_score": 65,
@@ -189,7 +189,7 @@
       "date": "11/16/2018",
       "visitor": "Los Medanos",
       "home": "Modesto",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Los Medanos",
       "team_score": 93,
       "opponent_score": 101,
@@ -235,7 +235,7 @@
       "date": "11/17/2018",
       "visitor": "Modesto",
       "home": "Sacramento City",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Sacramento City",
       "team_score": 74,
       "opponent_score": 93,
@@ -563,7 +563,7 @@
       "opponent_score": 80,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 19,
         "FGA": 65,
@@ -609,7 +609,7 @@
       "opponent_score": 112,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 34,
         "FGA": 76,
@@ -655,7 +655,7 @@
       "opponent_score": 87,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 26,
         "FGA": 63,
@@ -701,7 +701,7 @@
       "opponent_score": 105,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 36,
         "FGA": 80,
@@ -747,7 +747,7 @@
       "opponent_score": 70,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 20,
         "FGA": 66,
@@ -793,7 +793,7 @@
       "opponent_score": 87,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 25,
         "FGA": 68,
@@ -839,7 +839,7 @@
       "opponent_score": 69,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 25,
         "FGA": 61,
@@ -885,7 +885,7 @@
       "opponent_score": 51,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 24,
         "FGA": 56,
@@ -931,7 +931,7 @@
       "opponent_score": 74,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 24,
         "FGA": 61,
@@ -977,7 +977,7 @@
       "opponent_score": 92,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 29,
         "FGA": 60,
@@ -1023,7 +1023,7 @@
       "opponent_score": 82,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 26,
         "FGA": 66,
@@ -1069,7 +1069,7 @@
       "opponent_score": 78,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 20,
         "FGA": 64,
@@ -1115,7 +1115,7 @@
       "opponent_score": 82,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 23,
         "FGA": 66,
@@ -1161,7 +1161,7 @@
       "opponent_score": 86,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 20,
         "FGA": 78,
@@ -1207,7 +1207,7 @@
       "opponent_score": 77,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 27,
         "FGA": 58,
@@ -1253,7 +1253,7 @@
       "opponent_score": 64,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 20,
         "FGA": 57,

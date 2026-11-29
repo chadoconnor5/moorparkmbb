@@ -472,7 +472,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "team_stats": {
+      "opponent_stats": {
         "FGM": 23,
         "FGA": 53,
         "3PM": 7,
@@ -488,23 +488,6 @@
         "TO": 18,
         "PF": 23,
         "PTS": 67
-      },
-      "opponent_stats": {
-        "FGM": 21,
-        "FGA": 50,
-        "3PM": 7,
-        "3PA": 21,
-        "FTM": 15,
-        "FTA": 21,
-        "OREB": 9,
-        "DREB": 21,
-        "REB": 30,
-        "AST": 14,
-        "STL": 7,
-        "BLK": 2,
-        "TO": 19,
-        "PF": 24,
-        "PTS": 64
       }
     },
     {
@@ -512,13 +495,13 @@
       "visitor": "LATRADET",
       "home": "ORANGECOAST",
       "location": "Neutral",
-      "opponent": "Orange Coast",
-      "team_score": 73,
+      "opponent": "ORANGECOAST",
+      "team_score": 93,
       "opponent_score": 93,
-      "result": "L",
+      "result": "T",
       "MIN": 40,
       "is_conference": false,
-      "team_stats": {
+      "opponent_stats": {
         "FGM": 21,
         "FGA": 54,
         "3PM": 9,
@@ -534,23 +517,6 @@
         "TO": 19,
         "PF": 15,
         "PTS": 73
-      },
-      "opponent_stats": {
-        "FGM": 41,
-        "FGA": 74,
-        "3PM": 3,
-        "3PA": 14,
-        "FTM": 8,
-        "FTA": 15,
-        "OREB": 17,
-        "DREB": 22,
-        "REB": 39,
-        "AST": 27,
-        "STL": 8,
-        "BLK": 3,
-        "TO": 13,
-        "PF": 20,
-        "PTS": 93
       }
     },
     {
