@@ -16750,7 +16750,7 @@ def main():
         {"team": "Hartnell", "coach": "Andrew Vasher", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Imperial Valley", "coach": "Hector Vildosola", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Lassen", "coach": "Will Freedman", "windows": ["5yr", "cur"], "tenure_unknown": True},
-        {"team": "Long Beach", "coach": "Barry Barnes", "windows": ["5yr", "cur"], "tenure_unknown": True},
+        {"team": "Long Beach", "coach": "Barry Barnes", "windows": ["5yr", "cur"]},
         {"team": "Los Angeles City", "coach": "Jason Flowers", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Mendocino", "coach": "Billy Offill", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Merced", "coach": "Amaurys Fermin", "windows": ["5yr", "cur"], "tenure_unknown": True},
