@@ -16678,7 +16678,7 @@ def main():
         {"team": "Sierra", "coach": "Aaron Lawrence", "windows": ["5yr", "cur"],
          "seasons": ["2024-25", "2025-26"]},
         {"team": "Chabot", "coach": "Marquis Glenn", "windows": ["5yr", "cur"],
-         "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"]},
+         "seasons": ["2025-26"]},
         {"team": "Antelope Valley", "coach": "John Taylor", "windows": ["5yr", "cur"]},
         {"team": "Cerro Coso", "coach": "Chris Dugan", "windows": ["5yr", "cur"]},
         {"team": "Canyons", "coach": "Howard Fisher", "windows": ["5yr", "cur"]},
