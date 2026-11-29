@@ -16546,10 +16546,38 @@ def main():
 
     use_cache = args.cache or args.refresh_cache
 
+    _fp = {}
+
+    def season_fp(code):
+        """A past season's fingerprint: its stats / schedule files (path, size, modified time) and this script and
+        ccc_config.py, so a cached dataset rebuilds when a box score, a name fix or the code changes (it never did: a
+        cache built before the 11/28 name fixes brought Dominik Contrearas and Armon "AC" Cole back, and older 2021-22
+        stats moved an All-State pick)."""
+        if code not in _fp:
+            import hashlib
+            h = hashlib.md5()
+            y = f"20{code[:2]}-{code[2:]}"
+            for d in (Path(f"{y} Team Statistics"), Path(f"{y} Teams Schedules")):
+                if d.exists():
+                    for f in sorted(d.rglob("*.json")):
+                        st = f.stat()
+                        h.update(f"{f}|{st.st_size}|{int(st.st_mtime)}".encode())
+            for f in ("generate_leaderboard.py", "ccc_config.py"):
+                if Path(f).exists():
+                    h.update(Path(f).read_bytes())
+            _fp[code] = h.hexdigest()[:10]
+        return _fp[code]
+
     def dataset(name, builder):
-        # The current season always rebuilds (new games every night); --cache only reuses past seasons.
+        # The current season always rebuilds (new games every night); --cache only reuses past seasons, and only while
+        # the season's files and the code are unchanged (season_fp in the cache name; older copies removed).
         if use_cache and not name.startswith("2627_"):
-            return _cached_json(name, builder, refresh=args.refresh_cache)
+            code = name.split("_", 1)[0]
+            key = f"{name}.{season_fp(code)}" if code.isdigit() else name
+            for old in _CACHE_DIR.glob(f"{name}.*.v{_CACHE_V}.json"):
+                if not old.name.startswith(key + "."):
+                    old.unlink()
+            return _cached_json(key, builder, refresh=args.refresh_cache)
         return builder()
 
     def log_count(label, data, suffix="loaded"):
