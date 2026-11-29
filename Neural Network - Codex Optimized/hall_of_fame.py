@@ -29,6 +29,8 @@ EST_CAP = 0.90                     # an estimated impact (no real minutes) ranks
 JERSEYS_MAX = 999
 BEST_N = 100                     # Best Seasons: how many listed
 BEST_TEAMS = 50                  # Best Teams: how many listed
+ALLTIME_STATE = (24, 14)         # All-Time All-State: 1st Team, honorable mention (a season's All-State size)
+ALLTIME_CONF = (15, 10)          # All-Time All-Conference: 1st Team (a season's All-Conference 1st Team size), honorable mention
 COY_W = (.60, .15, .15, .10)     # Coach of the Year: over-achievement, WAB, conference (strength), run                  # Retired Jerseys: no cap a school (everyone who qualifies; every Hall of Famer too)
 SCORER_PPG = 19.8                  # a top-1% scoring season (pooled 10+ game careers, 2017-18 to 2025-26)
 FLOOR_PPG = 10.4                   # a top-25% scoring season
@@ -787,6 +789,54 @@ def build(season_files):
     jerseys = {s: sorted([jersey(k) for k in ks], key=lambda j: (not j["hof"], -j["score"])) for s, ks in by_school.items()}
     colors = {s: [SCHOOL_COLORS.get(s), SCHOOL_SECONDARY_COLORS.get(s)] for s in jerseys}
 
+    # --- All-Time teams (the Hall page's All-Time view): finished careers since 2017-18 by career production (below; the pool:
+    # every All-State / All-Conference 1st Team career): All-State ALLTIME_STATE (24 + 14), each conference
+    # (where he played the most games) ALLTIME_CONF (10 + 10) ---
+    GRP = {"PG": "G", "s-PG": "G", "CG": "G", "WG": "G", "WF": "F", "S-PF": "F", "PF/C": "C", "C": "C"}
+    def career_of(k):
+        ss = P[k]["seasons"]
+        gp = sum(p_.get("gp") or 0 for p_ in ss.values()) or 1
+        avg = lambda f_: round(sum((p_.get(f_) or 0) * (p_.get("gp") or 0) for p_ in ss.values()) / gp, 1)
+        pos = max(((p_.get("gp") or 0, s_, p_.get("pos")) for s_, p_ in ss.items() if p_.get("pos")), default=(0, "", None))[2]
+        cg = defaultdict(int)
+        for p_ in ss.values():
+            cg[p_.get("conference")] += p_.get("gp") or 0
+        wavg = lambda fn: (lambda v: sum(x * w for x, w in v) / sum(w for _, w in v) if v else None)(
+            [(fn(p_), p_.get("gp") or 0) for p_ in ss.values() if fn(p_) is not None and (p_.get("gp") or 0)])
+        prod = {"porp": wavg(lambda p_: p_.get("porp") if p_.get("porp") is not None else p_.get("porp_est")),
+                "bpm": wavg(lambda p_: p_.get("bpm")), "ppg": wavg(lambda p_: p_.get("ppg")), "rpg": wavg(lambda p_: p_.get("rpg")),
+                "apg": wavg(lambda p_: p_.get("apg")), "ts": wavg(lambda p_: p_.get("ts_pct"))}
+        return {"k": k, "res": round(sc_of[k], 1), "prod": prod, "pos": pos, "g": GRP.get(pos, "F"), "yrs": sorted(ss),
+                "ppg": avg("ppg"), "rpg": avg("rpg"), "apg": avg("apg"), "gp": gp, "hof": C_OF.get(k, k) in K,
+                "conf": max(cg, key=cg.get) if cg else None}
+    cands = [career_of(k) for k in sc_of if k in P and not (k in C_OF and C_OF[k] in sc_of)]
+    # production first, winning and honors less than the Hall's resume: impact 45% (the resume's career impact: PRPG! + BPM
+    # within each season, best season weighted double; estimated for a team without minutes, capped at EST_CAP), box-score
+    # production 15% (games-weighted points 40%, rebounds 30%, assists 30% as z-scores across the pool), honors 15%,
+    # winning 15%, big games 10% (the resume's own parts, percentiles). The Hall's resume: winning 35, impact 30, honors 20,
+    # big games 15. (Production alone ranked the teams without minutes on points and rebounds)
+    RR = {r["k"]: r for r in rows + JROWS}
+    ZB = {f_: _z([c["prod"][f_] for c in cands if c["prod"][f_] is not None]) for f_ in ("ppg", "rpg", "apg")}
+    box = {c["k"]: .4 * ZB["ppg"](c["prod"]["ppg"] or 0) + .3 * ZB["rpg"](c["prod"]["rpg"] or 0) + .3 * ZB["apg"](c["prod"]["apg"] or 0)
+           for c in cands}
+    bp = _pct_fn(list(box.values()))
+    for c in cands:
+        r = RR.get(c["k"], {})
+        c["raw"] = (.45 * r.get("impact_c_p", 0) + .15 * bp(box[c["k"]]) + .15 * r.get("hon_p", 0) + .15 * r.get("win_p", 0)
+                    + .10 * r.get("big_p", 0))
+    pf = _pct_fn([c["raw"] for c in cands])
+    for c in cands:
+        c["score"] = round(100 * pf(c["raw"]), 1)
+        c["prod"] = {f_: (round(v, 1) if v is not None else None) for f_, v in c["prod"].items()}
+    cands.sort(key=lambda c: -c["raw"])
+    for c in cands:
+        del c["raw"]
+    def pick(pool, n1, n2):
+        return {"first": pool[:n1], "hm": pool[n1:n1 + n2]}
+    alltime = {"state": pick(cands, *ALLTIME_STATE), "conf": {}}
+    for cf in sorted({c["conf"] for c in cands if c["conf"]}):
+        alltime["conf"][cf] = pick([c for c in cands if c["conf"] == cf], *ALLTIME_CONF)
+
     # --- Awards (the Hall of Fame page's Awards view): every season's champions, state tournament, Players of the
     # Year, All-State and each conference's awards and All-Conference teams (our picks) ---
     awards = {}
@@ -1150,7 +1200,7 @@ def build(season_files):
     best_teams = [dict(r["out"], score=round(r["score"], 1), dom=round(100 * r["net_p"]), win=round(100 * r["wpv_p"]),
                        post=round(100 * r["run_p"]), sched=round(100 * r["sch_p"])) for r in tpool[:BEST_TEAMS]]
 
-    return {"best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
+    return {"alltime": alltime, "best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 
