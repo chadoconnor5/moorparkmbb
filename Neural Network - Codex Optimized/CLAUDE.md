@@ -609,6 +609,13 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
 - Nightly opponent adjustment: scrape.py runs update_advanced_analytics.py --all, so every team's past games are
   re-graded against each opponent's current rating (ORtg/DRtg/net, adjusted four factors, SOS, Opp/Pace Adjust);
   the current season regresses to last season's rating with prior_weight(games) (fades out), past seasons unchanged.
+- Conferences by season (generate_leaderboard SEASON_CONF_MOVES / _season_confs; CONFERENCES is today's): every
+  load (teams, players, conference splits, RPI, four factors) groups a past season by its own conferences, checked
+  against who each team played as conference games (CCCMBCA standings): 2017-18 / 2018-19 WSC East (Antelope Valley,
+  Barstow, Citrus, Glendale, LA Valley, Victor Valley), LA Pierce in WSC South, Desert / MSJC / SBVC / MiraCosta /
+  Palomar / Miramar together (OLD_DESERT_CONF), Cerro Coso Central Valley, Chaffey South Coast-North, Copper Mountain
+  Orange Empire; De Anza Coast-South and Foothill Coast-North through 2022-23. Team folders keep today's conference.
+  2018-19 schedules have no month in the date ("Sat. 16"): generate_team_stats matches them by the box score link.
 - Keys tab (KEYS_TEAMS in generate_leaderboard.py): a team with a head coach analyzes the last 5 seasons (2022-23 to
   2026-27) or the coach's tenure if shorter ("seasons"); "cur" is 2026-27 from its 5th game (last season until then).
   A team without a coach (windows ["cur"]) gets 2026-27 only, from its first game. Rebuilt every run.

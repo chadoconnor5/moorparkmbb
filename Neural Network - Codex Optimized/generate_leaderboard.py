@@ -1295,6 +1295,34 @@ CONFERENCES = {
     },
 }
 
+# Conferences as they were each season (CONFERENCES is today's): the teams a team played as conference games that
+# season, checked against each conference's members. 2017-18 / 2018-19 had a WSC East (the CCCMBCA standings) and LA
+# Pierce in WSC South; De Anza and Foothill traded Coast divisions until 2023-24. Change a season here, not CONFERENCES.
+OLD_DESERT_CONF = "PCAC North"     # Desert, MSJC, SBVC, MiraCosta, Palomar, Miramar (2017-18, 2018-19): name to confirm
+_FOOTHILL_DEANZA = {"De Anza": "Coast-South", "Foothill": "Coast-North"}
+_PRE_IEAC = {"LA Pierce": "WSC South",
+             "Antelope Valley": "WSC East", "Barstow": "WSC East", "Citrus": "WSC East", "Glendale": "WSC East",
+             "LA Valley": "WSC East", "Victor Valley": "WSC East",
+             "Desert": OLD_DESERT_CONF, "Mt. San Jacinto": OLD_DESERT_CONF, "San Bernardino Valley": OLD_DESERT_CONF,
+             "MiraCosta": OLD_DESERT_CONF, "Palomar": OLD_DESERT_CONF, "San Diego Miramar": OLD_DESERT_CONF,
+             "Cerro Coso": "Central Valley", "Chaffey": "South Coast-North", "Copper Mountain": "Orange Empire Athletic"}
+SEASON_CONF_MOVES = {"2017-18": {**_FOOTHILL_DEANZA, **_PRE_IEAC}, "2018-19": {**_FOOTHILL_DEANZA, **_PRE_IEAC},
+                     "2019-20": _FOOTHILL_DEANZA, "2021-22": _FOOTHILL_DEANZA, "2022-23": _FOOTHILL_DEANZA}
+OLD_CONF_REGION = {"WSC East": "South", OLD_DESERT_CONF: "South"}
+CONF_REGION = {**{c: v["region"] for c, v in CONFERENCES.items()}, **OLD_CONF_REGION}
+
+
+def _season_confs(stats_dir=None):
+    """CONFERENCES as they were in the season of stats_dir ("2018-19 Team Statistics"): SEASON_CONF_MOVES applied."""
+    m = re.match(r"(\d{4}-\d{2})", Path(str(stats_dir or "")).name)
+    moves = SEASON_CONF_MOVES.get(m.group(1) if m else "", {})
+    if not moves:
+        return CONFERENCES
+    out = {c: {"region": v["region"], "teams": [t for t in v["teams"] if t not in moves]} for c, v in CONFERENCES.items()}
+    for t, c in moves.items():
+        out.setdefault(c, {"region": CONF_REGION[c], "teams": []})["teams"].append(t)
+    return {c: v for c, v in out.items() if v["teams"]}
+
 #!/usr/bin/env python3
 """
 Generate a WSC North individual statistics leaderboard as a standalone HTML file.
@@ -1372,7 +1400,7 @@ def compute_rpi(stats_dir=None):
     nc_records = {}    # canonical_name -> (nc_wins, nc_losses)
     team_meta = {}     # canonical_name -> {conference, region}
 
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -1544,7 +1572,7 @@ def load_players(stats_dir=None):
     # Roster class (Fr/So) is current-season only (scraped 2025-26 rosters).
     class_map = _load_player_class() if Path(stats_dir) == Path(STATS_DIR) else {}
     players = []
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -1823,7 +1851,7 @@ def load_full_rosters(stats_dir=None):
         stats_dir = STATS_DIR
     heights = _load_player_heights() if Path(stats_dir) == Path(STATS_DIR) else {}
     rosters = {}
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
             summary_path = team_dir / "team_summary.json"
@@ -1984,7 +2012,7 @@ def load_teams(stats_dir=None):
     teams = []
     _sm = re.search(r'(\d{4}-\d{2})', str(stats_dir))
     bench_points = load_all_bench_points(_sm.group(1) if _sm else "2025-26")
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -2246,7 +2274,7 @@ def load_conf_players(stats_dir=None):
     pos_map = _load_player_positions(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     class_map = _load_player_class() if Path(stats_dir) == Path(STATS_DIR) else {}
     players = []
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -2395,7 +2423,7 @@ def load_conf_teams(stats_dir=None):
 
     # Collect conference in-system game ratings for every team
     _cgr = {}  # team -> list of conference in-system game rating dicts
-    for _cn, _ci in CONFERENCES.items():
+    for _cn, _ci in _season_confs(stats_dir).items():
         for _t in _ci["teams"]:
             _td = _find_team_stats_dir(stats_dir, _cn, _t)
             _ap = _td / "advanced_analytics.json"
@@ -2519,7 +2547,7 @@ def load_conf_teams(stats_dir=None):
             v["opp_adjust"] = round(v["opp_adjust"] - _oa_mean, 3) if v["opp_adjust_n"] >= 5 else 0.0
 
     teams = []
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -2726,7 +2754,7 @@ def load_subset_teams(stats_dir=None, subset="last10"):
     if stats_dir is None:
         stats_dir = STATS_DIR
     teams = []
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -2818,7 +2846,7 @@ def load_subset_players(stats_dir=None, subset="last10"):
     def _dkey(yyyymmdd):
         return yyyymmdd if (yyyymmdd or "").isdigit() else ""
     players = []
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         region = conf_info["region"]
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
@@ -2919,7 +2947,7 @@ def build_conference_four_factors(stats_dir) -> dict:
     keys = ("FGM", "FGA", "3PM", "FTA", "OREB", "DREB", "TO", "PTS",
             "oFGM", "oFGA", "o3PM", "oFTA", "oOREB", "oDREB", "oTO", "oPTS", "w", "l")
     acc = {s: {} for s in scopes}
-    for conf_name, conf_info in CONFERENCES.items():
+    for conf_name, conf_info in _season_confs(stats_dir).items():
         for team in conf_info["teams"]:
             team_dir = _find_team_stats_dir(stats_dir, conf_name, team)
             gl = team_dir / "game_log.json"
@@ -2969,7 +2997,7 @@ def build_conference_four_factors(stats_dir) -> dict:
             g = w + l
             rows.append({
                 "conf": conf_name,
-                "region": CONFERENCES[conf_name]["region"],
+                "region": CONF_REGION.get(conf_name, ""),
                 "w": w, "l": l,
                 "win_pct": round(w / g, 3) if g else 0.0,
                 "ortg": round(a["PTS"] / poss * 100, 1),
@@ -5073,7 +5101,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
             with open(wab_path) as f:
                 raw = json.load(f)
             # Attach region from CONFERENCES lookup
-            conf_to_region = {c: info["region"] for c, info in CONFERENCES.items()}
+            conf_to_region = dict(CONF_REGION)
             for entry in raw:
                 entry["region"] = conf_to_region.get(entry.get("conference", ""), "")
             wab_data = raw
@@ -5084,7 +5112,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     if Path("wab_results_2026_27.json").exists():
         try:
             wab_data_cur = json.load(open("wab_results_2026_27.json"))
-            _c2r = {c: info["region"] for c, info in CONFERENCES.items()}
+            _c2r = dict(CONF_REGION)
             for entry in wab_data_cur:
                 entry["region"] = _c2r.get(entry.get("conference", ""), "")
         except Exception as e:
@@ -5098,7 +5126,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         try:
             with open(wab_path_2024) as f:
                 raw2 = json.load(f)
-            conf_to_region = {c: info["region"] for c, info in CONFERENCES.items()}
+            conf_to_region = dict(CONF_REGION)
             for entry in raw2:
                 entry["region"] = conf_to_region.get(entry.get("conference", ""), "")
             wab_data_2024 = raw2
@@ -5113,7 +5141,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         try:
             with open(wab_path_2023) as f:
                 raw3 = json.load(f)
-            conf_to_region = {c: info["region"] for c, info in CONFERENCES.items()}
+            conf_to_region = dict(CONF_REGION)
             for entry in raw3:
                 entry["region"] = conf_to_region.get(entry.get("conference", ""), "")
             wab_data_2023 = raw3
@@ -5128,7 +5156,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         try:
             with open(wab_path_2022) as f:
                 raw4 = json.load(f)
-            conf_to_region = {c: info["region"] for c, info in CONFERENCES.items()}
+            conf_to_region = dict(CONF_REGION)
             for entry in raw4:
                 entry["region"] = conf_to_region.get(entry.get("conference", ""), "")
             wab_data_2022 = raw4
@@ -5143,7 +5171,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         try:
             with open(wab_path_2021) as f:
                 raw5 = json.load(f)
-            conf_to_region = {c: info["region"] for c, info in CONFERENCES.items()}
+            conf_to_region = dict(CONF_REGION)
             for entry in raw5:
                 entry["region"] = conf_to_region.get(entry.get("conference", ""), "")
             wab_data_2021 = raw5
@@ -9002,8 +9030,8 @@ let confMode = false;
 let currentTeamMode = 'advanced';
 
 // Filter configuration
-const CONF_SECTIONS = {_jc({c: info["region"] for c, info in CONFERENCES.items()})};
-const ALL_CONFS = {_jc(sorted(CONFERENCES.keys()))};
+const CONF_SECTIONS = {_jc(CONF_REGION)};
+const ALL_CONFS = {_jc(sorted(CONF_REGION))};
 const TEAMS_BY_CONF = {_jc({c: sorted(info["teams"]) for c, info in CONFERENCES.items()})};
 // Members with no team that season (ccc_config.NO_TEAM), by season key: left out of that season's team filter.
 // 2026-27 rosters typed in from the teams' sites (season_rosters.py): [num, name, pos, ht, yr], shown on Team Stats
