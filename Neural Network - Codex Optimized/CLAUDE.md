@@ -207,7 +207,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   an honor or top-10% impact, BEST_N = 100 listed, season filter; each a plaque: stat tiles, full line, team record /
   conference / net rank / postseason, honors, statewide ranks that season, badges, records, his 3 best games); Retired Jerseys view (school picker, jerseys in school colors with only last name + number; a tap opens his resume card: every Hall of Famer plus every finished career with All-State (any), a Player of the Year award, two All-Conference 1st Teams or a state title at that school, no cap, ordered by resume; number = the one worn in the most games, a tie the later season's), State All-Tournament Team (the 5 best of the tournament, Elite Eight on, MVP aside;
   same blend, no spreading across teams), Conference Freshman of the Year (inferred: name not seen before; FRESHMAN_NOT
-  for confirmed sophomores, 2022-23 Javohn Garcia), Region awards (North / South, REG_AW; the Region POY left out of them): Defensive POY (the conference award's rating over the season), Sixth Man (35% or fewer starts, not a conference POY; .5 IMPZ + .5 team net z), Freshman (same rating), Most Improved; honors 3 / 2 / 2 / 2; 2017-18 Freshman / Most Improved wait on the 2016-17 scrape; 2021-22 Most Improved against 2019-20. Most Improved Player (per region and per conference: the biggest jump in the resume's impact
+  for confirmed sophomores, 2022-23 Javohn Garcia), Region awards (North / South, REG_AW; the Region POY left out of them, but he can be Freshman): Offensive POY (points a game), Defensive POY (the conference award's rating over the season), Sixth Man (35% or fewer starts, not a conference POY; .5 IMPZ + .5 team net z), Freshman (same rating), Most Improved; honors 3 / 3 / 2 / 2 / 2 (Offensive, Defensive, Sixth Man, Freshman, Most Improved); 2017-18 Freshman / Most Improved wait on the 2016-17 scrape; 2021-22 Most Improved against 2019-20. Most Improved Player (per region and per conference: the biggest jump in the resume's impact
   percentile from the season before at the same school, both seasons qualified; tie: points a game jump; FOY and conference
   MIP count 1 in honors like Sixth Man, statewide MIP 2), Coach of the Year (2021-22 on; each conference's from conference games only: 60% conference net
   over what the roster projected, 30% conference win %, 10% the title; North / South and, before, each
@@ -609,6 +609,17 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
 - Nightly opponent adjustment: scrape.py runs update_advanced_analytics.py --all, so every team's past games are
   re-graded against each opponent's current rating (ORtg/DRtg/net, adjusted four factors, SOS, Opp/Pace Adjust);
   the current season regresses to last season's rating with prior_weight(games) (fades out), past seasons unchanged.
+- Conferences by season (generate_leaderboard SEASON_CONF_MOVES / _season_confs; CONFERENCES is today's): every
+  load (teams, players, conference splits, RPI, four factors) groups a past season by its own conferences, checked
+  against who each team played as conference games (CCCMBCA standings): 2017-18 / 2018-19 WSC East (Antelope Valley,
+  Barstow, Citrus, Glendale, LA Valley, Victor Valley), LA Pierce in WSC South, Desert / MSJC / SBVC / MiraCosta /
+  Palomar / Miramar together (OLD_DESERT_CONF), Cerro Coso Central Valley, Chaffey South Coast-North, Copper Mountain
+  Orange Empire; De Anza Coast-South and Foothill Coast-North through 2022-23. Team folders keep today's conference.
+  2018-19 schedules have no month in the date ("Sat. 16"): generate_team_stats matches them by the box score link.
+  2018-19: Canada, San Mateo, Golden West, Palo Verde, West Hills Lemoore / Coalinga and Fresno had stats folders that
+  were copies of their 2019-20 seasons (removed 11/29/2026); the real Cañada, Coalinga, Fresno City and Lemoore box
+  scores are under 2018-19 Teams Schedules/Other (aliases in _TEAM_DIR_ALIASES_1819). San Mateo, Golden West and Palo
+  Verde have no 2018-19 data yet. 2017-18 / 2018-19 PCAC was Pacific Coast-North / -South (CCCMBCA standings).
 - Keys tab (KEYS_TEAMS in generate_leaderboard.py): a team with a head coach analyzes the last 5 seasons (2022-23 to
   2026-27) or the coach's tenure if shorter ("seasons"); "cur" is 2026-27 from its 5th game (last season until then).
   A team without a coach (windows ["cur"]) gets 2026-27 only, from its first game. Rebuilt every run.

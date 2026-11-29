@@ -363,6 +363,10 @@ def compute_game_log(team_name: str, boxscores: list[dict], schedule: dict) -> l
             m = month_names[parts[0].lower()[:3]]
             d = int(parts[1])
             schedule_map[(m, d)] = g
+        else:       # 2018-19 schedules: "Sat. 16" (no month); the box score link carries the date (20190216_xxxx.xml)
+            mm = re.search(r"/(\d{4})(\d{2})(\d{2})_", g.get("boxscore_url") or "")
+            if mm:
+                schedule_map[(int(mm[2]), int(mm[3]))] = g
 
     def _bs_date_key(date_str):
         """Convert box score date 'M/D/YYYY' to (month, day) tuple."""
@@ -519,6 +523,10 @@ def generate_stats(team_name: str, conference: str = None):
             m = month_names[parts[0].lower()[:3]]
             d = int(parts[1])
             schedule_map[(m, d)] = g
+        else:       # 2018-19 schedules: "Sat. 16" (no month); the box score link carries the date (20190216_xxxx.xml)
+            mm = re.search(r"/(\d{4})(\d{2})(\d{2})_", g.get("boxscore_url") or "")
+            if mm:
+                schedule_map[(int(mm[2]), int(mm[3]))] = g
 
     def _bs_date_key(date_str):
         parts = date_str.split("/")
