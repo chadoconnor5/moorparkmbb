@@ -388,12 +388,12 @@ window.openProg=s=>{const sel=document.getElementById('prog');sel.value=s;PROG=s
 function progView(){const P=RAW.programs||{},s=PROG,x=P[s];if(!x)return '<p class="empty">No program data.</p>';
  const sea=x.seasons,wl=r=>(m=>m?[+m[1],+m[2]]:[0,0])(/(\d+)-(\d+)/.exec(r||'')),tot=sea.reduce((a,r)=>{const[w,l]=wl(r.record);return[a[0]+w,a[1]+l]},[0,0]);
  const ct=sea.filter(r=>r.honors.some(h=>/Champions$/.test(h)&&!/^State/.test(h))).length,best=sea.filter(r=>r.rank[0]).sort((a,b)=>a.rank[0]-b.rank[0])[0];
- const coach=(sea[0]||{}).coach,cs=coach?sea.filter(r=>r.coach===coach):[],ctot=cs.reduce((a,r)=>{const[w,l]=wl(r.record);return[a[0]+w,a[1]+l]},[0,0]);
+ const coach=x.now||(sea[0]||{}).coach,cs=[];for(const r of sea){if(r.coach!==coach)break;cs.push(r)}const ctot=cs.reduce((a,r)=>{const[w,l]=wl(r.record);return[a[0]+w,a[1]+l]},[0,0]);
  const hofs=(RAW.order||[]).filter(k=>k.split('|')[1].split(' / ').includes(s)),J=(RAW.jerseys||{})[s]||[];
  const coy=sea.filter(r=>r.honors.some(h=>h.startsWith('Coach of the Year')));
  const c=(RAW.colors||{})[s]||[],bg=c[0]||'#1f2330',fg=lum(bg)>.6?'#14161c':'#fff',ac=c[1]&&c[1]!==bg?c[1]:fg;JLIST=J;JCOL=[s,bg,fg,ac];
  const f1=v=>v==null?'—':(v>0?'+':'')+(+v).toFixed(1);
- let h=`<div class="aw2"><div class="plaque legend"><div class="hd"><div class="count" style="font-size:24px">${sea.length}</div><div class="who"><div class="cl">PROGRAM · SEASONS SINCE 2017-18</div><div class="name">${esc(s)}</div><div class="meta">${esc((sea[0]||{}).cname||'')}${coach?` · <i>Head coach ${esc(coach)}${cs.length?' ('+yr(cs[cs.length-1].s)+' – )':''}</i>`:''}</div></div>`+
+ let h=`<div class="aw2"><div class="plaque legend"><div class="hd"><div class="count" style="font-size:24px">${sea.length}</div><div class="who"><div class="cl">PROGRAM · SEASONS SINCE 2017-18</div><div class="name">${esc(s)}</div><div class="meta">${esc((sea[0]||{}).cname||'')}${coach?` · <i>Head coach ${esc(coach)} (${cs.length?yr(cs[cs.length-1].s):'2026-27'} – )</i>`:''}</div></div>`+
   `<div class="peak"><div><b>${tot[0]}-${tot[1]}</b><span>RECORD</span></div><div><b>${ct}</b><span>CONF TITLES</span></div><div><b>${hofs.length}</b><span>HALL OF FAMERS</span></div><div><b>${J.length}</b><span>JERSEYS</span></div><div><b>${best?'#'+best.rank[0]:'—'}</b><span>BEST NET RANK</span></div></div>`+
   `<div class="sum">${[coach&&cs.length?`<b>${ctot[0]}-${ctot[1]} under ${esc(coach)}</b>`:'',...sea.filter(r=>r.honors.some(h=>/Champions$|Runner-up|Final Four|Elite Eight/.test(h))).map(r=>yr(r.s)+' '+r.honors.filter(h=>!h.startsWith('Coach')).map(esc).join(', ')),...coy.map(r=>yr(r.s)+' Coach of the Year')].filter(Boolean).join('<i>✦</i>')}</div></div></div>`;
  h+=`<div class="ac"><h3>SEASON BY SEASON</h3><div style="overflow-x:auto"><table class="pst"><tr><th>Season</th><th>Record</th><th>Conf</th><th>Net</th><th>Rank</th><th>Coach</th><th>Team honors</th><th>Award winners</th></tr>`+

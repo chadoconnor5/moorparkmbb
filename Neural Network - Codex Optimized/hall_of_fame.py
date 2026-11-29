@@ -940,6 +940,9 @@ def build(season_files):
             if depth == 0:
                 break
         for e in ast.literal_eval(src[i1:j + 1]):
+            if "cur" in e.get("windows", []):      # this season's coach (the program page's head coach)
+                COACH.setdefault(e["team"], {})
+                COACH[e["team"]]["2026-27"] = COACH[e["team"]].get("2026-27") or e.get("cur_coach") or e["coach"]
             if "5yr" in e.get("windows", []):
                 for sy_ in e.get("seasons") or ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]:
                     COACH.setdefault(e["team"], {})
@@ -1278,6 +1281,7 @@ def build(season_files):
     for sc_, x in programs.items():
         x["alltime"] = sorted(x["alltime"], key=lambda c: -c["score"])[:10]
         x["seasons"].sort(key=lambda r: r["s"], reverse=True)
+        x["now"] = (COACH.get(sc_) or {}).get("2026-27") or ""      # this season's head coach
     programs = dict(programs)
 
     return {"programs": programs, "alltime": alltime, "best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
