@@ -16641,7 +16641,9 @@ def main():
         {"team": "San Francisco", "coach": "Justin Labagh", "windows": ["5yr", "cur"]},
         {"team": "Santa Barbara", "coach": "Devin Engebreston", "windows": ["5yr", "cur"]},
         {"team": "Oxnard", "coach": "Ron McClurkin", "windows": ["5yr", "cur"]},
-        {"team": "LA Pierce", "coach": "Charles White", "windows": ["5yr", "cur"]},
+        {"team": "LA Pierce", "coach": "Charles White", "windows": ["5yr", "cur"],
+         "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"], "tenure_ended": True,
+         "cur_coach": "Tarek Abdelsameia (interim)"},      # White 2019-20 to 2025-26; an interim this season
         {"team": "Citrus", "coach": "Brett Lauer", "windows": ["5yr", "cur"]},
         {"team": "San Bernardino Valley", "coach": "Quincy Brewer", "windows": ["5yr", "cur"]},
         {"team": "West LA", "coach": "Anthony Jones", "windows": ["5yr", "cur"]},
@@ -16783,7 +16785,8 @@ def main():
             windows = {}
             if "5yr" in cfg["windows"]:
                 seasons5 = [x for x in cfg.get("seasons", KEYS_WINDOW) if x in KEYS_WINDOW]
-                seasons5 += [] if KEYS_CUR in seasons5 else [KEYS_CUR]
+                if not cfg.get("tenure_ended"):          # a coach who has left: his seasons only, not this one
+                    seasons5 += [] if KEYS_CUR in seasons5 else [KEYS_CUR]
                 o5 = build_keys(tname, seasons5, global_games=pool5)
                 if o5:
                     span = (seasons5[0] if len(seasons5) == 1
@@ -16797,9 +16800,11 @@ def main():
                 oc = build_keys(tname, [cur], global_games=pools[cur])
                 if oc:
                     oc["label"] = f"{cur} only" if cur == KEYS_CUR else f"{cur} only (2026-27 from game {KEYS_MIN_CUR})"
+                    if cfg.get("cur_coach") and cur == KEYS_CUR:
+                        oc["label"] += f" (under {cfg['cur_coach']})"
                     windows["cur"] = oc
             if windows:
-                out[tname] = {"coach": coach, "windows": windows}
+                out[tname] = {"coach": cfg.get("cur_coach") or coach, "windows": windows}
                 if cfg.get("tenure_unknown"):
                     out[tname]["tenure_unknown"] = True   # the page doesn't say the seasons were all under the coach
         return out
