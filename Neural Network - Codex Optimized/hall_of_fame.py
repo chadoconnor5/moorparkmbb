@@ -74,6 +74,24 @@ def _date(s):
     return datetime(1900, 1, 1)
 
 
+def h2h_break(tied, team_rows):
+    """Teams level on the best conference record: their conference games against each other decide it (the most wins
+    among the group by win %); co-champions only when that's level too (they split the head-to-head)."""
+    if len(tied) < 2:
+        return tied
+    gs = {t["team"]: _rows(t.get("game_ratings")) for t in team_rows if t["team"] in tied}
+    rec = {}
+    for tm in tied:
+        w = l = 0
+        for g in gs.get(tm, []):
+            if g.get("is_conference") and (g.get("canonical_opponent") or g.get("opponent")) in tied:
+                ts, os_ = g.get("team_score") or 0, g.get("opponent_score") or 0
+                w, l = w + (ts > os_), l + (ts < os_)
+        rec[tm] = w / (w + l) if w + l else .5
+    top = max(rec.values())
+    return [tm for tm in tied if rec[tm] == top]
+
+
 def _pct_fn(vals):
     v = sorted(vals)
     return lambda x: bisect.bisect_right(v, x) / len(v) if v else .5
@@ -123,7 +141,7 @@ def build(season_files):
                 conf[t.get("conference")].append((int(m[1]) / (int(m[1]) + int(m[2])), t["team"]))
         for c, l in conf.items():
             best = max(x[0] for x in l)
-            ch = [x[1] for x in l if x[0] == best]
+            ch = h2h_break([x[1] for x in l if x[0] == best], teams[s])
             for tm in ch:
                 TITLES[s][tm].append(["conf", c + (" Co-Champions" if len(ch) > 1 else " Champions")])
         end = datetime(2000 + int(s[2:]), 3, 31)

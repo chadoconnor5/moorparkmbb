@@ -1314,6 +1314,26 @@ OLD_CONF_REGION = {"WSC East": "South", OLD_DESERT_CONF: "South", "Pacific Coast
 CONF_REGION = {**{c: v["region"] for c, v in CONFERENCES.items()}, **OLD_CONF_REGION}
 
 
+def _h2h_break(tied, team_rows):
+    """Teams level on the best conference record: their conference games against each other decide it; co-champions
+    only when they split the head-to-head (hall_of_fame.h2h_break, the same rule)."""
+    if len(tied) < 2:
+        return tied
+    def rows(v):
+        return [dict(zip(v["__c"], r)) for r in v["__r"]] if isinstance(v, dict) and "__c" in v else (v or [])
+    rec = {}
+    for t in team_rows:
+        if t.get("team") in tied:
+            w = l = 0
+            for g in rows(t.get("game_ratings")):
+                if g.get("is_conference") and (g.get("canonical_opponent") or g.get("opponent")) in tied:
+                    ts, os_ = g.get("team_score") or 0, g.get("opponent_score") or 0
+                    w, l = w + (ts > os_), l + (ts < os_)
+            rec[t["team"]] = w / (w + l) if w + l else .5
+    top = max(rec.values(), default=None)
+    return [tm for tm in tied if rec.get(tm, .5) == top] or tied
+
+
 def _season_confs(stats_dir=None):
     """CONFERENCES as they were in the season of stats_dir ("2018-19 Team Statistics"): SEASON_CONF_MOVES applied."""
     m = re.match(r"(\d{4}-\d{2})", Path(str(stats_dir or "")).name)
@@ -3938,7 +3958,7 @@ def attach_badges(players, history=(), teams=None, conf_players=None, conf_teams
         for conf, ps in by_conf.items():
             wps = {p["school"]: _cwp(p["school"]) for p in ps}
             top = max([w for w in wps.values() if w is not None], default=None)
-            champs = {s for s, w in wps.items() if top is not None and w == top} or \
+            champs = set(_h2h_break([s for s, w in wps.items() if top is not None and w == top], teams or [])) or \
                      {p["school"] for p in ps if _pl.get(p["school"]) == 0}
             poy = award("cpoy", [p for p in ps if p["school"] in champs] or ps, IND, conf)
             if poy:
