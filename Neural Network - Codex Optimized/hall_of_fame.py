@@ -1230,7 +1230,57 @@ def build(season_files):
     best_teams = [dict(r["out"], score=round(r["score"], 1), dom=round(100 * r["net_p"]), win=round(100 * r["wpv_p"]),
                        post=round(100 * r["run_p"]), sched=round(100 * r["sch_p"])) for r in tpool[:BEST_TEAMS]]
 
-    return {"alltime": alltime, "best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
+    # --- Program pages (the Hall page's "Programs" picker): per school, every season since 2017-18 (record, conference
+    # record, net and its rank, coach, team honors, its players' awards), its best careers by the All-Time Teams score,
+    # Hall of Famers, best seasons / teams. Records and jerseys come from the page's own data ---
+    ACODE = {"poy": "Region Player of the Year", "cpoy": "Player of the Year", "copoy": "Offensive Player of the Year",
+             "cdpoy": "Defensive Player of the Year", "c6moy": "Sixth Man of the Year"}
+    programs = defaultdict(lambda: {"seasons": [], "alltime": []})
+    for s in past:
+        sy = "20" + s[:2] + "-" + s[2:]
+        rk, N = RANK[s]
+        coy = COY.get(s, {})
+        for tr in teams[s]:
+            tm = tr["team"]
+            if not (tr.get("ortg") or 0):
+                continue
+            r_ = runs(s, tm)
+            th = [x[1] for x in TITLES.get(s, {}).get(tm, []) if x[0] == "conf"]
+            th += ["State Champions" if "state" in r_ else "State Runner-up" if "fin" in r_ else "Final Four" if "f4" in r_
+                   else "Elite Eight" if "e8" in r_ else ""]
+            th += [f"Coach of the Year ({g_})" for g_, x_ in (coy.get("region", {}) | coy.get("conf", {})).items() if x_["team"] == tm]
+            aw = []
+            for p_ in players[s]:
+                if p_["school"] != tm:
+                    continue
+                k_ = M(p_["name"]) + "|" + tm
+                cf_ = p_.get("conference") or ""
+                for b in p_.get("bdg") or []:
+                    if b[0] in ACODE:
+                        aw.append([M(p_["name"]), (p_.get("region") + " " if b[0] == "poy" and p_.get("region") else
+                                                ((b[3] if len(b) > 3 and b[3] else cf_) + " ")) + ACODE[b[0]]])
+                    elif b[0] == "allstate":
+                        aw.append([M(p_["name"]), "All-State 1st Team" if b[1] >= 3 else "All-State Honorable Mention"])
+                if (s, k_) in FOY:
+                    aw.append([M(p_["name"]), f"{FOY[(s, k_)]} Freshman of the Year"])
+                if MIP_ST.get(s) == k_:
+                    aw.append([M(p_["name"]), "State Most Improved Player"])
+                elif (s, k_) in MIP:
+                    aw.append([M(p_["name"]), f"{MIP[(s, k_)]} Most Improved Player"])
+                if s in MVP and MVP[s]["name"] == p_["name"] and MVP[s]["team"] == tm:
+                    aw.insert(0, [M(p_["name"]), "State Tournament MVP"])
+            programs[tm]["seasons"].append({"s": s, "record": tr.get("record"), "conf": tr.get("conf"), "cname": tr.get("conference"),
+                                            "net": tr.get("net_rtg"), "rank": [rk.get(tm), N], "honors": [x for x in th if x],
+                                            "awards": aw, "coach": (COACH.get(tm) or {}).get(sy) or ""})
+    for c in cands:                           # the school's best careers (the All-Time Teams score), a career at two
+        for sc_ in c["k"].split("|")[1].split(" / "):          # schools listed at each
+            programs[sc_]["alltime"].append({f_: c[f_] for f_ in ("k", "score", "pos", "yrs", "ppg", "rpg", "apg", "hof")})
+    for sc_, x in programs.items():
+        x["alltime"] = sorted(x["alltime"], key=lambda c: -c["score"])[:10]
+        x["seasons"].sort(key=lambda r: r["s"], reverse=True)
+    programs = dict(programs)
+
+    return {"programs": programs, "alltime": alltime, "best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 

@@ -192,7 +192,10 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   conference record; Elite Eight / Final Four / title game from the box scores; 2019-20 canceled), State Tournament MVP
   (champion's last 3 games, a blend), height and box-score position (the season with the most games) under the school
   (hall_of_fame_heights.json typed in by hand, else the 2025-26 roster pages); career tiles include double-doubles / triple-doubles (CCCAA games); By Resume / By Class views (class = his last season: 2022-23 -> Class of 2023); Awards view (hall_of_fame awards: Past Champions table + Region POYs across seasons, then each season's state tournament, Region POYs, All-State 1st / HM and every conference's champion, awards and All-Conference teams; our picks; ★ Hall of Famer); Records view (the leaderboard's Misc -> Records lists, statewide or a team, all-time or a season, every group;
-  season_data/records_*.js loaded when picked, versioned through the parent page's __sdv; ★ Hall of Famers); All-Time Teams view (finished careers since 2017-18, every All-State / All-Conference 1st Team career, by a
+  season_data/records_*.js loaded when picked, versioned through the parent page's __sdv; ★ Hall of Famers); Program pages (a "Programs ▾" school picker under the search box, not a tab; school names on plaques open them;
+  hall_of_fame programs: every season's record / conference / net + rank / coach / team honors / its players' awards, the
+  school's best careers by the All-Time Teams score; the page adds its retired jerseys, Hall of Famers, Best Seasons / Teams
+  entries and its school records, loaded from records_<school>.js when opened); All-Time Teams view (finished careers since 2017-18, every All-State / All-Conference 1st Team career, by a
   production-first score: impact 45% (IMPZ season z-scores, est capped at ALLTIME_EST_CAP 95th pct; career = max(.45 best +
   .55 second (missing / below average = 0), .65 best): two strong > okay + elite > one elite, one historic season beats two
   strong), points / rebounds / assists 15%, honors 15%, winning 15%, big games 10% (his own Game Score vs Q1A-Q2: bigi_p): All-Time All-State ALLTIME_STATE = 24 1st Team + 14 honorable mention (a season's All-State size), each
