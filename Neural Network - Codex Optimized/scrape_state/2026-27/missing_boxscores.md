@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-11-27T23:21:09
+Updated 2026-11-28T22:43:38
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -49,4 +49,9 @@ Updated 2026-11-27T23:21:09
 | 2026-11-25 | Gavilan vs Lemoore | PARTIAL | only Gavilan posted stats; missing Lemoore | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261125_3jxu.xml | 2 | 2026-11-26T16:24 |
 | 2026-11-25 | Las Positas vs Marin | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-11-26T16:24 |
 | 2026-11-25 | Merritt vs Ohlone | PARTIAL | only Ohlone posted stats; missing Merritt | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261125_vjxe.xml | 2 | 2026-11-26T16:24 |
-| 2026-11-27 | Oxnard vs Mesa Community College | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-11-27T23:21 |
+| 2026-11-27 | Oxnard vs Mesa Community College | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-11-28T22:42 |
+| 2026-11-28 | Cerro Coso vs Cypress | PARTIAL | only Cerro Coso posted stats; missing Cypress | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_7roc.xml | 1 | 2026-11-28T22:37 |
+| 2026-11-28 | Coalinga vs Folsom Lake | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-11-28T22:42 |
+| 2026-11-28 | Columbia vs Redwoods | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_h0ok.xml | 2 | 2026-11-28T22:43 |
+| 2026-11-28 | LA Southwest vs Oxnard | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-11-28T22:42 |
+| 2026-11-28 | Los Medanos vs San Joaquin Delta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-11-28T22:42 |
