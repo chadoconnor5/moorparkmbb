@@ -16726,7 +16726,9 @@ def main():
         {"team": "Compton", "coach": "Keith Hollimon", "windows": ["5yr", "cur"],
          "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"]},
         # First-year head coaches in 2026-27: this season only, from their first game.
-        {"team": "West Valley", "coach": "Mykel Morse", "windows": ["cur"]},
+        {"team": "West Valley", "coach": "Danny Yoshikawa", "windows": ["5yr", "cur"],
+         "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"], "tenure_ended": True,
+         "cur_coach": "Mykel Morse (interim)"},   # Yoshikawa 2019-20 to 2025-26 (to Oregon State, April 2026)
         {"team": "Columbia", "coach": "Rob Hoyt", "windows": ["cur"]},
         {"team": "Saddleback", "coach": "Jordan Hamamoto", "windows": ["cur"]},
         {"team": "Palo Verde", "coach": "Kenny Mullins", "windows": ["cur"]},
