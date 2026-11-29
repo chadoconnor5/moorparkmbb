@@ -436,6 +436,12 @@ def build(season_files):
     for r in rows:
         rel = min(1, r["bgn"] / 10)
         r["big"] = .6 * r["qval_p"] + .4 * (rel * r["bgs_p"] + (1 - rel) * .5)
+        # his own play in the big games only (the team's record against them is a team stat): Game Score vs Q1A-Q2,
+        # pulled toward the middle on few such games (All-Time teams)
+        r["bigi"] = rel * r["bgs_p"] + (1 - rel) * .5
+    fi = _pct_fn([r["bigi"] for r in rows if r["k"] in HOFC])
+    for r in rows:
+        r["bigi_p"] = fi(r["bigi"])
     f = _pct_fn([r["big"] for r in rows if r["k"] in HOFC])
     for r in rows:
         r["big_p"] = f(r["big"])
@@ -827,7 +833,8 @@ def build(season_files):
     # 45% best + 55% second-best season (a missing or below-average second season counts as average) and 65% of the
     # best alone, so two strong seasons beat an okay one plus an elite one, which beats one elite season, and one
     # really elite season (about +2.5 above its year) beats two strong ones. Then box-score production 15% (games-
-    # weighted points 40% / rebounds 30% / assists 30%), honors 15%, winning 15%, big games 10% (the resume's own parts).
+    # weighted points 40% / rebounds 30% / assists 30%), honors 15%, winning 15% (the resume's), big games 10% (his own Game
+    # Score vs Q1A-Q2, bigi_p: not the team's record in those games).
     # All as z-scores across the pool. The Hall's resume: winning 35, impact 30 (a percentile), honors 20, big games 15.
     RR = {r["k"]: r for r in rows + JROWS}
     def career_imp(k):
@@ -842,7 +849,7 @@ def build(season_files):
     box = {c["k"]: .4 * ZB["ppg"](c["prod"]["ppg"] or 0) + .3 * ZB["rpg"](c["prod"]["rpg"] or 0) + .3 * ZB["apg"](c["prod"]["apg"] or 0)
            for c in cands}
     part = {"imp": lambda c: c["prod"]["imp"], "box": lambda c: box[c["k"]], "hon": lambda c: RR.get(c["k"], {}).get("hon_p", 0),
-            "win": lambda c: RR.get(c["k"], {}).get("win_p", 0), "big": lambda c: RR.get(c["k"], {}).get("big_p", 0)}
+            "win": lambda c: RR.get(c["k"], {}).get("win_p", 0), "big": lambda c: RR.get(c["k"], {}).get("bigi_p", 0)}
     PZ = {n_: _z([f_(c) for c in cands]) for n_, f_ in part.items()}
     AW_ = {"imp": .45, "box": .15, "hon": .15, "win": .15, "big": .10}
     for c in cands:
@@ -1129,9 +1136,9 @@ def build(season_files):
         f = _pct_fn([r[c] for r in pool])
         for r in pool:
             r[c + "_p"] = f(r[c])
-    for r in pool:
+    for r in pool:      # big games: his own Game Score vs Q1A-Q2 (not his team's record against them), few games -> the middle
         rel = min(1, r["n12"] / 6)
-        r["big"] = .6 * r["qval_p"] + .4 * (rel * r["bgs_p"] + (1 - rel) * .5)
+        r["big"] = rel * r["bgs_p"] + (1 - rel) * .5
     fb = _pct_fn([r["big"] for r in pool])
     for r in pool:
         r["big_p"] = fb(r["big"])

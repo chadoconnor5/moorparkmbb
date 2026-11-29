@@ -195,12 +195,12 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   season_data/records_*.js loaded when picked, versioned through the parent page's __sdv; ★ Hall of Famers); All-Time Teams view (finished careers since 2017-18, every All-State / All-Conference 1st Team career, by a
   production-first score: impact 45% (IMPZ season z-scores, est capped at ALLTIME_EST_CAP 95th pct; career = max(.45 best +
   .55 second (missing / below average = 0), .65 best): two strong > okay + elite > one elite, one historic season beats two
-  strong), points / rebounds / assists 15%, honors 15%, winning 15%, big games 10%: All-Time All-State ALLTIME_STATE = 24 1st Team + 14 honorable mention (a season's All-State size), each
+  strong), points / rebounds / assists 15%, honors 15%, winning 15%, big games 10% (his own Game Score vs Q1A-Q2: bigi_p): All-Time All-State ALLTIME_STATE = 24 1st Team + 14 honorable mention (a season's All-State size), each
   conference (the one he played the most games in) ALLTIME_CONF = 15 + 10; no positions); Best Teams view (every team-season since 2017-18 graded against every other: dominance 35% (net rating), winning
   25% (.7 win % + .3 conference win %), postseason 20% (state run + conference title), schedule 20% (SOS and Q1A-Q2 results,
   TGAMES); BEST_TEAMS = 50; plaque: record / conference / net / ORtg / DRtg / SOS tiles, net rank, run, quads, best player,
   award winners, Hall of Famers, All-State, coach, best wins); Best Seasons view (one season of a career graded against every season since 2017-18: impact 35% (PRPG! + BPM
-  within his season, an estimate capped at EST_CAP), winning 25%, that season's honors 20%, big games 20%; pool = seasons with
+  within his season, an estimate capped at EST_CAP), winning 25%, that season's honors 20%, big games 20% (his own Game Score vs Q1A-Q2, not the team's record); pool = seasons with
   an honor or top-10% impact, BEST_N = 100 listed, season filter; each a plaque: stat tiles, full line, team record /
   conference / net rank / postseason, honors, statewide ranks that season, badges, records, his 3 best games); Retired Jerseys view (school picker, jerseys in school colors with only last name + number; a tap opens his resume card: every Hall of Famer plus every finished career with All-State (any), a Player of the Year award, two All-Conference 1st Teams or a state title at that school, no cap, ordered by resume; number = the one worn in the most games, a tie the later season's), State All-Tournament Team (the 5 best of the tournament, Elite Eight on, MVP aside;
   same blend, no spreading across teams), Conference Freshman of the Year (inferred: name not seen before; FRESHMAN_NOT
