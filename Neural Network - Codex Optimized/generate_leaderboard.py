@@ -1298,17 +1298,19 @@ CONFERENCES = {
 # Conferences as they were each season (CONFERENCES is today's): the teams a team played as conference games that
 # season, checked against each conference's members. 2017-18 / 2018-19 had a WSC East (the CCCMBCA standings) and LA
 # Pierce in WSC South; De Anza and Foothill traded Coast divisions until 2023-24. Change a season here, not CONFERENCES.
-OLD_DESERT_CONF = "PCAC North"     # Desert, MSJC, SBVC, MiraCosta, Palomar, Miramar (2017-18, 2018-19): name to confirm
+OLD_DESERT_CONF = "Pacific Coast-North"     # Desert, MSJC, SBVC, MiraCosta, Palomar, Miramar (2017-18, 2018-19)
 _FOOTHILL_DEANZA = {"De Anza": "Coast-South", "Foothill": "Coast-North"}
 _PRE_IEAC = {"LA Pierce": "WSC South",
              "Antelope Valley": "WSC East", "Barstow": "WSC East", "Citrus": "WSC East", "Glendale": "WSC East",
              "LA Valley": "WSC East", "Victor Valley": "WSC East",
              "Desert": OLD_DESERT_CONF, "Mt. San Jacinto": OLD_DESERT_CONF, "San Bernardino Valley": OLD_DESERT_CONF,
              "MiraCosta": OLD_DESERT_CONF, "Palomar": OLD_DESERT_CONF, "San Diego Miramar": OLD_DESERT_CONF,
+             **{t: "Pacific Coast-South" for t in ("Cuyamaca", "Grossmont", "Imperial Valley", "San Diego City",
+                                                   "San Diego Mesa", "Southwestern")},
              "Cerro Coso": "Central Valley", "Chaffey": "South Coast-North", "Copper Mountain": "Orange Empire Athletic"}
 SEASON_CONF_MOVES = {"2017-18": {**_FOOTHILL_DEANZA, **_PRE_IEAC}, "2018-19": {**_FOOTHILL_DEANZA, **_PRE_IEAC},
                      "2019-20": _FOOTHILL_DEANZA, "2021-22": _FOOTHILL_DEANZA, "2022-23": _FOOTHILL_DEANZA}
-OLD_CONF_REGION = {"WSC East": "South", OLD_DESERT_CONF: "South"}
+OLD_CONF_REGION = {"WSC East": "South", OLD_DESERT_CONF: "South", "Pacific Coast-South": "South"}
 CONF_REGION = {**{c: v["region"] for c, v in CONFERENCES.items()}, **OLD_CONF_REGION}
 
 
@@ -1340,9 +1342,9 @@ _TEAM_DIR_ALIASES_2023 = {
     "Lemoore": "West Hills Lemoore",
     "Coalinga": "West Hills Coalinga",
 }
-_TEAM_DIR_ALIASES_1819 = {
-    "Lemoore": "West Hills Lemoore",
-    "Coalinga": "West Hills Coalinga",
+_TEAM_DIR_ALIASES_1819 = {      # the real 2018-19 folders (under Other); the old ones were copies of 2019-20
+    "Fresno": "Fresno City",
+    "Canada": "Cañada",
 }
 _TEAM_DIR_ALIASES_1718 = {
     "Coalinga": "West Hills Coalinga",

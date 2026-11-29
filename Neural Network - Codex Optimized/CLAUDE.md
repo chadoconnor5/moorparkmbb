@@ -616,6 +616,10 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   Palomar / Miramar together (OLD_DESERT_CONF), Cerro Coso Central Valley, Chaffey South Coast-North, Copper Mountain
   Orange Empire; De Anza Coast-South and Foothill Coast-North through 2022-23. Team folders keep today's conference.
   2018-19 schedules have no month in the date ("Sat. 16"): generate_team_stats matches them by the box score link.
+  2018-19: Canada, San Mateo, Golden West, Palo Verde, West Hills Lemoore / Coalinga and Fresno had stats folders that
+  were copies of their 2019-20 seasons (removed 11/29/2026); the real Cañada, Coalinga, Fresno City and Lemoore box
+  scores are under 2018-19 Teams Schedules/Other (aliases in _TEAM_DIR_ALIASES_1819). San Mateo, Golden West and Palo
+  Verde have no 2018-19 data yet. 2017-18 / 2018-19 PCAC was Pacific Coast-North / -South (CCCMBCA standings).
 - Keys tab (KEYS_TEAMS in generate_leaderboard.py): a team with a head coach analyzes the last 5 seasons (2022-23 to
   2026-27) or the coach's tenure if shorter ("seasons"); "cur" is 2026-27 from its 5th game (last season until then).
   A team without a coach (windows ["cur"]) gets 2026-27 only, from its first game. Rebuilt every run.
