@@ -518,7 +518,8 @@ def build(season_files):
         bd = [b for p_ in v["seasons"].values() for b in (p_.get("bdg") or [])]
         role = (any(b[0] in ("cdpoy", "c6moy", "cpoy", "anchor") for b in bd)
                 or any(b[0] in ("glue", "rimprot") and b[1] >= 3 for b in bd)
-                or any(runs(s, sch(r["k"], s)) & {"state", "fin", "f4"} for s in v["seasons"]))
+                or any(runs(s, sch(r["k"], s)) & {"state", "fin", "f4"} for s in v["seasons"])
+                or any(c in ("rdpoy", "r6moy") for s in v["seasons"] for c, _ in RA.get((s, r["k"]), [])))
         if auto or (r["score"] >= RESUME_CUT and (ppg >= FLOOR_PPG or role)):
             store["inducted"].setdefault(r["k"], prev.get(r["k"]) or {"since": datetime.now().strftime("%Y-%m-%d")})
     STORE.write_text(json.dumps(store, indent=1, sort_keys=True) + "\n")
