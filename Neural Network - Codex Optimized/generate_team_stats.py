@@ -173,6 +173,66 @@ def _game_minutes(bs: dict) -> int:
     return 40 + 5 * ot_periods
 
 
+def _sched_by_date(schedule: dict) -> dict:
+    """(month, day) -> schedule row: "Nov 2" dates, else the date in the box score link (2018-19 "Sat. 16")."""
+    months = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct",
+                                           "nov", "dec"), 1)}
+    out = {}
+    for g in schedule.get("games", []):
+        parts = (g.get("date") or "").split()
+        if len(parts) == 2 and parts[0].lower()[:3] in months and parts[1].isdigit():
+            out[(months[parts[0].lower()[:3]], int(parts[1]))] = g
+        else:
+            mm = re.search(r"/(\d{4})(\d{2})(\d{2})_", g.get("boxscore_url") or "")
+            if mm:
+                out[(int(mm[2]), int(mm[3]))] = g
+    return out
+
+
+def _own_boxscores(team_name: str, boxscores: list, schedule: dict) -> list:
+    """Old seasons' box scores label a team many ways ("MT SAN JACNTO", "Canada", "East L.A. Huskies", "SANTAANA"),
+    and a few folders hold another team's games (2019-20 San Diego City: 27 of Fullerton's). A box whose team side
+    isn't recognized is matched to the schedule's game that day by its final score (a forfeit's 2-0 line: the side
+    that isn't the scheduled opponent); that side is renamed to the team. A box that matches no game of the team's is
+    not its game and is left out. An empty box (no teams) is kept as before."""
+    sched = _sched_by_date(schedule)
+    sq = lambda x: re.sub(r"[^a-z]", "", x.lower())
+    out, renamed, dropped = [], 0, 0
+    for bs in boxscores:
+        if _find_team_key(team_name, bs) is not None or not bs.get("teams"):
+            out.append(bs)
+            continue
+        parts = (bs.get("date") or "").split("/")
+        g = sched.get((int(parts[0]), int(parts[1]))) if len(parts) >= 2 and parts[0].isdigit() else None
+        m = re.match(r"\s*([WLT])\s*,\s*(\d+)\s*-\s*(\d+)", (g or {}).get("result") or "")
+        sc = bs.get("score") or {}
+        key = None
+        if m and len(sc) == 2:
+            hi, lo = sorted((int(m[2]), int(m[3])), reverse=True)
+            mine, theirs = (hi, lo) if m[1] == "W" else (lo, hi)
+            ks = [k for k, v in sc.items() if v == mine and any(v2 == theirs for k2, v2 in sc.items() if k2 != k)]
+            key = ks[0] if len(ks) == 1 else None
+        if key is None and g and len(sc) == 2:
+            opp = _resolve_team_name(g.get("opponent", "")).lower()
+            other = [k for k in sc if _resolve_team_name(k).lower() == opp or opp in k.lower()
+                     or (len(sq(k)) >= 5 and sq(opp).startswith(sq(k)))]      # "SADDLEBA"
+            if len(other) == 1:
+                key = next(k for k in sc if k != other[0])
+        if key is None or key not in bs.get("teams", {}):
+            dropped += 1
+            continue
+        bs["teams"][team_name] = bs["teams"].pop(key)
+        bs["score"] = {(team_name if k == key else k): v for k, v in sc.items()}
+        for side in ("visitor", "home"):
+            if bs.get(side) == key:
+                bs[side] = team_name
+        renamed += 1
+        out.append(bs)
+    if renamed or dropped:
+        print(f"  {team_name}: {renamed} box scores matched by score, {dropped} not the team's (left out)")
+    return out
+
+
 def _find_team_key(team_name: str, bs: dict) -> str | None:
     """Find the matching team key in a box score's teams dict."""
     for key in bs.get("teams", {}):
@@ -506,6 +566,7 @@ def generate_stats(team_name: str, conference: str = None):
                 bs["date"] = f"{int(m)}/{int(d)}/{y}"
             boxscores.append(bs)
 
+    boxscores = _own_boxscores(team_name, boxscores, schedule)
     if not boxscores:
         print(f"No box scores found for {team_name}")
         return
@@ -600,8 +661,10 @@ def generate_stats(team_name: str, conference: str = None):
     def _game_opp_stl(bs):
         okey = _find_opponent_key(team_name, bs)
         return _sum_team_box(bs["teams"].get(okey, [])).get("STL", 0) if okey else 0
-    conf_boxscores = [bs for bs in conf_boxscores
-                      if _game_team_to(bs) > 0 and _game_opp_stl(bs) <= _game_team_to(bs)]
+    # a team whose box scores mostly don't record turnovers (2018-19 Los Medanos) keeps its conference games
+    if sum(_game_team_to(bs) > 0 for bs in boxscores) >= .5 * len(boxscores):
+        conf_boxscores = [bs for bs in conf_boxscores
+                          if _game_team_to(bs) > 0 and _game_opp_stl(bs) <= _game_team_to(bs)]
     conf_player_stats = aggregate_player_stats(team_name, conf_boxscores)
     conf_player_list = []
     for name, totals in sorted(conf_player_stats.items(), key=lambda x: -x[1]["PTS"]):
