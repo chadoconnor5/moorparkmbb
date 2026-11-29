@@ -357,7 +357,8 @@ def build(season_files):
     # --- Most Improved Player: the biggest jump in impact (the resume's PRPG! + BPM percentile) from the season before
     # at the same school, or at another school in the same conference (a transfer within it); both seasons qualified;
     # statewide and in each conference (a tie: the bigger jump in points a game)
-    MIP, MIP_ST = {}, {}
+    MIP, MIP_ST = {}, {}          # MIP_ST: no longer awarded (each region has its own Most Improved, REG_AW)
+    REG_AW = defaultdict(lambda: {"North": {}, "South": {}})
     for i, s in enumerate(past[1:], 1):
         pv = past[i - 1]
         if int(s[:2]) != int(pv[:2]) + 1:
@@ -376,25 +377,74 @@ def build(season_files):
             if len(was) != 1:
                 continue
             k0 = M(was[0]["name"]) + "|" + was[0]["school"]
-            cand.append((IMP[(s, k)][0] - IMP[(pv, k0)][0], (p.get("ppg") or 0) - (was[0].get("ppg") or 0), k, p.get("conference")))
+            cand.append((IMP[(s, k)][0] - IMP[(pv, k0)][0], (p.get("ppg") or 0) - (was[0].get("ppg") or 0), k, p.get("conference"),
+                         p.get("region")))
         if cand:
-            MIP_ST[s] = max(cand)[2]
+            for rg in ("North", "South"):
+                xs = [x for x in cand if x[4] == rg]
+                if xs:
+                    REG_AW[s][rg]["rmip"] = max(xs)[2]
             byc = defaultdict(list)
             for x in cand:
                 if x[3]:
                     byc[x[3]].append(x)
             for c, xs in byc.items():
                 MIP[(s, max(xs)[2])] = c
-    # Freshman of the Year and Most Improved count in honors like Sixth Man (1); the statewide Most Improved 1 more
+    # --- Region awards (North / South, besides the Region Player of the Year): Defensive Player of the Year, Sixth
+    # Man, Freshman of the Year (inferred: name not seen before, FRESHMAN_NOT) and Most Improved (above). Over the whole
+    # season, among the region's qualified players, the Region Player of the Year left out. Defensive: the conference
+    # award's rating (z steals + blocks + half defensive rebounds a game, minus individual DRtg (real minutes), minus
+    # 1.5 x the team's DRtg z among the region's teams); Sixth Man (35% or fewer of his games started) and Freshman:
+    # half his impact z (IMPZ), half his team's net z among the region's teams ---
+    seen_r = set()
+    for s in past:
+        names = {M(p["name"]) for p in players[s]}
+        fr = names - seen_r if s != past[0] else set()
+        seen_r |= names
+        tn = {t["team"]: t.get("net_rtg") or 0 for t in teams[s]}
+        td = {t["team"]: t.get("drtg") or 0 for t in teams[s]}
+        for rg in ("North", "South"):
+            q = [p for p in players[s] if p.get("region") == rg and (s, M(p["name"]) + "|" + p["school"]) in IMP
+                 and not any(b[0] == "poy" for b in p.get("bdg") or [])]
+            if not q:
+                continue
+            real = [p for p in q if not p.get("fm")]
+            zk = {f: _z([p[f] for p in real if p.get(f) is not None] or [0]) for f in ("spg", "bpg", "drpg", "ind_drtg")}
+            zv = lambda p, f: zk[f](p[f]) if p.get(f) is not None else 0
+            rt = {p["school"] for p in q}
+            znet, zdr = _z([tn.get(x, 0) for x in rt]), _z([td.get(x, 0) for x in rt])
+            K = lambda p: M(p["name"]) + "|" + p["school"]
+            DEF = lambda p: (zv(p, "spg") + zv(p, "bpg") + .5 * zv(p, "drpg") - (zv(p, "ind_drtg") if not p.get("fm") else 0)
+                             - 1.5 * zdr(td.get(p["school"], 0)))
+            VAL = lambda p: .5 * IMPZ.get((s, K(p)), 0) + .5 * znet(tn.get(p["school"], 0))
+            R = REG_AW[s][rg]
+            R["rdpoy"] = K(max(q, key=DEF))
+            bench = [p for p in q if p.get("gp") and (p.get("gs") or 0) <= .35 * p["gp"]
+                     and not any(b_[0] == "cpoy" for b_ in p.get("bdg") or [])]      # a conference POY isn't a sixth man
+            if bench:
+                R["r6moy"] = K(max(bench, key=VAL))
+            frs = [p for p in q if M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT]
+            if frs:
+                R["rfoy"] = K(max(frs, key=VAL))
+    RAW_PTS = {"rdpoy": 3, "r6moy": 2, "rfoy": 2, "rmip": 1}       # a region Most Improved is also his conference's (+1)
+    RAW_LAB = {"rdpoy": "Defensive Player of the Year", "r6moy": "Sixth Man of the Year", "rfoy": "Freshman of the Year",
+               "rmip": "Most Improved Player"}
+    RA = defaultdict(list)          # (season, name|school) -> [[code, region]]
+    for s, d_ in REG_AW.items():
+        for rg, aw_ in d_.items():
+            for code, k in aw_.items():
+                RA[(s, k)].append([code, rg])
+    # Freshman of the Year and Most Improved count in honors like Sixth Man (1); the region awards RAW_PTS more
     for (s, k) in list(FOY) + list(MIP):
         if k in P:
             P[k]["aw"] += 1
-    for s, k in MIP_ST.items():
-        P[k]["aw"] += 1
+    for (s, k), l in RA.items():
+        if k in P:
+            P[k]["aw"] += sum(RAW_PTS[c] for c, _ in l)
     for ck, ks in C.items():        # a career across schools takes its parts' seasons, awards and honors
         for k in ks:
             for s in P[k]["seasons"]:
-                for D_ in (IMP, IMPZ, FOY, MIP):
+                for D_ in (IMP, IMPZ, FOY, MIP, RA):
                     if (s, k) in D_:
                         D_[(s, ck)] = D_[(s, k)]
         P[ck]["aw"] = sum(P[k]["aw"] for k in ks)
@@ -655,8 +705,8 @@ def build(season_files):
                 bd.insert(0, ["cfoy", 3, 0, FOY[(s, k)]])
             if (s, k) in MIP:
                 bd.insert(0, ["cmip", 3, 0, MIP[(s, k)]])
-            if MIP_ST.get(s) in [k] + C.get(k, []):
-                bd.insert(0, ["mip", 3, 0, "State"])
+            for code, rg in reversed(RA.get((s, k), [])):
+                bd.insert(0, [code, 3, 0, rg])
             hon[k].append({"s": s, "sch": sch(k, s), "region": p.get("region"), "conf": p.get("conference"), "b": bd,
                            "team": TITLES.get(s, {}).get(sch(k, s), []), "gp": p.get("gp")})
         gl = [g for g in GAMES.get(k, []) if g["ccc"]]
@@ -760,8 +810,8 @@ def build(season_files):
                 named[f"{FOY[(s, k)]} Freshman of the Year"].append(s)
             if (s, k) in MIP:
                 named[f"{MIP[(s, k)]} Most Improved Player"].append(s)
-            if MIP_ST.get(s) == k:
-                named["State Most Improved Player"].append(s)
+            for code, rg in RA.get((s, k), []):
+                named[f"{rg} Region {RAW_LAB[code]}"].append(s)
         for lab, ss in sorted(named.items(), key=lambda x: (min(x[1]), "Region" not in x[0])):
             parts.append(f"{Y(ss)} {lab}")
         for label, ss in (("All-State 1st Team", yrs_of(lambda b: b[0] == "allstate" and b[1] >= 3)),
@@ -880,7 +930,7 @@ def build(season_files):
         if s in MVP:
             A["state"]["mvp"] = MVP[s]["name"] + "|" + MVP[s]["team"]
         A["state"]["allt"] = ALLT.get(s, [])
-        A["mip"] = MIP_ST.get(s)
+        A["region"] = {rg: dict(REG_AW[s][rg]) for rg in ("North", "South")} if s in REG_AW else {}
         conf = defaultdict(lambda: {"champ": [], "first": [], "second": []})
         for tm, l in ttl.items():
             for x in l:
@@ -1097,10 +1147,10 @@ def build(season_files):
             if (s, k) in FOY:
                 hn += 1
                 aw.append(["cfoy", f"{FOY[(s, k)]} Freshman of the Year"])
-            if MIP_ST.get(s) == k:
-                hn += 2
-                aw.append(["mip", "State Most Improved Player"])
-            elif (s, k) in MIP:
+            for code, rg in RA.get((s, k), []):
+                hn += RAW_PTS[code] + (1 if code == "rmip" else 0)
+                aw.append([{"rdpoy": "cdpoy", "r6moy": "c6moy", "rfoy": "cfoy", "rmip": "mip"}[code], f"{rg} Region {RAW_LAB[code]}"])
+            if (s, k) in MIP and not any(c == "rmip" for c, _ in RA.get((s, k), [])):
                 hn += 1
                 aw.append(["mip", f"{MIP[(s, k)]} Most Improved Player"])
             if s in MVP and MVP[s]["name"] + "|" + MVP[s]["team"] == k:
@@ -1266,9 +1316,9 @@ def build(season_files):
                         aw.append([M(p_["name"]), "All-State 1st Team" if b[1] >= 3 else "All-State Honorable Mention"])
                 if (s, k_) in FOY:
                     aw.append([M(p_["name"]), f"{FOY[(s, k_)]} Freshman of the Year"])
-                if MIP_ST.get(s) == k_:
-                    aw.append([M(p_["name"]), "State Most Improved Player"])
-                elif (s, k_) in MIP:
+                for code, rg in RA.get((s, k_), []):
+                    aw.append([M(p_["name"]), f"{rg} Region {RAW_LAB[code]}"])
+                if (s, k_) in MIP and not any(c == "rmip" for c, _ in RA.get((s, k_), [])):
                     aw.append([M(p_["name"]), f"{MIP[(s, k_)]} Most Improved Player"])
                 if s in MVP and MVP[s]["name"] == p_["name"] and MVP[s]["team"] == tm:
                     aw.insert(0, [M(p_["name"]), "State Tournament MVP"])
