@@ -546,7 +546,7 @@ LONG_LABELS = {
 }
 
 
-def build_keys(team, seasons=None, base_dir=".", max_targets=3, global_games=None):
+def build_keys(team, seasons=None, base_dir=".", max_targets=3, global_games=None, since=None, until=None):
     """
     Produce a JSON-serializable dict for the leaderboard 'Keys' panel.
 
@@ -558,6 +558,11 @@ def build_keys(team, seasons=None, base_dir=".", max_targets=3, global_games=Non
     """
     seasons = seasons or LAST_5
     games = load_team_games(team, seasons, base_dir)
+    # a coaching change mid-season: only the games on / after `since`, on / before `until` (YYYYMMDD)
+    if since:
+        games = [g for g in games if _norm_date(g.date) >= since]
+    if until:
+        games = [g for g in games if _norm_date(g.date) <= until]
     if not games:
         return None
     res = analyze(games, n_targets=max_targets)

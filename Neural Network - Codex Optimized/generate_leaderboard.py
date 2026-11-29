@@ -16642,8 +16642,9 @@ def main():
         {"team": "Santa Barbara", "coach": "Devin Engebreston", "windows": ["5yr", "cur"]},
         {"team": "Oxnard", "coach": "Ron McClurkin", "windows": ["5yr", "cur"]},
         {"team": "LA Pierce", "coach": "Charles White", "windows": ["5yr", "cur"],
-         "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"], "tenure_ended": True,
-         "cur_coach": "Tarek Abdelsameia (interim)"},      # White 2019-20 to 2025-26; an interim this season
+         "seasons": ["2022-23", "2023-24", "2024-25", "2025-26", "2026-27"], "tenure_until": "20261111",
+         "cur_coach": "Tarek Abdelsameia (interim)", "cur_since": "20261113"},
+        # White coached through 11/11/2026 (Copper Mountain); Abdelsameia (interim) from the Bakersfield game, 11/13
         {"team": "Citrus", "coach": "Brett Lauer", "windows": ["5yr", "cur"]},
         {"team": "San Bernardino Valley", "coach": "Quincy Brewer", "windows": ["5yr", "cur"]},
         {"team": "West LA", "coach": "Anthony Jones", "windows": ["5yr", "cur"]},
@@ -16725,7 +16726,9 @@ def main():
         {"team": "Compton", "coach": "Keith Hollimon", "windows": ["5yr", "cur"],
          "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"]},
         # First-year head coaches in 2026-27: this season only, from their first game.
-        {"team": "West Valley", "coach": "Mykel Morse", "windows": ["cur"]},
+        {"team": "West Valley", "coach": "Danny Yoshikawa", "windows": ["5yr", "cur"],
+         "seasons": ["2022-23", "2023-24", "2024-25", "2025-26"], "tenure_ended": True,
+         "cur_coach": "Mykel Morse (interim)"},   # Yoshikawa 2019-20 to 2025-26 (to Oregon State, April 2026)
         {"team": "Columbia", "coach": "Rob Hoyt", "windows": ["cur"]},
         {"team": "Saddleback", "coach": "Jordan Hamamoto", "windows": ["cur"]},
         {"team": "Palo Verde", "coach": "Kenny Mullins", "windows": ["cur"]},
@@ -16785,23 +16788,29 @@ def main():
             windows = {}
             if "5yr" in cfg["windows"]:
                 seasons5 = [x for x in cfg.get("seasons", KEYS_WINDOW) if x in KEYS_WINDOW]
-                if not cfg.get("tenure_ended"):          # a coach who has left: his seasons only, not this one
+                if not cfg.get("tenure_ended") and not cfg.get("tenure_until"):   # a coach who left: his games only
                     seasons5 += [] if KEYS_CUR in seasons5 else [KEYS_CUR]
-                o5 = build_keys(tname, seasons5, global_games=pool5)
+                o5 = build_keys(tname, seasons5, global_games=pool5, until=cfg.get("tenure_until"))
                 if o5:
                     span = (seasons5[0] if len(seasons5) == 1
                             else f"{seasons5[0]} to {seasons5[-1]}")
+                    if cfg.get("tenure_until"):
+                        u = cfg["tenure_until"]
+                        span = f"{seasons5[0]} to {int(u[4:6])}/{int(u[6:])}/{u[:4]}"
                     o5["label"] = f"{span} (all under {coach})" if coach and not cfg.get("tenure_unknown") else span
                     windows["5yr"] = o5
             if "cur" in cfg["windows"]:
                 # no head coach on record (cur-only): this season alone, from its first game; otherwise last
                 # season until KEYS_MIN_CUR games
+                since = cfg.get("cur_since")
+                if since:       # the new coach's games only: count those toward KEYS_MIN_CUR
+                    gp_cur = sum(1 for f in Path(".").glob(f"2026-27 Teams Schedules/*/{tname}/2*") if f.name[:8] >= since)
                 cur = KEYS_CUR if gp_cur >= KEYS_MIN_CUR or "5yr" not in cfg["windows"] else KEYS_PREV
-                oc = build_keys(tname, [cur], global_games=pools[cur])
+                oc = build_keys(tname, [cur], global_games=pools[cur], since=since if cur == KEYS_CUR else None)
                 if oc:
                     oc["label"] = f"{cur} only" if cur == KEYS_CUR else f"{cur} only (2026-27 from game {KEYS_MIN_CUR})"
                     if cfg.get("cur_coach") and cur == KEYS_CUR:
-                        oc["label"] += f" (under {cfg['cur_coach']})"
+                        oc["label"] += (f" from {int(since[4:6])}/{int(since[6:])}" if since else "") + f" (under {cfg['cur_coach']})"
                     windows["cur"] = oc
             if windows:
                 out[tname] = {"coach": cfg.get("cur_coach") or coach, "windows": windows}
