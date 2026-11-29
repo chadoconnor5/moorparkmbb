@@ -1,6 +1,6 @@
 {
   "team_name": "Butte",
-  "generated": "2026-06-11T21:34:49.233990",
+  "generated": "2026-11-29T13:06:46.508228",
   "games_played": 28,
   "record": {
     "Overall (.536)": "15-13",
@@ -109,7 +109,8 @@
         "BLK": 14,
         "TO": 67,
         "PF": 76,
-        "PTS": 442
+        "PTS": 442,
+        "GS": 24
       },
       "averages": {
         "games": 24,
@@ -129,6 +130,7 @@
         "TO": 2.8,
         "PF": 3.2,
         "PTS": 18.4,
+        "GS": 1.0,
         "FG%": 49.3,
         "3P%": 43.8,
         "FT%": 69.6
@@ -153,7 +155,8 @@
         "BLK": 3,
         "TO": 39,
         "PF": 75,
-        "PTS": 432
+        "PTS": 432,
+        "GS": 28
       },
       "averages": {
         "games": 28,
@@ -173,6 +176,7 @@
         "TO": 1.4,
         "PF": 2.7,
         "PTS": 15.4,
+        "GS": 1.0,
         "FG%": 41.4,
         "3P%": 37.3,
         "FT%": 78.8
@@ -197,7 +201,8 @@
         "BLK": 5,
         "TO": 67,
         "PF": 59,
-        "PTS": 385
+        "PTS": 385,
+        "GS": 28
       },
       "averages": {
         "games": 28,
@@ -217,6 +222,7 @@
         "TO": 2.4,
         "PF": 2.1,
         "PTS": 13.8,
+        "GS": 1.0,
         "FG%": 45.6,
         "3P%": 38.6,
         "FT%": 63.0
@@ -241,7 +247,8 @@
         "BLK": 0,
         "TO": 75,
         "PF": 58,
-        "PTS": 302
+        "PTS": 302,
+        "GS": 28
       },
       "averages": {
         "games": 28,
@@ -261,6 +268,7 @@
         "TO": 2.7,
         "PF": 2.1,
         "PTS": 10.8,
+        "GS": 1.0,
         "FG%": 41.2,
         "3P%": 37.8,
         "FT%": 79.7
@@ -285,7 +293,8 @@
         "BLK": 1,
         "TO": 32,
         "PF": 48,
-        "PTS": 119
+        "PTS": 119,
+        "GS": 3
       },
       "averages": {
         "games": 28,
@@ -305,6 +314,7 @@
         "TO": 1.1,
         "PF": 1.7,
         "PTS": 4.2,
+        "GS": 0.1,
         "FG%": 31.1,
         "3P%": 30.6,
         "FT%": 65.0
@@ -329,7 +339,8 @@
         "BLK": 5,
         "TO": 27,
         "PF": 56,
-        "PTS": 93
+        "PTS": 93,
+        "GS": 18
       },
       "averages": {
         "games": 28,
@@ -349,6 +360,7 @@
         "TO": 1.0,
         "PF": 2.0,
         "PTS": 3.3,
+        "GS": 0.6,
         "FG%": 41.5,
         "3P%": 0.0,
         "FT%": 53.6
@@ -373,7 +385,8 @@
         "BLK": 3,
         "TO": 16,
         "PF": 20,
-        "PTS": 88
+        "PTS": 88,
+        "GS": 10
       },
       "averages": {
         "games": 10,
@@ -393,6 +406,7 @@
         "TO": 1.6,
         "PF": 2.0,
         "PTS": 8.8,
+        "GS": 1.0,
         "FG%": 46.4,
         "3P%": 42.5,
         "FT%": 87.5
@@ -461,7 +475,8 @@
         "BLK": 0,
         "TO": 12,
         "PF": 10,
-        "PTS": 20
+        "PTS": 20,
+        "GS": 1
       },
       "averages": {
         "games": 25,
@@ -481,6 +496,7 @@
         "TO": 0.5,
         "PF": 0.4,
         "PTS": 0.8,
+        "GS": 0.0,
         "FG%": 33.3,
         "3P%": 25.0,
         "FT%": 0.0
@@ -624,7 +640,7 @@
       "date": "11/1/2018",
       "visitor": "Canada",
       "home": "Butte",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Canada",
       "team_score": 75,
       "opponent_score": 80,
@@ -716,7 +732,7 @@
       "date": "11/3/2018",
       "visitor": "Butte",
       "home": "Sacramento City",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Sacramento City",
       "team_score": 68,
       "opponent_score": 56,
@@ -992,7 +1008,7 @@
       "date": "12/1/2018",
       "visitor": "Butte",
       "home": "Foothill",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Foothill",
       "team_score": 68,
       "opponent_score": 73,
@@ -1084,7 +1100,7 @@
       "date": "12/7/2018",
       "visitor": "Butte",
       "home": "Reedley",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Reedley",
       "team_score": 82,
       "opponent_score": 87,
@@ -1130,7 +1146,7 @@
       "date": "12/8/2018",
       "visitor": "Marin",
       "home": "Butte",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Marin",
       "team_score": 75,
       "opponent_score": 86,
@@ -1176,7 +1192,7 @@
       "date": "12/9/2018",
       "visitor": "Butte",
       "home": "Simpson JV",
-      "location": "Away",
+      "location": "Neutral",
       "opponent": "Simpson JV",
       "team_score": 68,
       "opponent_score": 78,
@@ -1268,7 +1284,7 @@
       "date": "12/15/2018",
       "visitor": "Merced",
       "home": "Butte",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Merced",
       "team_score": 62,
       "opponent_score": 55,
@@ -1314,7 +1330,7 @@
       "date": "12/16/2018",
       "visitor": "Sierra",
       "home": "Butte",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Sierra",
       "team_score": 74,
       "opponent_score": 69,
@@ -1412,7 +1428,7 @@
       "opponent_score": 69,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 30,
         "FGA": 65,
@@ -1458,7 +1474,7 @@
       "opponent_score": 69,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 25,
         "FGA": 52,
@@ -1504,7 +1520,7 @@
       "opponent_score": 45,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 22,
         "FGA": 57,
@@ -1550,7 +1566,7 @@
       "opponent_score": 63,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 22,
         "FGA": 56,
@@ -1596,7 +1612,7 @@
       "opponent_score": 45,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 26,
         "FGA": 59,
@@ -1642,7 +1658,7 @@
       "opponent_score": 54,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 23,
         "FGA": 59,
@@ -1688,7 +1704,7 @@
       "opponent_score": 60,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 27,
         "FGA": 65,
@@ -1734,7 +1750,7 @@
       "opponent_score": 57,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 17,
         "FGA": 57,
@@ -1780,7 +1796,7 @@
       "opponent_score": 44,
       "result": "W",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 31,
         "FGA": 69,
@@ -1826,7 +1842,7 @@
       "opponent_score": 79,
       "result": "L",
       "MIN": 40,
-      "is_conference": false,
+      "is_conference": true,
       "team_stats": {
         "FGM": 29,
         "FGA": 65,
