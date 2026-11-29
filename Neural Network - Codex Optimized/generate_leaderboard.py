@@ -16574,9 +16574,9 @@ def main():
         if use_cache and not name.startswith("2627_"):
             code = name.split("_", 1)[0]
             key = f"{name}.{season_fp(code)}" if code.isdigit() else name
-            for old in _CACHE_DIR.glob(f"{name}.*.v{_CACHE_V}.json"):
-                if not old.name.startswith(key + "."):
-                    old.unlink()
+            for old in list(_CACHE_DIR.glob(f"{name}.*.v{_CACHE_V}.json")) + [_CACHE_DIR / f"{name}.v{_CACHE_V}.json"]:
+                if old.exists() and not old.name.startswith(key + "."):
+                    old.unlink()      # an older fingerprint, or the old copy without one
             return _cached_json(key, builder, refresh=args.refresh_cache)
         return builder()
 
