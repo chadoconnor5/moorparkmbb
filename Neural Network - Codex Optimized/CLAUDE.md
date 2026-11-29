@@ -192,7 +192,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   conference record; Elite Eight / Final Four / title game from the box scores; 2019-20 canceled), State Tournament MVP
   (champion's last 3 games, a blend), height and box-score position (the season with the most games) under the school
   (hall_of_fame_heights.json typed in by hand, else the 2025-26 roster pages); career tiles include double-doubles / triple-doubles (CCCAA games); By Resume / By Class views (class = his last season: 2022-23 -> Class of 2023); Awards view (hall_of_fame awards: Past Champions table + Region POYs across seasons, then each season's state tournament, Region POYs, All-State 1st / HM and every conference's champion, awards and All-Conference teams; our picks; ★ Hall of Famer); Records view (the leaderboard's Misc -> Records lists, statewide or a team, all-time or a season, every group;
-  season_data/records_*.js loaded when picked, versioned through the parent page's __sdv; ★ Hall of Famers); Best Teams view (every team-season since 2017-18 graded against every other: dominance 35% (net rating), winning
+  season_data/records_*.js loaded when picked, versioned through the parent page's __sdv; ★ Hall of Famers); All-Time Teams view (finished careers since 2017-18 by career resume, every All-State / All-Conference 1st
+  Team career scored: All-Time All-State 1st Team = the best five with 2+ frontcourt and 1+ guard, ALLTIME_HM = 10 honorable
+  mentions; each conference (the one he played the most games in) the same five + 5 honorable mentions); Best Teams view (every team-season since 2017-18 graded against every other: dominance 35% (net rating), winning
   25% (.7 win % + .3 conference win %), postseason 20% (state run + conference title), schedule 20% (SOS and Q1A-Q2 results,
   TGAMES); BEST_TEAMS = 50; plaque: record / conference / net / ORtg / DRtg / SOS tiles, net rank, run, quads, best player,
   award winners, Hall of Famers, All-State, coach, best wins); Best Seasons view (one season of a career graded against every season since 2017-18: impact 35% (PRPG! + BPM

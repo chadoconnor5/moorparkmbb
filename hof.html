@@ -130,7 +130,7 @@ details summary::-webkit-details-marker{display:none}
 .vw button.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1206;border-color:var(--gold)}
 .cls{text-align:center;margin:18px 0 0;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em}
 .cls a{color:var(--gold);text-decoration:none;margin:0 8px;white-space:nowrap}
-.vw button:nth-child(2),.vw button:nth-child(3),.vw button:nth-child(4),.vw button:nth-child(5),.vw button:nth-child(6){border-radius:0;border-left:0}.vw{flex-wrap:wrap}
+.vw button:nth-child(n+2):not(:last-child){border-radius:0;border-left:0}.vw{flex-wrap:wrap}
 .jschool{background:#12151c;color:var(--gold2);border:1px solid var(--gold3);border-radius:20px;padding:8px 16px;font-family:Cinzel,serif;font-size:14px;letter-spacing:.08em}
 .rafters{max-width:1180px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:30px 18px}
 .bn{position:relative;padding:22px 14px 50px;border-top:6px solid var(--ac);text-align:center;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.18);min-height:330px}
@@ -173,7 +173,7 @@ details summary::-webkit-details-marker{display:none}
 .al2{columns:2;column-gap:20px;font-size:15px}.al2 div{break-inside:avoid;padding:1px 0}.al2 i{color:var(--ink3);font-size:13.5px}
 .at{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}.at th{font-family:Cinzel,serif;font-size:11px;letter-spacing:.12em;color:var(--ink3);text-align:left;padding:4px 6px;border-bottom:1px solid rgba(216,178,90,.3)}.at td{padding:5px 6px;border-bottom:1px dotted rgba(216,178,90,.12)}.at td b{color:var(--gold2)}
 @media(max-width:760px){.asg{grid-template-columns:1fr}}
-@media(max-width:560px){.al2,.cl{columns:1}.ar .al{min-width:96px}.vw{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:360px}.vw button,.vw button:first-child,.vw button:last-child,.vw button:nth-child(2),.vw button:nth-child(3),.vw button:nth-child(4),.vw button:nth-child(5),.vw button:nth-child(6){border:1px solid var(--gold3);border-radius:16px}}
+@media(max-width:560px){.al2,.cl{columns:1}.ar .al{min-width:96px}.vw{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:360px}.vw button,.vw button:nth-child(n+1):not(.zz){border:1px solid var(--gold3);border-radius:16px}}
 .tot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;width:100%;margin-top:10px;padding:7px 0;border-top:1px solid rgba(216,178,90,.2);font-family:Cinzel,serif;font-size:11px;letter-spacing:.1em;color:var(--ink3)}
 .tot b{font-size:15px;color:var(--gold2);letter-spacing:0;margin-right:2px}.tot .tl{color:var(--gold);letter-spacing:.2em}
 .tot.jt{margin-top:12px}
@@ -214,6 +214,13 @@ details summary::-webkit-details-marker{display:none}
 .rbc.dub{border-color:rgba(214,84,84,.55);background:linear-gradient(170deg,#241a1d,#151216)}.rbc.dub h4{color:#e88;border-bottom-color:rgba(214,84,84,.35)}.rbc.dub td.v{color:#f09090}
 .dubl{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:3px;background:#a83232;color:#fff;font-size:9.5px;letter-spacing:.14em;vertical-align:1px}
 .rough{display:flex;gap:8px;align-items:baseline;margin:8px 0 0;font-size:14px;color:#f0a0a0}.rough b{flex:none;font-family:Cinzel,serif;font-size:9.5px;letter-spacing:.14em;color:#fff;background:#a83232;border-radius:3px;padding:2px 7px}
+.at5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 4px}
+.atc{border:1px solid var(--gold3);border-radius:4px;padding:14px 10px 12px;text-align:center;background:linear-gradient(170deg,#262131,#14111a);box-shadow:inset 0 0 0 3px #14111a,inset 0 0 0 4px rgba(216,178,90,.25)}
+.atc .p{font-family:Cinzel,serif;font-size:10px;letter-spacing:.2em;color:var(--gold)}.atc .n{font-family:Cinzel,serif;font-weight:700;font-size:17px;color:var(--gold2);line-height:1.15;margin:6px 0 4px}
+.atc .s{font-size:13.5px;color:var(--ink2)}.atc .y{font-size:12.5px;color:var(--ink3);font-style:italic}.atc .l{font-size:13px;margin-top:6px}.atc .r{display:inline-block;margin-top:8px;font-family:Cinzel,serif;font-size:12px;color:#1a1206;background:linear-gradient(160deg,var(--gold2),var(--gold));padding:2px 9px;border-radius:10px}
+.athm{columns:2 300px;column-gap:20px;font-size:14.5px;margin-top:8px}.athm div{break-inside:avoid;padding:2px 0}.athm i{color:var(--ink3);font-size:13px}.athm b.sc{color:var(--gold);font-family:Cinzel,serif;font-size:12px;margin-right:6px}
+.at1 div{display:grid;grid-template-columns:42px 46px 1fr;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(216,178,90,.1)}.at1 b.sc{color:#1a1206;background:linear-gradient(160deg,var(--gold2),var(--gold));border-radius:9px;text-align:center;font-family:Cinzel,serif;font-size:11.5px;padding:1px 0}.at1 .pp{font-family:Cinzel,serif;font-size:10px;letter-spacing:.12em;color:var(--gold)}.at1 .nm{font-family:Cinzel,serif;font-weight:700;color:var(--gold2);font-size:15px}.at1 .nm i{font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--ink3);font-size:13px}.at1 .ln{grid-column:3;font-size:13px;color:var(--ink2)}
+@media(max-width:760px){.at5{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div class="hero">
  <div class="crest">🏛️</div>
@@ -223,7 +230,7 @@ details summary::-webkit-details-marker{display:none}
  <p>Every inductee was a first-team All-State player whose whole resume ranks among the best of the era: how much his teams won, his impact, his honors, and how he played in the big games (every quad, Q1A to Q4). Every Region Player of the Year, two-time first-team All-State and elite scorer (a 19.8+ point season) is in automatically, and the role players who won with defense and toughness have their place too.</p>
  <div class="stats" id="stats"></div>
  <input class="search" id="q" placeholder="Find an inductee or school">
- <div class="vw"><button data-v="rank" class="on">By Resume</button><button data-v="class">By Class</button><button data-v="jersey">Retired Jerseys</button><button data-v="best">Best Seasons</button><button data-v="teams">Best Teams</button><button data-v="awards">Awards</button><button data-v="records">Records</button></div>
+ <div class="vw"><button data-v="rank" class="on">By Resume</button><button data-v="class">By Class</button><button data-v="jersey">Retired Jerseys</button><button data-v="best">Best Seasons</button><button data-v="teams">Best Teams</button><button data-v="alltime">All-Time Teams</button><button data-v="awards">Awards</button><button data-v="records">Records</button></div>
  <div id="asel" style="display:none;text-align:center;margin-top:12px"><select id="aseason" class="jschool"></select></div>
  <div id="bsel" style="display:none;text-align:center;margin-top:12px"><select id="bseason" class="jschool"></select></div>
  <div id="tsel" style="display:none;text-align:center;margin-top:12px"><select id="tseason" class="jschool"></select></div>
@@ -398,6 +405,15 @@ function teamsView(t){const TL=RAW.best_teams||[],sel=document.getElementById('t
    '<div class="qd">'+qs.map(([l,[w,lo]])=>`<div${l==='Q1+Q2'?' class="hl"':''}><span>${l}</span><b>${w}-${lo}</b></div>`).join('')+'</div>'+
    `</div><div class="orn">✦</div><div class="cols"><div>${left}</div><div>${right}</div></div></div>`};
  return '<p class="foot" style="margin:18px auto 14px;max-width:900px">The '+TL.length+' best teams since 2017-18, each season graded against every other: dominance 35% (net rating), winning 25% (win %, conference win %), postseason 20% (the state run, the conference title), schedule 20% (strength of schedule and results against Quad 1A-2). ★ Hall of Famer.</p><div class="bsl">'+L.map(card).join('')+'</div>'}
+function alltimeView(t){const A=RAW.alltime;if(!A)return '<p class="empty">No all-time teams yet.</p>';
+ const f1=v=>(+v).toFixed(1),sch=k=>k.split('|')[1],nm=k=>k.split('|')[0],yy=c=>c.yrs.length>1?yr(c.yrs[0])+' – '+yr(c.yrs[c.yrs.length-1]):yr(c.yrs[0]);
+ const card=c=>`<div class="atc"><div class="p">${esc(c.pos||'')}</div><div class="n">${esc(nm(c.k))}${c.hof?' <span style="color:var(--gold)">★</span>':''}</div><div class="s">${esc(sch(c.k))}</div><div class="y">${yy(c)}</div><div class="l">${f1(c.ppg)} pts · ${f1(c.rpg)} reb · ${f1(c.apg)} ast</div><span class="r">${f1(c.score)}</span></div>`;
+ const hm=L=>`<div class="athm">${L.map(c=>`<div><b class="sc">${f1(c.score)}</b>${esc(nm(c.k))}${c.hof?' <span style="color:var(--gold)">★</span>':''} <i>${esc(sch(c.k))} · ${yy(c)}</i></div>`).join('')}</div>`;
+ const hit=c=>!t||(c.k.replace('|',' ')).toLowerCase().includes(t);
+ let h='<div class="aw2"><div class="ac"><h3>ALL-TIME ALL-STATE · 1ST TEAM</h3><div class="at5">'+A.state.first.map(card).join('')+'</div><h3 style="margin-top:14px">HONORABLE MENTION</h3>'+hm(A.state.hm)+'</div><div class="cg">';
+ for(const [c,x] of Object.entries(A.conf)){if(t&&!x.first.concat(x.hm).some(hit)&&!c.toLowerCase().includes(t))continue;
+  h+=`<div class="ac"><h3>ALL-TIME ${esc(c).toUpperCase()} · 1ST TEAM</h3><div class="at1">${x.first.map(c=>`<div><b class="sc">${f1(c.score)}</b><span class="pp">${esc(c.pos||'')}</span><span class="nm">${esc(nm(c.k))}${c.hof?' <span style="color:var(--gold)">★</span>':''} <i>${esc(sch(c.k))} · ${yy(c)}</i></span><span class="ln">${f1(c.ppg)} pts · ${f1(c.rpg)} reb · ${f1(c.apg)} ast</span></div>`).join('')}</div>${x.hm.length?'<h3 style="margin-top:10px">HONORABLE MENTION</h3>'+hm(x.hm):''}</div>`}
+ return h+'</div><p class="foot" style="margin-top:8px">Finished careers since 2017-18, by career resume (the Hall of Fame score). 1st Team: the best five, at least two frontcourt players and one guard. A career counts for the conference he played the most games in. ★ Hall of Famer.</p></div>'}
 function bestView(t){const BL=RAW.best||[],sel=document.getElementById('bseason');
  if(!sel.options.length){const S=[...new Set(BL.map(r=>r.s))].sort().reverse();sel.innerHTML='<option value="all">All seasons</option>'+S.map(s=>`<option value="${s}">${yr(s)}</option>`).join('');sel.onchange=render}
  const L=BL.map((r,i)=>Object.assign({rank:i+1},r)).filter(r=>(sel.value==='all'||r.s===sel.value)&&(!t||r.k.replace('|',' ').toLowerCase().includes(t)));
@@ -456,6 +472,7 @@ function render(){const t=document.getElementById('q').value.trim().toLowerCase(
  document.getElementById('jsel').style.display=VIEW==='jersey'?'block':'none';
  document.getElementById('asel').style.display=VIEW==='awards'?'block':'none';
  document.getElementById('bsel').style.display=VIEW==='best'?'block':'none';
+ if(VIEW==='alltime'){document.getElementById('out').innerHTML=alltimeView(t);return}
  document.getElementById('tsel').style.display=VIEW==='teams'?'block':'none';
  if(VIEW==='teams'){document.getElementById('out').innerHTML=teamsView(t);return}
  document.getElementById('rsel').style.display=VIEW==='records'?'block':'none';

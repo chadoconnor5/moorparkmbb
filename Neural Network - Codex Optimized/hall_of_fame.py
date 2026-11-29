@@ -29,6 +29,7 @@ EST_CAP = 0.90                     # an estimated impact (no real minutes) ranks
 JERSEYS_MAX = 999
 BEST_N = 100                     # Best Seasons: how many listed
 BEST_TEAMS = 50                  # Best Teams: how many listed
+ALLTIME_HM = 10                  # All-Time All-State honorable mentions
 COY_W = (.60, .15, .15, .10)     # Coach of the Year: over-achievement, WAB, conference (strength), run                  # Retired Jerseys: no cap a school (everyone who qualifies; every Hall of Famer too)
 SCORER_PPG = 19.8                  # a top-1% scoring season (pooled 10+ game careers, 2017-18 to 2025-26)
 FLOOR_PPG = 10.4                   # a top-25% scoring season
@@ -787,6 +788,47 @@ def build(season_files):
     jerseys = {s: sorted([jersey(k) for k in ks], key=lambda j: (not j["hof"], -j["score"])) for s, ks in by_school.items()}
     colors = {s: [SCHOOL_COLORS.get(s), SCHOOL_SECONDARY_COLORS.get(s)] for s in jerseys}
 
+    # --- All-Time teams (the Hall page's All-Time view): finished careers since 2017-18 by career resume (the Hall's
+    # score, scored for every All-State / All-Conference 1st Team career); 1st Team the best five (2+ frontcourt, 1+ guard)
+    # + ALLTIME_HM honorable mentions; each conference (where he played the most games) the same shape + 5 ---
+    GRP = {"PG": "G", "s-PG": "G", "CG": "G", "WG": "G", "WF": "F", "S-PF": "F", "PF/C": "C", "C": "C"}
+    def career_of(k):
+        ss = P[k]["seasons"]
+        gp = sum(p_.get("gp") or 0 for p_ in ss.values()) or 1
+        avg = lambda f_: round(sum((p_.get(f_) or 0) * (p_.get("gp") or 0) for p_ in ss.values()) / gp, 1)
+        pos = max(((p_.get("gp") or 0, s_, p_.get("pos")) for s_, p_ in ss.items() if p_.get("pos")), default=(0, "", None))[2]
+        cg = defaultdict(int)
+        for p_ in ss.values():
+            cg[p_.get("conference")] += p_.get("gp") or 0
+        return {"k": k, "score": round(sc_of[k], 1), "pos": pos, "g": GRP.get(pos, "F"), "yrs": sorted(ss),
+                "ppg": avg("ppg"), "rpg": avg("rpg"), "apg": avg("apg"), "gp": gp, "hof": C_OF.get(k, k) in K,
+                "conf": max(cg, key=cg.get) if cg else None}
+    cands = [career_of(k) for k in sc_of if k in P and not (k in C_OF and C_OF[k] in sc_of)]
+    cands.sort(key=lambda c: -c["score"])
+    def pick(pool, n_hm):
+        """The best five careers, with at least 2 frontcourt (forward / center) and 1 guard (our positions call most star
+        wings combo guards or PF/C, so a strict 2-2-1 put 60-score forwards over 90-score guards)."""
+        first = []
+        for c in pool:
+            if len(first) == 5:
+                break
+            fc = sum(x["g"] != "G" for x in first)
+            gd = sum(x["g"] == "G" for x in first)
+            slots = 5 - len(first)
+            if (c["g"] == "G" and slots - 1 < max(0, 2 - fc)) or (c["g"] != "G" and slots - 1 < max(0, 1 - gd)):
+                continue                     # this spot is needed for the frontcourt / a guard
+            first.append(c)
+        for c in pool:                       # too few frontcourt / guards in the pool: the best left
+            if len(first) == 5:
+                break
+            if c not in first:
+                first.append(c)
+        first.sort(key=lambda c: (c["g"] != "G", -c["score"]))
+        return {"first": first, "hm": [c for c in pool if c not in first][:n_hm]}
+    alltime = {"state": pick(cands, ALLTIME_HM), "conf": {}}
+    for cf in sorted({c["conf"] for c in cands if c["conf"]}):
+        alltime["conf"][cf] = pick([c for c in cands if c["conf"] == cf], 5)
+
     # --- Awards (the Hall of Fame page's Awards view): every season's champions, state tournament, Players of the
     # Year, All-State and each conference's awards and All-Conference teams (our picks) ---
     awards = {}
@@ -1150,7 +1192,7 @@ def build(season_files):
     best_teams = [dict(r["out"], score=round(r["score"], 1), dom=round(100 * r["net_p"]), win=round(100 * r["wpv_p"]),
                        post=round(100 * r["run_p"]), sched=round(100 * r["sch_p"])) for r in tpool[:BEST_TEAMS]]
 
-    return {"best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
+    return {"alltime": alltime, "best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 
