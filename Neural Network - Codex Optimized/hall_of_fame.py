@@ -30,6 +30,7 @@ JERSEYS_MAX = 999
 BEST_N = 100                     # Best Seasons: how many listed
 BEST_TEAMS = 50                  # Best Teams: how many listed
 ALLTIME_STATE = (24, 14)         # All-Time All-State: 1st Team, honorable mention (a season's All-State size)
+ALLTIME_EST_CAP = .95            # All-Time teams: an estimated season's impact at most the season's 95th percentile
 ALLTIME_CONF = (15, 10)          # All-Time All-Conference: 1st Team (a season's All-Conference 1st Team size), honorable mention
 COY_W = (.60, .15, .15, .10)     # Coach of the Year: over-achievement, WAB, conference (strength), run                  # Retired Jerseys: no cap a school (everyone who qualifies; every Hall of Famer too)
 SCORER_PPG = 19.8                  # a top-1% scoring season (pooled 10+ game careers, 2017-18 to 2025-26)
@@ -315,6 +316,7 @@ def build(season_files):
 
     # --- resume score ---
     IMP = {}
+    IMPZ = {}            # (season, name|school) -> impact z-score (the All-Time teams)
     import numpy as np
     feats = lambda p, s: [p.get("ppg") or 0, p.get("rpg") or 0, p.get("apg") or 0, p.get("spg") or 0, p.get("bpg") or 0,
                           p.get("topg") or 0, (p.get("ts_pct") or 0) / 100, TEAM.get((s, p["school"]), {"netp": .5})["netp"], 1]
@@ -331,6 +333,16 @@ def build(season_files):
             coef = np.linalg.lstsq(A, np.array([rv(zp(p["porp"]) + zb(p["bpm"])) for p in real]), rcond=None)[0]
         est = lambda p: float(min(1, max(0, np.dot(feats(p, s), coef)))) if real else .5
         imp_of = {id(p): (rv(zp(p["porp"]) + zb(p["bpm"])) if p in real else est(p)) for p in q}
+        # the same impact as a z-score (how far above the season, not a percentile: every star is at the 99th-100th
+        # percentile, so it can't tell a great season from a historic one) for the All-Time teams; an estimate predicted
+        # the same way and capped at the season's ALLTIME_EST_CAP percentile of real seasons
+        if real:
+            zs = [zp(p["porp"]) + zb(p["bpm"]) for p in real]
+            coefz = np.linalg.lstsq(A, np.array(zs), rcond=None)[0]
+            zcap = sorted(zs)[min(len(zs) - 1, int(ALLTIME_EST_CAP * len(zs)))]
+        for p in q:
+            IMPZ[(s, M(p["name"]) + "|" + p["school"])] = (
+                (zp(p["porp"]) + zb(p["bpm"])) if p in real else (min(zcap, float(np.dot(feats(p, s), coefz))) if real else 0))
         # his place on his own team by impact (points + rebounds + assists favored bigs: rebounds made the center the
         # "best player" and handed him the team's winning)
         place = {}
@@ -382,7 +394,7 @@ def build(season_files):
     for ck, ks in C.items():        # a career across schools takes its parts' seasons, awards and honors
         for k in ks:
             for s in P[k]["seasons"]:
-                for D_ in (IMP, FOY, MIP):
+                for D_ in (IMP, IMPZ, FOY, MIP):
                     if (s, k) in D_:
                         D_[(s, ck)] = D_[(s, k)]
         P[ck]["aw"] = sum(P[k]["aw"] for k in ks)
@@ -810,20 +822,31 @@ def build(season_files):
                 "ppg": avg("ppg"), "rpg": avg("rpg"), "apg": avg("apg"), "gp": gp, "hof": C_OF.get(k, k) in K,
                 "conf": max(cg, key=cg.get) if cg else None}
     cands = [career_of(k) for k in sc_of if k in P and not (k in C_OF and C_OF[k] in sc_of)]
-    # production first, winning and honors less than the Hall's resume: impact 45% (the resume's career impact: PRPG! + BPM
-    # within each season, best season weighted double; estimated for a team without minutes, capped at EST_CAP), box-score
-    # production 15% (games-weighted points 40%, rebounds 30%, assists 30% as z-scores across the pool), honors 15%,
-    # winning 15%, big games 10% (the resume's own parts, percentiles). The Hall's resume: winning 35, impact 30, honors 20,
-    # big games 15. (Production alone ranked the teams without minutes on points and rebounds)
+    # production first, winning and honors less than the Hall's resume. Career impact (45%) from each season's impact
+    # z-score (IMPZ: how far above his season, an estimate capped at the ALLTIME_EST_CAP percentile): the higher of
+    # 45% best + 55% second-best season (a missing or below-average second season counts as average) and 65% of the
+    # best alone, so two strong seasons beat an okay one plus an elite one, which beats one elite season, and one
+    # really elite season (about +2.5 above its year) beats two strong ones. Then box-score production 15% (games-
+    # weighted points 40% / rebounds 30% / assists 30%), honors 15%, winning 15%, big games 10% (the resume's own parts).
+    # All as z-scores across the pool. The Hall's resume: winning 35, impact 30 (a percentile), honors 20, big games 15.
     RR = {r["k"]: r for r in rows + JROWS}
+    def career_imp(k):
+        zs = sorted((IMPZ[(s_, k)] for s_ in P[k]["seasons"] if (s_, k) in IMPZ), reverse=True)
+        if not zs:
+            return 0.0
+        second = max(zs[1], 0.0) if len(zs) > 1 else 0.0
+        return max(.45 * zs[0] + .55 * second, .65 * zs[0])
+    for c in cands:
+        c["prod"]["imp"] = round(career_imp(c["k"]), 2)
     ZB = {f_: _z([c["prod"][f_] for c in cands if c["prod"][f_] is not None]) for f_ in ("ppg", "rpg", "apg")}
     box = {c["k"]: .4 * ZB["ppg"](c["prod"]["ppg"] or 0) + .3 * ZB["rpg"](c["prod"]["rpg"] or 0) + .3 * ZB["apg"](c["prod"]["apg"] or 0)
            for c in cands}
-    bp = _pct_fn(list(box.values()))
+    part = {"imp": lambda c: c["prod"]["imp"], "box": lambda c: box[c["k"]], "hon": lambda c: RR.get(c["k"], {}).get("hon_p", 0),
+            "win": lambda c: RR.get(c["k"], {}).get("win_p", 0), "big": lambda c: RR.get(c["k"], {}).get("big_p", 0)}
+    PZ = {n_: _z([f_(c) for c in cands]) for n_, f_ in part.items()}
+    AW_ = {"imp": .45, "box": .15, "hon": .15, "win": .15, "big": .10}
     for c in cands:
-        r = RR.get(c["k"], {})
-        c["raw"] = (.45 * r.get("impact_c_p", 0) + .15 * bp(box[c["k"]]) + .15 * r.get("hon_p", 0) + .15 * r.get("win_p", 0)
-                    + .10 * r.get("big_p", 0))
+        c["raw"] = sum(w * PZ[n_](part[n_](c)) for n_, w in AW_.items())
     pf = _pct_fn([c["raw"] for c in cands])
     for c in cands:
         c["score"] = round(100 * pf(c["raw"]), 1)
