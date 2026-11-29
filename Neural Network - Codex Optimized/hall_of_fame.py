@@ -290,11 +290,31 @@ def build(season_files):
         b[0] == "allstate" or (b[0] == "allconf" and b[1] >= 3) for p_ in v["seasons"].values() for b in (p_.get("bdg") or []))]
 
     # --- Conference Freshman of the Year (inferred) ---
+    # Who has played before: every name in an earlier season's stats or box scores (a player under the qualifying bars
+    # is only in the box scores: 2023-24 Jake Davis, West Valley), and a spelling variant (same last name and school the
+    # season before, first name 80%+ alike: King-Jhsanni / King-Njhsanni Wilhite) ---
+    from difflib import SequenceMatcher
+    def played_in(s):
+        out = {(M(p["name"]), p["school"]) for p in players[s]}
+        for g in BX.get(s, {}).values():
+            for team, tb in g["t"].items():
+                if isinstance(tb, dict):
+                    ni = tb["__c"].index("n")
+                    out |= {(M(r[ni]), team) for r in tb["__r"]}
+        return out
+    PLAYED = {s: played_in(s) for s in past}
+    def is_fr(s, name, school):
+        prior = [x for x in past if x < s]
+        if not prior or any(name in {n for n, _ in PLAYED[x]} for x in prior):
+            return False
+        last, first = name.split(" ")[-1], name.split(" ")[0]
+        return not any(n.split(" ")[-1] == last and sc == school and SequenceMatcher(None, n.split(" ")[0], first).ratio() >= .8
+                       for x in prior for n, sc in PLAYED[x] if n != name)
     FOY, seen = {}, set()
     for s in past:
         names = {M(p["name"]) for p in players[s]}
         if s != past[0]:
-            fr = names - seen
+            fr = {n for n in names if is_fr(s, n, next(p["school"] for p in players[s] if M(p["name"]) == n))}
             cp, ct = _first(SD[s], r"CONF_DATA_\d+"), _first(SD[s], r"CONF_TEAM_DATA_\d+")
             cg = Counter()
             for p in cp:
@@ -392,20 +412,20 @@ def build(season_files):
                 MIP[(s, max(xs)[2])] = c
     # --- Region awards (North / South, besides the Region Player of the Year): Defensive Player of the Year, Sixth
     # Man, Freshman of the Year (inferred: name not seen before, FRESHMAN_NOT) and Most Improved (above). Over the whole
-    # season, among the region's qualified players, the Region Player of the Year left out. Defensive: the conference
+    # season, among the region's qualified players, the Region Player of the Year left out (but he can be Freshman). Defensive: the conference
     # award's rating (z steals + blocks + half defensive rebounds a game, minus individual DRtg (real minutes), minus
     # 1.5 x the team's DRtg z among the region's teams); Sixth Man (35% or fewer of his games started) and Freshman:
     # half his impact z (IMPZ), half his team's net z among the region's teams ---
     seen_r = set()
     for s in past:
         names = {M(p["name"]) for p in players[s]}
-        fr = names - seen_r if s != past[0] else set()
+        fr = {M(p["name"]) for p in players[s] if is_fr(s, M(p["name"]), p["school"])}
         seen_r |= names
         tn = {t["team"]: t.get("net_rtg") or 0 for t in teams[s]}
         td = {t["team"]: t.get("drtg") or 0 for t in teams[s]}
         for rg in ("North", "South"):
-            q = [p for p in players[s] if p.get("region") == rg and (s, M(p["name"]) + "|" + p["school"]) in IMP
-                 and not any(b[0] == "poy" for b in p.get("bdg") or [])]
+            qa = [p for p in players[s] if p.get("region") == rg and (s, M(p["name"]) + "|" + p["school"]) in IMP]
+            q = [p for p in qa if not any(b[0] == "poy" for b in p.get("bdg") or [])]   # the Region POY: Freshman only
             if not q:
                 continue
             real = [p for p in q if not p.get("fm")]
@@ -423,7 +443,7 @@ def build(season_files):
                      and not any(b_[0] == "cpoy" for b_ in p.get("bdg") or [])]      # a conference POY isn't a sixth man
             if bench:
                 R["r6moy"] = K(max(bench, key=VAL))
-            frs = [p for p in q if M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT]
+            frs = [p for p in qa if M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT]
             if frs:
                 R["rfoy"] = K(max(frs, key=VAL))
     RAW_PTS = {"rdpoy": 3, "r6moy": 2, "rfoy": 2, "rmip": 1}       # a region Most Improved is also his conference's (+1)
