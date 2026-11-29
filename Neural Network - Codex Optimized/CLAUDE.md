@@ -423,7 +423,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   scraps; a title may start with a stray mark ("~ Moorpark 43 + 0-2").
 - Conference awards and All-Conference (attach_badges, conference-only stats: conf_players / conf_teams; none for a
   conference until it plays conference games): per conference a Player of the Year (the best player by conference PRPG! on the
-  conference champion: best conference win %, co-champions share it; before conference play, 1st place), Offensive POY (conference points a game), Defensive POY (steals, blocks, half
+  conference champion: best conference win %, a tie broken by head-to-head (_h2h_break; co-champions only when they split it) share it; before conference play, 1st place), Offensive POY (conference points a game), Defensive POY (steals, blocks, half
   defensive rebounds a game, minus individual DRtg, minus 1.5 x team DRtg z) and Sixth Man (35% or fewer of his games
   started, by the POY rating), the POY left out of the other three; named with CONF_ABBR (WSC North, PCAC, OEC, ...),
   badge [code, 3, est, abbr]. All-Conference first team (Gold) / second team (Silver, honorable mention rolled in) by
