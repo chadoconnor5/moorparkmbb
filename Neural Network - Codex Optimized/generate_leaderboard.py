@@ -16685,7 +16685,7 @@ def main():
         {"team": "Glendale", "coach": "Vigen Jilizian", "windows": ["5yr", "cur"]},
         {"team": "LA Valley", "coach": "Virgil Watson", "windows": ["5yr", "cur"]},
         {"team": "Santa Monica", "coach": "Malik Bray", "windows": ["5yr", "cur"],
-         "seasons": ["2023-24", "2024-25", "2025-26"]},
+         "seasons": ["2024-25", "2025-26"]},
         {"team": "Irvine Valley", "coach": "Jason Garey", "windows": ["5yr", "cur"],
          "seasons": ["2024-25", "2025-26"]},
         {"team": "Orange Coast", "coach": "Steve Spencer", "windows": ["5yr", "cur"]},
