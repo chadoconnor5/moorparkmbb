@@ -221,6 +221,10 @@ details summary::-webkit-details-marker{display:none}
 .athm{columns:2 300px;column-gap:20px;font-size:14.5px;margin-top:8px}.athm div{break-inside:avoid;padding:2px 0}.athm i{color:#f2ecdc;font-size:13px}.athm b.sc{color:var(--gold);font-family:Cinzel,serif;font-size:12px;margin-right:6px}
 .at1 div{display:grid;grid-template-columns:42px 46px 1fr;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(216,178,90,.1)}.at1 b.sc{color:#1a1206;background:linear-gradient(160deg,var(--gold2),var(--gold));border-radius:9px;text-align:center;font-family:Cinzel,serif;font-size:11.5px;padding:1px 0}.at1 .pp{font-family:Cinzel,serif;font-size:10px;letter-spacing:.12em;color:var(--gold)}.at1 .nm{font-family:Cinzel,serif;font-weight:700;color:var(--gold2);font-size:15px}.at1 .nm i{font-family:'Cormorant Garamond',serif;font-weight:400;color:#f2ecdc;font-size:13px}.at1 .ln{grid-column:3;font-size:13px;color:var(--ink2)}
 @media(max-width:760px){.at5{grid-template-columns:1fr 1fr}}
+.slink{cursor:pointer;border-bottom:1px dotted rgba(216,178,90,.5)}.slink:hover{color:var(--gold2)}
+.pst{width:100%;border-collapse:collapse;font-size:14.5px}.pst th{text-align:left;font-family:Cinzel,serif;font-size:10px;letter-spacing:.14em;color:var(--gold);padding:5px 8px;border-bottom:1px solid rgba(216,178,90,.3)}
+.pst td{padding:6px 8px;border-bottom:1px solid rgba(216,178,90,.1);vertical-align:top}.pst td.n{font-family:Cinzel,serif;color:var(--gold2)}.pst .hn{color:var(--gold2);font-weight:700}
+.prow{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:8px}.prow .bn:before{display:none}.prow .bn{border-top:0}.prow .bn{width:170px;cursor:pointer}
 </style></head><body>
 <div class="hero">
  <div class="crest">🏛️</div>
@@ -230,6 +234,7 @@ details summary::-webkit-details-marker{display:none}
  <p>Every inductee was a first-team All-State player whose whole resume ranks among the best of the era: how much his teams won, his impact, his honors, and how he played in the big games (every quad, Q1A to Q4). Every Region Player of the Year, two-time first-team All-State and elite scorer (a 19.8+ point season) is in automatically, and the role players who won with defense and toughness have their place too.</p>
  <div class="stats" id="stats"></div>
  <input class="search" id="q" placeholder="Find an inductee or school">
+ <div style="text-align:center;margin-top:10px"><select id="prog" class="jschool"><option value="">Programs ▾</option></select></div>
  <div class="vw"><button data-v="rank" class="on">By Resume</button><button data-v="class">By Class</button><button data-v="jersey">Retired Jerseys</button><button data-v="best">Best Seasons</button><button data-v="teams">Best Teams</button><button data-v="alltime">All-Time Teams</button><button data-v="awards">Awards</button><button data-v="records">Records</button></div>
  <div id="asel" style="display:none;text-align:center;margin-top:12px"><select id="aseason" class="jschool"></select></div>
  <div id="bsel" style="display:none;text-align:center;margin-top:12px"><select id="bseason" class="jschool"></select></div>
@@ -332,7 +337,7 @@ function entry(p){const k=p.name+'|'+p.school,H=RAW.hon[k]||[],as1=p.car.as1,o=[
 function rough(l){return (l||[]).map(x=>`<div class="rough"><b>ROUGH NIGHT</b><span>${esc(x)}</span></div>`).join('')}
 function plaque(p,legend){const yrs=p.seasons.map(yr).join(' · ');
  const why=`<div class="gh wh">WHY HE'S HERE</div>${entry(p)}`+(p.list.length?`<ul class="why">`+p.list.map(d=>`<li><span class="e">${B[d.code][0]}</span><span class="s">${yr(d.season)}</span><span><b>${B[d.code][1]}</b> <span class="d">— ${B[d.code][2](d)}</span></span></li>`).join('')+'</ul>':'');
- return `<div class="plaque${legend?' legend':''}"><span class="num">No. ${p.rank}</span><div class="hd"><div class="count">${Math.round(p.res.score)}</div><div class="who"><div class="cl">RESUME SCORE</div><div class="name">${esc(p.name)}</div><div class="meta">${esc(p.school)} · <i>${yrs}</i></div>${(()=>{const b=(RAW.bio||{})[p.name+'|'+p.school]||{},o=[];if(b.ht)o.push(esc(b.ht));if((b.pos||[]).length)o.push(b.pos.map(esc).join(' / '));return o.length?'<div class="bio">'+o.join(' · ')+'</div>':''})()}</div>${peak(p)}${totals(((RAW.career||{})[p.name+'|'+p.school]||{}).tot)}${teamSum(RAW.hon[p.name+'|'+p.school]||[],p)}${resBars(p)}</div><div class="orn">✦</div><div class="cols"><div>${honors(p)}${rough((RAW.bad||{})[p.name+'|'+p.school])}${why}</div><div>${games(p)}</div></div></div>`}
+ return `<div class="plaque${legend?' legend':''}"><span class="num">No. ${p.rank}</span><div class="hd"><div class="count">${Math.round(p.res.score)}</div><div class="who"><div class="cl">RESUME SCORE</div><div class="name">${esc(p.name)}</div><div class="meta">${p.school.split(' / ').map(x=>`<span class="slink" data-s="${esc(x)}" onclick="openProg(this.dataset.s)">${esc(x)}</span>`).join(' / ')} · <i>${yrs}</i></div>${(()=>{const b=(RAW.bio||{})[p.name+'|'+p.school]||{},o=[];if(b.ht)o.push(esc(b.ht));if((b.pos||[]).length)o.push(b.pos.map(esc).join(' / '));return o.length?'<div class="bio">'+o.join(' · ')+'</div>':''})()}</div>${peak(p)}${totals(((RAW.career||{})[p.name+'|'+p.school]||{}).tot)}${teamSum(RAW.hon[p.name+'|'+p.school]||[],p)}${resBars(p)}</div><div class="orn">✦</div><div class="cols"><div>${honors(p)}${rough((RAW.bad||{})[p.name+'|'+p.school])}${why}</div><div>${games(p)}</div></div></div>`}
 function lum(h){if(!h)return 0;const c=h.replace('#','');const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);return (.299*r+.587*g+.114*b)/255}
 function jersey(j,bg,fg,ac){const nm=esc((w=>w.length>1&&/^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(w[w.length-1])?w.slice(-2).join(' '):w.slice(-1)[0])(j.name.split(' ')).toUpperCase()),n=esc(j.j||'');
  return `<svg viewBox="0 0 200 240" class="jsy"><path d="M52 4 L76 4 Q100 38 124 4 L148 4 L150 26 Q158 58 192 64 L192 236 L8 236 L8 64 Q42 58 50 26 Z" fill="${bg}" stroke="${ac}" stroke-width="5" stroke-linejoin="round"/>`+
@@ -378,6 +383,36 @@ function awardsView(){const A=RAW.awards||{},sel=document.getElementById('aseaso
    row('Player of the Year',pn(d.cpoy))+row('Offensive POY',pn(d.copoy))+row('Defensive POY',pn(d.cdpoy))+row('Sixth Man',pn(d.c6moy))+row('Freshman',pn(d.cfoy))+row('Most Improved',pn(d.cmip))+(d.coy?row('Coach of the Year',cn(d.coy)):'')+
    ((d.first||[]).length?row('1st Team','<div class="cl">'+d.first.map(k=>'<div>'+pn(k)+'</div>').join('')+'</div>'):'')+((d.second||[]).length?row('2nd Team','<div class="cl">'+d.second.map(k=>'<div>'+pn(k)+'</div>').join('')+'</div>'):'')+'</div>'}
  return h+'</div><p class="foot" style="margin-top:10px">Our picks, from performance: All-State, conference awards (conference games only; Player of the Year = the best player on the conference champion), Freshman of the Year inferred, Most Improved = the biggest jump in impact (PRPG! + BPM) from the season before at the same school, Coach of the Year (2021-22 on) = the most over what his roster projected, with success (WAB, conference record and its strength, the postseason run). ★ Hall of Famer.</p></div>'}
+let PROG='';
+window.openProg=s=>{const sel=document.getElementById('prog');sel.value=s;PROG=s;VIEW='program';document.querySelectorAll('.vw button').forEach(x=>x.classList.remove('on'));render();window.scrollTo(0,0)};
+function progView(){const P=RAW.programs||{},s=PROG,x=P[s];if(!x)return '<p class="empty">No program data.</p>';
+ const sea=x.seasons,wl=r=>(m=>m?[+m[1],+m[2]]:[0,0])(/(\d+)-(\d+)/.exec(r||'')),tot=sea.reduce((a,r)=>{const[w,l]=wl(r.record);return[a[0]+w,a[1]+l]},[0,0]);
+ const ct=sea.filter(r=>r.honors.some(h=>/Champions$/.test(h)&&!/^State/.test(h))).length,best=sea.filter(r=>r.rank[0]).sort((a,b)=>a.rank[0]-b.rank[0])[0];
+ const coach=(sea[0]||{}).coach,cs=coach?sea.filter(r=>r.coach===coach):[],ctot=cs.reduce((a,r)=>{const[w,l]=wl(r.record);return[a[0]+w,a[1]+l]},[0,0]);
+ const hofs=(RAW.order||[]).filter(k=>k.split('|')[1].split(' / ').includes(s)),J=(RAW.jerseys||{})[s]||[];
+ const coy=sea.filter(r=>r.honors.some(h=>h.startsWith('Coach of the Year')));
+ const c=(RAW.colors||{})[s]||[],bg=c[0]||'#1f2330',fg=lum(bg)>.6?'#14161c':'#fff',ac=c[1]&&c[1]!==bg?c[1]:fg;JLIST=J;JCOL=[s,bg,fg,ac];
+ const f1=v=>v==null?'—':(v>0?'+':'')+(+v).toFixed(1);
+ let h=`<div class="aw2"><div class="plaque legend"><div class="hd"><div class="count" style="font-size:24px">${sea.length}</div><div class="who"><div class="cl">PROGRAM · SEASONS SINCE 2017-18</div><div class="name">${esc(s)}</div><div class="meta">${esc((sea[0]||{}).cname||'')}${coach?` · <i>Head coach ${esc(coach)}${cs.length?' ('+yr(cs[cs.length-1].s)+' – )':''}</i>`:''}</div></div>`+
+  `<div class="peak"><div><b>${tot[0]}-${tot[1]}</b><span>RECORD</span></div><div><b>${ct}</b><span>CONF TITLES</span></div><div><b>${hofs.length}</b><span>HALL OF FAMERS</span></div><div><b>${J.length}</b><span>JERSEYS</span></div><div><b>${best?'#'+best.rank[0]:'—'}</b><span>BEST NET RANK</span></div></div>`+
+  `<div class="sum">${[coach&&cs.length?`<b>${ctot[0]}-${ctot[1]} under ${esc(coach)}</b>`:'',...sea.filter(r=>r.honors.some(h=>/Champions$|Runner-up|Final Four|Elite Eight/.test(h))).map(r=>yr(r.s)+' '+r.honors.filter(h=>!h.startsWith('Coach')).map(esc).join(', ')),...coy.map(r=>yr(r.s)+' Coach of the Year')].filter(Boolean).join('<i>✦</i>')}</div></div></div>`;
+ h+=`<div class="ac"><h3>SEASON BY SEASON</h3><div style="overflow-x:auto"><table class="pst"><tr><th>Season</th><th>Record</th><th>Conf</th><th>Net</th><th>Rank</th><th>Coach</th><th>Team honors</th><th>Award winners</th></tr>`+
+  sea.map(r=>`<tr><td>${yr(r.s)}</td><td><b>${esc(r.record||'')}</b></td><td>${esc(r.conf||'')}</td><td class="n">${f1(r.net)}</td><td>${r.rank[0]?'#'+r.rank[0]:'—'}</td><td>${esc(r.coach||'—')}</td><td>${r.honors.length?r.honors.map(x=>`<div class="hn">${esc(x)}</div>`).join(''):'—'}</td><td>${r.awards.length?r.awards.map(([n,a])=>`<div><b>${esc(n)}</b> · ${esc(a)}</div>`).join(''):'—'}</td></tr>`).join('')+'</table></div></div>';
+ if(J.length)h+=`<div class="ac"><h3>RETIRED JERSEYS · ${J.length}</h3><div class="prow">${J.map((j,i)=>`<div class="bn" onclick="jopen(${i},this)">${jersey(j,bg,fg,ac)}<div class="cap">${esc(j.name)}${j.hof?' <span>★</span>':''}</div></div>`).join('')}</div></div>`;
+ if(x.alltime.length)h+=`<div class="ac"><h3>ALL-TIME ${esc(s).toUpperCase()} TEAM</h3><div class="at5">${x.alltime.slice(0,5).map(c=>`<div class="atc"><div class="p">${esc(c.pos||'')}</div><div class="n">${esc(c.k.split('|')[0])}${c.hof?' <span style="color:var(--gold)">★</span>':''}</div><div class="y">${c.yrs.length>1?yr(c.yrs[0])+' – '+yr(c.yrs[c.yrs.length-1]):yr(c.yrs[0])}</div><div class="l">${(+c.ppg).toFixed(1)} pts · ${(+c.rpg).toFixed(1)} reb · ${(+c.apg).toFixed(1)} ast</div><span class="r">${(+c.score).toFixed(1)}</span></div>`).join('')}</div>${x.alltime.length>5?'<h3 style="margin-top:12px">NEXT FIVE</h3><div class="athm">'+x.alltime.slice(5).map(c=>`<div><b class="sc">${(+c.score).toFixed(1)}</b>${esc(c.k.split('|')[0])}${c.hof?' <span style="color:var(--gold)">★</span>':''} <i>${c.yrs.map(yr).join(' · ')}</i></div>`).join('')+'</div>':''}</div>`;
+ // school records (the Records files, loaded when the page opens)
+ let rec='<p class="empty" style="margin:6px 0">Loading records…</p>';
+ if(!RMETA)ensureRec('',()=>{});
+ else if(!(RECS[s]&&RECS[s].n>=2))ensureRec(s,()=>{});
+ else{const A=(RECS[s].lists||{}).all||{},top=(c,lab,fmt)=>{const L=A[c]||[];if(!L.length)return'';const v=L[0][0],t=L.filter(r=>r[0]===v);return `<div class="ar"><div class="al">${lab}</div><div class="av"><b style="color:var(--gold2);font-family:Cinzel,serif;margin-right:8px">${recFmt(c,v)}</b>${t.slice(0,3).map(fmt).join(' · ')}</div></div>`};
+  const G=r=>`${esc(r[1])} vs ${esc(r[3])}, ${r[4]}`,SS=r=>`${esc(r[1])}, ${r[3]}`,T=r=>`vs ${esc(r[2])}, ${r[3]}`,TS=r=>`${r[2]} (${r[3]})`;
+  rec=top('ig_PTS','Points, game',G)+top('ig_3PM','Threes, game',G)+top('ig_REB','Rebounds, game',G)+top('ig_AST','Assists, game',G)+top('ig_STL','Steals, game',G)+top('ig_BLK','Blocks, game',G)+
+   top('is_PTS','Points, season',SS)+top('ic_PTS','Points, career',SS)+top('tg_PTS','Team points, game',T)+top('ts_W','Wins, season',TS)}
+ h+=`<div class="ac"><h3>SCHOOL RECORDS</h3>${rec}</div>`;
+ if(hofs.length)h+=`<div class="ac"><h3>HALL OF FAMERS · ${hofs.length}</h3>${hofs.map(k=>{const i=(RAW.order||[]).indexOf(k);return `<div class="ar"><div class="al">No. ${i+1}</div><div class="av"><b>${esc(k.split('|')[0])}</b> ★ <i>${esc(k.split('|')[1])}</i></div></div>`}).join('')}</div>`;
+ const bs=(RAW.best||[]).map((b,i)=>[i+1,b]).filter(([,b])=>b.k.split('|')[1]===s),bt=(RAW.best_teams||[]).map((b,i)=>[i+1,b]).filter(([,b])=>b.team===s);
+ if(bs.length||bt.length)h+=`<div class="ac"><h3>AMONG THE BEST</h3>${bt.map(([i,b])=>`<div class="ar"><div class="al">Best Teams #${i}</div><div class="av"><b>${yr(b.s)}</b> · ${esc(b.record)} · team score ${b.score.toFixed(1)}</div></div>`).join('')}${bs.map(([i,b])=>`<div class="ar"><div class="al">Best Seasons #${i}</div><div class="av"><b>${esc(b.k.split('|')[0])}, ${yr(b.s)}</b> · season score ${b.score.toFixed(1)}</div></div>`).join('')}</div>`;
+ return h+'</div>'}
 function teamsView(t){const TL=RAW.best_teams||[],sel=document.getElementById('tseason');
  if(!sel.options.length){const S=[...new Set(TL.map(r=>r.s))].sort().reverse();sel.innerHTML='<option value="all">All seasons</option>'+S.map(s=>`<option value="${s}">${yr(s)}</option>`).join('');sel.onchange=render}
  const L=TL.map((r,i)=>Object.assign({rank:i+1},r)).filter(r=>(sel.value==='all'||r.s===sel.value)&&(!t||r.team.toLowerCase().includes(t)));
@@ -472,6 +507,7 @@ function render(){const t=document.getElementById('q').value.trim().toLowerCase(
  document.getElementById('jsel').style.display=VIEW==='jersey'?'block':'none';
  document.getElementById('asel').style.display=VIEW==='awards'?'block':'none';
  document.getElementById('bsel').style.display=VIEW==='best'?'block':'none';
+ if(VIEW==='program'){document.getElementById('out').innerHTML=progView();return}
  if(VIEW==='alltime'){document.getElementById('out').innerHTML=alltimeView(t);return}
  document.getElementById('tsel').style.display=VIEW==='teams'?'block':'none';
  if(VIEW==='teams'){document.getElementById('out').innerHTML=teamsView(t);return}
@@ -492,7 +528,8 @@ function render(){const t=document.getElementById('q').value.trim().toLowerCase(
  let h='';for(const[a,b,n,s]of tiers){const ps=L.filter(p=>p.rank>=a&&p.rank<=b);if(ps.length)h+=`<div class="tier">${n}<small>${s}</small></div><div class="grid">${ps.map(p=>plaque(p,a===1)).join('')}</div>`}
  document.getElementById('out').innerHTML=h}
 let VIEW='rank';
-document.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.querySelectorAll('.vw button').forEach(x=>x.classList.toggle('on',x===b));render()});
+{const ps=document.getElementById('prog');ps.innerHTML='<option value="">Programs ▾</option>'+Object.keys(RAW.programs||{}).sort().map(s=>`<option>${esc(s)}</option>`).join('');ps.onchange=()=>{if(ps.value)openProg(ps.value)}}
+document.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.getElementById('prog').value='';document.querySelectorAll('.vw button').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.getElementById('q').oninput=render;render();
 }
 // data: season_data/hof.js (hall_of_fame.py), versioned by the leaderboard (?v=...); height sent to the leaderboard's frame
