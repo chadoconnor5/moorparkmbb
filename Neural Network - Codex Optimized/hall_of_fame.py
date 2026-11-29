@@ -789,8 +789,8 @@ def build(season_files):
     jerseys = {s: sorted([jersey(k) for k in ks], key=lambda j: (not j["hof"], -j["score"])) for s, ks in by_school.items()}
     colors = {s: [SCHOOL_COLORS.get(s), SCHOOL_SECONDARY_COLORS.get(s)] for s in jerseys}
 
-    # --- All-Time teams (the Hall page's All-Time view): finished careers since 2017-18 by career resume (the Hall's
-    # score, scored for every All-State / All-Conference 1st Team career): All-State ALLTIME_STATE (24 + 14), each conference
+    # --- All-Time teams (the Hall page's All-Time view): finished careers since 2017-18 by career production (below; the pool:
+    # every All-State / All-Conference 1st Team career): All-State ALLTIME_STATE (24 + 14), each conference
     # (where he played the most games) ALLTIME_CONF (10 + 10) ---
     GRP = {"PG": "G", "s-PG": "G", "CG": "G", "WG": "G", "WF": "F", "S-PF": "F", "PF/C": "C", "C": "C"}
     def career_of(k):
@@ -801,11 +801,36 @@ def build(season_files):
         cg = defaultdict(int)
         for p_ in ss.values():
             cg[p_.get("conference")] += p_.get("gp") or 0
-        return {"k": k, "score": round(sc_of[k], 1), "pos": pos, "g": GRP.get(pos, "F"), "yrs": sorted(ss),
+        wavg = lambda fn: (lambda v: sum(x * w for x, w in v) / sum(w for _, w in v) if v else None)(
+            [(fn(p_), p_.get("gp") or 0) for p_ in ss.values() if fn(p_) is not None and (p_.get("gp") or 0)])
+        prod = {"porp": wavg(lambda p_: p_.get("porp") if p_.get("porp") is not None else p_.get("porp_est")),
+                "bpm": wavg(lambda p_: p_.get("bpm")), "ppg": wavg(lambda p_: p_.get("ppg")), "rpg": wavg(lambda p_: p_.get("rpg")),
+                "apg": wavg(lambda p_: p_.get("apg")), "ts": wavg(lambda p_: p_.get("ts_pct"))}
+        return {"k": k, "res": round(sc_of[k], 1), "prod": prod, "pos": pos, "g": GRP.get(pos, "F"), "yrs": sorted(ss),
                 "ppg": avg("ppg"), "rpg": avg("rpg"), "apg": avg("apg"), "gp": gp, "hof": C_OF.get(k, k) in K,
                 "conf": max(cg, key=cg.get) if cg else None}
     cands = [career_of(k) for k in sc_of if k in P and not (k in C_OF and C_OF[k] in sc_of)]
-    cands.sort(key=lambda c: -c["score"])
+    # production first, winning and honors less than the Hall's resume: impact 45% (the resume's career impact: PRPG! + BPM
+    # within each season, best season weighted double; estimated for a team without minutes, capped at EST_CAP), box-score
+    # production 15% (games-weighted points 40%, rebounds 30%, assists 30% as z-scores across the pool), honors 15%,
+    # winning 15%, big games 10% (the resume's own parts, percentiles). The Hall's resume: winning 35, impact 30, honors 20,
+    # big games 15. (Production alone ranked the teams without minutes on points and rebounds)
+    RR = {r["k"]: r for r in rows + JROWS}
+    ZB = {f_: _z([c["prod"][f_] for c in cands if c["prod"][f_] is not None]) for f_ in ("ppg", "rpg", "apg")}
+    box = {c["k"]: .4 * ZB["ppg"](c["prod"]["ppg"] or 0) + .3 * ZB["rpg"](c["prod"]["rpg"] or 0) + .3 * ZB["apg"](c["prod"]["apg"] or 0)
+           for c in cands}
+    bp = _pct_fn(list(box.values()))
+    for c in cands:
+        r = RR.get(c["k"], {})
+        c["raw"] = (.45 * r.get("impact_c_p", 0) + .15 * bp(box[c["k"]]) + .15 * r.get("hon_p", 0) + .15 * r.get("win_p", 0)
+                    + .10 * r.get("big_p", 0))
+    pf = _pct_fn([c["raw"] for c in cands])
+    for c in cands:
+        c["score"] = round(100 * pf(c["raw"]), 1)
+        c["prod"] = {f_: (round(v, 1) if v is not None else None) for f_, v in c["prod"].items()}
+    cands.sort(key=lambda c: -c["raw"])
+    for c in cands:
+        del c["raw"]
     def pick(pool, n1, n2):
         return {"first": pool[:n1], "hm": pool[n1:n1 + n2]}
     alltime = {"state": pick(cands, *ALLTIME_STATE), "conf": {}}
