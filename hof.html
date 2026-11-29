@@ -59,7 +59,7 @@ body{background:radial-gradient(ellipse at top,#1d1a26 0,var(--bg) 60%) fixed;co
 .g{padding:6px 0;border-bottom:1px dotted rgba(216,178,90,.15);font-size:15.5px;line-height:1.3}.g:last-child{border:0}
 .g .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .g .opp{font-weight:600;color:var(--ink)}.g .rk{font-family:Cinzel,serif;font-size:11px;color:#1a1206;background:linear-gradient(160deg,var(--gold2),var(--gold));border-radius:2px;padding:0 5px}
-.g .rk.lo{background:none;color:var(--ink3);border:1px solid var(--ink3)}
+.g .rk.lo{background:none;color:var(--ink3);border:1px solid var(--ink3)}.g .rk.lo.bad{color:#f2a3a3;border-color:#c0392b}
 .g .res{color:var(--ink3);font-size:13.5px}.g .line{color:var(--ink2);font-style:italic}
 .hi{display:flex;gap:14px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.06em;color:var(--ink3);margin-top:2px}.hi b{color:var(--gold2);font-size:13px;letter-spacing:0}
 .tag.hl{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1206;border-color:var(--gold)}
@@ -271,7 +271,7 @@ const WORD={1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eig
 
 const GM=RAW.games;
 function gline(g){const s=[g.pts+' pts'];if(g.reb>=5)s.push(g.reb+' reb');if(g.ast>=4)s.push(g.ast+' ast');if(g.stl>=3)s.push(g.stl+' stl');if(g.blk>=3)s.push(g.blk+' blk');if(g.tpm>=4)s.push(g.tpm+' 3PM');s.push(g.fgm+'-'+g.fga+' FG');
- const rk=g.rk?`<span class="rk${g.rk>g.N/2?' lo':''}">#${g.rk} of ${g.N} · ${g.net>0?'+':''}${(+g.net).toFixed(1)} Net</span>`:'<span class="rk lo">unranked</span>';
+ const rk=g.rk?`<span class="rk${g.rk>=75?' lo bad':g.rk>g.N/2?' lo':''}">#${g.rk} of ${g.N} · ${g.net>0?'+':''}${(+g.net).toFixed(1)} Net</span>`:'<span class="rk lo">unranked</span>';
  return `<div class="g"><div class="top"><span class="opp">vs ${esc(g.opp)}</span>${rk}<span class="res">${g.w?'W':'L'} ${g.score} · ${g.d}</span></div><div class="line">${s.join(', ')}</div><div class="hi"><span>Game Score <b>${(+g.gs).toFixed(1)}</b></span>${g.bpm!=null?`<span>BPM <b>${g.bpm>0?'+':''}${(+g.bpm).toFixed(1)}</b></span>`:''}</div>${g.tags.map(x=>`<span class="tag${x.startsWith('Career-high')?' hl':''}">${esc(x)}</span>`).join('')}</div>`}
 function games(p){const l=GM[p.name+'|'+p.school]||[];if(!l.length)return'';const a=l.slice(0,6),b=l.slice(6);
  return `<div class="games"><div class="gh">SIGNATURE GAMES <span>· toughest opponent first</span></div>${a.map(gline).join('')}${b.length?`<details><summary>+ ${b.length} MORE</summary>${b.map(gline).join('')}</details>`:''}</div>`}
@@ -398,7 +398,7 @@ function teamsView(t){const TL=RAW.best_teams||[],sel=document.getElementById('t
    (r.as1.length?`<div class="aw">👑 All-State 1st Team: ${r.as1.map(esc).join(', ')}</div>`:'')+
    (r.ashm.length?`<div class="aw">👑 All-State Honorable Mention: ${r.ashm.map(esc).join(', ')}</div>`:'')+
    `<div class="gh" style="margin-top:14px">THE BENCH</div><div class="aw">📋 Head coach: ${r.coach?esc(r.coach):'<i style="color:var(--ink3)">name TBD</i>'}${r.coy.length?' · Coach of the Year ('+r.coy.map(esc).join(', ')+')':''}</div><div class="aw">⏱ Tempo ${f1(r.tempo)}</div></div>`;
-  const right=r.wins.length?`<div class="games"><div class="gh">BEST WINS <span>· toughest opponent first</span></div>${r.wins.map(g=>`<div class="g"><div class="top"><span class="opp">${g.home?'vs':'at'} ${esc(g.opp)}</span><span class="rk${g.rk>g.N/2?' lo':''}">#${g.rk} of ${g.N}</span><span class="res">W ${g.score} · ${g.d}</span></div></div>`).join('')}</div>`:'';
+  const right=r.wins.length?`<div class="games"><div class="gh">BEST WINS <span>· toughest opponent first</span></div>${r.wins.map(g=>`<div class="g"><div class="top"><span class="opp">${g.home?'vs':'at'} ${esc(g.opp)}</span><span class="rk${g.rk>=75?' lo bad':g.rk>g.N/2?' lo':''}">#${g.rk} of ${g.N}</span><span class="res">W ${g.score} · ${g.d}</span></div></div>`).join('')}</div>`:'';
   return `<div class="plaque bsp${r.rank<=10?' legend':''}"><span class="num">No. ${r.rank}</span><div class="hd"><div class="count">${r.score.toFixed(1)}</div><div class="who"><div class="cl">TEAM SCORE · ${yr(r.s)}</div><div class="name">${esc(r.team)}</div><div class="meta">${yr(r.s)}${r.coach?' · <i>'+esc(r.coach)+'</i>':''}</div></div>`+
    `<div class="peak">${tiles.map(([v,l])=>`<div><b>${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div><div class="sum">${sum.join('<i>✦</i>')}</div>`+
    '<div class="rs">'+bars.map(([l,v])=>`<div class="bar"><div class="bl">${l}<b>${v}</b></div><div class="tr"><i style="width:${Math.max(3,Math.min(100,v))}%"></i></div></div>`).join('')+'</div>'+
