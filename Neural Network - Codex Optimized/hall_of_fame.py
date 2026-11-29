@@ -790,11 +790,13 @@ def build(season_files):
     sc_of = {r["k"]: r["score_o"] for r in rows + JROWS}
     by_school = defaultdict(list)
     def jersey_worthy(k):
-        """All-State (any), a Player of the Year award (region / conference / offensive / defensive / sixth man), two
+        """All-State (any), a Player of the Year award (region / conference / offensive / defensive / sixth man; a region
+        Offensive / Defensive POY, Sixth Man or Freshman), two
         All-Conference 1st Teams, or a state title at that school."""
         v, school = P[k], k.split("|")[1]
         bd = [b for p_ in v["seasons"].values() for b in (p_.get("bdg") or [])]
         return (any(b[0] == "allstate" for b in bd) or any(b[0] in ("poy", "cpoy", "copoy", "cdpoy", "c6moy") for b in bd)
+                or any(c in ("ropoy", "rdpoy", "r6moy", "rfoy") for s in v["seasons"] for c, _ in RA.get((s, k), []))
                 or sum(1 for p_ in v["seasons"].values() if any(b[0] == "cpoy" or (b[0] == "allconf" and b[1] >= 3)
                                                                  for b in (p_.get("bdg") or []))) >= 2
                 or any("state" in runs(s, school) for s in v["seasons"]))
