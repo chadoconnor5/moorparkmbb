@@ -4216,6 +4216,12 @@ def _box_ortg_est(rows, ctx, game_min):
     DREB, PF, STL, BLK) of the game's player-minutes, as update_advanced_analytics does for the season. Never shown."""
     act = lambda r: (r["FGA"] + 0.44 * r["FTA"] + r["TO"] + r["AST"] + r["OREB"] + r["DREB"] + r["PF"] + r["STL"] + r["BLK"])
     total = sum(act(r) for r in rows)
+    if not ctx.get("opp_dreb"):
+        # the other side's box is blank (11/28 Cypress at Cerro Coso: Cypress posted 5 players, all zeros): with no
+        # opponent defensive rebounds every miss read as an offensive rebound, so misses cost no possession (0-3 with 0
+        # points read 389). Assume a normal offensive rebound rate instead, as the season numbers do (ASSUMED_ORB 30%)
+        orb = ctx.get("team_oreb") or 0
+        ctx = dict(ctx, opp_dreb=orb * (1 - 0.30) / 0.30 if orb else 0.70 * max(0, ctx["team_fga"] - ctx["team_fgm"]))
     out = []
     for r in rows:
         v = None
