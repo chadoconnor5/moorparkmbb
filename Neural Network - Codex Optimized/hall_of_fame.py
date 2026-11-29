@@ -892,8 +892,8 @@ def build(season_files):
         avg = lambda f_: round(sum((p_.get(f_) or 0) * (p_.get("gp") or 0) for p_ in ss.values()) / gp, 1)
         pos = max(((p_.get("gp") or 0, s_, p_.get("pos")) for s_, p_ in ss.items() if p_.get("pos")), default=(0, "", None))[2]
         cg = defaultdict(int)
-        for p_ in ss.values():
-            cg[p_.get("conference")] += p_.get("gp") or 0
+        for p_ in ss.values():      # today's conference of the school (2017-19's WSC East / Pacific Coast-North fold in)
+            cg[NOWCONF.get(p_.get("school"), p_.get("conference"))] += p_.get("gp") or 0
         wavg = lambda fn: (lambda v: sum(x * w for x, w in v) / sum(w for _, w in v) if v else None)(
             [(fn(p_), p_.get("gp") or 0) for p_ in ss.values() if fn(p_) is not None and (p_.get("gp") or 0)])
         prod = {"porp": wavg(lambda p_: p_.get("porp") if p_.get("porp") is not None else p_.get("porp_est")),
@@ -902,6 +902,7 @@ def build(season_files):
         return {"k": k, "res": round(sc_of[k], 1), "prod": prod, "pos": pos, "g": GRP.get(pos, "F"), "yrs": sorted(ss),
                 "ppg": avg("ppg"), "rpg": avg("rpg"), "apg": avg("apg"), "gp": gp, "hof": C_OF.get(k, k) in K,
                 "conf": max(cg, key=cg.get) if cg else None}
+    NOWCONF = {t_["team"]: t_.get("conference") for t_ in teams[past[-1]] if t_.get("conference")}
     cands = [career_of(k) for k in sc_of if k in P and not (k in C_OF and C_OF[k] in sc_of)]
     # production first, winning and honors less than the Hall's resume. Career impact (45%) from each season's impact
     # z-score (IMPZ: how far above his season, an estimate capped at the ALLTIME_EST_CAP percentile): the higher of
@@ -1359,11 +1360,105 @@ def build(season_files):
         x["now"] = (COACH.get(sc_) or {}).get("2026-27") or ""      # this season's head coach
     programs = dict(programs)
 
+    # --- 2026-27 awards race (Awards view, season 2026-27): each region's top 10 for Player of the Year, Offensive,
+    # Defensive, Sixth Man, Freshman and Most Improved, by the same ratings as the awards, with the numbers behind
+    # each. From the current season's players / teams (write() passes them; else read from ../index.html) ---
+    def awards_race(cp, ct):
+        f1 = lambda x: "—" if x is None else f"{x:.1f}"
+        yr_ = lambda s: "20" + s[:2] + "-" + s[2:]
+        tn = {t_["team"]: t_.get("net_rtg") or 0 for t_ in ct}
+        td = {t_["team"]: t_.get("drtg") or 0 for t_ in ct}
+        trec = {t_["team"]: t_.get("record") or "" for t_ in ct}
+        rk = {tm: i + 1 for i, tm in enumerate(sorted(tn, key=lambda x: -tn[x]))}
+        rkd = {tm: i + 1 for i, tm in enumerate(sorted(td, key=lambda x: td[x]))}
+        tg = Counter()
+        for p in cp:
+            tg[p["school"]] = max(tg[p["school"]], p.get("gp") or 0)
+        K = lambda p: M(p["name"]) + "|" + p["school"]
+        out = {}
+        for rg in ("North", "South"):
+            q = [p for p in cp if p.get("region") == rg and p.get("gp") and p["gp"] >= max(2, .5 * tg[p["school"]])
+                 and ((p.get("min_pct") or 0) >= 30 if not p.get("fm") else ((p.get("ppg") or 0) >= 4 or (p.get("rpg") or 0) >= 3))]
+            if not q:
+                continue
+            real = [p for p in q if not p.get("fm") and p.get("porp") is not None]
+            zp = _z([p["porp"] for p in real])
+            zb = _z([p["bpm"] for p in real if p.get("bpm") is not None])
+            def imp(p):
+                pr = p.get("porp") if p.get("porp") is not None else p.get("porp_est")
+                if pr is None:
+                    return None
+                return zp(pr) + (zb(p["bpm"]) if p.get("bpm") is not None and not p.get("fm") else zp(pr))
+            rv = _pct_fn([imp(p) for p in real if imp(p) is not None])
+            rt = {p["school"] for p in q}
+            znet, zdr = _z([tn.get(x, 0) for x in rt]), _z([td.get(x, 0) for x in rt])
+            zk = {f_: _z([p[f_] for p in real if p.get(f_) is not None]) for f_ in ("spg", "bpg", "drpg", "ind_drtg")}
+            zv = lambda p, f_: zk[f_](p[f_]) if p.get(f_) is not None else 0
+            team = lambda p: f"{p['school']} {trec.get(p['school'], '')}, #{rk.get(p['school'], '—')} net"
+            line = lambda p: f"{f1(p.get('ppg'))} ppg · {f1(p.get('rpg'))} rpg · {f1(p.get('apg'))} apg"
+            prpg = lambda p: (f"PRPG! {f1(p.get('porp'))}" if p.get("porp") is not None and not p.get("fm")
+                              else f"PRPG! (est) {f1(p.get('porp_est'))}")
+            def top(ps, val, why):
+                ps = [p for p in ps if val(p) is not None]
+                return [{"k": K(p), "why": why(p)} for p in sorted(ps, key=val, reverse=True)[:10]]
+            POY = lambda p: None if imp(p) is None else imp(p) + .8 * znet(tn.get(p["school"], 0))
+            VAL = lambda p: None if imp(p) is None else .5 * imp(p) + .5 * znet(tn.get(p["school"], 0))
+            DEF = lambda p: (zv(p, "spg") + zv(p, "bpg") + .5 * zv(p, "drpg") - (zv(p, "ind_drtg") if not p.get("fm") else 0)
+                             - 1.5 * zdr(td.get(p["school"], 0)))
+            R = {}
+            R["poy"] = top(q, POY, lambda p: [line(p), prpg(p) + (f" · BPM {f1(p['bpm'])}" if p.get("bpm") is not None else ""),
+                                              team(p)])
+            R["ropoy"] = top(q, lambda p: p.get("ppg"), lambda p: [f"{f1(p.get('ppg'))} ppg on {f1(p.get('ts_pct'))} TS%",
+                             f"{p.get('tpm') or 0} threes · {f1(p.get('ftp'))} FT%", team(p)])
+            R["rdpoy"] = top(q, DEF, lambda p: [f"{f1(p.get('spg'))} spg · {f1(p.get('bpg'))} bpg · {f1(p.get('drpg'))} def reb",
+                             (f"DRtg {f1(p.get('ind_drtg'))} · " if not p.get("fm") else "") + f"team DRtg #{rkd.get(p['school'], '—')}",
+                             team(p)])
+            R["r6moy"] = top([p for p in q if (p.get("gs") or 0) <= .35 * p["gp"]], VAL,
+                             lambda p: [f"started {p.get('gs') or 0} of {p['gp']}", line(p), team(p)])
+            # a freshman: first season in our data (box scores included) and not listed So on the roster
+            frs = [p for p in q if p.get("cls") != "So" and is_fr(CUR, M(p["name"]), p["school"])
+                   and (CUR, M(p["name"])) not in FRESHMAN_NOT]
+            R["rfoy"] = top(frs, VAL, lambda p: [("freshman (roster), first season" if p.get("cls") == "Fr" else "first season seen"),
+                                                 line(p), team(p)])
+            mip = []
+            pv = past[-1]
+            for p in q:
+                k0 = (pv, K(p))
+                if k0 in IMP and imp(p) is not None:
+                    was = P[K(p)]["seasons"].get(pv, {}) if K(p) in P else {}
+                    mip.append((rv(imp(p)) - IMP[k0][0], p, IMP[k0][0], was.get("ppg")))
+            R["rmip"] = [{"k": K(p), "why": [f"impact percentile {round(100 * a)} → {round(100 * rv(imp(p)))} (+{round(100 * d)}) vs {yr_(pv)}",
+                                              f"{f1(b)} → {f1(p.get('ppg'))} ppg", team(p)]}
+                         for d, p, a, b in sorted(mip, key=lambda x: -x[0])[:10]]
+            out[rg] = R
+        return out
+    RACE = {}
+    if season_files.get("__cur__"):
+        try:
+            RACE = awards_race(*season_files["__cur__"])
+        except Exception as ex:
+            print("  Hall of Fame: awards race not built:", ex)
+    if RACE:
+        awards[CUR] = {"race": RACE, "state": {}, "poy": {}, "allstate": {"first": [], "hm": []}, "conf": {}}
+
     return {"programs": programs, "alltime": alltime, "best_teams": best_teams, "bad": {k: bad_of(k) for k in keys if bad_of(k)}, "best": best, "best_pool": len(pool), "alias": {k: ck for k, ck in C_OF.items() if ck in K}, "awards": awards, "jerseys": jerseys, "colors": colors, "order": keys, "bio": bio, "hof": hof, "car": car, "hon": hon, "games": games, "career": career, "res": res,
             "mvp": MVP, "allt": ALLT, "players": len(all_names)}
 
 
-def write(season_files):
+def _cur_from_page():
+    """The current season's players / teams as the built page holds them (../index.html)."""
+    try:
+        t = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+        def get(prefix):
+            i = t.index(prefix) + len(prefix)
+            v, _ = json.JSONDecoder().raw_decode(t[i:])
+            return _rows(v) if isinstance(v, dict) else v
+        return get("const DATA = __unpack("), get("const TEAM_DATA = __fixGames(__unpack(")
+    except Exception:
+        return None
+
+
+def write(season_files, cur=None):
     """{'hof.js': ...} for season_data (the Hall of Fame page reads it). A --fast build carries only the current
     season's files: the past seasons (season_, boxes_, records_) are read from the saved season_data then."""
     files = dict(season_files)
@@ -1372,6 +1467,7 @@ def write(season_files):
         if f.name.startswith(("season_", "boxes_", "records_", "rosters_")) and (
                 f.name not in files or len(files[f.name]) < f.stat().st_size // 2):   # --fast: past seasons left empty
             files[f.name] = f.read_text(encoding="utf-8")
+    files["__cur__"] = cur or _cur_from_page()
     data = build(files)
     if not data["order"]:
         print("  Hall of Fame: no data, season_data/hof.js left as it was")

@@ -5855,7 +5855,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     # Misc -> Hall of Fame (hall_of_fame.py): the inductees and their plaques -> season_data/hof.js, shown by ../hof.html
     try:
         import hall_of_fame
-        season_files.update(hall_of_fame.write(season_files))
+        season_files.update(hall_of_fame.write(season_files, cur=(players, teams)))
     except Exception as e:
         print(f"  Warning: Hall of Fame not built: {e}")
     # Every team's lineups from the play-by-play (compute_pbp_lineups.py), one lazy file per team.
