@@ -1058,7 +1058,7 @@ def build(season_files):
     coefc = np.linalg.lstsq(np.array(XC), np.array(YC), rcond=None)[0] if XC else None
     OVERC = {k_: (y_ - float(np.dot(x_, coefc)), float(np.dot(x_, coefc)), y_) for k_, x_, y_ in zip(KC, XC, YC)}
     COY = {}
-    for s in [x for x in past if x >= "2122"]:
+    for s in [x for x in past if x >= "1819"]:      # 2017-18 waits on 2016-17 (the roster projection needs last season)
         sy = "20" + s[:2] + "-" + s[2:]
         try:
             wf = Path(__file__).resolve().parent / (f"wab_results_{sy.replace('-', '_')}.json" if s != "2526" else "wab_results.json")
