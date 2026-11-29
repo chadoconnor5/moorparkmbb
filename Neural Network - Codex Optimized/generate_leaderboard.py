@@ -16689,7 +16689,7 @@ def main():
         {"team": "Irvine Valley", "coach": "Jason Garey", "windows": ["5yr", "cur"],
          "seasons": ["2024-25", "2025-26"]},
         {"team": "Orange Coast", "coach": "Steve Spencer", "windows": ["5yr", "cur"]},
-        {"team": "Riverside", "coach": "Andrew Wilson", "windows": ["5yr", "cur"],
+        {"team": "Riverside", "coach": "Andre Wilson", "windows": ["5yr", "cur"],
          "seasons": ["2025-26"]},
         {"team": "Copper Mountain", "coach": "JJ Santa Cruz", "windows": ["5yr", "cur"],
          "seasons": ["2023-24", "2024-25", "2025-26"]},
