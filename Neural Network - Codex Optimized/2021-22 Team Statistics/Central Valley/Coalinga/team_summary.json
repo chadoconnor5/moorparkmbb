@@ -1,5 +1,5 @@
 {
-  "team": "West Hills Coalinga",
+  "team": "Coalinga",
   "games_played": 28,
   "record": {
     "Overall (.321)": "9-19",
@@ -87,5 +87,43 @@
     "FG%": 44.4,
     "3P%": 33.8,
     "FT%": 65.0
+  },
+  "min_totals": {
+    "games": 16,
+    "MIN": 640,
+    "FGM": 460,
+    "FGA": 1038,
+    "3PM": 82,
+    "3PA": 309,
+    "FTM": 208,
+    "FTA": 320,
+    "OREB": 172,
+    "DREB": 399,
+    "REB": 571,
+    "AST": 312,
+    "STL": 132,
+    "BLK": 46,
+    "TO": 249,
+    "PF": 272,
+    "PTS": 1210
+  },
+  "min_opponent_totals": {
+    "games": 15,
+    "FGM": 460,
+    "FGA": 962,
+    "3PM": 138,
+    "3PA": 365,
+    "FTM": 197,
+    "FTA": 312,
+    "OREB": 165,
+    "DREB": 407,
+    "REB": 572,
+    "AST": 282,
+    "STL": 151,
+    "BLK": 58,
+    "TO": 229,
+    "PF": 123,
+    "PTS": 1255,
+    "MIN": 640
   }
 }

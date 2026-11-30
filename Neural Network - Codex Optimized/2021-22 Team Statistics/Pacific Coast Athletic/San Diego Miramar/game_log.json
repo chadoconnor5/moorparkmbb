@@ -141,16 +141,16 @@
     },
     {
       "date": "11/17/2021",
-      "visitor": "San Dieo Miramar",
+      "visitor": "San Diego Miramar",
       "home": "Irvine Valley",
       "location": "Away",
       "opponent": "Irvine Valley",
-      "team_score": 0,
+      "team_score": 49,
       "opponent_score": 36,
-      "result": "L",
+      "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 18,
         "FGA": 47,
         "3PM": 5,
@@ -166,6 +166,23 @@
         "TO": 16,
         "PF": 14,
         "PTS": 49
+      },
+      "opponent_stats": {
+        "FGM": 13,
+        "FGA": 60,
+        "3PM": 5,
+        "3PA": 31,
+        "FTM": 5,
+        "FTA": 11,
+        "OREB": 12,
+        "DREB": 21,
+        "REB": 33,
+        "AST": 8,
+        "STL": 6,
+        "BLK": 4,
+        "TO": 11,
+        "PF": 11,
+        "PTS": 36
       }
     },
     {

@@ -2,7 +2,7 @@ conference,team,games_checked,games_used,games_rejected,strict_possessions,stric
 Inland Empire Athletic,Chaffey,10,10,0,775.7,92.7,107.5,-14.8,-5.93,-2.78,-12.37,-5.809,{}
 Orange Empire Athletic,Santiago Canyon,8,8,0,628.9,117.5,89.7,27.8,11.13,7.15,2.032,1.926,{}
 Central Valley,Porterville,7,7,0,577.8,76.5,116.5,-40.0,-15.99,-9.26,-22.234,-12.472,{}
-Inland Empire Athletic,Barstow,10,7,3,473.6,96.9,100.9,-4.0,-1.6,-1.09,-9.667,-5.87,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 1}"
+Inland Empire Athletic,Barstow,10,7,3,473.6,96.9,100.9,-4.0,-1.6,-1.09,-9.614,-5.842,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 1}"
 Inland Empire Athletic,Desert,9,7,2,548.8,93.3,97.3,-4.0,-1.6,-2.54,-9.594,-6.997,"{'incomplete_minutes_total': 1, 'score_total_mismatch': 1}"
 Inland Empire Athletic,Mt. San Jacinto,9,7,2,587.1,107.1,109.2,-2.0,-0.82,3.0,-7.911,-1.279,{'score_total_mismatch': 2}
 Inland Empire Athletic,San Bernardino Valley,7,7,0,529.8,104.9,81.7,23.2,9.29,2.12,0.053,-2.835,{}
@@ -10,16 +10,16 @@ Orange Empire Athletic,Saddleback,8,7,1,495.6,102.1,97.1,5.0,2.02,0.98,-3.715,-2
 Pacific Coast Athletic,MiraCosta,7,7,0,505.7,92.9,97.7,-4.7,-1.9,-2.68,-8.409,-6.119,{}
 Pacific Coast Athletic,Palomar,8,7,1,635.3,102.9,118.4,-15.4,-6.17,1.32,-11.477,-1.452,{'score_total_mismatch': 1}
 South Coast-North,Los Angeles City,8,7,1,508.6,95.4,97.3,-2.0,-0.79,-1.71,-6.353,-4.137,{'incomplete_minutes_total': 1}
-South Coast-North,Pasadena City,8,7,1,471.6,110.5,91.4,19.1,7.63,4.33,-1.999,-0.7,{'incomplete_player_box': 1}
+South Coast-North,Pasadena City,8,7,1,471.6,110.5,91.4,19.1,7.63,4.33,-1.999,-0.698,{'incomplete_player_box': 1}
 South Coast-North,Rio Hondo,9,7,2,568.2,104.0,103.0,1.1,0.42,1.75,-6.022,-1.907,{'incomplete_minutes_total': 2}
 South Coast-South,El Camino,8,7,1,509.6,101.1,97.7,3.3,1.33,0.57,-5.676,-2.548,{'incomplete_minutes_total': 1}
 WSC South,Glendale,8,7,1,510.0,93.9,110.0,-16.1,-6.43,-2.29,-12.237,-5.647,{'score_total_mismatch': 1}
 Central Valley,Sequoias,7,6,1,435.5,117.8,88.9,28.9,11.57,7.26,1.224,1.343,{'incomplete_minutes_total': 1}
-Inland Empire Athletic,Cerro Coso,9,6,3,432.9,94.7,107.4,-12.7,-5.08,-1.97,-9.762,-4.21,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 2}"
-Orange Empire Athletic,Cypress,8,6,2,416.1,103.1,96.6,6.5,2.6,1.38,-5.393,-3.426,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+Inland Empire Athletic,Cerro Coso,9,6,3,432.9,94.7,107.4,-12.7,-5.08,-1.97,-9.754,-4.199,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 2}"
+Orange Empire Athletic,Cypress,8,6,2,416.1,103.1,96.6,6.5,2.6,1.38,-5.285,-3.393,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
 Orange Empire Athletic,Riverside,8,6,2,454.3,102.6,81.9,20.7,8.28,1.17,0.621,-2.299,"{'incomplete_minutes_total': 1, 'score_total_mismatch': 1}"
 Pacific Coast Athletic,San Diego City,6,6,0,451.4,114.5,101.3,13.3,5.32,5.96,-3.626,0.984,{}
-Pacific Coast Athletic,Southwestern,7,6,1,462.1,101.5,109.3,-7.8,-3.12,0.74,-9.034,-2.705,{'incomplete_player_box': 1}
+Pacific Coast Athletic,Southwestern,7,6,1,462.1,101.5,109.3,-7.8,-3.12,0.74,-9.042,-2.715,{'incomplete_player_box': 1}
 South Coast-North,LA Trade Tech,9,6,3,499.5,100.3,98.5,1.8,0.72,0.26,-6.39,-3.168,{'incomplete_minutes_total': 3}
 South Coast-North,Mt. San Antonio,6,6,0,424.3,110.1,99.2,10.8,4.34,4.17,-2.564,0.872,{}
 South Coast-South,Cerritos,6,6,0,449.2,100.0,94.8,5.1,2.05,0.12,-5.165,-3.617,{}
@@ -34,7 +34,7 @@ WSC South,Canyons,6,6,0,468.3,101.2,92.7,8.5,3.42,0.63,-3.153,-2.626,{}
 WSC South,Citrus,7,6,1,500.2,117.3,91.8,25.6,10.24,7.08,1.667,2.622,{'incomplete_minutes_total': 1}
 WSC South,West LA,6,6,0,471.3,103.1,102.3,0.8,0.34,1.39,-5.804,-1.356,{}
 Bay Valley,Napa Valley,9,5,4,380.9,83.7,102.7,-18.9,-7.56,-6.36,-12.439,-8.607,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 1}"
-Inland Empire Athletic,Victor Valley,8,5,3,397.1,97.7,93.9,3.8,1.51,-0.78,-2.082,-1.671,"{'incomplete_player_box': 1, 'incomplete_minutes_total': 2}"
+Inland Empire Athletic,Victor Valley,8,5,3,397.1,97.7,93.9,3.8,1.51,-0.78,-2.123,-1.706,"{'incomplete_player_box': 1, 'incomplete_minutes_total': 2}"
 Orange Empire Athletic,Fullerton,7,5,2,367.8,118.0,92.2,25.8,10.33,7.35,1.333,2.089,"{'incomplete_minutes_total': 1, 'score_total_mismatch': 1}"
 Orange Empire Athletic,Irvine Valley,5,5,0,362.8,107.5,85.7,21.8,8.71,3.14,1.648,-0.695,{}
 Pacific Coast Athletic,Grossmont,5,5,0,382.0,91.1,110.0,-18.9,-7.54,-3.42,-12.96,-6.212,{}

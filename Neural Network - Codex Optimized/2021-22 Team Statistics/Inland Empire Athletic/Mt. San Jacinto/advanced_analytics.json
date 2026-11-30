@@ -18,11 +18,461 @@
     "ind_drtg": 93.5,
     "pprod": 2258.0,
     "scposs": 1036.95,
+    "game_ff": [
+      {
+        "date": "11/5/2021",
+        "opp": "Cerritos",
+        "o": [
+          41.38,
+          12.87,
+          25.64,
+          22.41
+        ],
+        "d": [
+          40.68,
+          15.06,
+          40.0,
+          40.68
+        ]
+      },
+      {
+        "date": "11/6/2021",
+        "opp": "LA Southwest",
+        "o": [
+          53.29,
+          11.97,
+          28.95,
+          23.68
+        ],
+        "d": [
+          54.94,
+          9.24,
+          29.73,
+          22.22
+        ]
+      },
+      {
+        "date": "11/12/2021",
+        "opp": "Cuyamaca",
+        "o": [
+          44.26,
+          28.46,
+          48.65,
+          16.39
+        ],
+        "d": [
+          29.23,
+          14.97,
+          26.09,
+          12.31
+        ]
+      },
+      {
+        "date": "11/13/2021",
+        "opp": "Imperial Valley",
+        "o": [
+          50.6,
+          18.01,
+          82.98,
+          38.55
+        ],
+        "d": [
+          33.05,
+          18.85,
+          7.14,
+          15.25
+        ]
+      },
+      {
+        "date": "11/17/2021",
+        "opp": "MiraCosta",
+        "o": [
+          50.0,
+          22.33,
+          41.67,
+          22.39
+        ],
+        "d": [
+          35.94,
+          12.22,
+          13.64,
+          21.88
+        ]
+      },
+      {
+        "date": "11/23/2021",
+        "opp": "Palo Verde",
+        "o": [
+          48.15,
+          11.98,
+          39.13,
+          27.16
+        ],
+        "d": [
+          50.0,
+          23.13,
+          20.51,
+          34.38
+        ]
+      },
+      {
+        "date": "12/2/2021",
+        "opp": "Fullerton",
+        "o": [
+          29.46,
+          22.14,
+          26.32,
+          51.79
+        ],
+        "d": [
+          58.0,
+          27.99,
+          22.73,
+          38.0
+        ]
+      },
+      {
+        "date": "12/8/2021",
+        "opp": "Cerritos",
+        "o": [
+          42.86,
+          24.75,
+          26.47,
+          63.27
+        ],
+        "d": [
+          35.87,
+          19.55,
+          15.15,
+          76.09
+        ]
+      },
+      {
+        "date": "12/9/2021",
+        "opp": "East Los Angeles",
+        "o": [
+          33.33,
+          15.24,
+          32.56,
+          18.84
+        ],
+        "d": [
+          53.79,
+          20.74,
+          40.0,
+          10.61
+        ]
+      },
+      {
+        "date": "12/11/2021",
+        "opp": "Saddleback",
+        "o": [
+          37.7,
+          18.25,
+          31.71,
+          50.82
+        ],
+        "d": [
+          65.91,
+          24.51,
+          16.67,
+          59.09
+        ]
+      },
+      {
+        "date": "12/15/2021",
+        "opp": "Copper Mountain",
+        "o": [
+          29.49,
+          11.43,
+          41.27,
+          26.92
+        ],
+        "d": [
+          41.53,
+          12.25,
+          15.62,
+          37.29
+        ]
+      },
+      {
+        "date": "12/18/2021",
+        "opp": "Barstow",
+        "o": [
+          58.64,
+          12.2,
+          50.0,
+          25.93
+        ],
+        "d": [
+          68.46,
+          23.91,
+          27.59,
+          21.54
+        ]
+      },
+      {
+        "date": "12/31/2021",
+        "opp": "San Diego Miramar",
+        "o": [
+          39.84,
+          15.65,
+          32.43,
+          6.25
+        ],
+        "d": [
+          57.14,
+          16.13,
+          18.75,
+          16.33
+        ]
+      },
+      {
+        "date": "1/17/2022",
+        "opp": "Cerro Coso",
+        "o": [
+          47.37,
+          25.17,
+          28.57,
+          35.09
+        ],
+        "d": [
+          45.83,
+          20.49,
+          19.35,
+          28.33
+        ]
+      },
+      {
+        "date": "1/19/2022",
+        "opp": "Palo Verde",
+        "o": [
+          57.03,
+          20.37,
+          27.78,
+          28.12
+        ],
+        "d": [
+          54.72,
+          31.04,
+          19.35,
+          33.96
+        ]
+      },
+      {
+        "date": "1/24/2022",
+        "opp": "Copper Mountain",
+        "o": [
+          52.73,
+          15.33,
+          37.84,
+          54.55
+        ],
+        "d": [
+          57.76,
+          19.83,
+          31.03,
+          27.59
+        ]
+      },
+      {
+        "date": "1/29/2022",
+        "opp": "Cerro Coso",
+        "o": [
+          51.02,
+          24.93,
+          31.25,
+          65.31
+        ],
+        "d": [
+          47.46,
+          14.06,
+          16.22,
+          50.85
+        ]
+      },
+      {
+        "date": "2/2/2022",
+        "opp": "Victor Valley",
+        "o": [
+          58.87,
+          9.16,
+          34.29,
+          32.26
+        ],
+        "d": [
+          54.26,
+          37.43,
+          34.62,
+          17.02
+        ]
+      },
+      {
+        "date": "2/5/2022",
+        "opp": "Chaffey",
+        "o": [
+          49.04,
+          13.84,
+          17.86,
+          36.54
+        ],
+        "d": [
+          46.55,
+          15.1,
+          21.88,
+          18.97
+        ]
+      },
+      {
+        "date": "2/7/2022",
+        "opp": "Victor Valley",
+        "o": [
+          46.55,
+          19.42,
+          43.59,
+          62.07
+        ],
+        "d": [
+          50.0,
+          34.27,
+          27.59,
+          42.22
+        ]
+      },
+      {
+        "date": "2/9/2022",
+        "opp": "Desert",
+        "o": [
+          60.29,
+          21.5,
+          41.18,
+          25.0
+        ],
+        "d": [
+          44.67,
+          13.07,
+          17.02,
+          17.33
+        ]
+      },
+      {
+        "date": "2/11/2022",
+        "opp": "Barstow",
+        "o": [
+          50.0,
+          26.08,
+          44.44,
+          20.97
+        ],
+        "d": [
+          49.07,
+          21.8,
+          11.43,
+          14.81
+        ]
+      },
+      {
+        "date": "2/14/2022",
+        "opp": "Chaffey",
+        "o": [
+          60.78,
+          17.9,
+          17.24,
+          37.25
+        ],
+        "d": [
+          40.91,
+          9.71,
+          22.5,
+          25.76
+        ]
+      },
+      {
+        "date": "2/16/2022",
+        "opp": "Palo Verde",
+        "o": [
+          36.54,
+          11.79,
+          32.65,
+          34.62
+        ],
+        "d": [
+          38.81,
+          22.11,
+          15.22,
+          32.84
+        ]
+      },
+      {
+        "date": "2/19/2022",
+        "opp": "San Bernardino Valley",
+        "o": [
+          53.03,
+          15.25,
+          22.22,
+          45.45
+        ],
+        "d": [
+          53.21,
+          4.92,
+          30.23,
+          33.33
+        ]
+      },
+      {
+        "date": "2/23/2022",
+        "opp": "Desert",
+        "o": [
+          52.24,
+          10.61,
+          29.73,
+          35.82
+        ],
+        "d": [
+          50.81,
+          17.33,
+          25.0,
+          30.65
+        ]
+      },
+      {
+        "date": "2/25/2022",
+        "opp": "LA Southwest",
+        "o": [
+          56.88,
+          9.93,
+          35.71,
+          20.0
+        ],
+        "d": [
+          59.17,
+          25.16,
+          30.3,
+          33.33
+        ]
+      },
+      {
+        "date": "3/1/2022",
+        "opp": "Mt. San Antonio",
+        "o": [
+          45.76,
+          18.44,
+          22.22,
+          38.98
+        ],
+        "d": [
+          45.97,
+          16.37,
+          24.14,
+          38.71
+        ]
+      }
+    ],
     "possessions": 74.3,
     "tempo": 73.6,
     "ortg": 102.5,
-    "drtg": 96.7,
-    "net_rtg": 5.8,
+    "drtg": 96.8,
+    "net_rtg": 5.7,
     "game_ratings": [
       {
         "date": "11/5/2021",
@@ -60,7 +510,7 @@
         "canonical_opponent": "Cuyamaca",
         "in_system": true,
         "is_conference": false,
-        "location": "Neutral",
+        "location": "Away",
         "team_score": 61,
         "opponent_score": 44,
         "result": "W",
@@ -191,7 +641,7 @@
       },
       {
         "date": "12/18/2021",
-        "opponent": "BARSTOW",
+        "opponent": "Barstow",
         "canonical_opponent": "Barstow",
         "in_system": true,
         "is_conference": true,
@@ -220,7 +670,7 @@
         "tempo": 59.8
       },
       {
-        "date": "1/17/2021",
+        "date": "1/17/2022",
         "opponent": "Cerro Coso",
         "canonical_opponent": "Cerro Coso",
         "in_system": true,
@@ -465,461 +915,11 @@
     "opp_ft_rate": 29.5,
     "opp_ts_pct": 52.2,
     "opp_ortg": 101.2,
-    "opp_drtg": 102.2,
+    "opp_drtg": 102.1,
     "sos": -0.8,
-    "ncsos": 3.1,
-    "opp_adjust": -0.689,
-    "pace_adjust": 0.245,
-    "game_ff": [
-      {
-        "date": "11/5/2021",
-        "opp": "Cerritos",
-        "o": [
-          41.38,
-          12.87,
-          25.64,
-          22.41
-        ],
-        "d": [
-          40.68,
-          15.06,
-          40.0,
-          40.68
-        ]
-      },
-      {
-        "date": "11/6/2021",
-        "opp": "LA Southwest",
-        "o": [
-          53.29,
-          11.97,
-          28.95,
-          23.68
-        ],
-        "d": [
-          54.94,
-          9.24,
-          29.73,
-          22.22
-        ]
-      },
-      {
-        "date": "11/12/2021",
-        "opp": "Cuyamaca",
-        "o": [
-          44.26,
-          28.46,
-          48.65,
-          16.39
-        ],
-        "d": [
-          29.23,
-          14.97,
-          26.09,
-          12.31
-        ]
-      },
-      {
-        "date": "11/13/2021",
-        "opp": "Imperial Valley",
-        "o": [
-          50.6,
-          18.01,
-          82.98,
-          38.55
-        ],
-        "d": [
-          33.05,
-          18.85,
-          7.14,
-          15.25
-        ]
-      },
-      {
-        "date": "11/17/2021",
-        "opp": "MiraCosta",
-        "o": [
-          50.0,
-          22.33,
-          41.67,
-          22.39
-        ],
-        "d": [
-          35.94,
-          12.22,
-          13.64,
-          21.88
-        ]
-      },
-      {
-        "date": "11/23/2021",
-        "opp": "Palo Verde",
-        "o": [
-          48.15,
-          11.98,
-          39.13,
-          27.16
-        ],
-        "d": [
-          50.0,
-          23.13,
-          20.51,
-          34.38
-        ]
-      },
-      {
-        "date": "12/2/2021",
-        "opp": "Fullerton",
-        "o": [
-          29.46,
-          22.14,
-          26.32,
-          51.79
-        ],
-        "d": [
-          58.0,
-          27.99,
-          22.73,
-          38.0
-        ]
-      },
-      {
-        "date": "12/8/2021",
-        "opp": "Cerritos",
-        "o": [
-          42.86,
-          24.75,
-          26.47,
-          63.27
-        ],
-        "d": [
-          35.87,
-          19.55,
-          15.15,
-          76.09
-        ]
-      },
-      {
-        "date": "12/9/2021",
-        "opp": "East Los Angeles",
-        "o": [
-          33.33,
-          15.24,
-          32.56,
-          18.84
-        ],
-        "d": [
-          53.79,
-          20.74,
-          40.0,
-          10.61
-        ]
-      },
-      {
-        "date": "12/11/2021",
-        "opp": "Saddleback",
-        "o": [
-          37.7,
-          18.25,
-          31.71,
-          50.82
-        ],
-        "d": [
-          65.91,
-          24.51,
-          16.67,
-          59.09
-        ]
-      },
-      {
-        "date": "12/15/2021",
-        "opp": "Copper Mountain",
-        "o": [
-          29.49,
-          11.43,
-          41.27,
-          26.92
-        ],
-        "d": [
-          41.53,
-          12.25,
-          15.62,
-          37.29
-        ]
-      },
-      {
-        "date": "12/18/2021",
-        "opp": "Barstow",
-        "o": [
-          58.64,
-          12.2,
-          50.0,
-          25.93
-        ],
-        "d": [
-          68.46,
-          23.91,
-          27.59,
-          21.54
-        ]
-      },
-      {
-        "date": "12/31/2021",
-        "opp": "San Diego Miramar",
-        "o": [
-          39.84,
-          15.65,
-          32.43,
-          6.25
-        ],
-        "d": [
-          57.14,
-          16.13,
-          18.75,
-          16.33
-        ]
-      },
-      {
-        "date": "1/17/2021",
-        "opp": "Cerro Coso",
-        "o": [
-          47.37,
-          25.17,
-          28.57,
-          35.09
-        ],
-        "d": [
-          45.83,
-          20.49,
-          19.35,
-          28.33
-        ]
-      },
-      {
-        "date": "1/19/2022",
-        "opp": "Palo Verde",
-        "o": [
-          57.03,
-          20.37,
-          27.78,
-          28.12
-        ],
-        "d": [
-          54.72,
-          31.04,
-          19.35,
-          33.96
-        ]
-      },
-      {
-        "date": "1/24/2022",
-        "opp": "Copper Mountain",
-        "o": [
-          52.73,
-          15.33,
-          37.84,
-          54.55
-        ],
-        "d": [
-          57.76,
-          19.83,
-          31.03,
-          27.59
-        ]
-      },
-      {
-        "date": "1/29/2022",
-        "opp": "Cerro Coso",
-        "o": [
-          51.02,
-          24.93,
-          31.25,
-          65.31
-        ],
-        "d": [
-          47.46,
-          14.06,
-          16.22,
-          50.85
-        ]
-      },
-      {
-        "date": "2/2/2022",
-        "opp": "Victor Valley",
-        "o": [
-          58.87,
-          9.16,
-          34.29,
-          32.26
-        ],
-        "d": [
-          54.26,
-          37.43,
-          34.62,
-          17.02
-        ]
-      },
-      {
-        "date": "2/5/2022",
-        "opp": "Chaffey",
-        "o": [
-          49.04,
-          13.84,
-          17.86,
-          36.54
-        ],
-        "d": [
-          46.55,
-          15.1,
-          21.88,
-          18.97
-        ]
-      },
-      {
-        "date": "2/7/2022",
-        "opp": "Victor Valley",
-        "o": [
-          46.55,
-          19.42,
-          43.59,
-          62.07
-        ],
-        "d": [
-          50.0,
-          34.27,
-          27.59,
-          42.22
-        ]
-      },
-      {
-        "date": "2/9/2022",
-        "opp": "Desert",
-        "o": [
-          60.29,
-          21.5,
-          41.18,
-          25.0
-        ],
-        "d": [
-          44.67,
-          13.07,
-          17.02,
-          17.33
-        ]
-      },
-      {
-        "date": "2/11/2022",
-        "opp": "Barstow",
-        "o": [
-          50.0,
-          26.08,
-          44.44,
-          20.97
-        ],
-        "d": [
-          49.07,
-          21.8,
-          11.43,
-          14.81
-        ]
-      },
-      {
-        "date": "2/14/2022",
-        "opp": "Chaffey",
-        "o": [
-          60.78,
-          17.9,
-          17.24,
-          37.25
-        ],
-        "d": [
-          40.91,
-          9.71,
-          22.5,
-          25.76
-        ]
-      },
-      {
-        "date": "2/16/2022",
-        "opp": "Palo Verde",
-        "o": [
-          36.54,
-          11.79,
-          32.65,
-          34.62
-        ],
-        "d": [
-          38.81,
-          22.11,
-          15.22,
-          32.84
-        ]
-      },
-      {
-        "date": "2/19/2022",
-        "opp": "San Bernardino Valley",
-        "o": [
-          53.03,
-          15.25,
-          22.22,
-          45.45
-        ],
-        "d": [
-          53.21,
-          4.92,
-          30.23,
-          33.33
-        ]
-      },
-      {
-        "date": "2/23/2022",
-        "opp": "Desert",
-        "o": [
-          52.24,
-          10.61,
-          29.73,
-          35.82
-        ],
-        "d": [
-          50.81,
-          17.33,
-          25.0,
-          30.65
-        ]
-      },
-      {
-        "date": "2/25/2022",
-        "opp": "LA Southwest",
-        "o": [
-          56.88,
-          9.93,
-          35.71,
-          20.0
-        ],
-        "d": [
-          59.17,
-          25.16,
-          30.3,
-          33.33
-        ]
-      },
-      {
-        "date": "3/1/2022",
-        "opp": "Mt. San Antonio",
-        "o": [
-          45.76,
-          18.44,
-          22.22,
-          38.98
-        ],
-        "d": [
-          45.97,
-          16.37,
-          24.14,
-          38.71
-        ]
-      }
-    ],
+    "ncsos": 3.0,
+    "opp_adjust": -0.709,
+    "pace_adjust": 0.238,
     "adj_ff": {
       "efg_pct": 48.2,
       "tov_pct": 17.8,
@@ -936,232 +936,309 @@
       "name": "Isaiah Skinner",
       "efg_pct": 50.0,
       "tov_pct": 11.4,
-      "oreb_pct": 8.4,
+      "oreb_pct": 6.3,
       "ft_rate": 21.9,
       "ts_pct": 52.8,
-      "dreb_pct": 14.9,
-      "usage_pct": 27.8,
-      "shot_pct": 32.7,
-      "ast_rate": 26.9,
+      "dreb_pct": 12.9,
+      "usage_pct": 22.1,
+      "shot_pct": 25.1,
+      "ast_rate": 20.8,
       "to_rate": 10.0,
-      "blk_pct": 3.2,
-      "stl_pct": 3.2,
-      "fc_per_40": 4.7,
-      "fd_per_40": 3.5,
-      "ind_ortg": 112.5,
-      "ind_drtg": 92.4,
-      "pprod": 383.14,
-      "scposs": 164.4
+      "blk_pct": 2.8,
+      "stl_pct": 2.7,
+      "fc_per_40": 3.9,
+      "fd_per_40": 5.5,
+      "ind_ortg": 115.2,
+      "ind_drtg": 96.1,
+      "pprod": 312.16,
+      "scposs": 135.6,
+      "ind_ortg_est": 112.7,
+      "pprod_est": 384.79,
+      "scposs_est": 165.04,
+      "poss_share_est": 16.0,
+      "min_pct_est": 73.5,
+      "usage_est": 21.7,
+      "role_est": "Rotation"
     },
     {
       "name": "Anton Mozga",
       "efg_pct": 44.1,
       "tov_pct": 17.9,
-      "oreb_pct": 19.2,
+      "oreb_pct": 14.8,
       "ft_rate": 53.9,
       "ts_pct": 52.3,
-      "dreb_pct": 39.1,
-      "usage_pct": 28.7,
-      "shot_pct": 26.7,
-      "ast_rate": 16.8,
+      "dreb_pct": 29.9,
+      "usage_pct": 23.1,
+      "shot_pct": 21.6,
+      "ast_rate": 11.5,
       "to_rate": 12.5,
       "blk_pct": 0.8,
-      "stl_pct": 2.5,
-      "fc_per_40": 2.7,
-      "fd_per_40": 6.1,
-      "ind_ortg": 112.4,
-      "ind_drtg": 88.6,
-      "pprod": 422.23,
-      "scposs": 202.95
+      "stl_pct": 2.0,
+      "fc_per_40": 2.2,
+      "fd_per_40": 7.0,
+      "ind_ortg": 111.6,
+      "ind_drtg": 94.1,
+      "pprod": 337.9,
+      "scposs": 159.8,
+      "ind_ortg_est": 112.6,
+      "pprod_est": 423.5,
+      "scposs_est": 203.51,
+      "poss_share_est": 17.6,
+      "min_pct_est": 74.4,
+      "usage_est": 23.6,
+      "role_est": "Rotation"
     },
     {
       "name": "Danilo Da Silva",
       "efg_pct": 52.5,
       "tov_pct": 15.9,
-      "oreb_pct": 2.0,
+      "oreb_pct": 1.4,
       "ft_rate": 28.1,
       "ts_pct": 56.2,
-      "dreb_pct": 15.0,
-      "usage_pct": 24.7,
-      "shot_pct": 25.5,
-      "ast_rate": 35.5,
+      "dreb_pct": 12.5,
+      "usage_pct": 20.0,
+      "shot_pct": 21.1,
+      "ast_rate": 27.0,
       "to_rate": 15.3,
-      "blk_pct": 0.5,
-      "stl_pct": 3.1,
-      "fc_per_40": 3.9,
-      "fd_per_40": 3.5,
-      "ind_ortg": 112.5,
-      "ind_drtg": 94.3,
-      "pprod": 345.67,
-      "scposs": 147.22
+      "blk_pct": 0.3,
+      "stl_pct": 2.6,
+      "fc_per_40": 3.2,
+      "fd_per_40": 5.1,
+      "ind_ortg": 114.6,
+      "ind_drtg": 97.8,
+      "pprod": 285.78,
+      "scposs": 120.86,
+      "ind_ortg_est": 112.4,
+      "pprod_est": 344.87,
+      "scposs_est": 146.91,
+      "poss_share_est": 14.3,
+      "min_pct_est": 72.6,
+      "usage_est": 19.8,
+      "role_est": "Rotation"
     },
     {
       "name": "Josh Hardiman",
       "efg_pct": 53.8,
       "tov_pct": 12.8,
-      "oreb_pct": 16.8,
+      "oreb_pct": 12.3,
       "ft_rate": 46.2,
       "ts_pct": 58.6,
-      "dreb_pct": 22.4,
-      "usage_pct": 25.2,
-      "shot_pct": 26.7,
-      "ast_rate": 7.6,
+      "dreb_pct": 17.4,
+      "usage_pct": 20.1,
+      "shot_pct": 21.0,
+      "ast_rate": 6.3,
       "to_rate": 9.2,
-      "blk_pct": 4.9,
+      "blk_pct": 4.1,
       "stl_pct": 1.0,
-      "fc_per_40": 5.3,
-      "fd_per_40": 5.4,
-      "ind_ortg": 119.2,
-      "ind_drtg": 93.9,
-      "pprod": 239.48,
-      "scposs": 121.49
+      "fc_per_40": 4.6,
+      "fd_per_40": 6.5,
+      "ind_ortg": 120.0,
+      "ind_drtg": 97.7,
+      "pprod": 190.76,
+      "scposs": 96.75,
+      "ind_ortg_est": 120.0,
+      "pprod_est": 243.33,
+      "scposs_est": 123.38,
+      "poss_share_est": 9.8,
+      "min_pct_est": 43.2,
+      "usage_est": 21.9,
+      "role_est": "Rotation"
     },
     {
       "name": "Cameron Durr",
       "efg_pct": 44.3,
       "tov_pct": 13.7,
-      "oreb_pct": 2.7,
+      "oreb_pct": 2.6,
       "ft_rate": 23.6,
       "ts_pct": 47.0,
-      "dreb_pct": 6.9,
-      "usage_pct": 28.5,
-      "shot_pct": 32.1,
-      "ast_rate": 29.0,
+      "dreb_pct": 6.3,
+      "usage_pct": 24.9,
+      "shot_pct": 27.5,
+      "ast_rate": 23.6,
       "to_rate": 13.2,
       "blk_pct": 0.5,
-      "stl_pct": 3.7,
-      "fc_per_40": 5.8,
-      "fd_per_40": 3.7,
-      "ind_ortg": 97.5,
-      "ind_drtg": 95.0,
-      "pprod": 234.21,
-      "scposs": 106.5
+      "stl_pct": 2.9,
+      "fc_per_40": 4.7,
+      "fd_per_40": 5.7,
+      "ind_ortg": 96.9,
+      "ind_drtg": 98.9,
+      "pprod": 202.64,
+      "scposs": 93.65,
+      "ind_ortg_est": 97.5,
+      "pprod_est": 234.24,
+      "scposs_est": 106.51,
+      "poss_share_est": 11.2,
+      "min_pct_est": 48.4,
+      "usage_est": 23.2,
+      "role_est": "Rotation"
     },
     {
       "name": "Ethan Bell",
       "efg_pct": 55.5,
       "tov_pct": 19.8,
-      "oreb_pct": 1.5,
+      "oreb_pct": 1.1,
       "ft_rate": 26.4,
       "ts_pct": 57.9,
-      "dreb_pct": 13.8,
-      "usage_pct": 17.7,
-      "shot_pct": 16.9,
-      "ast_rate": 30.9,
+      "dreb_pct": 11.7,
+      "usage_pct": 15.0,
+      "shot_pct": 14.7,
+      "ast_rate": 27.2,
       "to_rate": 19.0,
       "blk_pct": 0.3,
-      "stl_pct": 2.8,
-      "fc_per_40": 2.9,
-      "fd_per_40": 2.6,
-      "ind_ortg": 113.2,
-      "ind_drtg": 95.3,
-      "pprod": 247.22,
-      "scposs": 102.89
+      "stl_pct": 2.4,
+      "fc_per_40": 2.5,
+      "fd_per_40": 4.3,
+      "ind_ortg": 115.5,
+      "ind_drtg": 98.6,
+      "pprod": 213.82,
+      "scposs": 88.3,
+      "ind_ortg_est": 113.3,
+      "pprod_est": 247.74,
+      "scposs_est": 103.09,
+      "poss_share_est": 10.6,
+      "min_pct_est": 63.4,
+      "usage_est": 16.1,
+      "role_est": "Rotation"
     },
     {
       "name": "Mekhi Hill",
       "efg_pct": 45.7,
       "tov_pct": 27.3,
-      "oreb_pct": 8.1,
+      "oreb_pct": 6.3,
       "ft_rate": 50.3,
       "ts_pct": 48.1,
-      "dreb_pct": 15.5,
-      "usage_pct": 17.5,
-      "shot_pct": 14.3,
-      "ast_rate": 14.6,
+      "dreb_pct": 12.9,
+      "usage_pct": 14.7,
+      "shot_pct": 12.4,
+      "ast_rate": 11.4,
       "to_rate": 21.4,
       "blk_pct": 0.2,
-      "stl_pct": 1.7,
-      "fc_per_40": 3.0,
-      "fd_per_40": 3.5,
-      "ind_ortg": 93.6,
-      "ind_drtg": 97.4,
-      "pprod": 196.88,
-      "scposs": 99.28
+      "stl_pct": 1.3,
+      "fc_per_40": 2.4,
+      "fd_per_40": 5.3,
+      "ind_ortg": 94.9,
+      "ind_drtg": 100.7,
+      "pprod": 167.62,
+      "scposs": 84.2,
+      "ind_ortg_est": 93.6,
+      "pprod_est": 197.0,
+      "scposs_est": 99.34,
+      "poss_share_est": 9.8,
+      "min_pct_est": 51.9,
+      "usage_est": 19.0,
+      "role_est": "Rotation"
     },
     {
       "name": "Isaiah Shirley",
       "efg_pct": 31.8,
       "tov_pct": 21.3,
-      "oreb_pct": 11.4,
+      "oreb_pct": 6.5,
       "ft_rate": 37.8,
       "ts_pct": 36.7,
-      "dreb_pct": 15.1,
-      "usage_pct": 31.3,
-      "shot_pct": 29.8,
-      "ast_rate": 21.3,
+      "dreb_pct": 12.7,
+      "usage_pct": 24.5,
+      "shot_pct": 22.8,
+      "ast_rate": 13.9,
       "to_rate": 17.9,
-      "blk_pct": 1.5,
-      "stl_pct": 4.2,
-      "fc_per_40": 3.6,
-      "fd_per_40": 5.0,
-      "ind_ortg": 80.1,
-      "ind_drtg": 91.2,
-      "pprod": 71.0,
-      "scposs": 34.94
+      "blk_pct": 0.7,
+      "stl_pct": 3.6,
+      "fc_per_40": 1.9,
+      "fd_per_40": 6.5,
+      "ind_ortg": 75.3,
+      "ind_drtg": 95.5,
+      "pprod": 50.67,
+      "scposs": 24.49,
+      "ind_ortg_est": 80.1,
+      "pprod_est": 70.91,
+      "scposs_est": 34.9,
+      "poss_share_est": 5.2,
+      "min_pct_est": 27.2,
+      "usage_est": 15.2,
+      "role_est": "Limited"
     },
     {
       "name": "Isaiah Williams",
       "efg_pct": 35.3,
       "tov_pct": 28.9,
-      "oreb_pct": 16.7,
+      "oreb_pct": 10.1,
       "ft_rate": 6.9,
       "ts_pct": 36.7,
-      "dreb_pct": 31.4,
-      "usage_pct": 30.6,
-      "shot_pct": 32.3,
-      "ast_rate": 9.5,
+      "dreb_pct": 16.8,
+      "usage_pct": 22.4,
+      "shot_pct": 23.7,
+      "ast_rate": 5.4,
       "to_rate": 22.1,
-      "blk_pct": 7.0,
+      "blk_pct": 4.1,
       "stl_pct": 0.5,
-      "fc_per_40": 7.9,
-      "fd_per_40": 1.8,
-      "ind_ortg": 73.1,
-      "ind_drtg": 91.0,
-      "pprod": 45.88,
-      "scposs": 22.24
+      "fc_per_40": 6.4,
+      "fd_per_40": 3.1,
+      "ind_ortg": 70.2,
+      "ind_drtg": 98.7,
+      "pprod": 30.74,
+      "scposs": 14.63,
+      "ind_ortg_est": 73.6,
+      "pprod_est": 46.36,
+      "scposs_est": 22.48,
+      "poss_share_est": 3.9,
+      "min_pct_est": 27.4,
+      "usage_est": 10.7,
+      "role_est": "Limited"
     },
     {
       "name": "Adrian Ludwig",
       "efg_pct": 43.1,
       "tov_pct": 45.2,
-      "oreb_pct": 17.4,
+      "oreb_pct": 11.9,
       "ft_rate": 27.8,
       "ts_pct": 46.6,
-      "dreb_pct": 26.6,
-      "usage_pct": 18.3,
-      "shot_pct": 15.0,
-      "ast_rate": 14.6,
+      "dreb_pct": 17.3,
+      "usage_pct": 12.4,
+      "shot_pct": 10.1,
+      "ast_rate": 10.5,
       "to_rate": 24.2,
-      "blk_pct": 5.3,
-      "stl_pct": 1.1,
-      "fc_per_40": 6.7,
-      "fd_per_40": 2.5,
-      "ind_ortg": 97.5,
-      "ind_drtg": 92.2,
-      "pprod": 48.92,
-      "scposs": 23.83
+      "blk_pct": 3.8,
+      "stl_pct": 0.8,
+      "fc_per_40": 5.3,
+      "fd_per_40": 3.7,
+      "ind_ortg": 93.6,
+      "ind_drtg": 98.3,
+      "pprod": 30.83,
+      "scposs": 15.06,
+      "ind_ortg_est": 97.4,
+      "pprod_est": 48.88,
+      "scposs_est": 23.82,
+      "poss_share_est": 2.5,
+      "min_pct_est": 27.4,
+      "usage_est": 8.5,
+      "role_est": "Limited"
     },
     {
       "name": "Jeremiah Mitchell",
       "efg_pct": 53.3,
       "tov_pct": 27.8,
-      "oreb_pct": 104.2,
+      "oreb_pct": 0.0,
       "ft_rate": 0.0,
       "ts_pct": 53.3,
-      "dreb_pct": 293.4,
-      "usage_pct": 462.0,
-      "shot_pct": 468.2,
+      "dreb_pct": 0.0,
+      "usage_pct": 0.0,
+      "shot_pct": 0.0,
       "ast_rate": 0.0,
       "to_rate": 25.0,
       "blk_pct": 0.0,
       "stl_pct": 0.0,
-      "fc_per_40": 40.0,
-      "fd_per_40": 1.0,
-      "ind_ortg": 98.3,
-      "ind_drtg": 18.4,
-      "pprod": 16.61,
-      "scposs": 6.36
+      "fc_per_40": 0.0,
+      "fd_per_40": 0.0,
+      "ind_ortg": 0.0,
+      "ind_drtg": 0.0,
+      "pprod": 0.0,
+      "scposs": 0.0,
+      "ind_ortg_est": 85.4,
+      "pprod_est": 13.41,
+      "scposs_est": 5.16,
+      "poss_share_est": 4.3,
+      "min_pct_est": 15.0,
+      "usage_est": 4.9,
+      "role_est": "Limited"
     },
     {
       "name": "Kyle Render",
@@ -1182,7 +1259,14 @@
       "ind_ortg": 0.0,
       "ind_drtg": 0.0,
       "pprod": 0.0,
-      "scposs": 0.0
+      "scposs": 0.0,
+      "ind_ortg_est": null,
+      "pprod_est": null,
+      "scposs_est": null,
+      "poss_share_est": null,
+      "min_pct_est": null,
+      "usage_est": null,
+      "role_est": null
     }
   ],
   "formulas": {
