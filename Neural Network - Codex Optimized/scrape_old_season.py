@@ -78,16 +78,37 @@ def main():
             raise SystemExit(f"No teams found on {idx} (the page may have changed). Send it to Claude; nothing else read.")
         todo = [s for s in slugs if not (out / f"{s}.html").exists()]
         print(f"{len(slugs)} teams in {a.season}: {len(slugs) - len(todo)} saved, {len(todo)} to go (at most {a.max - f.count} this run)")
+        shells = 0              # empty pages in a row
         for s in todo:
             url = f"{SITE}/{a.season}/teams/{s}?jsRendering=true"
             html = f.get(url)
             if RATE.search(html[:30000]):
                 print("STOPPED: the site shows its rate-limit page. Nothing more read tonight; wait a day.")
                 break
+            # the site sometimes serves the team page's empty shell (menus, no stats) that fills in a few seconds
+            # later (11/30: 2017-18 Alameda): read the same open page again after 4 s and 8 s (no new request), as
+            # the nightly does; still empty: kept in unreadable/, skipped this run, tried next run
+            for wait in (4000, 8000):
+                if "Basketball Statistics" in html:
+                    break
+                again = f.reread(wait)
+                if again:
+                    html = again
             if "Basketball Statistics" not in html:
+                if "Team Profile" in html and "Lineup" in html:      # the shell: the site answered, just no stats yet
+                    (out / "unreadable").mkdir(exist_ok=True)
+                    (out / "unreadable" / f"{s}.html").write_text(html, encoding="utf-8")
+                    shells += 1
+                    print(f"  {s}: the page came back empty (kept in unreadable/); tried again next run")
+                    if shells >= 3:
+                        print("STOPPED: 3 empty pages. Push and send this to Claude.")
+                        start_cooldown("3 empty team pages", html)
+                        break
+                    continue
                 print(f"STOPPED: {s}'s page isn't a stats page (kept as last_refusal.html). Wait a day; push it.")
                 start_cooldown("not a stats page", html)
                 break
+            shells = 0
             p = Tables()
             p.feed(html)
             (out / f"{s}.html").write_text(html, encoding="utf-8")
