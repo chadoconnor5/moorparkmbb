@@ -1371,6 +1371,9 @@ _TEAM_DIR_ALIASES_1718 = {
 }
 _SEASON_DIR_ALIASES = {
     str(STATS_DIR_2023): _TEAM_DIR_ALIASES_2023,
+    str(STATS_DIR_2022): _TEAM_DIR_ALIASES_2023,     # 2019-20 to 2022-23 are filed as West Hills Lemoore / Coalinga
+    str(STATS_DIR_2021): _TEAM_DIR_ALIASES_2023,     #   too (they were left out of those seasons' leaderboards)
+    str(STATS_DIR_2019): _TEAM_DIR_ALIASES_2023,
     str(STATS_DIR_1819): _TEAM_DIR_ALIASES_1819,
     str(STATS_DIR_1718): _TEAM_DIR_ALIASES_1718,
 }
