@@ -21,7 +21,23 @@ from scrape import BudgetExhausted, Fetcher, Throttled
 from scrape_team import parse_boxscore
 from scrape_old_team import SITE, Tables
 
-CONF_SLUGS = {"wsc-north": ["allanhancock", "cuesta", "lapierce", "moorpark", "oxnard", "santabarbara", "ventura"]}
+CONF_SLUGS = {      # today's conferences, by the site's 2016-17 team pages (a batch to scrape, not that season's lineup)
+    "wsc-north": ["allanhancock", "cuesta", "lapierce", "moorpark", "oxnard", "santabarbara", "ventura"],
+    "wsc-south": ["antelopevalley", "bakersfield", "canyons", "citrus", "glendale", "lavalley", "santamonica", "westla"],
+    "orange-empire": ["cypress", "fullerton", "irvinevalley", "orangecoast", "riverside", "saddleback", "santaana"],
+    "pcac": ["cuyamaca", "grossmont", "imperialvalley", "miracosta", "palomar", "sandiego", "sandiegomesa",
+             "sandiegomiramar", "southwestern"],
+    "south-coast-south": ["cerritos", "eccomptoncenter", "elcamino", "laharbor", "lasouthwest", "longbeach"],
+    "south-coast-north": ["eastlosangeles", "latradetech", "mtsanantonio", "pasadenacity", "riohondo"],
+    "inland-empire": ["sanbernardino", "mtsanjacinto", "chaffey", "barstow", "cerrocoso", "victorvalley", "desert"],
+    "coast-north": ["sanfrancisco", "laspositas", "chabot", "canada", "ohlone", "deanza", "skyline"],
+    "big-eight": ["santarosa", "cosumnesriver", "sierra", "modesto", "sanjoaquindelta", "diablovalley", "sacramentocity",
+                  "americanriver"],
+    "coast-south": ["sanjose", "westvalley", "cabrillo", "foothill", "monterey", "gavilan", "hartnell"],
+    "bay-valley": ["yuba", "marin", "contracosta", "merritt", "losmedanos", "napa", "alameda", "mendocino", "solano"],
+    "central-valley": ["columbia", "sequoias", "merced", "reedley", "fresno", "porterville", "westhillscoalinga"],
+    "golden-valley": ["featherriver", "redwoods", "butte", "shasta", "siskiyous", "lassen"],
+}
 
 BOX_URL = "https://cccmbca.org/sports/mbkb/{season}/boxscores/{gid}.xml"
 RATE = re.compile(r"rate limited|bot traffic|too many requests|access denied", re.I)
@@ -115,6 +131,21 @@ def main():
                 html = again
                 box = parse_boxscore(html)
                 n = sum(len(v) for v in box.get("teams", {}).values())
+            sides = {k: len(v) for k, v in (box.get("teams") or {}).items()}
+            if len(box.get("score") or {}) == 2 and any(c >= 5 for c in sides.values()) and n < 10:
+                # one side posted, the other never was (a decade-old game: move on): saved as posted
+                box["partial"] = "only " + ", ".join(k for k, c in sides.items() if c) + "'s side was posted"
+                (out / f"{g}.json").write_text(json.dumps(box, indent=1), encoding="utf-8")
+                done += 1
+                miss = 0
+                print(f"  saved {g} (one side only: {box['partial']})")
+                continue
+            if n < 10 and (bad / f"{g}.html").exists():
+                # empty a second time (most blank pages fill in on a later try): no stats posted; recorded, not retried
+                (out / f"{g}.json").write_text(json.dumps({"empty": True, "note": "no stats posted on the site"}),
+                                              encoding="utf-8")
+                print(f"  {g}: empty again -- no stats posted; moving on")
+                continue
             if n < 10 or len(box.get("score") or {}) != 2:
                 bad.mkdir(exist_ok=True)
                 (bad / f"{g}.html").write_text(html, encoding="utf-8")

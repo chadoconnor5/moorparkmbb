@@ -40,6 +40,16 @@ def start_cooldown(why, page=None):
         (COOL_FILE.parent / "last_refusal.html").write_text(page, encoding="utf-8")
 
 
+def linked_teams(out):
+    """Teams the saved team pages link as opponents ('Nov 4 vs. Palomar' / 'at ...'): the team list misses some."""
+    s = set()
+    for f in out.glob("*.html"):
+        if f.name != "teams.html":
+            s |= set(re.findall(r'aria-label="[A-Z][a-z]{2} \d+ (?:vs\.|at) [^"]*" href="([a-z0-9\-]+)"',
+                                f.read_text(encoding="utf-8")))
+    return s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="2016-17")
@@ -62,7 +72,8 @@ def main():
                 start_cooldown("rate-limit page", html)
                 raise SystemExit("STOPPED: the site shows its rate-limit page. Nothing saved; wait a day.")
             idx.write_text(html, encoding="utf-8")
-        slugs = sorted(set(re.findall(rf"/sports/mbkb/{re.escape(a.season)}/teams/([a-z0-9\-]+)", idx.read_text(encoding="utf-8"))))
+        slugs = sorted(set(re.findall(rf"/sports/mbkb/{re.escape(a.season)}/teams/([a-z0-9\-]+)", idx.read_text(encoding="utf-8")))
+                       | linked_teams(out))     # the list leaves some out (2016-17 West Valley): opponents' pages link them
         if not slugs:
             raise SystemExit(f"No teams found on {idx} (the page may have changed). Send it to Claude; nothing else read.")
         todo = [s for s in slugs if not (out / f"{s}.html").exists()]
@@ -91,7 +102,7 @@ def main():
     finally:
         f.close()
     if (out / "teams.html").exists():
-        allt = set(re.findall(rf"/sports/mbkb/{re.escape(a.season)}/teams/([a-z0-9\-]+)", (out / "teams.html").read_text(encoding="utf-8")))
+        allt = set(re.findall(rf"/sports/mbkb/{re.escape(a.season)}/teams/([a-z0-9\-]+)", (out / "teams.html").read_text(encoding="utf-8"))) | linked_teams(out)
         print(f"Saved {done} team page(s) this run. {sum(1 for s in allt if not (out / f'{s}.html').exists())} still to go.")
 
 if __name__ == "__main__":
