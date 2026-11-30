@@ -33,7 +33,7 @@ CONF_SLUGS = {      # today's conferences, by the site's 2016-17 team pages (a b
     "coast-north": ["sanfrancisco", "laspositas", "chabot", "canada", "ohlone", "deanza", "skyline"],
     "big-eight": ["santarosa", "cosumnesriver", "sierra", "modesto", "sanjoaquindelta", "diablovalley", "sacramentocity",
                   "americanriver"],
-    "coast-south": ["sanjose", "cabrillo", "foothill", "monterey", "gavilan", "hartnell"],
+    "coast-south": ["sanjose", "westvalley", "cabrillo", "foothill", "monterey", "gavilan", "hartnell"],
     "bay-valley": ["yuba", "marin", "contracosta", "merritt", "losmedanos", "napa", "alameda", "mendocino", "solano"],
     "central-valley": ["columbia", "sequoias", "merced", "reedley", "fresno", "porterville", "westhillscoalinga"],
     "golden-valley": ["featherriver", "redwoods", "butte", "shasta", "siskiyous", "lassen"],
