@@ -1,9 +1,7 @@
 # Tracker vs play-by-play: what to check on film
 
-## 2026-11-02 vs Antelope Valley: 254/269 matched, 3 to check
+## 2026-11-02 vs Antelope Valley: 256/270 matched, 1 to check
 
-- 2H 02:14 (96-71): tracker Antelope Valley to (TEAM), play-by-play Antelope Valley 2x (Chailyn Finley) [id mw055u4stmcm]
-- 2H 02:14 (96-71): play-by-play has Moorpark dreb (TEAM) the tracker doesn't
 - 2H 00:39 (102-71): tracker Moorpark 2x (TEAM), play-by-play Moorpark 3x (George Hees) [id mw059x9gbkv1]
 
 ## 2026-11-03 vs San Bernardino Valley: 240/254 matched, 14 to check

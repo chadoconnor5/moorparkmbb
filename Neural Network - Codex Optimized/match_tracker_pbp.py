@@ -14,7 +14,7 @@ steals (team + kind), the way a diff lines up two texts. Listed to check on film
 Your call on film goes in internal_data/tracker_pbp/fixes/<date>_<opponent>.json (it wins over both):
   {"fix": [{"id": "<tracker play id>", "player": "Eric Kubel"}, {"id": "...", "k": "3m"},
            {"at": "1H 18:24", "note": "..."},       ("at": checked on film, the tracker had it right; no change)
-           {"at": "1H 07:00", "add": true, "blk": "Ashton Carraway"}]}   (the tracker missed it: the play-by-play's
+           {"at": "1H 07:00", "add": true, "blk": "Ashton Carraway", "who": {"dreb": "..."}}]}   (the tracker missed it: the play-by-play's
                                                      plays at that clock are added, with the tracker's five then)
   A fixed or settled item drops off CHECK.md.
 """
@@ -99,7 +99,7 @@ def match_game(g, fixes):
                 if e["k"] == "stl":         # the tracker logs a steal as the stealing team's play: the other side's turnover
                     tm, e["k"] = ("O" if tm == "M" else "M"), "to"
                     e["stolen"] = True
-                rows.append({"id": e["id"], "team": tm, "k": e["k"], "stolen": e.get("stolen"),
+                rows.append({"id": e["id"], "team": tm, "k": e["k"], "stolen": e.get("stolen"), "blk_by": e.get("blk"),
                              "player": e.get("player") or "TEAM", "ast": e.get("ast"), "five": five})
         # the play-by-play: the same kinds, in order; assists hang on the shot just before
         prow = []
@@ -172,6 +172,8 @@ def match_game(g, fixes):
                     out.append({"id": f"film:{per}:{p['clock']}:{j}", "team": p["team"], "k": p["k"], "player": p["player"],
                                 "pbp_player": p["player"], "clock": p["clock"], "score": p["score"], "five": five_now,
                                 "added": True, **({"blk_by": ad["blk"]} if ad.get("blk") and p["k"] in MISS else {})})
+                    if ad.get("who", {}).get(p["k"]):     # film: who it was, when the play-by-play has someone else
+                        out[-1]["player"] = out[-1]["pbp_player"] = ad["who"][p["k"]]
                     continue
                 if p["k"] in REB and j > j1 and prow[j - 1]["k"] in MISS:
                     check[-1] += f" (and its rebound, {p['player']})"
