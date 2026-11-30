@@ -87,9 +87,11 @@ def match_game(g, fixes):
                 continue
             if e["t"] == "sub" and e.get("team") == "a":
                 five = list(e["five"])
-            if e["t"] == "play" and e.get("k") in KINDS:
+            if e["t"] == "play" and e.get("k") in KINDS | {"offf"}:
                 e = dict(e, **{k: v for k, v in fx.get(e["id"], {}).items() if k != "id"})
                 tm = "M" if e["team"] == "a" else "O"
+                if e["k"] == "offf":        # an offensive foul is the fouler's turnover (the play-by-play logs both)
+                    e["k"] = "to"
                 if e["k"] == "stl":         # the tracker logs a steal as the stealing team's play: the other side's turnover
                     tm, e["k"] = ("O" if tm == "M" else "M"), "to"
                     e["stolen"] = True
