@@ -53,9 +53,9 @@ def linked_teams(out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="2016-17")
-    ap.add_argument("--max", type=int, default=30, help="pages this run (default 30; never raise it past 35)")
+    ap.add_argument("--max", type=int, default=30, help="pages this run (default 30; at most 110: one season's teams)")
     a = ap.parse_args()
-    a.max = min(a.max, 35)
+    a.max = min(a.max, 110)
     out = Path("internal_data/old_seasons") / a.season
     out.mkdir(parents=True, exist_ok=True)
     left_h = cooldown_left()

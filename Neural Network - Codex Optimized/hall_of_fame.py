@@ -327,7 +327,33 @@ def build(season_files):
                     out |= {(M(r[ni]), team) for r in tb["__r"]}
         return out
     PLAYED = {s: played_in(s) for s in past}
+    # the site's own class (Freshman / Sophomore) from the saved team pages (scrape_old_season.py:
+    # internal_data/old_seasons/<season>/<slug>.json); it decides when the player is listed, the guess below otherwise
+    CLS = {}
+    try:
+        import parse_old_season as pos_
+        norm_ = lambda x: re.sub(r"[^a-z]", "", (x or "").lower())
+        for s in past:
+            d_ = Path(__file__).resolve().parent / "internal_data" / "old_seasons" / f"20{s[:2]}-{s[2:]}"
+            if not d_.is_dir():
+                continue
+            by_norm = {norm_(t_["team"]): t_["team"] for t_ in teams[s]}
+            for f_ in d_.glob("*.json"):
+                if f_.stem == "teams":
+                    continue
+                school = pos_.SLUG_NAME.get(f_.stem) or by_norm.get(f_.stem)
+                if not school:
+                    continue
+                for r_ in pos_.players(json.loads(f_.read_text(encoding="utf-8")).get("tables", []), 0):
+                    yr = (r_.get("yr") or "").strip().lower()
+                    if yr[:2] in ("fr", "so"):
+                        CLS[(s, M(r_["name"]), school)] = yr[:2] == "fr"
+    except Exception as ex:
+        print("  Freshman check: the saved team pages weren't read:", ex)
+
     def is_fr(s, name, school):
+        if (s, name, school) in CLS:
+            return CLS[(s, name, school)]
         prior = [x for x in past if x < s]
         if not prior or any(name in {n for n, _ in PLAYED[x]} for x in prior):
             return False
