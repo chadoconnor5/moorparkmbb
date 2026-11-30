@@ -631,7 +631,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   2018-19: Canada, San Mateo, Golden West, Palo Verde, West Hills Lemoore / Coalinga and Fresno had stats folders that
   were copies of their 2019-20 seasons (removed 11/29/2026); the real Cañada, Coalinga, Fresno City and Lemoore box
   scores are under 2018-19 Teams Schedules/Other (aliases in _TEAM_DIR_ALIASES_1819). San Mateo, Golden West and Palo
-  Verde have no 2018-19 data yet. 2017-18 / 2018-19 PCAC was Pacific Coast-North / -South (CCCMBCA standings).
+  Verde have no 2018-19 data (no 2017-18 / 2018-19 team played them: no program those years; LA City none before
+  2023-24, Lemoore none in 2017-18). Lemoore / Coalinga are filed as West Hills Lemoore / Coalinga 2017-18 and 2019-20
+  to 2023-24 (_SEASON_DIR_ALIASES; 2019-20 to 2022-23 were missing from the leaderboard until 11/30/2026). 2017-18 / 2018-19 PCAC was Pacific Coast-North / -South (CCCMBCA standings).
 - Keys tab (KEYS_TEAMS in generate_leaderboard.py): a team with a head coach analyzes the last 5 seasons (2022-23 to
   2026-27) or the coach's tenure if shorter ("seasons"); "cur" is 2026-27 from its 5th game (last season until then).
   A team without a coach (windows ["cur"]) gets 2026-27 only, from its first game. Rebuilt every run.
