@@ -8169,9 +8169,9 @@
  },
  "20261128|cerro_coso|cypress|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_7roc.xml",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-28T22:37:58",
+  "last_checked": "2026-11-29T21:52:27",
   "minutes": {
    "Cerro Coso": {
     "minutes": "PLACEHOLDER",
@@ -8192,9 +8192,9 @@
  },
  "20261128|coalinga|folsom_lake|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-28T22:42:33",
+  "last_checked": "2026-11-29T21:52:27",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -8205,9 +8205,9 @@
  },
  "20261128|columbia|redwoods|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_h0ok.xml",
-  "checks": 2,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-28T22:43:38",
+  "last_checked": "2026-11-29T21:54:02",
   "minutes": {
    "Columbia": {
     "minutes": "PLACEHOLDER",
@@ -8292,9 +8292,9 @@
  },
  "20261128|la_southwest|oxnard|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-28T22:42:33",
+  "last_checked": "2026-11-29T21:52:57",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -8305,9 +8305,9 @@
  },
  "20261128|los_medanos|san_joaquin_delta|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-28T22:42:33",
+  "last_checked": "2026-11-29T21:52:57",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -8364,29 +8364,100 @@
   "status": "COMPLETE"
  },
  "20261129|barstow|pasadena_city|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_e1fu.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-29T21:50:44",
+  "minutes": {
+   "Barstow": {
+    "minutes": "REAL",
+    "total": 199
+   },
+   "Pasadena City": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261129|cerro_coso|southwestern|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-29T21:51:19",
+  "minutes": {
+   "Cerro Coso": {
+    "minutes": "PLACEHOLDER",
+    "total": 9
+   },
+   "Southwestern": {
+    "minutes": "PLACEHOLDER",
+    "total": 8
+   }
+  },
+  "note": "",
+  "reason": "only Cerro Coso posted stats; missing Southwestern",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
  },
  "20261129|coalinga|redwoods|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-29T21:52:57",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261129|columbia|folsom_lake|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-29T21:52:57",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261129|cypress|victor_valley|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_zg1y.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-29T21:51:52",
+  "minutes": {
+   "Cypress": {
+    "box": "BENCH_ZERO",
+    "minutes": "PBP",
+    "total": 200
+   },
+   "Victor Valley": {
+    "minutes": "REAL",
+    "total": 199
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261130|bakersfield|east_los_angeles|1": {
   "checks": 0,
