@@ -18,11 +18,301 @@
     "ind_drtg": 103.6,
     "pprod": 2302.0,
     "scposs": 1098.9,
-    "possessions": 81.7,
-    "tempo": 80.1,
-    "ortg": 99.1,
-    "drtg": 102.4,
-    "net_rtg": -3.3,
+    "game_ff": [
+      {
+        "date": "11/8/2024",
+        "opp": "Imperial Valley",
+        "o": [
+          53.53,
+          19.89,
+          60.0,
+          25.88
+        ],
+        "d": [
+          46.0,
+          18.25,
+          22.73,
+          18.67
+        ]
+      },
+      {
+        "date": "11/9/2024",
+        "opp": "Cuyamaca",
+        "o": [
+          59.65,
+          19.02,
+          51.85,
+          45.61
+        ],
+        "d": [
+          40.35,
+          20.73,
+          41.38,
+          45.61
+        ]
+      },
+      {
+        "date": "11/16/2024",
+        "opp": "LA Harbor",
+        "o": [
+          47.27,
+          26.9,
+          48.15,
+          47.27
+        ],
+        "d": [
+          47.14,
+          10.93,
+          28.95,
+          18.57
+        ]
+      },
+      {
+        "date": "11/18/2024",
+        "opp": "Santa Monica",
+        "o": [
+          36.23,
+          13.03,
+          32.65,
+          42.03
+        ],
+        "d": [
+          51.75,
+          13.14,
+          21.05,
+          63.16
+        ]
+      },
+      {
+        "date": "11/20/2024",
+        "opp": "Palomar",
+        "o": [
+          47.1,
+          20.97,
+          31.82,
+          39.13
+        ],
+        "d": [
+          44.53,
+          26.92,
+          30.0,
+          34.38
+        ]
+      },
+      {
+        "date": "11/23/2024",
+        "opp": "Fullerton",
+        "o": [
+          48.39,
+          17.29,
+          15.79,
+          20.97
+        ],
+        "d": [
+          50.68,
+          5.19,
+          25.71,
+          26.03
+        ]
+      },
+      {
+        "date": "12/4/2024",
+        "opp": "East Los Angeles",
+        "o": [
+          55.36,
+          29.11,
+          21.21,
+          44.64
+        ],
+        "d": [
+          56.06,
+          25.02,
+          37.93,
+          34.85
+        ]
+      },
+      {
+        "date": "12/5/2024",
+        "opp": "Riverside",
+        "o": [
+          50.81,
+          23.21,
+          32.35,
+          29.03
+        ],
+        "d": [
+          50.0,
+          12.1,
+          24.24,
+          42.62
+        ]
+      },
+      {
+        "date": "12/11/2024",
+        "opp": "San Diego Mesa",
+        "o": [
+          44.92,
+          27.23,
+          27.78,
+          25.42
+        ],
+        "d": [
+          49.12,
+          12.35,
+          17.86,
+          43.86
+        ]
+      },
+      {
+        "date": "12/18/2024",
+        "opp": "Chaffey",
+        "o": [
+          73.28,
+          12.34,
+          20.83,
+          39.66
+        ],
+        "d": [
+          61.76,
+          9.16,
+          26.32,
+          35.29
+        ]
+      },
+      {
+        "date": "1/8/2025",
+        "opp": "Desert",
+        "o": [
+          47.02,
+          11.25,
+          37.21,
+          27.38
+        ],
+        "d": [
+          50.75,
+          13.61,
+          26.32,
+          40.3
+        ]
+      },
+      {
+        "date": "1/11/2025",
+        "opp": "Barstow",
+        "o": [
+          47.22,
+          27.36,
+          16.13,
+          57.41
+        ],
+        "d": [
+          73.15,
+          24.5,
+          46.43,
+          44.44
+        ]
+      },
+      {
+        "date": "1/15/2025",
+        "opp": "San Bernardino Valley",
+        "o": [
+          55.1,
+          25.22,
+          10.0,
+          57.14
+        ],
+        "d": [
+          49.3,
+          13.78,
+          39.47,
+          38.03
+        ]
+      },
+      {
+        "date": "1/22/2025",
+        "opp": "Palo Verde",
+        "o": [
+          60.14,
+          14.84,
+          38.71,
+          36.23
+        ],
+        "d": [
+          51.97,
+          14.25,
+          21.43,
+          14.47
+        ]
+      },
+      {
+        "date": "1/29/2025",
+        "opp": "Copper Mountain",
+        "o": [
+          48.46,
+          23.57,
+          33.33,
+          24.62
+        ],
+        "d": [
+          59.29,
+          11.51,
+          20.59,
+          18.57
+        ]
+      },
+      {
+        "date": "2/5/2025",
+        "opp": "Desert",
+        "o": [
+          49.32,
+          18.21,
+          30.23,
+          34.25
+        ],
+        "d": [
+          46.58,
+          21.32,
+          25.0,
+          20.55
+        ]
+      },
+      {
+        "date": "2/15/2025",
+        "opp": "Cerro Coso",
+        "o": [
+          46.43,
+          24.02,
+          20.0,
+          53.57
+        ],
+        "d": [
+          51.89,
+          13.1,
+          25.71,
+          88.68
+        ]
+      },
+      {
+        "date": "2/21/2025",
+        "opp": "Victor Valley",
+        "o": [
+          48.48,
+          14.0,
+          17.07,
+          46.97
+        ],
+        "d": [
+          54.79,
+          10.47,
+          18.42,
+          31.51
+        ]
+      }
+    ],
+    "possessions": 80.0,
+    "tempo": 78.6,
+    "ortg": 100.6,
+    "drtg": 103.2,
+    "net_rtg": -2.6,
     "game_ratings": [
       {
         "date": "11/8/2024",
@@ -56,9 +346,9 @@
       },
       {
         "date": "11/13/2024",
-        "opponent": "MiraCosta",
-        "canonical_opponent": "MiraCosta",
-        "in_system": true,
+        "opponent": "MIRACOST",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 77,
@@ -176,9 +466,9 @@
       },
       {
         "date": "12/14/2024",
-        "opponent": "Saddleback",
-        "canonical_opponent": "Saddleback",
-        "in_system": true,
+        "opponent": "SADD-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 58,
@@ -206,9 +496,9 @@
       },
       {
         "date": "12/21/2024",
-        "opponent": "Copper Mountain",
-        "canonical_opponent": "Copper Mountain",
-        "in_system": true,
+        "opponent": "CMC-MBB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 69,
@@ -221,9 +511,9 @@
       },
       {
         "date": "1/4/2025",
-        "opponent": "LA Southwest",
-        "canonical_opponent": "LA Southwest",
-        "in_system": true,
+        "opponent": "LASW-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 111,
@@ -281,9 +571,9 @@
       },
       {
         "date": "1/18/2025",
-        "opponent": "Cerro Coso",
-        "canonical_opponent": "Cerro Coso",
-        "in_system": true,
+        "opponent": "COSO-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 67,
@@ -311,9 +601,9 @@
       },
       {
         "date": "1/25/2025",
-        "opponent": "Victor Valley",
-        "canonical_opponent": "Victor Valley",
-        "in_system": true,
+        "opponent": "VVC-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 98,
@@ -326,9 +616,9 @@
       },
       {
         "date": "1/27/2025",
-        "opponent": "Chaffey",
-        "canonical_opponent": "Chaffey",
-        "in_system": true,
+        "opponent": "CHAFFEYM",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 102,
@@ -371,9 +661,9 @@
       },
       {
         "date": "2/8/2025",
-        "opponent": "Barstow",
-        "canonical_opponent": "Barstow",
-        "in_system": true,
+        "opponent": "BAR-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 78,
@@ -386,9 +676,9 @@
       },
       {
         "date": "2/12/2025",
-        "opponent": "San Bernardino Valley",
-        "canonical_opponent": "San Bernardino Valley",
-        "in_system": true,
+        "opponent": "SBVC-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 64,
@@ -416,9 +706,9 @@
       },
       {
         "date": "2/19/2025",
-        "opponent": "Palo Verde",
-        "canonical_opponent": "Palo Verde",
-        "in_system": true,
+        "opponent": "PALO-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 117,
@@ -449,471 +739,21 @@
     "opp_tov_pct": 16.6,
     "opp_ft_rate": 37.4,
     "opp_ts_pct": 54.5,
-    "opp_ortg": 100.3,
-    "opp_drtg": 101.2,
-    "sos": -1.3,
-    "ncsos": -0.8,
-    "opp_adjust": -0.238,
-    "pace_adjust": 0.425,
-    "game_ff": [
-      {
-        "date": "11/8/2024",
-        "opp": "Imperial Valley",
-        "o": [
-          53.53,
-          19.89,
-          60.0,
-          25.88
-        ],
-        "d": [
-          46.0,
-          18.25,
-          22.73,
-          18.67
-        ]
-      },
-      {
-        "date": "11/9/2024",
-        "opp": "Cuyamaca",
-        "o": [
-          59.65,
-          19.02,
-          51.85,
-          45.61
-        ],
-        "d": [
-          40.35,
-          20.73,
-          41.38,
-          45.61
-        ]
-      },
-      {
-        "date": "11/13/2024",
-        "opp": "MiraCosta",
-        "o": [
-          54.31,
-          16.81,
-          29.41,
-          41.38
-        ],
-        "d": [
-          51.61,
-          22.1,
-          39.39,
-          37.1
-        ]
-      },
-      {
-        "date": "11/16/2024",
-        "opp": "LA Harbor",
-        "o": [
-          47.27,
-          26.9,
-          48.15,
-          47.27
-        ],
-        "d": [
-          47.14,
-          10.93,
-          28.95,
-          18.57
-        ]
-      },
-      {
-        "date": "11/18/2024",
-        "opp": "Santa Monica",
-        "o": [
-          36.23,
-          13.03,
-          32.65,
-          42.03
-        ],
-        "d": [
-          51.75,
-          13.14,
-          21.05,
-          63.16
-        ]
-      },
-      {
-        "date": "11/20/2024",
-        "opp": "Palomar",
-        "o": [
-          47.1,
-          20.97,
-          31.82,
-          39.13
-        ],
-        "d": [
-          44.53,
-          26.92,
-          30.0,
-          34.38
-        ]
-      },
-      {
-        "date": "11/23/2024",
-        "opp": "Fullerton",
-        "o": [
-          48.39,
-          17.29,
-          15.79,
-          20.97
-        ],
-        "d": [
-          50.68,
-          5.19,
-          25.71,
-          26.03
-        ]
-      },
-      {
-        "date": "12/4/2024",
-        "opp": "East Los Angeles",
-        "o": [
-          55.36,
-          29.11,
-          21.21,
-          44.64
-        ],
-        "d": [
-          56.06,
-          25.02,
-          37.93,
-          34.85
-        ]
-      },
-      {
-        "date": "12/5/2024",
-        "opp": "Riverside",
-        "o": [
-          50.81,
-          23.21,
-          32.35,
-          29.03
-        ],
-        "d": [
-          50.0,
-          12.1,
-          24.24,
-          42.62
-        ]
-      },
-      {
-        "date": "12/11/2024",
-        "opp": "San Diego Mesa",
-        "o": [
-          44.92,
-          27.23,
-          27.78,
-          25.42
-        ],
-        "d": [
-          49.12,
-          12.35,
-          17.86,
-          43.86
-        ]
-      },
-      {
-        "date": "12/14/2024",
-        "opp": "Saddleback",
-        "o": [
-          37.7,
-          26.07,
-          25.0,
-          29.51
-        ],
-        "d": [
-          48.08,
-          22.86,
-          17.14,
-          59.62
-        ]
-      },
-      {
-        "date": "12/18/2024",
-        "opp": "Chaffey",
-        "o": [
-          73.28,
-          12.34,
-          20.83,
-          39.66
-        ],
-        "d": [
-          61.76,
-          9.16,
-          26.32,
-          35.29
-        ]
-      },
-      {
-        "date": "12/21/2024",
-        "opp": "Copper Mountain",
-        "o": [
-          51.92,
-          29.5,
-          22.58,
-          50.0
-        ],
-        "d": [
-          46.03,
-          16.54,
-          20.45,
-          55.56
-        ]
-      },
-      {
-        "date": "1/4/2025",
-        "opp": "LA Southwest",
-        "o": [
-          56.17,
-          14.99,
-          33.33,
-          29.63
-        ],
-        "d": [
-          52.35,
-          11.52,
-          24.44,
-          25.88
-        ]
-      },
-      {
-        "date": "1/8/2025",
-        "opp": "Desert",
-        "o": [
-          47.02,
-          11.25,
-          37.21,
-          27.38
-        ],
-        "d": [
-          50.75,
-          13.61,
-          26.32,
-          40.3
-        ]
-      },
-      {
-        "date": "1/11/2025",
-        "opp": "Barstow",
-        "o": [
-          47.22,
-          27.36,
-          16.13,
-          57.41
-        ],
-        "d": [
-          73.15,
-          24.5,
-          46.43,
-          44.44
-        ]
-      },
-      {
-        "date": "1/15/2025",
-        "opp": "San Bernardino Valley",
-        "o": [
-          55.1,
-          25.22,
-          10.0,
-          57.14
-        ],
-        "d": [
-          49.3,
-          13.78,
-          39.47,
-          38.03
-        ]
-      },
-      {
-        "date": "1/18/2025",
-        "opp": "Cerro Coso",
-        "o": [
-          48.96,
-          18.23,
-          10.71,
-          58.33
-        ],
-        "d": [
-          56.48,
-          26.97,
-          44.83,
-          40.74
-        ]
-      },
-      {
-        "date": "1/22/2025",
-        "opp": "Palo Verde",
-        "o": [
-          60.14,
-          14.84,
-          38.71,
-          36.23
-        ],
-        "d": [
-          51.97,
-          14.25,
-          21.43,
-          14.47
-        ]
-      },
-      {
-        "date": "1/25/2025",
-        "opp": "Victor Valley",
-        "o": [
-          52.9,
-          18.06,
-          21.62,
-          49.28
-        ],
-        "d": [
-          45.27,
-          13.02,
-          21.95,
-          43.24
-        ]
-      },
-      {
-        "date": "1/27/2025",
-        "opp": "Chaffey",
-        "o": [
-          50.56,
-          7.85,
-          30.0,
-          16.67
-        ],
-        "d": [
-          59.42,
-          15.71,
-          33.33,
-          52.17
-        ]
-      },
-      {
-        "date": "1/29/2025",
-        "opp": "Copper Mountain",
-        "o": [
-          48.46,
-          23.57,
-          33.33,
-          24.62
-        ],
-        "d": [
-          59.29,
-          11.51,
-          20.59,
-          18.57
-        ]
-      },
-      {
-        "date": "2/5/2025",
-        "opp": "Desert",
-        "o": [
-          49.32,
-          18.21,
-          30.23,
-          34.25
-        ],
-        "d": [
-          46.58,
-          21.32,
-          25.0,
-          20.55
-        ]
-      },
-      {
-        "date": "2/8/2025",
-        "opp": "Barstow",
-        "o": [
-          40.74,
-          24.62,
-          25.81,
-          83.33
-        ],
-        "d": [
-          38.64,
-          18.88,
-          27.27,
-          46.97
-        ]
-      },
-      {
-        "date": "2/12/2025",
-        "opp": "San Bernardino Valley",
-        "o": [
-          35.16,
-          24.03,
-          19.57,
-          37.5
-        ],
-        "d": [
-          49.15,
-          25.37,
-          27.27,
-          52.54
-        ]
-      },
-      {
-        "date": "2/15/2025",
-        "opp": "Cerro Coso",
-        "o": [
-          46.43,
-          24.02,
-          20.0,
-          53.57
-        ],
-        "d": [
-          51.89,
-          13.1,
-          25.71,
-          88.68
-        ]
-      },
-      {
-        "date": "2/19/2025",
-        "opp": "Palo Verde",
-        "o": [
-          61.54,
-          11.59,
-          42.22,
-          9.89
-        ],
-        "d": [
-          52.53,
-          15.19,
-          14.89,
-          16.46
-        ]
-      },
-      {
-        "date": "2/21/2025",
-        "opp": "Victor Valley",
-        "o": [
-          48.48,
-          14.0,
-          17.07,
-          46.97
-        ],
-        "d": [
-          54.79,
-          10.47,
-          18.42,
-          31.51
-        ]
-      }
-    ],
+    "opp_ortg": 99.5,
+    "opp_drtg": 100.8,
+    "sos": -1.6,
+    "ncsos": -0.1,
+    "opp_adjust": -0.205,
+    "pace_adjust": 0.373,
     "adj_ff": {
-      "efg_pct": 49.4,
-      "tov_pct": 19.7,
-      "oreb_pct": 28.5,
-      "ft_rate": 38.0,
-      "opp_efg_pct": 50.4,
-      "opp_tov_pct": 17.2,
-      "dreb_pct": 71.7,
-      "opp_ft_rate": 36.8
+      "efg_pct": 50.1,
+      "tov_pct": 19.9,
+      "oreb_pct": 29.6,
+      "ft_rate": 37.0,
+      "opp_efg_pct": 50.9,
+      "opp_tov_pct": 16.3,
+      "dreb_pct": 71.5,
+      "opp_ft_rate": 34.7
     }
   },
   "players": [
@@ -936,7 +776,14 @@
       "ind_ortg": 111.5,
       "ind_drtg": 105.1,
       "pprod": 400.2,
-      "scposs": 194.31
+      "scposs": 194.31,
+      "ind_ortg_est": 111.7,
+      "pprod_est": 402.03,
+      "scposs_est": 195.14,
+      "poss_share_est": 15.7,
+      "min_pct_est": 65.6,
+      "usage_est": 23.9,
+      "role_est": "Rotation"
     },
     {
       "name": "Adrian Mosley",
@@ -957,7 +804,14 @@
       "ind_ortg": 100.4,
       "ind_drtg": 98.7,
       "pprod": 388.59,
-      "scposs": 196.34
+      "scposs": 196.34,
+      "ind_ortg_est": 100.4,
+      "pprod_est": 388.78,
+      "scposs_est": 196.43,
+      "poss_share_est": 17.5,
+      "min_pct_est": 70.1,
+      "usage_est": 24.0,
+      "role_est": "Primary"
     },
     {
       "name": "James Freeman IV",
@@ -978,7 +832,14 @@
       "ind_ortg": 101.4,
       "ind_drtg": 102.3,
       "pprod": 257.02,
-      "scposs": 136.48
+      "scposs": 136.48,
+      "ind_ortg_est": 101.6,
+      "pprod_est": 257.89,
+      "scposs_est": 136.92,
+      "poss_share_est": 11.9,
+      "min_pct_est": 55.2,
+      "usage_est": 20.0,
+      "role_est": "Rotation"
     },
     {
       "name": "RJ Dawson",
@@ -999,7 +860,14 @@
       "ind_ortg": 117.2,
       "ind_drtg": 105.0,
       "pprod": 204.8,
-      "scposs": 88.91
+      "scposs": 88.91,
+      "ind_ortg_est": 117.1,
+      "pprod_est": 204.34,
+      "scposs_est": 88.73,
+      "poss_share_est": 7.9,
+      "min_pct_est": 39.6,
+      "usage_est": 19.2,
+      "role_est": "Rotation"
     },
     {
       "name": "Gary Dotson",
@@ -1020,7 +888,14 @@
       "ind_ortg": 89.8,
       "ind_drtg": 107.2,
       "pprod": 201.6,
-      "scposs": 83.37
+      "scposs": 83.37,
+      "ind_ortg_est": 89.7,
+      "pprod_est": 201.49,
+      "scposs_est": 83.33,
+      "poss_share_est": 10.5,
+      "min_pct_est": 46.3,
+      "usage_est": 21.1,
+      "role_est": "Rotation"
     },
     {
       "name": "Kameron Manning-Fuimaono",
@@ -1041,7 +916,14 @@
       "ind_ortg": 78.5,
       "ind_drtg": 105.9,
       "pprod": 190.02,
-      "scposs": 83.8
+      "scposs": 83.8,
+      "ind_ortg_est": 78.5,
+      "pprod_est": 190.17,
+      "scposs_est": 83.87,
+      "poss_share_est": 10.5,
+      "min_pct_est": 55.3,
+      "usage_est": 19.0,
+      "role_est": "Rotation"
     },
     {
       "name": "Corion Long",
@@ -1062,7 +944,14 @@
       "ind_ortg": 109.9,
       "ind_drtg": 104.8,
       "pprod": 146.2,
-      "scposs": 60.65
+      "scposs": 60.65,
+      "ind_ortg_est": 110.0,
+      "pprod_est": 146.39,
+      "scposs_est": 60.72,
+      "poss_share_est": 6.2,
+      "min_pct_est": 37.6,
+      "usage_est": 15.4,
+      "role_est": "Limited"
     },
     {
       "name": "Armani Battiste",
@@ -1083,7 +972,14 @@
       "ind_ortg": 102.8,
       "ind_drtg": 98.4,
       "pprod": 161.96,
-      "scposs": 82.32
+      "scposs": 82.32,
+      "ind_ortg_est": 102.8,
+      "pprod_est": 161.96,
+      "scposs_est": 82.32,
+      "poss_share_est": 6.9,
+      "min_pct_est": 42.6,
+      "usage_est": 16.1,
+      "role_est": "Rotation"
     },
     {
       "name": "Kristian Jemerson",
@@ -1104,7 +1000,14 @@
       "ind_ortg": 109.8,
       "ind_drtg": 103.9,
       "pprod": 99.65,
-      "scposs": 44.85
+      "scposs": 44.85,
+      "ind_ortg_est": 109.9,
+      "pprod_est": 99.75,
+      "scposs_est": 44.89,
+      "poss_share_est": 6.5,
+      "min_pct_est": 32.6,
+      "usage_est": 12.1,
+      "role_est": "Limited"
     },
     {
       "name": "Isaiah Robinson",
@@ -1125,7 +1028,14 @@
       "ind_ortg": 98.4,
       "ind_drtg": 106.4,
       "pprod": 104.47,
-      "scposs": 53.02
+      "scposs": 53.02,
+      "ind_ortg_est": 98.7,
+      "pprod_est": 105.08,
+      "scposs_est": 53.33,
+      "poss_share_est": 5.0,
+      "min_pct_est": 43.0,
+      "usage_est": 10.8,
+      "role_est": "Limited"
     },
     {
       "name": "Azmar Sabb",
@@ -1146,7 +1056,14 @@
       "ind_ortg": 107.6,
       "ind_drtg": 104.6,
       "pprod": 76.95,
-      "scposs": 38.2
+      "scposs": 38.2,
+      "ind_ortg_est": 107.7,
+      "pprod_est": 77.07,
+      "scposs_est": 38.26,
+      "poss_share_est": 8.7,
+      "min_pct_est": 15.0,
+      "usage_est": 20.8,
+      "role_est": "Rotation"
     },
     {
       "name": "Vincent Harris III",
@@ -1167,7 +1084,14 @@
       "ind_ortg": 70.5,
       "ind_drtg": 106.4,
       "pprod": 47.27,
-      "scposs": 23.13
+      "scposs": 23.13,
+      "ind_ortg_est": 70.6,
+      "pprod_est": 47.38,
+      "scposs_est": 23.18,
+      "poss_share_est": 4.1,
+      "min_pct_est": 25.6,
+      "usage_est": 11.4,
+      "role_est": "Limited"
     },
     {
       "name": "Stephen Morgan",
@@ -1188,7 +1112,14 @@
       "ind_ortg": 97.5,
       "ind_drtg": 100.9,
       "pprod": 5.04,
-      "scposs": 2.1
+      "scposs": 2.1,
+      "ind_ortg_est": 97.7,
+      "pprod_est": 5.06,
+      "scposs_est": 2.11,
+      "poss_share_est": 0.9,
+      "min_pct_est": 15.0,
+      "usage_est": 1.5,
+      "role_est": "Limited"
     },
     {
       "name": "Darrius Washington",
@@ -1209,7 +1140,14 @@
       "ind_ortg": 78.3,
       "ind_drtg": 96.9,
       "pprod": 2.16,
-      "scposs": 1.07
+      "scposs": 1.07,
+      "ind_ortg_est": 78.2,
+      "pprod_est": 2.15,
+      "scposs_est": 1.06,
+      "poss_share_est": 1.1,
+      "min_pct_est": 15.0,
+      "usage_est": 0.8,
+      "role_est": "Limited"
     }
   ],
   "formulas": {

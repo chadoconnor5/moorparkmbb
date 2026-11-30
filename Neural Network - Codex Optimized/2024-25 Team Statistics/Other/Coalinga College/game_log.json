@@ -187,7 +187,7 @@
     },
     {
       "date": "11/16/2024",
-      "visitor": "West Hills Coalinga",
+      "visitor": "Coalinga College",
       "home": "Diablo Valley",
       "location": "Away",
       "opponent": "Diablo Valley",
@@ -196,7 +196,7 @@
       "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 25,
         "FGA": 56,
         "3PM": 7,
@@ -212,6 +212,23 @@
         "TO": 18,
         "PF": 10,
         "PTS": 72
+      },
+      "opponent_stats": {
+        "FGM": 31,
+        "FGA": 58,
+        "3PM": 7,
+        "3PA": 19,
+        "FTM": 13,
+        "FTA": 18,
+        "OREB": 10,
+        "DREB": 20,
+        "REB": 30,
+        "AST": 20,
+        "STL": 6,
+        "BLK": 7,
+        "TO": 8,
+        "PF": 21,
+        "PTS": 82
       }
     },
     {

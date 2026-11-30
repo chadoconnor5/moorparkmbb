@@ -18,11 +18,413 @@
     "ind_drtg": 107.5,
     "pprod": 2170.0,
     "scposs": 1064.82,
-    "possessions": 82.8,
-    "tempo": 82.4,
-    "ortg": 99.4,
-    "drtg": 110.1,
-    "net_rtg": -10.7,
+    "game_ff": [
+      {
+        "date": "11/1/2024",
+        "opp": "Fresno",
+        "o": [
+          56.43,
+          22.66,
+          36.36,
+          51.43
+        ],
+        "d": [
+          61.11,
+          25.68,
+          39.39,
+          30.56
+        ]
+      },
+      {
+        "date": "11/6/2024",
+        "opp": "Cypress",
+        "o": [
+          31.73,
+          22.03,
+          29.27,
+          67.31
+        ],
+        "d": [
+          36.29,
+          22.55,
+          40.62,
+          43.55
+        ]
+      },
+      {
+        "date": "11/13/2024",
+        "opp": "Ventura",
+        "o": [
+          63.77,
+          15.67,
+          46.15,
+          23.19
+        ],
+        "d": [
+          53.45,
+          29.86,
+          48.15,
+          32.76
+        ]
+      },
+      {
+        "date": "11/16/2024",
+        "opp": "San Francisco",
+        "o": [
+          50.0,
+          27.09,
+          14.71,
+          53.23
+        ],
+        "d": [
+          66.88,
+          19.43,
+          25.0,
+          28.75
+        ]
+      },
+      {
+        "date": "11/17/2024",
+        "opp": "Sequoias",
+        "o": [
+          50.66,
+          11.81,
+          19.05,
+          18.42
+        ],
+        "d": [
+          51.28,
+          16.39,
+          41.86,
+          30.77
+        ]
+      },
+      {
+        "date": "11/23/2024",
+        "opp": "Pasadena City",
+        "o": [
+          51.56,
+          13.42,
+          8.33,
+          32.81
+        ],
+        "d": [
+          43.42,
+          17.01,
+          50.0,
+          36.84
+        ]
+      },
+      {
+        "date": "11/29/2024",
+        "opp": "Merced",
+        "o": [
+          44.2,
+          17.36,
+          25.71,
+          34.78
+        ],
+        "d": [
+          56.9,
+          17.15,
+          21.88,
+          60.34
+        ]
+      },
+      {
+        "date": "11/30/2024",
+        "opp": "Oxnard",
+        "o": [
+          54.35,
+          8.59,
+          12.12,
+          28.99
+        ],
+        "d": [
+          57.69,
+          18.2,
+          46.43,
+          35.38
+        ]
+      },
+      {
+        "date": "12/4/2024",
+        "opp": "Cerro Coso",
+        "o": [
+          50.0,
+          20.52,
+          14.81,
+          61.9
+        ],
+        "d": [
+          59.23,
+          13.67,
+          33.33,
+          20.0
+        ]
+      },
+      {
+        "date": "12/6/2024",
+        "opp": "Fullerton",
+        "o": [
+          35.23,
+          23.21,
+          7.69,
+          68.18
+        ],
+        "d": [
+          70.59,
+          9.89,
+          31.03,
+          14.71
+        ]
+      },
+      {
+        "date": "12/14/2024",
+        "opp": "LA Pierce",
+        "o": [
+          35.34,
+          21.63,
+          27.78,
+          36.21
+        ],
+        "d": [
+          42.03,
+          17.11,
+          43.9,
+          21.74
+        ]
+      },
+      {
+        "date": "12/18/2024",
+        "opp": "Mt. San Antonio",
+        "o": [
+          50.77,
+          10.83,
+          29.73,
+          38.46
+        ],
+        "d": [
+          61.72,
+          15.78,
+          31.03,
+          29.69
+        ]
+      },
+      {
+        "date": "1/3/2025",
+        "opp": "Rio Hondo",
+        "o": [
+          54.92,
+          15.23,
+          22.86,
+          47.54
+        ],
+        "d": [
+          42.0,
+          8.91,
+          18.75,
+          36.0
+        ]
+      },
+      {
+        "date": "1/15/2025",
+        "opp": "Los Angeles City",
+        "o": [
+          32.61,
+          13.82,
+          12.5,
+          39.13
+        ],
+        "d": [
+          54.32,
+          16.66,
+          44.12,
+          23.46
+        ]
+      },
+      {
+        "date": "1/20/2025",
+        "opp": "LA Trade Tech",
+        "o": [
+          59.02,
+          19.26,
+          13.33,
+          49.18
+        ],
+        "d": [
+          50.65,
+          15.8,
+          25.64,
+          20.78
+        ]
+      },
+      {
+        "date": "1/22/2025",
+        "opp": "LA Harbor",
+        "o": [
+          34.85,
+          12.44,
+          16.28,
+          36.36
+        ],
+        "d": [
+          45.65,
+          18.3,
+          33.33,
+          30.43
+        ]
+      },
+      {
+        "date": "1/24/2025",
+        "opp": "El Camino",
+        "o": [
+          64.47,
+          15.44,
+          34.88,
+          73.68
+        ],
+        "d": [
+          56.31,
+          23.47,
+          46.3,
+          27.18
+        ]
+      },
+      {
+        "date": "1/29/2025",
+        "opp": "Long Beach",
+        "o": [
+          51.16,
+          7.02,
+          33.33,
+          36.05
+        ],
+        "d": [
+          57.41,
+          19.86,
+          46.3,
+          22.22
+        ]
+      },
+      {
+        "date": "1/31/2025",
+        "opp": "Compton",
+        "o": [
+          55.1,
+          22.35,
+          6.45,
+          81.63
+        ],
+        "d": [
+          53.7,
+          16.0,
+          45.95,
+          24.69
+        ]
+      },
+      {
+        "date": "2/5/2025",
+        "opp": "Cerritos",
+        "o": [
+          48.68,
+          15.39,
+          37.5,
+          28.95
+        ],
+        "d": [
+          53.33,
+          19.53,
+          51.28,
+          30.67
+        ]
+      },
+      {
+        "date": "2/7/2025",
+        "opp": "LA Harbor",
+        "o": [
+          64.41,
+          18.69,
+          29.73,
+          30.51
+        ],
+        "d": [
+          54.35,
+          17.57,
+          28.12,
+          17.39
+        ]
+      },
+      {
+        "date": "2/12/2025",
+        "opp": "El Camino",
+        "o": [
+          60.9,
+          16.23,
+          10.0,
+          20.51
+        ],
+        "d": [
+          56.19,
+          16.9,
+          45.28,
+          12.37
+        ]
+      },
+      {
+        "date": "2/14/2025",
+        "opp": "Long Beach",
+        "o": [
+          51.47,
+          18.51,
+          19.51,
+          32.35
+        ],
+        "d": [
+          65.62,
+          16.07,
+          42.42,
+          32.5
+        ]
+      },
+      {
+        "date": "2/19/2025",
+        "opp": "Compton",
+        "o": [
+          45.07,
+          14.19,
+          17.5,
+          25.35
+        ],
+        "d": [
+          91.18,
+          6.31,
+          42.86,
+          35.29
+        ]
+      },
+      {
+        "date": "2/21/2025",
+        "opp": "Cerritos",
+        "o": [
+          50.0,
+          12.08,
+          9.09,
+          19.64
+        ],
+        "d": [
+          61.29,
+          25.55,
+          37.5,
+          8.06
+        ]
+      }
+    ],
+    "possessions": 82.3,
+    "tempo": 81.9,
+    "ortg": 99.1,
+    "drtg": 109.9,
+    "net_rtg": -10.8,
     "game_ratings": [
       {
         "date": "10/31/2024",
@@ -236,9 +638,9 @@
       },
       {
         "date": "1/4/2025",
-        "opponent": "Mt. San Jacinto",
-        "canonical_opponent": "Mt. San Jacinto",
-        "in_system": true,
+        "opponent": "MSJC-MB",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Away",
         "team_score": 105,
@@ -435,438 +837,20 @@
     "opp_ft_rate": 27.8,
     "opp_ts_pct": 57.8,
     "opp_ortg": 100.6,
-    "opp_drtg": 98.1,
-    "sos": 2.1,
-    "ncsos": 5.4,
-    "opp_adjust": -0.134,
-    "pace_adjust": 0.178,
-    "game_ff": [
-      {
-        "date": "11/1/2024",
-        "opp": "Fresno",
-        "o": [
-          56.43,
-          22.66,
-          36.36,
-          51.43
-        ],
-        "d": [
-          61.11,
-          25.68,
-          39.39,
-          30.56
-        ]
-      },
-      {
-        "date": "11/6/2024",
-        "opp": "Cypress",
-        "o": [
-          31.73,
-          22.03,
-          29.27,
-          67.31
-        ],
-        "d": [
-          36.29,
-          22.55,
-          40.62,
-          43.55
-        ]
-      },
-      {
-        "date": "11/13/2024",
-        "opp": "Ventura",
-        "o": [
-          63.77,
-          15.67,
-          46.15,
-          23.19
-        ],
-        "d": [
-          53.45,
-          29.86,
-          48.15,
-          32.76
-        ]
-      },
-      {
-        "date": "11/16/2024",
-        "opp": "San Francisco",
-        "o": [
-          50.0,
-          27.09,
-          14.71,
-          53.23
-        ],
-        "d": [
-          66.88,
-          19.43,
-          25.0,
-          28.75
-        ]
-      },
-      {
-        "date": "11/17/2024",
-        "opp": "Sequoias",
-        "o": [
-          50.66,
-          11.81,
-          19.05,
-          18.42
-        ],
-        "d": [
-          51.28,
-          16.39,
-          41.86,
-          30.77
-        ]
-      },
-      {
-        "date": "11/23/2024",
-        "opp": "Pasadena City",
-        "o": [
-          51.56,
-          13.42,
-          8.33,
-          32.81
-        ],
-        "d": [
-          43.42,
-          17.01,
-          50.0,
-          36.84
-        ]
-      },
-      {
-        "date": "11/29/2024",
-        "opp": "Merced",
-        "o": [
-          44.2,
-          17.36,
-          25.71,
-          34.78
-        ],
-        "d": [
-          56.9,
-          17.15,
-          21.88,
-          60.34
-        ]
-      },
-      {
-        "date": "11/30/2024",
-        "opp": "Oxnard",
-        "o": [
-          54.35,
-          8.59,
-          12.12,
-          28.99
-        ],
-        "d": [
-          57.69,
-          18.2,
-          46.43,
-          35.38
-        ]
-      },
-      {
-        "date": "12/4/2024",
-        "opp": "Cerro Coso",
-        "o": [
-          50.0,
-          20.52,
-          14.81,
-          61.9
-        ],
-        "d": [
-          59.23,
-          13.67,
-          33.33,
-          20.0
-        ]
-      },
-      {
-        "date": "12/6/2024",
-        "opp": "Fullerton",
-        "o": [
-          35.23,
-          23.21,
-          7.69,
-          68.18
-        ],
-        "d": [
-          70.59,
-          9.89,
-          31.03,
-          14.71
-        ]
-      },
-      {
-        "date": "12/14/2024",
-        "opp": "LA Pierce",
-        "o": [
-          35.34,
-          21.63,
-          27.78,
-          36.21
-        ],
-        "d": [
-          42.03,
-          17.11,
-          43.9,
-          21.74
-        ]
-      },
-      {
-        "date": "12/18/2024",
-        "opp": "Mt. San Antonio",
-        "o": [
-          50.77,
-          10.83,
-          29.73,
-          38.46
-        ],
-        "d": [
-          61.72,
-          15.78,
-          31.03,
-          29.69
-        ]
-      },
-      {
-        "date": "1/3/2025",
-        "opp": "Rio Hondo",
-        "o": [
-          54.92,
-          15.23,
-          22.86,
-          47.54
-        ],
-        "d": [
-          42.0,
-          8.91,
-          18.75,
-          36.0
-        ]
-      },
-      {
-        "date": "1/4/2025",
-        "opp": "Mt. San Jacinto",
-        "o": [
-          52.35,
-          11.52,
-          24.44,
-          25.88
-        ],
-        "d": [
-          56.17,
-          14.99,
-          33.33,
-          29.63
-        ]
-      },
-      {
-        "date": "1/15/2025",
-        "opp": "Los Angeles City",
-        "o": [
-          32.61,
-          13.82,
-          12.5,
-          39.13
-        ],
-        "d": [
-          54.32,
-          16.66,
-          44.12,
-          23.46
-        ]
-      },
-      {
-        "date": "1/20/2025",
-        "opp": "LA Trade Tech",
-        "o": [
-          59.02,
-          19.26,
-          13.33,
-          49.18
-        ],
-        "d": [
-          50.65,
-          15.8,
-          25.64,
-          20.78
-        ]
-      },
-      {
-        "date": "1/22/2025",
-        "opp": "LA Harbor",
-        "o": [
-          34.85,
-          12.44,
-          16.28,
-          36.36
-        ],
-        "d": [
-          45.65,
-          18.3,
-          33.33,
-          30.43
-        ]
-      },
-      {
-        "date": "1/24/2025",
-        "opp": "El Camino",
-        "o": [
-          64.47,
-          15.44,
-          34.88,
-          73.68
-        ],
-        "d": [
-          56.31,
-          23.47,
-          46.3,
-          27.18
-        ]
-      },
-      {
-        "date": "1/29/2025",
-        "opp": "Long Beach",
-        "o": [
-          51.16,
-          7.02,
-          33.33,
-          36.05
-        ],
-        "d": [
-          57.41,
-          19.86,
-          46.3,
-          22.22
-        ]
-      },
-      {
-        "date": "1/31/2025",
-        "opp": "Compton",
-        "o": [
-          55.1,
-          22.35,
-          6.45,
-          81.63
-        ],
-        "d": [
-          53.7,
-          16.0,
-          45.95,
-          24.69
-        ]
-      },
-      {
-        "date": "2/5/2025",
-        "opp": "Cerritos",
-        "o": [
-          48.68,
-          15.39,
-          37.5,
-          28.95
-        ],
-        "d": [
-          53.33,
-          19.53,
-          51.28,
-          30.67
-        ]
-      },
-      {
-        "date": "2/7/2025",
-        "opp": "LA Harbor",
-        "o": [
-          64.41,
-          18.69,
-          29.73,
-          30.51
-        ],
-        "d": [
-          54.35,
-          17.57,
-          28.12,
-          17.39
-        ]
-      },
-      {
-        "date": "2/12/2025",
-        "opp": "El Camino",
-        "o": [
-          60.9,
-          16.23,
-          10.0,
-          20.51
-        ],
-        "d": [
-          56.19,
-          16.9,
-          45.28,
-          12.37
-        ]
-      },
-      {
-        "date": "2/14/2025",
-        "opp": "Long Beach",
-        "o": [
-          51.47,
-          18.51,
-          19.51,
-          32.35
-        ],
-        "d": [
-          65.62,
-          16.07,
-          42.42,
-          32.5
-        ]
-      },
-      {
-        "date": "2/19/2025",
-        "opp": "Compton",
-        "o": [
-          45.07,
-          14.19,
-          17.5,
-          25.35
-        ],
-        "d": [
-          91.18,
-          6.31,
-          42.86,
-          35.29
-        ]
-      },
-      {
-        "date": "2/21/2025",
-        "opp": "Cerritos",
-        "o": [
-          50.0,
-          12.08,
-          9.09,
-          19.64
-        ],
-        "d": [
-          61.29,
-          25.55,
-          37.5,
-          8.06
-        ]
-      }
-    ],
+    "opp_drtg": 98.0,
+    "sos": 2.3,
+    "ncsos": 6.0,
+    "opp_adjust": -0.13,
+    "pace_adjust": 0.174,
     "adj_ff": {
       "efg_pct": 49.8,
-      "tov_pct": 16.8,
+      "tov_pct": 17.0,
       "oreb_pct": 24.0,
-      "ft_rate": 37.9,
-      "opp_efg_pct": 54.1,
-      "opp_tov_pct": 18.0,
+      "ft_rate": 38.3,
+      "opp_efg_pct": 54.0,
+      "opp_tov_pct": 18.1,
       "dreb_pct": 64.8,
-      "opp_ft_rate": 28.8
+      "opp_ft_rate": 28.9
     }
   },
   "players": [
@@ -874,190 +858,253 @@
       "name": "Kenneth Tyree",
       "efg_pct": 51.1,
       "tov_pct": 15.3,
-      "oreb_pct": 5.1,
+      "oreb_pct": 2.6,
       "ft_rate": 57.7,
       "ts_pct": 57.7,
-      "dreb_pct": 10.9,
-      "usage_pct": 56.4,
-      "shot_pct": 52.3,
-      "ast_rate": 55.8,
+      "dreb_pct": 6.8,
+      "usage_pct": 29.2,
+      "shot_pct": 27.5,
+      "ast_rate": 19.3,
       "to_rate": 14.8,
       "blk_pct": 0.4,
-      "stl_pct": 2.8,
-      "fc_per_40": 6.1,
-      "fd_per_40": 11.0,
-      "ind_ortg": 108.2,
-      "ind_drtg": 112.6,
-      "pprod": 561.17,
-      "scposs": 274.99
+      "stl_pct": 1.4,
+      "fc_per_40": 3.7,
+      "fd_per_40": 8.0,
+      "ind_ortg": 105.9,
+      "ind_drtg": 115.3,
+      "pprod": 293.24,
+      "scposs": 142.65,
+      "ind_ortg_est": 107.6,
+      "pprod_est": 554.84,
+      "scposs_est": 272.12,
+      "poss_share_est": 27.0,
+      "min_pct_est": 78.9,
+      "usage_est": 30.1,
+      "role_est": "Primary"
     },
     {
       "name": "Marques Calcote",
       "efg_pct": 54.4,
       "tov_pct": 17.2,
-      "oreb_pct": 4.7,
+      "oreb_pct": 2.0,
       "ft_rate": 42.8,
       "ts_pct": 55.8,
-      "dreb_pct": 27.0,
-      "usage_pct": 48.5,
-      "shot_pct": 48.0,
-      "ast_rate": 32.6,
+      "dreb_pct": 15.6,
+      "usage_pct": 22.9,
+      "shot_pct": 22.7,
+      "ast_rate": 9.6,
       "to_rate": 16.5,
-      "blk_pct": 0.9,
-      "stl_pct": 4.4,
-      "fc_per_40": 5.7,
-      "fd_per_40": 7.7,
-      "ind_ortg": 98.3,
-      "ind_drtg": 103.4,
-      "pprod": 448.36,
-      "scposs": 232.5
+      "blk_pct": 0.8,
+      "stl_pct": 2.2,
+      "fc_per_40": 2.9,
+      "fd_per_40": 5.7,
+      "ind_ortg": 95.3,
+      "ind_drtg": 110.6,
+      "pprod": 210.78,
+      "scposs": 107.86,
+      "ind_ortg_est": 98.9,
+      "pprod_est": 453.73,
+      "scposs_est": 235.12,
+      "poss_share_est": 22.0,
+      "min_pct_est": 81.8,
+      "usage_est": 25.8,
+      "role_est": "Primary"
     },
     {
       "name": "Chase McDuffie",
       "efg_pct": 56.4,
       "tov_pct": 14.4,
-      "oreb_pct": 12.4,
+      "oreb_pct": 6.2,
       "ft_rate": 28.7,
       "ts_pct": 57.7,
-      "dreb_pct": 38.5,
-      "usage_pct": 40.5,
-      "shot_pct": 44.6,
-      "ast_rate": 14.4,
+      "dreb_pct": 19.5,
+      "usage_pct": 20.2,
+      "shot_pct": 21.8,
+      "ast_rate": 7.5,
       "to_rate": 12.7,
-      "blk_pct": 2.3,
-      "stl_pct": 3.2,
-      "fc_per_40": 6.0,
-      "fd_per_40": 5.0,
-      "ind_ortg": 107.1,
-      "ind_drtg": 101.2,
-      "pprod": 367.49,
-      "scposs": 177.29
+      "blk_pct": 1.5,
+      "stl_pct": 2.4,
+      "fc_per_40": 3.0,
+      "fd_per_40": 4.5,
+      "ind_ortg": 106.5,
+      "ind_drtg": 108.5,
+      "pprod": 187.0,
+      "scposs": 89.91,
+      "ind_ortg_est": 108.3,
+      "pprod_est": 375.54,
+      "scposs_est": 180.93,
+      "poss_share_est": 18.1,
+      "min_pct_est": 71.3,
+      "usage_est": 22.4,
+      "role_est": "Rotation"
     },
     {
       "name": "Hansen Clarke",
       "efg_pct": 45.8,
       "tov_pct": 14.6,
-      "oreb_pct": 2.3,
+      "oreb_pct": 1.8,
       "ft_rate": 24.4,
       "ts_pct": 48.8,
-      "dreb_pct": 16.2,
-      "usage_pct": 39.8,
-      "shot_pct": 44.1,
-      "ast_rate": 23.2,
+      "dreb_pct": 9.5,
+      "usage_pct": 21.8,
+      "shot_pct": 25.0,
+      "ast_rate": 10.9,
       "to_rate": 14.3,
       "blk_pct": 0.4,
-      "stl_pct": 3.8,
-      "fc_per_40": 5.5,
-      "fd_per_40": 4.3,
-      "ind_ortg": 92.5,
-      "ind_drtg": 108.8,
-      "pprod": 332.44,
-      "scposs": 148.16
+      "stl_pct": 1.4,
+      "fc_per_40": 3.4,
+      "fd_per_40": 4.1,
+      "ind_ortg": 101.9,
+      "ind_drtg": 114.4,
+      "pprod": 207.12,
+      "scposs": 89.26,
+      "ind_ortg_est": 92.4,
+      "pprod_est": 331.46,
+      "scposs_est": 147.76,
+      "poss_share_est": 18.0,
+      "min_pct_est": 73.3,
+      "usage_est": 22.5,
+      "role_est": "Rotation"
     },
     {
       "name": "Antonio Lewis",
       "efg_pct": 48.9,
       "tov_pct": 17.6,
-      "oreb_pct": 18.4,
+      "oreb_pct": 10.8,
       "ft_rate": 48.9,
       "ts_pct": 53.2,
-      "dreb_pct": 38.8,
-      "usage_pct": 29.7,
-      "shot_pct": 27.9,
-      "ast_rate": 9.4,
+      "dreb_pct": 20.0,
+      "usage_pct": 15.5,
+      "shot_pct": 14.7,
+      "ast_rate": 5.5,
       "to_rate": 13.1,
-      "blk_pct": 5.1,
-      "stl_pct": 1.5,
-      "fc_per_40": 7.9,
-      "fd_per_40": 5.3,
-      "ind_ortg": 106.9,
-      "ind_drtg": 103.3,
-      "pprod": 196.59,
-      "scposs": 100.36
+      "blk_pct": 2.9,
+      "stl_pct": 0.9,
+      "fc_per_40": 4.7,
+      "fd_per_40": 4.2,
+      "ind_ortg": 93.8,
+      "ind_drtg": 110.6,
+      "pprod": 92.46,
+      "scposs": 45.24,
+      "ind_ortg_est": 107.0,
+      "pprod_est": 196.91,
+      "scposs_est": 100.52,
+      "poss_share_est": 10.1,
+      "min_pct_est": 49.0,
+      "usage_est": 17.3,
+      "role_est": "Rotation"
     },
     {
       "name": "Trayvon Turner",
       "efg_pct": 53.5,
       "tov_pct": 18.1,
-      "oreb_pct": 12.5,
+      "oreb_pct": 10.7,
       "ft_rate": 29.2,
       "ts_pct": 54.9,
-      "dreb_pct": 17.0,
-      "usage_pct": 34.5,
-      "shot_pct": 35.3,
-      "ast_rate": 18.0,
+      "dreb_pct": 14.9,
+      "usage_pct": 26.7,
+      "shot_pct": 27.7,
+      "ast_rate": 13.9,
       "to_rate": 15.5,
       "blk_pct": 0.0,
-      "stl_pct": 4.2,
-      "fc_per_40": 5.5,
-      "fd_per_40": 4.1,
-      "ind_ortg": 102.6,
-      "ind_drtg": 107.7,
-      "pprod": 92.19,
-      "scposs": 47.24
+      "stl_pct": 4.0,
+      "fc_per_40": 4.3,
+      "fd_per_40": 5.8,
+      "ind_ortg": 108.5,
+      "ind_drtg": 107.0,
+      "pprod": 79.03,
+      "scposs": 40.97,
+      "ind_ortg_est": 102.8,
+      "pprod_est": 92.53,
+      "scposs_est": 47.41,
+      "poss_share_est": 17.3,
+      "min_pct_est": 15.0,
+      "usage_est": 27.6,
+      "role_est": "Primary"
     },
     {
       "name": "Osahon Oro",
       "efg_pct": 29.2,
       "tov_pct": 18.1,
-      "oreb_pct": 3.6,
+      "oreb_pct": 1.1,
       "ft_rate": 16.9,
       "ts_pct": 32.8,
-      "dreb_pct": 19.6,
-      "usage_pct": 16.7,
-      "shot_pct": 18.4,
-      "ast_rate": 6.1,
+      "dreb_pct": 11.0,
+      "usage_pct": 9.7,
+      "shot_pct": 11.3,
+      "ast_rate": 3.3,
       "to_rate": 16.6,
       "blk_pct": 1.6,
-      "stl_pct": 2.4,
-      "fc_per_40": 5.2,
-      "fd_per_40": 1.6,
-      "ind_ortg": 67.7,
-      "ind_drtg": 109.9,
-      "pprod": 51.03,
-      "scposs": 22.47
+      "stl_pct": 2.0,
+      "fc_per_40": 3.3,
+      "fd_per_40": 3.1,
+      "ind_ortg": 79.2,
+      "ind_drtg": 112.2,
+      "pprod": 35.02,
+      "scposs": 14.53,
+      "ind_ortg_est": 67.7,
+      "pprod_est": 51.02,
+      "scposs_est": 22.46,
+      "poss_share_est": 4.6,
+      "min_pct_est": 31.6,
+      "usage_est": 11.0,
+      "role_est": "Limited"
     },
     {
       "name": "Kyle McDowell",
       "efg_pct": 44.7,
       "tov_pct": 54.1,
-      "oreb_pct": 11.8,
+      "oreb_pct": 7.5,
       "ft_rate": 57.9,
       "ts_pct": 46.4,
-      "dreb_pct": 14.6,
-      "usage_pct": 10.5,
-      "shot_pct": 7.2,
-      "ast_rate": 1.8,
+      "dreb_pct": 5.9,
+      "usage_pct": 6.6,
+      "shot_pct": 4.4,
+      "ast_rate": 1.7,
       "to_rate": 26.0,
-      "blk_pct": 1.3,
-      "stl_pct": 1.8,
-      "fc_per_40": 6.6,
-      "fd_per_40": 2.0,
-      "ind_ortg": 92.7,
-      "ind_drtg": 113.1,
-      "pprod": 65.09,
-      "scposs": 34.42
+      "blk_pct": 1.1,
+      "stl_pct": 1.6,
+      "fc_per_40": 3.1,
+      "fd_per_40": 3.0,
+      "ind_ortg": 95.8,
+      "ind_drtg": 114.9,
+      "pprod": 42.98,
+      "scposs": 22.02,
+      "ind_ortg_est": 92.7,
+      "pprod_est": 65.09,
+      "scposs_est": 34.42,
+      "poss_share_est": 3.2,
+      "min_pct_est": 41.8,
+      "usage_est": 7.7,
+      "role_est": "Limited"
     },
     {
       "name": "Shane Sands",
       "efg_pct": 40.3,
       "tov_pct": 12.2,
-      "oreb_pct": 4.9,
+      "oreb_pct": 2.9,
       "ft_rate": 11.1,
       "ts_pct": 42.2,
-      "dreb_pct": 17.3,
-      "usage_pct": 38.2,
-      "shot_pct": 48.9,
+      "dreb_pct": 5.7,
+      "usage_pct": 20.9,
+      "shot_pct": 23.8,
       "ast_rate": 0.0,
       "to_rate": 11.7,
       "blk_pct": 0.0,
-      "stl_pct": 4.2,
-      "fc_per_40": 10.2,
-      "fd_per_40": 2.4,
-      "ind_ortg": 80.2,
-      "ind_drtg": 106.9,
-      "pprod": 28.88,
-      "scposs": 10.86
+      "stl_pct": 2.4,
+      "fc_per_40": 7.0,
+      "fd_per_40": 3.5,
+      "ind_ortg": 93.8,
+      "ind_drtg": 113.3,
+      "pprod": 16.6,
+      "scposs": 6.17,
+      "ind_ortg_est": 81.1,
+      "pprod_est": 29.29,
+      "scposs_est": 11.0,
+      "poss_share_est": 3.2,
+      "min_pct_est": 19.1,
+      "usage_est": 8.7,
+      "role_est": "Limited"
     },
     {
       "name": "Marcus Calcote",
@@ -1066,40 +1113,54 @@
       "oreb_pct": 2.6,
       "ft_rate": 100.0,
       "ts_pct": 60.5,
-      "dreb_pct": 7.8,
-      "usage_pct": 26.0,
-      "shot_pct": 19.8,
-      "ast_rate": 20.5,
+      "dreb_pct": 7.5,
+      "usage_pct": 24.4,
+      "shot_pct": 18.5,
+      "ast_rate": 19.1,
       "to_rate": 16.2,
       "blk_pct": 0.0,
       "stl_pct": 1.1,
       "fc_per_40": 3.6,
-      "fd_per_40": 7.4,
-      "ind_ortg": 109.3,
-      "ind_drtg": 117.9,
-      "pprod": 25.61,
-      "scposs": 13.58
+      "fd_per_40": 9.3,
+      "ind_ortg": 109.4,
+      "ind_drtg": 115.9,
+      "pprod": 25.35,
+      "scposs": 13.44,
+      "ind_ortg_est": 109.2,
+      "pprod_est": 25.53,
+      "scposs_est": 13.55,
+      "poss_share_est": 26.9,
+      "min_pct_est": 15.0,
+      "usage_est": 7.2,
+      "role_est": "Limited"
     },
     {
       "name": "Davonte Strong",
       "efg_pct": 0.0,
       "tov_pct": 66.7,
-      "oreb_pct": 10.6,
+      "oreb_pct": 11.5,
       "ft_rate": 0.0,
       "ts_pct": 0.0,
-      "dreb_pct": 21.1,
-      "usage_pct": 17.6,
-      "shot_pct": 11.6,
+      "dreb_pct": 22.6,
+      "usage_pct": 5.1,
+      "shot_pct": 6.0,
       "ast_rate": 0.0,
       "to_rate": 50.0,
       "blk_pct": 0.0,
       "stl_pct": 0.0,
-      "fc_per_40": 7.3,
-      "fd_per_40": 0.5,
-      "ind_ortg": 17.6,
-      "ind_drtg": 115.0,
-      "pprod": 0.68,
-      "scposs": 0.34
+      "fc_per_40": 4.0,
+      "fd_per_40": 2.4,
+      "ind_ortg": 61.4,
+      "ind_drtg": 113.0,
+      "pprod": 0.66,
+      "scposs": 0.32,
+      "ind_ortg_est": 17.6,
+      "pprod_est": 0.68,
+      "scposs_est": 0.34,
+      "poss_share_est": 1.5,
+      "min_pct_est": 15.0,
+      "usage_est": 1.2,
+      "role_est": "Limited"
     },
     {
       "name": "Jeremiah Howell",
@@ -1109,18 +1170,25 @@
       "ft_rate": 0.0,
       "ts_pct": 0.0,
       "dreb_pct": 0.0,
-      "usage_pct": 11.0,
-      "shot_pct": 18.2,
+      "usage_pct": 7.1,
+      "shot_pct": 11.9,
       "ast_rate": 0.0,
       "to_rate": 0.0,
       "blk_pct": 0.0,
       "stl_pct": 0.0,
       "fc_per_40": 0.0,
-      "fd_per_40": 0.5,
+      "fd_per_40": 2.4,
       "ind_ortg": 0.0,
-      "ind_drtg": 123.5,
+      "ind_drtg": 121.2,
       "pprod": 0.0,
-      "scposs": 0.0
+      "scposs": 0.0,
+      "ind_ortg_est": 0.0,
+      "pprod_est": 0.0,
+      "scposs_est": 0.0,
+      "poss_share_est": 0.4,
+      "min_pct_est": 15.0,
+      "usage_est": 0.5,
+      "role_est": "Limited"
     }
   ],
   "formulas": {
