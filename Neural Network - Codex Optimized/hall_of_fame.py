@@ -1456,7 +1456,7 @@ def build(season_files):
                               else f"PRPG! (est) {f1(p.get('porp_est'))}")
             def top(ps, val, why):
                 ps = [p for p in ps if val(p) is not None]
-                return [{"k": K(p), "why": why(p)} for p in sorted(ps, key=val, reverse=True)[:10]]
+                return [{"k": K(p), "why": why(p), "s": round(val(p), 2)} for p in sorted(ps, key=val, reverse=True)[:10]]
             POY = lambda p: None if imp(p) is None else imp(p) + .8 * znet(tn.get(p["school"], 0))
             VAL = lambda p: None if imp(p) is None else .5 * imp(p) + .5 * znet(tn.get(p["school"], 0))
             DEF = lambda p: (zv(p, "spg") + zv(p, "bpg") + .5 * zv(p, "drpg") - (zv(p, "ind_drtg") if not p.get("fm") else 0)
@@ -1484,7 +1484,7 @@ def build(season_files):
                     was = P[K(p)]["seasons"].get(pv, {}) if K(p) in P else {}
                     mip.append((rv(imp(p)) - IMP[k0][0], p, IMP[k0][0], was.get("ppg")))
             R["rmip"] = [{"k": K(p), "why": [f"impact percentile {round(100 * a)} → {round(100 * rv(imp(p)))} (+{round(100 * d)}) vs {yr_(pv)}",
-                                              f"{f1(b)} → {f1(p.get('ppg'))} ppg", team(p)]}
+                                              f"{f1(b)} → {f1(p.get('ppg'))} ppg", team(p)], "s": round(100 * d)}
                          for d, p, a, b in sorted(mip, key=lambda x: -x[0])[:10]]
             out[rg] = R
         return out
