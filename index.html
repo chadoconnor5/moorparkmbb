@@ -9209,6 +9209,8 @@ function slSortRuns(key) {
   showView = function (v) {
     document.body.classList.remove('hof-on');
     document.getElementById('btn-hof').classList.remove('active');
+    // leaving the Hall: the Misc tab it sat in goes back to Dominance, so a season switch elsewhere doesn't reopen it
+    if (v !== 'storylines' && slActiveTab === 'hof') slActiveTab = 'dominance';
     sv.apply(this, arguments);
     if (v === 'storylines' && slActiveTab === 'hof') slSwitchTab('dominance', 'Dominance');
   };
@@ -9225,6 +9227,8 @@ function openHof() {
   window.scrollTo(0, 0);
 }
 function hofInit() {
+  const slv = document.getElementById('storylines-view');
+  if (slv && getComputedStyle(slv).display === 'none') return;     // only while the Hall is the page showing
   document.body.classList.add('hof-on');
   const f = document.getElementById('hof-frame');
   if (!f.src) f.src = 'hof.html' + __sdv('season_data/hof.js');
