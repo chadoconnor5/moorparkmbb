@@ -92,7 +92,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   (30 a run, resumes, stops at the first refusal / 3 unreadable pages) -> boxes/<id>.json in parse_boxscore's format.
   EC-Compton Center (El Camino College Compton Center, slug eccomptoncenter) is Compton (parse_old_season.SLUG_NAME,
   generate_team_stats.TEAM_ALIASES).
-  --conf <batch> (CONF_SLUGS: wsc-north, wsc-south, orange-empire, pcac, south-coast-south, south-coast-north,
+  --conf <batch> (CONF_SLUGS: wsc-north, wsc-south, wsc-east (2016-19), orange-empire, pcac, south-coast-south, south-coast-north,
   inland-empire, coast-north, big-eight, coast-south, bay-valley, central-valley, golden-valley; today's conferences by
   the 2016-17 team pages, a batch to scrape) fetches that batch's missing team pages first, up to --max 220 a run.
   A box score page that comes back as the site's empty shell is read again on the same page after 4 s and 8 s (the

@@ -24,6 +24,7 @@ from scrape_old_team import SITE, Tables
 CONF_SLUGS = {      # today's conferences, by the site's 2016-17 team pages (a batch to scrape, not that season's lineup)
     "wsc-north": ["allanhancock", "cuesta", "lapierce", "moorpark", "oxnard", "santabarbara", "ventura"],
     "wsc-south": ["antelopevalley", "bakersfield", "canyons", "citrus", "glendale", "lavalley", "santamonica", "westla"],
+    "wsc-east": ["antelopevalley", "barstow", "citrus", "glendale", "lavalley", "victorvalley"],   # 2016-19's WSC East
     "orange-empire": ["cypress", "fullerton", "irvinevalley", "orangecoast", "riverside", "saddleback", "santaana"],
     "pcac": ["cuyamaca", "grossmont", "imperialvalley", "miracosta", "palomar", "sandiego", "sandiegomesa",
              "sandiegomiramar", "southwestern"],
