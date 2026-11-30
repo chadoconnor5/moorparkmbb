@@ -87,5 +87,43 @@
     "FG%": 42.4,
     "3P%": 31.6,
     "FT%": 64.4
+  },
+  "min_totals": {
+    "games": 3,
+    "MIN": 120,
+    "FGM": 63,
+    "FGA": 169,
+    "3PM": 14,
+    "3PA": 64,
+    "FTM": 58,
+    "FTA": 78,
+    "OREB": 27,
+    "DREB": 71,
+    "REB": 98,
+    "AST": 18,
+    "STL": 14,
+    "BLK": 4,
+    "TO": 32,
+    "PF": 41,
+    "PTS": 198
+  },
+  "min_opponent_totals": {
+    "games": 3,
+    "FGM": 93,
+    "FGA": 195,
+    "3PM": 19,
+    "3PA": 55,
+    "FTM": 29,
+    "FTA": 44,
+    "OREB": 33,
+    "DREB": 84,
+    "REB": 117,
+    "AST": 47,
+    "STL": 22,
+    "BLK": 13,
+    "TO": 32,
+    "PF": 61,
+    "PTS": 234,
+    "MIN": 120
   }
 }

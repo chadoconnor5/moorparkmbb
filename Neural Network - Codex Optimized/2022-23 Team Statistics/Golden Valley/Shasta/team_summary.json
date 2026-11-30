@@ -2,9 +2,8 @@
   "team": "Shasta",
   "games_played": 29,
   "record": {
-    "Overall (.250)": "7-21",
-    "Conference (.222)": "2-7",
-    "Region (.259)": "7-20"
+    "Overall (.276)": "8-21",
+    "Conference (.300)": "3-7"
   },
   "totals": {
     "games": 29,
@@ -87,5 +86,43 @@
     "FG%": 48.2,
     "3P%": 35.1,
     "FT%": 65.3
+  },
+  "min_totals": {
+    "games": 1,
+    "MIN": 40,
+    "FGM": 26,
+    "FGA": 65,
+    "3PM": 8,
+    "3PA": 25,
+    "FTM": 8,
+    "FTA": 16,
+    "OREB": 11,
+    "DREB": 24,
+    "REB": 35,
+    "AST": 12,
+    "STL": 2,
+    "BLK": 3,
+    "TO": 12,
+    "PF": 18,
+    "PTS": 68
+  },
+  "min_opponent_totals": {
+    "games": 1,
+    "FGM": 32,
+    "FGA": 71,
+    "3PM": 3,
+    "3PA": 17,
+    "FTM": 13,
+    "FTA": 24,
+    "OREB": 15,
+    "DREB": 32,
+    "REB": 47,
+    "AST": 8,
+    "STL": 6,
+    "BLK": 5,
+    "TO": 7,
+    "PF": 18,
+    "PTS": 80,
+    "MIN": 40
   }
 }

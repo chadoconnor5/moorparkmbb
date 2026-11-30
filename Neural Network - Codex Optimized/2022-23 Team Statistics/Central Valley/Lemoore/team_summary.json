@@ -1,5 +1,5 @@
 {
-  "team": "West Hills Lemoore",
+  "team": "Lemoore",
   "games_played": 28,
   "record": {
     "Overall (.448)": "13-16",
@@ -87,5 +87,43 @@
     "FG%": 45.2,
     "3P%": 32.1,
     "FT%": 70.0
+  },
+  "min_totals": {
+    "games": 5,
+    "MIN": 200,
+    "FGM": 118,
+    "FGA": 328,
+    "3PM": 43,
+    "3PA": 137,
+    "FTM": 56,
+    "FTA": 78,
+    "OREB": 55,
+    "DREB": 128,
+    "REB": 183,
+    "AST": 42,
+    "STL": 22,
+    "BLK": 6,
+    "TO": 73,
+    "PF": 89,
+    "PTS": 335
+  },
+  "min_opponent_totals": {
+    "games": 5,
+    "FGM": 155,
+    "FGA": 347,
+    "3PM": 36,
+    "3PA": 119,
+    "FTM": 63,
+    "FTA": 89,
+    "OREB": 67,
+    "DREB": 145,
+    "REB": 212,
+    "AST": 85,
+    "STL": 43,
+    "BLK": 32,
+    "TO": 57,
+    "PF": 84,
+    "PTS": 409,
+    "MIN": 200
   }
 }
