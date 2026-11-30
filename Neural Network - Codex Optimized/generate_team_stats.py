@@ -27,6 +27,8 @@ STATS_DIR = stats_dir(DEFAULT_SEASON)
 # Alias map: abbreviated box score keys -> canonical team names
 TEAM_ALIASES = {
     "MSJC-M": "Mt. San Jacinto",
+    "EC-Compton Center": "Compton",       # El Camino College Compton Center (2016-17 and before) is Compton
+    "El Camino-Compton Center": "Compton",
     "HARBOR-M": "LA Harbor",
     "LASW-M": "LA Southwest",
     "COD-M": "Desert",
