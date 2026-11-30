@@ -112,7 +112,8 @@ def main():
         todo = [g for g in ids if not (out / f"{g}.json").exists()]
         print(f"{len(ids)} box scores linked{' (' + a.conf + ')' if a.conf else ''}: {len(ids) - len(todo)} saved, "
               f"{len(todo)} to go (at most {a.max - f.count} this run)")
-        for g in todo:
+        for i, g in enumerate(todo):
+            left = f"[{len(todo) - i - 1} left]"
             html = f.get(BOX_URL.format(season=a.season, gid=g))
             if RATE.search(html[:30000]):
                 print("STOPPED: the site shows its rate-limit page. Nothing more read; wait a day.")
@@ -138,19 +139,19 @@ def main():
                 (out / f"{g}.json").write_text(json.dumps(box, indent=1), encoding="utf-8")
                 done += 1
                 miss = 0
-                print(f"  saved {g} (one side only: {box['partial']})")
+                print(f"  {left} saved {g} (one side only: {box['partial']})")
                 continue
             if n < 10 and (bad / f"{g}.html").exists():
                 # empty a second time (most blank pages fill in on a later try): no stats posted; recorded, not retried
                 (out / f"{g}.json").write_text(json.dumps({"empty": True, "note": "no stats posted on the site"}),
                                               encoding="utf-8")
-                print(f"  {g}: empty again -- no stats posted; moving on")
+                print(f"  {left} {g}: empty again -- no stats posted; moving on")
                 continue
             if n < 10 or len(box.get("score") or {}) != 2:
                 bad.mkdir(exist_ok=True)
                 (bad / f"{g}.html").write_text(html, encoding="utf-8")
                 miss += 1
-                print(f"  {g}: didn't read as a box score ({n} players) -- kept in boxes/unreadable/")
+                print(f"  {left} {g}: didn't read as a box score ({n} players) -- kept in boxes/unreadable/")
                 if miss >= 3:
                     print("STOPPED: 3 pages in a row didn't read as box scores. Push and send this to Claude.")
                     start_cooldown("3 unreadable box scores", html)
@@ -160,7 +161,7 @@ def main():
             (out / f"{g}.json").write_text(json.dumps(box, indent=1), encoding="utf-8")
             done += 1
             sc = box["score"]
-            print(f"  saved {g}: {box['visitor']} {sc.get(box['visitor'])}, {box['home']} {sc.get(box['home'])} ({n} players)")
+            print(f"  {left} saved {g}: {box['visitor']} {sc.get(box['visitor'])}, {box['home']} {sc.get(box['home'])} ({n} players)")
     except BudgetExhausted:
         print(f"Done for tonight ({a.max} pages).")
     except Throttled as e:
