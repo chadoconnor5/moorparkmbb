@@ -1,36 +1,14 @@
 # Tracker vs play-by-play: what to check on film
 
-## 2026-11-02 vs Antelope Valley: 246/263 matched, 20 to check
+## 2026-11-02 vs Antelope Valley: 256/270 matched, 0 to check
 
-- 1H 18:24 (4-2): tracker Antelope Valley to (TEAM), play-by-play Antelope Valley 3x (Trovary Cavil) [id mw0239tap3cl]
-- 1H 18:24 (4-2): play-by-play has Moorpark dreb (TEAM) the tracker doesn't
-- 1H 17:30 (4-2): play-by-play has Moorpark to (Quian Khawaja) the tracker doesn't
-- 1H 08:10 (37-12): play-by-play has Antelope Valley to (Maxwell Riley) the tracker doesn't
-- 1H 07:00 (37-16): play-by-play has Antelope Valley 2x (Hunter Aime) the tracker doesn't (and its rebound, TEAM)
-- 1H 06:51 (40-16): play-by-play has Moorpark 2x (Eric Kubel) the tracker doesn't (and its rebound, Ashton Carraway)
-- 1H 03:20 (47-20): play-by-play has Moorpark oreb (Axel Ostergard) the tracker doesn't
-- 1H 03:14 (47-20): play-by-play has Moorpark 2x (Axel Ostergard) the tracker doesn't
-- 1H 00:00 (55-33): play-by-play has Antelope Valley 3x (Aj Duke) the tracker doesn't (and its rebound, TEAM)
-- 2H 13:31 (70-54): tracker Moorpark 3x (TEAM), play-by-play Moorpark 2x (Quian Khawaja) [id mw04cbv0vi38]
-- 2H ~13:01: tracker has Moorpark 3x (TEAM) the play-by-play doesn't [id mw04fcbr4r6d] (and its rebound)
-- 2H 06:47 (81-65): tracker Antelope Valley 3x (TEAM), play-by-play Antelope Valley 2x (Trovary Cavil) [id mw04v03cw5yh]
-- 2H ~04:40: tracker has Antelope Valley 3x (TEAM) the play-by-play doesn't [id mw050v08cjwa] (and its rebound)
-- 2H ~04:28: tracker has Moorpark 3x (TEAM) the play-by-play doesn't [id mw0516m6orkz] (and its rebound)
-- 2H ~04:28: tracker has Antelope Valley 2x (TEAM) the play-by-play doesn't [id mw051bnokhzz] (and its rebound)
-- 2H ~04:20: tracker has Moorpark 3x (TEAM) the play-by-play doesn't [id mw051n63prp9] (and its rebound)
-- 2H ~03:48: tracker has Moorpark 2x (TEAM) the play-by-play doesn't [id mw052nsxy0g7] (and its rebound)
-- 2H 02:14 (96-71): tracker Antelope Valley to (TEAM), play-by-play Antelope Valley 2x (Chailyn Finley) [id mw055u4stmcm]
-- 2H 02:14 (96-71): play-by-play has Moorpark dreb (TEAM) the tracker doesn't
-- 2H 00:39 (102-71): tracker Moorpark 2x (TEAM), play-by-play Moorpark 3x (George Hees) [id mw059x9gbkv1]
 
-## 2026-11-03 vs San Bernardino Valley: 238/252 matched, 16 to check
+## 2026-11-03 vs San Bernardino Valley: 240/254 matched, 14 to check
 
-- 1H 13:10 (12-8): play-by-play has Moorpark to (Mathew Wilson) the tracker doesn't
 - 1H 12:07 (15-11): tracker Moorpark dreb (TEAM), play-by-play San Bernardino Valley oreb (Mansur Mcclain) [id mw190oz1xend]
 - 1H ~12:07: tracker has Moorpark to (TEAM) the play-by-play doesn't [id mw190rr6sku9]
 - 1H 10:42 (17-11): tracker San Bernardino Valley 3x (TEAM), play-by-play San Bernardino Valley 2x (Timi Ogunsanya) [id mw193k7xehtq]
 - 1H ~09:20: tracker has San Bernardino Valley 3x (TEAM) the play-by-play doesn't [id mw19682urmpe] (and its rebound)
-- 1H 03:46 (33-27): play-by-play has San Bernardino Valley to (Mohamadou Dioum) the tracker doesn't
 - 1H 00:00 (41-34): play-by-play has Moorpark 3x (Axel Ostergard) the tracker doesn't (and its rebound, TEAM)
 - 2H 14:32 (53-43): tracker Moorpark to (TEAM), play-by-play Moorpark 3x (Axel Ostergard) [id mw1avtm3x1eg]
 - 2H 14:32 (53-43): play-by-play has San Bernardino Valley dreb (TEAM) the tracker doesn't
@@ -42,11 +20,10 @@
 - 2H 09:57 (59-50): tracker Moorpark 2x (TEAM), play-by-play San Bernardino Valley 2x (Jurrell Baldwin) [id mw1b76ynrwt1] (and its rebound: tracker San Bernardino Valley, play-by-play San Bernardino Valley Tariq Iscandari)
 - 2H ~04:11: tracker has Moorpark oreb (TEAM) the play-by-play doesn't [id mw1bmyre8ph2]
 
-## 2026-11-04 vs Palomar: 282/291 matched, 13 to check
+## 2026-11-04 vs Palomar: 284/293 matched, 12 to check
 
 - 1H 16:42 (6-6): play-by-play has Moorpark to (Axel Ostergard) the tracker doesn't
 - 1H 16:41 (6-6): play-by-play has Palomar to (Phoenix Mosley) the tracker doesn't
-- 1H 07:59 (28-27): play-by-play has Moorpark to (Mathew Wilson) the tracker doesn't
 - 1H ~03:54: tracker has Palomar dreb (TEAM) the play-by-play doesn't [id mw2vfh021e2n]
 - 1H 03:46 (36-42): tracker Moorpark dreb (TEAM), play-by-play Palomar oreb (Ryder Sundquist) [id mw2vforcqlgi]
 - 1H 03:44 (36-42): play-by-play has Palomar to (Ryder Sundquist) the tracker doesn't
@@ -56,9 +33,9 @@
 - 2H ~06:46: tracker has Palomar 2x (TEAM) the play-by-play doesn't [id mw2xdmj336ej] (and its rebound)
 - 2H ~02:57: tracker has Moorpark to (TEAM) the play-by-play doesn't [id mw2xnvevyiml]
 - 2H ~02:57: tracker has Palomar to (TEAM) the play-by-play doesn't [id mw2xnys54a3l]
-- 2H 01:09 (96-99): play-by-play has Moorpark to (Eric Kubel) the tracker doesn't
+- 2H 01:09 (96-99): tracker has Emmitt Claiborne, play-by-play Eric Kubel (to) [id mw2xus9rcc9q]
 
-## 2026-11-13 vs West LA: 292/305 matched, 11 to check
+## 2026-11-13 vs West LA: 292/306 matched, 12 to check
 
 - 1H 18:39 (6-5): tracker Moorpark 3x (TEAM), play-by-play West LA 3x (Mark Fourte) [id mwfpv53mlb8v] (and its rebound: tracker Moorpark, play-by-play West LA Danaus Cockrell)
 - 1H 18:39 (6-8): tracker West LA 2x (TEAM), play-by-play Moorpark 2x (Jeremiah White) [id mwfpvmcyomu4]
@@ -70,9 +47,10 @@
 - 1H ~01:30: tracker has Moorpark 3x (TEAM) the play-by-play doesn't [id mwfr3zdq6rvx] (and its rebound)
 - 2H ~16:59: tracker has West LA 2x (TEAM) the play-by-play doesn't [id mwfrzi2w9q3e] (and its rebound)
 - 2H 08:59 (51-63): tracker West LA to (TEAM), play-by-play Moorpark to (Mathew Wilson) [id mwfsoew60kj7]
+- 2H ~05:54: tracker has West LA to (o:21) the play-by-play doesn't [id mwfswhqu8e9p]
 - 2H ~01:36: tracker has West LA 3x (TEAM) the play-by-play doesn't [id mwftdsyoxkxi] (and its rebound)
 
-## 2026-11-14 vs San Bernardino Valley: 264/289 matched, 21 to check
+## 2026-11-14 vs San Bernardino Valley: 265/290 matched, 21 to check
 
 - 1H 18:38 (0-0): tracker Moorpark to (TEAM), play-by-play Moorpark 3x (Mathew Wilson) [id mwh7op799yn6]
 - 1H ~17:49: tracker has San Bernardino Valley to (TEAM) the play-by-play doesn't [id mwh7qpup8af7]
@@ -89,21 +67,23 @@
 - 2H 17:03 (22-44): play-by-play has San Bernardino Valley oreb (Lincoln Liggins) the tracker doesn't
 - 2H ~17:03: tracker has San Bernardino Valley oreb (TEAM) the play-by-play doesn't [id mwh9p95yobf2]
 - 2H ~16:55: tracker has Moorpark 2x (TEAM) the play-by-play doesn't [id mwh9pjgaj0i6] (and its rebound)
-- 2H 16:25 (22-46): tracker Moorpark to (TEAM), play-by-play San Bernardino Valley to (Jurrell Baldwin) [id mwh9q1f2japm]
+- 2H ~16:44: tracker has Moorpark to (TEAM) the play-by-play doesn't [id mwh9q1f2japm]
 - 2H ~12:29: tracker has San Bernardino Valley 3x (TEAM) the play-by-play doesn't [id mwha0tprw0z6] (and its rebound)
 - 2H 11:40 (32-59): tracker San Bernardino Valley to (TEAM), play-by-play San Bernardino Valley 2x (Mansur Mcclain) [id mwha3idsh07n]
 - 2H 11:40 (32-59): play-by-play has Moorpark dreb (Mathew Wilson) the tracker doesn't
 - 2H ~11:05: tracker has San Bernardino Valley 2x (TEAM) the play-by-play doesn't [id mwha6fiskfec] (and its rebound)
 - 2H 07:58 (42-66): tracker San Bernardino Valley 3x (TEAM), play-by-play San Bernardino Valley 2x (Lincoln Liggins) [id mwhabvwwtp4s]
 
-## 2026-11-15 vs East Los Angeles: 284/297 matched, 16 to check
+## 2026-11-15 vs East Los Angeles: 284/299 matched, 18 to check
 
 - 1H 17:50 (5-3): tracker Moorpark oreb (TEAM), play-by-play East Los Angeles dreb (Imani Herring) [id mwij1qpogl5l]
+- 1H ~17:50: tracker has Moorpark to (Josh Castaniero) the play-by-play doesn't [id mwij1qpo4nn5]
 - 1H ~11:31: tracker has East Los Angeles to (TEAM) the play-by-play doesn't [id mwijhvu2wpn7]
 - 1H ~11:31: tracker has Moorpark 2x (TEAM) the play-by-play doesn't [id mwiji0lt3oyh] (and its rebound)
 - 1H 10:07 (23-19): play-by-play has East Los Angeles oreb (Ali Thompson) the tracker doesn't
 - 1H 10:03 (23-19): play-by-play has East Los Angeles 2x (Ali Thompson) the tracker doesn't
 - 1H 09:37 (25-19): tracker East Los Angeles 2x (TEAM), play-by-play East Los Angeles 3x (Imani Herring) [id mwijnkxgb3wq]
+- 1H ~08:43: tracker has East Los Angeles to (o:35) the play-by-play doesn't [id mwijokasw79x]
 - 1H ~06:46: tracker has Moorpark to (TEAM) the play-by-play doesn't [id mwijshdm0y48]
 - 1H ~06:46: tracker has East Los Angeles to (TEAM) the play-by-play doesn't [id mwijsiveajvs]
 - 1H 01:11 (38-43): tracker East Los Angeles to (TEAM), play-by-play East Los Angeles 2x (Adam Grissom) [id mwik6uifuclt]

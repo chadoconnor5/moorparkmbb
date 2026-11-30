@@ -12,7 +12,11 @@ steals (team + kind), the way a diff lines up two texts. Listed to check on film
   - a Moorpark player the play-by-play credits who wasn't in the tracker's five then
   - each half's points, if they differ
 Your call on film goes in internal_data/tracker_pbp/fixes/<date>_<opponent>.json (it wins over both):
-  {"fix": [{"id": "<tracker play id>", "player": "Eric Kubel"}, {"id": "...", "k": "3m"}, ...]}
+  {"fix": [{"id": "<tracker play id>", "player": "Eric Kubel"}, {"id": "...", "k": "3m"},
+           {"at": "1H 18:24", "note": "..."},       ("at": checked on film, the tracker had it right; no change)
+           {"at": "1H 07:00", "add": true, "blk": "Ashton Carraway", "who": {"dreb": "..."}}]}   (the tracker missed it: the play-by-play's
+                                                     plays at that clock are added, with the tracker's five then)
+  A fixed or settled item drops off CHECK.md.
 """
 import argparse
 import difflib
@@ -57,7 +61,8 @@ def name_of(raw):
 
 def same_person(a, b):
     na, nb = re.sub(r"[^a-z ]", "", a.lower()).split(), re.sub(r"[^a-z ]", "", b.lower()).split()
-    return bool(na and nb) and na[-1] == nb[-1] and na[0][0] == nb[0][0]
+    from difflib import SequenceMatcher       # spellings differ (Sunquist / Sundquist, Maclino / Macalino)
+    return bool(na and nb) and na[0][0] == nb[0][0] and SequenceMatcher(None, na[-1], nb[-1]).ratio() >= .8
 
 
 def pbp_file(date, opp):
@@ -73,7 +78,9 @@ def match_game(g, fixes):
         return None
     pb = json.loads(f.read_text())
     moor_side = 1 if pb["home"] == "Moorpark" else 0
-    fx = {x["id"]: x for x in fixes.get("fix", [])}
+    fx = {x["id"]: x for x in fixes.get("fix", []) if x.get("id")}
+    settled = [x["at"] for x in fixes.get("fix", []) if x.get("at") and not x.get("add")]   # "1H 18:24": tracker right
+    adds = {x["at"]: x for x in fixes.get("fix", []) if x.get("add")}   # "1H 07:00": the play-by-play's plays there happened
     out, check = [], []
     pts = {}
     for hi, per in enumerate(g["periods"][:2], 1):
@@ -84,13 +91,15 @@ def match_game(g, fixes):
                 continue
             if e["t"] == "sub" and e.get("team") == "a":
                 five = list(e["five"])
-            if e["t"] == "play" and e.get("k") in KINDS:
+            if e["t"] == "play" and e.get("k") in KINDS | {"offf"}:
                 e = dict(e, **{k: v for k, v in fx.get(e["id"], {}).items() if k != "id"})
                 tm = "M" if e["team"] == "a" else "O"
+                if e["k"] == "offf":        # an offensive foul is the fouler's turnover (the play-by-play logs both)
+                    e["k"] = "to"
                 if e["k"] == "stl":         # the tracker logs a steal as the stealing team's play: the other side's turnover
                     tm, e["k"] = ("O" if tm == "M" else "M"), "to"
                     e["stolen"] = True
-                rows.append({"id": e["id"], "team": tm, "k": e["k"], "stolen": e.get("stolen"),
+                rows.append({"id": e["id"], "team": tm, "k": e["k"], "stolen": e.get("stolen"), "blk_by": e.get("blk"),
                              "player": e.get("player") or "TEAM", "ast": e.get("ast"), "five": five})
         # the play-by-play: the same kinds, in order; assists hang on the shot just before
         prow = []
@@ -119,7 +128,16 @@ def match_game(g, fixes):
                     r, p = rows[i], prow[j]
                     last_clock = p["clock"]
                     r.update(pbp_player=p["player"], clock=p["clock"], score=p["score"], ast_by=p.get("ast_by"), stl_by=p.get("stl_by"))
+                    if fx.get(r["id"], {}).get("clock"):     # the film's clock wins
+                        r["clock"] = fx[r["id"]]["clock"]
                     who = fx.get(r["id"], {}).get("player") or p["player"]
+                    tp = r["player"]
+                    if tp.startswith("o:"):
+                        tp = next((o["name"] for o in g.get("oppRoster", []) if o["num"] == tp[2:]), tp)
+                    if (tp != "TEAM" and p["player"] != "TEAM" and not same_person(tp, p["player"])
+                            and r["id"] not in fx):
+                        check.append(f"{per} {p['clock']} ({p['score']}): tracker has {tp}, play-by-play "
+                                     f"{p['player']} ({r['k']}) [id {r['id']}]")
                     if r["team"] == "M" and who != "TEAM" and r["five"] and not any(same_person(who, x) for x in r["five"]):
                         check.append(f"{per} {p['clock']} ({p['score']}): play-by-play credits {who} "
                                      f"({r['k']}), not in the tracker's five ({', '.join(r['five'])}) [id {r['id']}]")
@@ -150,6 +168,15 @@ def match_game(g, fixes):
             for j in range(j1, j2):
                 p = prow[j]
                 last_clock = p["clock"]
+                ad = adds.get(f"{per} {p['clock']}")
+                if ad:                      # film: the tracker missed it; taken from the play-by-play, the tracker's five
+                    five_now = next((r_["five"] for r_ in reversed(rows[:i1]) if r_.get("five")), [])
+                    out.append({"id": f"film:{per}:{p['clock']}:{j}", "team": p["team"], "k": p["k"], "player": p["player"],
+                                "pbp_player": p["player"], "clock": p["clock"], "score": p["score"], "five": five_now,
+                                "added": True, **({"blk_by": ad["blk"]} if ad.get("blk") and p["k"] in MISS else {})})
+                    if ad.get("who", {}).get(p["k"]):     # film: who it was, when the play-by-play has someone else
+                        out[-1]["player"] = out[-1]["pbp_player"] = ad["who"][p["k"]]
+                    continue
                 if p["k"] in REB and j > j1 and prow[j - 1]["k"] in MISS:
                     check[-1] += f" (and its rebound, {p['player']})"
                     continue
@@ -164,6 +191,8 @@ def match_game(g, fixes):
         if (tm, to_) != (pm, po):
             check.insert(0, f"{per} points: tracker Moorpark {tm} - {g['opp']} {to_}, play-by-play {pm} - {po}")
     matched = sum(1 for r in out if "clock" in r)
+    check = [c for c in check if not any(c.startswith(a + " ") or c.startswith(a.replace(" ", " ~") + ":") or c.startswith(a + ":")
+                                         for a in settled) and not any(f"[id {i}]" in c for i in fx)]
     return {"date": g["date"], "opp": g["opp"], "pbp": f.name, "plays": out, "matched": matched,
             "tracker_plays": len(out), "check": check}
 
