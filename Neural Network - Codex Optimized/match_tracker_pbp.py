@@ -59,7 +59,8 @@ def name_of(raw):
 
 def same_person(a, b):
     na, nb = re.sub(r"[^a-z ]", "", a.lower()).split(), re.sub(r"[^a-z ]", "", b.lower()).split()
-    return bool(na and nb) and na[-1] == nb[-1] and na[0][0] == nb[0][0]
+    from difflib import SequenceMatcher       # spellings differ (Sunquist / Sundquist, Maclino / Macalino)
+    return bool(na and nb) and na[0][0] == nb[0][0] and SequenceMatcher(None, na[-1], nb[-1]).ratio() >= .8
 
 
 def pbp_file(date, opp):
@@ -125,6 +126,13 @@ def match_game(g, fixes):
                     last_clock = p["clock"]
                     r.update(pbp_player=p["player"], clock=p["clock"], score=p["score"], ast_by=p.get("ast_by"), stl_by=p.get("stl_by"))
                     who = fx.get(r["id"], {}).get("player") or p["player"]
+                    tp = r["player"]
+                    if tp.startswith("o:"):
+                        tp = next((o["name"] for o in g.get("oppRoster", []) if o["num"] == tp[2:]), tp)
+                    if (tp != "TEAM" and p["player"] != "TEAM" and not same_person(tp, p["player"])
+                            and r["id"] not in fx):
+                        check.append(f"{per} {p['clock']} ({p['score']}): tracker has {tp}, play-by-play "
+                                     f"{p['player']} ({r['k']}) [id {r['id']}]")
                     if r["team"] == "M" and who != "TEAM" and r["five"] and not any(same_person(who, x) for x in r["five"]):
                         check.append(f"{per} {p['clock']} ({p['score']}): play-by-play credits {who} "
                                      f"({r['k']}), not in the tracker's five ({', '.join(r['five'])}) [id {r['id']}]")

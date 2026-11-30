@@ -36,7 +36,7 @@
 - 2H 09:57 (59-50): tracker Moorpark 2x (TEAM), play-by-play San Bernardino Valley 2x (Jurrell Baldwin) [id mw1b76ynrwt1] (and its rebound: tracker San Bernardino Valley, play-by-play San Bernardino Valley Tariq Iscandari)
 - 2H ~04:11: tracker has Moorpark oreb (TEAM) the play-by-play doesn't [id mw1bmyre8ph2]
 
-## 2026-11-04 vs Palomar: 284/293 matched, 11 to check
+## 2026-11-04 vs Palomar: 284/293 matched, 12 to check
 
 - 1H 16:42 (6-6): play-by-play has Moorpark to (Axel Ostergard) the tracker doesn't
 - 1H 16:41 (6-6): play-by-play has Palomar to (Phoenix Mosley) the tracker doesn't
@@ -49,6 +49,7 @@
 - 2H ~06:46: tracker has Palomar 2x (TEAM) the play-by-play doesn't [id mw2xdmj336ej] (and its rebound)
 - 2H ~02:57: tracker has Moorpark to (TEAM) the play-by-play doesn't [id mw2xnvevyiml]
 - 2H ~02:57: tracker has Palomar to (TEAM) the play-by-play doesn't [id mw2xnys54a3l]
+- 2H 01:09 (96-99): tracker has Emmitt Claiborne, play-by-play Eric Kubel (to) [id mw2xus9rcc9q]
 
 ## 2026-11-13 vs West LA: 292/306 matched, 12 to check
 
