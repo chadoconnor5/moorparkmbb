@@ -83,6 +83,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   installed Chrome (Playwright, `pip install playwright`, no browser download; `--browser` from the start). A Chrome
   window opens minimized during the run. Gentle by design: 25-45s between pages, 40 pages a run at most, text only
   (no images/fonts/video), and the run stops at the first refusal, rate limit or bot check (never retries).
+- Players' class, every season: python3 scrape_old_season.py --season 2017-18 --max 110 (one season's team pages in one
+  run, same pacing; then push internal_data/old_seasons). hall_of_fame.is_fr takes the site's class (Freshman / Sophomore)
+  from those pages (parse_old_season.players "yr") and guesses from earlier seasons only for players not listed.
 - Old seasons (before 2017-18), one page per team: python3 scrape_old_season.py --season 2016-17 (the team list page once,
   then each team's stats page -> internal_data/old_seasons/<season>/<slug>.html + .json; 30 a run, Fetcher pacing, stops at
   the first refusal / rate-limit page, resumes). Each page: every player's season line with his class (Fr/So), the
