@@ -509,16 +509,16 @@
     },
     {
       "date": "12/5/2018",
-      "visitor": "West L.A. Wildcats",
+      "visitor": "West LA",
       "home": "Riverside Tigers",
       "location": "Away",
       "opponent": "Riverside",
-      "team_score": 94,
+      "team_score": 73,
       "opponent_score": 94,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 26,
         "FGA": 64,
         "3PM": 9,
@@ -534,11 +534,28 @@
         "TO": 12,
         "PF": 20,
         "PTS": 73
+      },
+      "opponent_stats": {
+        "FGM": 31,
+        "FGA": 67,
+        "3PM": 13,
+        "3PA": 33,
+        "FTM": 19,
+        "FTA": 26,
+        "OREB": 15,
+        "DREB": 30,
+        "REB": 45,
+        "AST": 18,
+        "STL": 7,
+        "BLK": 2,
+        "TO": 13,
+        "PF": 16,
+        "PTS": 94
       }
     },
     {
       "date": "12/6/2018",
-      "visitor": "West L.A. Wildcats",
+      "visitor": "West LA",
       "home": "Copper Mountain Cacti",
       "location": "Neutral",
       "opponent": "Copper Mountain",
@@ -547,7 +564,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 27,
         "FGA": 65,
         "3PM": 11,
@@ -563,20 +580,37 @@
         "TO": 12,
         "PF": 23,
         "PTS": 79
+      },
+      "opponent_stats": {
+        "FGM": 20,
+        "FGA": 56,
+        "3PM": 3,
+        "3PA": 13,
+        "FTM": 23,
+        "FTA": 32,
+        "OREB": 14,
+        "DREB": 25,
+        "REB": 39,
+        "AST": 11,
+        "STL": 4,
+        "BLK": 2,
+        "TO": 19,
+        "PF": 19,
+        "PTS": 66
       }
     },
     {
       "date": "12/8/2018",
-      "visitor": "West L.A. Wildcats",
+      "visitor": "West LA",
       "home": "Saddleback Gauchos",
       "location": "Neutral",
       "opponent": "Saddleback",
-      "team_score": 77,
+      "team_score": 68,
       "opponent_score": 77,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 22,
         "FGA": 54,
         "3PM": 12,
@@ -592,6 +626,23 @@
         "TO": 17,
         "PF": 25,
         "PTS": 68
+      },
+      "opponent_stats": {
+        "FGM": 21,
+        "FGA": 45,
+        "3PM": 6,
+        "3PA": 13,
+        "FTM": 29,
+        "FTA": 34,
+        "OREB": 7,
+        "DREB": 22,
+        "REB": 29,
+        "AST": 12,
+        "STL": 7,
+        "BLK": 1,
+        "TO": 12,
+        "PF": 22,
+        "PTS": 77
       }
     },
     {
@@ -1240,7 +1291,7 @@
     },
     {
       "date": "3/1/2019",
-      "visitor": "West Los Angeles",
+      "visitor": "West LA",
       "home": "Cerritos Falcons",
       "location": "Away",
       "opponent": "Cerritos",
@@ -1249,7 +1300,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 21,
         "FGA": 60,
         "3PM": 7,
@@ -1265,6 +1316,23 @@
         "TO": 13,
         "PF": 16,
         "PTS": 66
+      },
+      "opponent_stats": {
+        "FGM": 22,
+        "FGA": 56,
+        "3PM": 5,
+        "3PA": 23,
+        "FTM": 12,
+        "FTA": 16,
+        "OREB": 7,
+        "DREB": 28,
+        "REB": 35,
+        "AST": 12,
+        "STL": 4,
+        "BLK": 2,
+        "TO": 17,
+        "PF": 22,
+        "PTS": 61
       }
     },
     {

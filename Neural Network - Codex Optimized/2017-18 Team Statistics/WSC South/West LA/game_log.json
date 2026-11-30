@@ -3,7 +3,7 @@
   "games": [
     {
       "date": "11/2/2017",
-      "visitor": "West L.A. Wildcats",
+      "visitor": "West LA",
       "home": "CODesert Roadrunners",
       "location": "Away",
       "opponent": "CODesert Roadrunners",
@@ -12,7 +12,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 30,
         "FGA": 64,
         "3PM": 3,
@@ -28,6 +28,23 @@
         "TO": 24,
         "PF": 22,
         "PTS": 77
+      },
+      "opponent_stats": {
+        "FGM": 25,
+        "FGA": 80,
+        "3PM": 6,
+        "3PA": 36,
+        "FTM": 10,
+        "FTA": 24,
+        "OREB": 13,
+        "DREB": 24,
+        "REB": 37,
+        "AST": 13,
+        "STL": 14,
+        "BLK": 0,
+        "TO": 16,
+        "PF": 27,
+        "PTS": 66
       }
     },
     {
@@ -1044,16 +1061,16 @@
     },
     {
       "date": "1/31/2018",
-      "visitor": "WESTLAW",
+      "visitor": "West LA",
       "home": "CANYONS",
       "location": "Away",
       "opponent": "Canyons",
-      "team_score": 73,
+      "team_score": 68,
       "opponent_score": 73,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": true,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 23,
         "FGA": 63,
         "3PM": 7,
@@ -1069,6 +1086,23 @@
         "TO": 21,
         "PF": 34,
         "PTS": 68
+      },
+      "opponent_stats": {
+        "FGM": 21,
+        "FGA": 58,
+        "3PM": 4,
+        "3PA": 16,
+        "FTM": 27,
+        "FTA": 45,
+        "OREB": 15,
+        "DREB": 28,
+        "REB": 43,
+        "AST": 9,
+        "STL": 6,
+        "BLK": 5,
+        "TO": 22,
+        "PF": 25,
+        "PTS": 73
       }
     },
     {
@@ -1165,7 +1199,7 @@
     },
     {
       "date": "2/14/2018",
-      "visitor": "West L.A. Wildcats",
+      "visitor": "West LA",
       "home": "L.A. Pierce Brahmas",
       "location": "Away",
       "opponent": "L.A. Pierce Brahmas",
@@ -1174,7 +1208,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": true,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 32,
         "FGA": 70,
         "3PM": 3,
@@ -1190,6 +1224,23 @@
         "TO": 18,
         "PF": 21,
         "PTS": 88
+      },
+      "opponent_stats": {
+        "FGM": 28,
+        "FGA": 75,
+        "3PM": 9,
+        "3PA": 26,
+        "FTM": 18,
+        "FTA": 25,
+        "OREB": 12,
+        "DREB": 27,
+        "REB": 39,
+        "AST": 17,
+        "STL": 9,
+        "BLK": 2,
+        "TO": 15,
+        "PF": 21,
+        "PTS": 83
       }
     },
     {

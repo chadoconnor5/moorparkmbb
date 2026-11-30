@@ -509,16 +509,16 @@
     },
     {
       "date": "12/19/2018",
-      "visitor": "San Bernardino Vy.",
+      "visitor": "San Bernardino Valley",
       "home": "Riverside Tigers",
       "location": "Away",
       "opponent": "Riverside",
-      "team_score": 67,
+      "team_score": 63,
       "opponent_score": 67,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 22,
         "FGA": 51,
         "3PM": 5,
@@ -534,6 +534,23 @@
         "TO": 16,
         "PF": 25,
         "PTS": 63
+      },
+      "opponent_stats": {
+        "FGM": 20,
+        "FGA": 52,
+        "3PM": 8,
+        "3PA": 27,
+        "FTM": 19,
+        "FTA": 29,
+        "OREB": 7,
+        "DREB": 24,
+        "REB": 31,
+        "AST": 13,
+        "STL": 9,
+        "BLK": 1,
+        "TO": 15,
+        "PF": 22,
+        "PTS": 67
       }
     },
     {

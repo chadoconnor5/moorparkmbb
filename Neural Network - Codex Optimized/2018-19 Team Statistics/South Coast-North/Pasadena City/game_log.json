@@ -49,16 +49,16 @@
     },
     {
       "date": "11/2/2018",
-      "visitor": "Arizona",
+      "visitor": "Pasadena City",
       "home": "big8",
       "location": "Away",
       "opponent": "big8",
-      "team_score": 67,
+      "team_score": 57,
       "opponent_score": 67,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 22,
         "FGA": 55,
         "3PM": 5,
@@ -74,6 +74,23 @@
         "TO": 19,
         "PF": 17,
         "PTS": 57
+      },
+      "opponent_stats": {
+        "FGM": 24,
+        "FGA": 59,
+        "3PM": 11,
+        "3PA": 25,
+        "FTM": 8,
+        "FTA": 13,
+        "OREB": 11,
+        "DREB": 22,
+        "REB": 33,
+        "AST": 17,
+        "STL": 4,
+        "BLK": 4,
+        "TO": 13,
+        "PF": 18,
+        "PTS": 67
       }
     },
     {

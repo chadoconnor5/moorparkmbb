@@ -141,7 +141,7 @@
     },
     {
       "date": "11/8/2018",
-      "visitor": "Miramar Jets",
+      "visitor": "San Diego Miramar",
       "home": "Orange Coast Pirates",
       "location": "Away",
       "opponent": "Orange Coast",
@@ -150,7 +150,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 43,
         "FGA": 70,
         "3PM": 10,
@@ -166,6 +166,23 @@
         "TO": 18,
         "PF": 13,
         "PTS": 103
+      },
+      "opponent_stats": {
+        "FGM": 23,
+        "FGA": 64,
+        "3PM": 5,
+        "3PA": 19,
+        "FTM": 12,
+        "FTA": 15,
+        "OREB": 4,
+        "DREB": 17,
+        "REB": 21,
+        "AST": 11,
+        "STL": 8,
+        "BLK": 1,
+        "TO": 20,
+        "PF": 13,
+        "PTS": 63
       }
     },
     {
