@@ -120,6 +120,13 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   leaderboard, so a player gets his position once he has MIN_GAMES (5) games and MIN_FGA (5) shots; 2026-27 heights
   for the touch-up come from the typed-in rosters (generate_leaderboard._load_player_heights). Needs scikit-learn
   (the rebuild carries on without it).
+- Moorpark's possession tracker matched to the state play-by-play (film review): python3 match_tracker_pbp.py
+  internal_data/tracker/<season export>.json (tracker Games -> Export season) -> internal_data/tracker_pbp/<date>_<opp>.json
+  (each tracker play with the play-by-play's player, clock, score, assist / steal and the tracker's five) and CHECK.md:
+  plays only one side has, same moment logged differently, a credited Moorpark player not in the tracker's five, half
+  points. Lined up half by half on shots, FTs, rebounds and turnovers (a tracker steal = the other side's turnover).
+  Film decides: internal_data/tracker_pbp/fixes/<date>_<opp>.json {"fix": [{"id": ..., "player": ..., "k": ...}]}.
+  11/30: 91-97% of tracker plays matched over the 6 games.
 - Every team's lineups from the play-by-play: python3 compute_pbp_lineups.py [--season S] (the nightly runs it) ->
   internal_data/pbp_lineups/<season>/<team>.json: five-man units per game from the substitutions (each later period's
   five from who shows up first; half-logged subs repaired from what players do next), possessions FGA-OREB+TO+.475FTA,
