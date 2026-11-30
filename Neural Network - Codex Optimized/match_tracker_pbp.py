@@ -128,6 +128,8 @@ def match_game(g, fixes):
                     r, p = rows[i], prow[j]
                     last_clock = p["clock"]
                     r.update(pbp_player=p["player"], clock=p["clock"], score=p["score"], ast_by=p.get("ast_by"), stl_by=p.get("stl_by"))
+                    if fx.get(r["id"], {}).get("clock"):     # the film's clock wins
+                        r["clock"] = fx[r["id"]]["clock"]
                     who = fx.get(r["id"], {}).get("player") or p["player"]
                     tp = r["player"]
                     if tp.startswith("o:"):
