@@ -12,7 +12,9 @@ steals (team + kind), the way a diff lines up two texts. Listed to check on film
   - a Moorpark player the play-by-play credits who wasn't in the tracker's five then
   - each half's points, if they differ
 Your call on film goes in internal_data/tracker_pbp/fixes/<date>_<opponent>.json (it wins over both):
-  {"fix": [{"id": "<tracker play id>", "player": "Eric Kubel"}, {"id": "...", "k": "3m"}, ...]}
+  {"fix": [{"id": "<tracker play id>", "player": "Eric Kubel"}, {"id": "...", "k": "3m"},
+           {"at": "1H 18:24", "note": "..."}]}      ("at": checked on film, the tracker had it right; no change)
+  A fixed or settled item drops off CHECK.md.
 """
 import argparse
 import difflib
@@ -73,7 +75,8 @@ def match_game(g, fixes):
         return None
     pb = json.loads(f.read_text())
     moor_side = 1 if pb["home"] == "Moorpark" else 0
-    fx = {x["id"]: x for x in fixes.get("fix", [])}
+    fx = {x["id"]: x for x in fixes.get("fix", []) if x.get("id")}
+    settled = [x["at"] for x in fixes.get("fix", []) if x.get("at")]      # "1H 18:24": checked on film, nothing to change
     out, check = [], []
     pts = {}
     for hi, per in enumerate(g["periods"][:2], 1):
@@ -164,6 +167,8 @@ def match_game(g, fixes):
         if (tm, to_) != (pm, po):
             check.insert(0, f"{per} points: tracker Moorpark {tm} - {g['opp']} {to_}, play-by-play {pm} - {po}")
     matched = sum(1 for r in out if "clock" in r)
+    check = [c for c in check if not any(c.startswith(a + " ") or c.startswith(a.replace(" ", " ~") + ":") or c.startswith(a + ":")
+                                         for a in settled) and not any(f"[id {i}]" in c for i in fx)]
     return {"date": g["date"], "opp": g["opp"], "pbp": f.name, "plays": out, "matched": matched,
             "tracker_plays": len(out), "check": check}
 

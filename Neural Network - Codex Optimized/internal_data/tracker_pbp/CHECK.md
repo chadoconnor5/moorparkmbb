@@ -1,9 +1,7 @@
 # Tracker vs play-by-play: what to check on film
 
-## 2026-11-02 vs Antelope Valley: 246/263 matched, 20 to check
+## 2026-11-02 vs Antelope Valley: 246/263 matched, 18 to check
 
-- 1H 18:24 (4-2): tracker Antelope Valley to (TEAM), play-by-play Antelope Valley 3x (Trovary Cavil) [id mw0239tap3cl]
-- 1H 18:24 (4-2): play-by-play has Moorpark dreb (TEAM) the tracker doesn't
 - 1H 17:30 (4-2): play-by-play has Moorpark to (Quian Khawaja) the tracker doesn't
 - 1H 08:10 (37-12): play-by-play has Antelope Valley to (Maxwell Riley) the tracker doesn't
 - 1H 07:00 (37-16): play-by-play has Antelope Valley 2x (Hunter Aime) the tracker doesn't (and its rebound, TEAM)
