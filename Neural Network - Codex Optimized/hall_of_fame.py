@@ -353,6 +353,13 @@ def build(season_files):
                 for p in cq:
                     if M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT:
                         byc[p["conference"]].append(p)
+                # a freshman Conference Player of the Year is its Freshman of the Year (11/30: Kenyon DeMuynck,
+                # 2025-26 Coast-North, the real pick; his team's placeholder minutes kept him out of the rating below)
+                for p in players[s]:
+                    if (any(b_[0] == "cpoy" for b_ in p.get("bdg") or []) and p.get("conference")
+                            and M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT):
+                        FOY[(s, M(p["name"]) + "|" + p["school"])] = p["conference"]
+                        byc.pop(p["conference"], None)
                 for c, ps in byc.items():
                     w = max(ps, key=lambda p: .5 * zp(p["porp"]) + .5 * zn(ctn.get(p["school"], 0)))
                     FOY[(s, M(w["name"]) + "|" + w["school"])] = c
