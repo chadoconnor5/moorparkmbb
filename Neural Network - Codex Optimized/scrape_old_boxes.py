@@ -115,6 +115,21 @@ def main():
                 html = again
                 box = parse_boxscore(html)
                 n = sum(len(v) for v in box.get("teams", {}).values())
+            sides = {k: len(v) for k, v in (box.get("teams") or {}).items()}
+            if len(box.get("score") or {}) == 2 and any(c >= 5 for c in sides.values()) and n < 10:
+                # one side posted, the other never was (a decade-old game: move on): saved as posted
+                box["partial"] = "only " + ", ".join(k for k, c in sides.items() if c) + "'s side was posted"
+                (out / f"{g}.json").write_text(json.dumps(box, indent=1), encoding="utf-8")
+                done += 1
+                miss = 0
+                print(f"  saved {g} (one side only: {box['partial']})")
+                continue
+            if n < 10 and (bad / f"{g}.html").exists():
+                # empty a second time (most blank pages fill in on a later try): no stats posted; recorded, not retried
+                (out / f"{g}.json").write_text(json.dumps({"empty": True, "note": "no stats posted on the site"}),
+                                              encoding="utf-8")
+                print(f"  {g}: empty again -- no stats posted; moving on")
+                continue
             if n < 10 or len(box.get("score") or {}) != 2:
                 bad.mkdir(exist_ok=True)
                 (bad / f"{g}.html").write_text(html, encoding="utf-8")
