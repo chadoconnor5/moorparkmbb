@@ -13,7 +13,9 @@ steals (team + kind), the way a diff lines up two texts. Listed to check on film
   - each half's points, if they differ
 Your call on film goes in internal_data/tracker_pbp/fixes/<date>_<opponent>.json (it wins over both):
   {"fix": [{"id": "<tracker play id>", "player": "Eric Kubel"}, {"id": "...", "k": "3m"},
-           {"at": "1H 18:24", "note": "..."}]}      ("at": checked on film, the tracker had it right; no change)
+           {"at": "1H 18:24", "note": "..."},       ("at": checked on film, the tracker had it right; no change)
+           {"at": "1H 07:00", "add": true, "blk": "Ashton Carraway"}]}   (the tracker missed it: the play-by-play's
+                                                     plays at that clock are added, with the tracker's five then)
   A fixed or settled item drops off CHECK.md.
 """
 import argparse
@@ -77,7 +79,8 @@ def match_game(g, fixes):
     pb = json.loads(f.read_text())
     moor_side = 1 if pb["home"] == "Moorpark" else 0
     fx = {x["id"]: x for x in fixes.get("fix", []) if x.get("id")}
-    settled = [x["at"] for x in fixes.get("fix", []) if x.get("at")]      # "1H 18:24": checked on film, nothing to change
+    settled = [x["at"] for x in fixes.get("fix", []) if x.get("at") and not x.get("add")]   # "1H 18:24": tracker right
+    adds = {x["at"]: x for x in fixes.get("fix", []) if x.get("add")}   # "1H 07:00": the play-by-play's plays there happened
     out, check = [], []
     pts = {}
     for hi, per in enumerate(g["periods"][:2], 1):
@@ -163,6 +166,13 @@ def match_game(g, fixes):
             for j in range(j1, j2):
                 p = prow[j]
                 last_clock = p["clock"]
+                ad = adds.get(f"{per} {p['clock']}")
+                if ad:                      # film: the tracker missed it; taken from the play-by-play, the tracker's five
+                    five_now = next((r_["five"] for r_ in reversed(rows[:i1]) if r_.get("five")), [])
+                    out.append({"id": f"film:{per}:{p['clock']}:{j}", "team": p["team"], "k": p["k"], "player": p["player"],
+                                "pbp_player": p["player"], "clock": p["clock"], "score": p["score"], "five": five_now,
+                                "added": True, **({"blk_by": ad["blk"]} if ad.get("blk") and p["k"] in MISS else {})})
+                    continue
                 if p["k"] in REB and j > j1 and prow[j - 1]["k"] in MISS:
                     check[-1] += f" (and its rebound, {p['player']})"
                     continue

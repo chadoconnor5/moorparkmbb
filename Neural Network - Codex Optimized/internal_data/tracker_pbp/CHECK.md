@@ -1,8 +1,7 @@
 # Tracker vs play-by-play: what to check on film
 
-## 2026-11-02 vs Antelope Valley: 248/265 matched, 16 to check
+## 2026-11-02 vs Antelope Valley: 250/267 matched, 15 to check
 
-- 1H 07:00 (37-16): play-by-play has Antelope Valley 2x (Hunter Aime) the tracker doesn't (and its rebound, TEAM)
 - 1H 06:51 (40-16): play-by-play has Moorpark 2x (Eric Kubel) the tracker doesn't (and its rebound, Ashton Carraway)
 - 1H 03:20 (47-20): play-by-play has Moorpark oreb (Axel Ostergard) the tracker doesn't
 - 1H 03:14 (47-20): play-by-play has Moorpark 2x (Axel Ostergard) the tracker doesn't
