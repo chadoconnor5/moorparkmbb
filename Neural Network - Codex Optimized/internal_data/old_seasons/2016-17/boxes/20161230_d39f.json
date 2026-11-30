@@ -1,0 +1,475 @@
+{
+ "visitor": "Saddleback",
+ "home": "Glendale",
+ "date": "12/30/2016",
+ "score": {
+  "Saddleback": 70,
+  "Glendale": 54
+ },
+ "teams": {
+  "Saddleback": [
+   {
+    "name": "#10 T.J. Shorts",
+    "stats": {
+     "MIN": "38",
+     "FGM-A": "5-9",
+     "3PM-A": "1-3",
+     "FTM-A": "3-4",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "5",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Colin Ferrier",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-5",
+     "3PM-A": "2-3",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Justin Faison",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "1",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#30 Nick Crankshaw",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "0-5",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "3",
+     "REB": "5",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#33 Arash Poorsina",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "3-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "5",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Reggie Varner",
+    "stats": {
+     "MIN": "10",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Noah Rasheed",
+    "stats": {
+     "MIN": "2",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#13 Kevin Miller",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "3-6",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Josh Feitl",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "5-8",
+     "3PM-A": "1-3",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Jake Hawes",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "5-7",
+     "3PM-A": "5-6",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#25 Ayman Farah",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Chance Kalaugher",
+    "stats": {
+     "MIN": "17",
+     "FGM-A": "2-5",
+     "3PM-A": "1-3",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 Caleb Thomas",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Glendale": [
+   {
+    "name": "#10 Dom Gully",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "3-13",
+     "3PM-A": "3-9",
+     "FTM-A": "0-2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Jordan Matthews",
+    "stats": {
+     "MIN": "32",
+     "FGM-A": "2-5",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "1",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Serigne Athj",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "5-15",
+     "3PM-A": "2-4",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#42 Jack Karapetyan",
+    "stats": {
+     "MIN": "37",
+     "FGM-A": "2-9",
+     "3PM-A": "1-3",
+     "FTM-A": "5-8",
+     "OREB": "4",
+     "DREB": "4",
+     "REB": "8",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#45 Ange-Michel Kuo",
+    "stats": {
+     "MIN": "20",
+     "FGM-A": "4-6",
+     "3PM-A": "0-0",
+     "FTM-A": "1-1",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Jarrod Molnar",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Denzel Nwanguma",
+    "stats": {
+     "MIN": "20",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "2-4",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Rich Hollinger",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 Adem Osmanovic",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#40 Frank Irowa",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
