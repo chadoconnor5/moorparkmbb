@@ -269,15 +269,20 @@ def build(season_files):
     for k in list(P):
         byname[k.split("|")[0]].append(k)
     C, C_OF = {}, {}
+    try:        # 11/30: Jason Hilliard (Santa Monica / San Bernardino Valley) lost his All-State 1st Team in the 2024-25
+                # rebuild, the join needed one, and his locked plaque vanished
+        _LOCKED_IN = set(json.loads(STORE.read_text())["inducted"]) if LOCKED else set()
+    except Exception:
+        _LOCKED_IN = set()
     for nm, ks in byname.items():
         if len(ks) < 2 or nm in CROSS_NOT:
             continue
         ks = sorted(ks, key=lambda k: min(P[k]["seasons"]))
         if not all(1 <= sidx[min(P[b]["seasons"])] - sidx[max(P[a]["seasons"])] <= 2 for a, b in zip(ks, ks[1:])):
             continue
-        if not any(P[k]["as1"] for k in ks):
-            continue
         ck = nm + "|" + " / ".join(k.split("|")[1] for k in ks)
+        if not any(P[k]["as1"] for k in ks) and ck not in _LOCKED_IN:   # a locked inductee's career stays joined
+            continue
         C[ck] = ks
         for k in ks:
             C_OF[k] = ck
@@ -348,6 +353,13 @@ def build(season_files):
                 for p in cq:
                     if M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT:
                         byc[p["conference"]].append(p)
+                # a freshman Conference Player of the Year is its Freshman of the Year (11/30: Kenyon DeMuynck,
+                # 2025-26 Coast-North, the real pick; his team's placeholder minutes kept him out of the rating below)
+                for p in players[s]:
+                    if (any(b_[0] == "cpoy" for b_ in p.get("bdg") or []) and p.get("conference")
+                            and M(p["name"]) in fr and (s, M(p["name"])) not in FRESHMAN_NOT):
+                        FOY[(s, M(p["name"]) + "|" + p["school"])] = p["conference"]
+                        byc.pop(p["conference"], None)
                 for c, ps in byc.items():
                     w = max(ps, key=lambda p: .5 * zp(p["porp"]) + .5 * zn(ctn.get(p["school"], 0)))
                     FOY[(s, M(w["name"]) + "|" + w["school"])] = c

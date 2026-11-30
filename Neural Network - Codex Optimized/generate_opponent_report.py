@@ -389,11 +389,14 @@ HB = {'net_rtg': True, 'ortg': True, 'drtg': False, 'efg_pct': True, 'opp_efg_pc
       'stl_pf': True, 'blk_pf': True, 'ast_rate': True, 'ast_ratio': True, 'ast_to': True, 'nst_pct': False,
       'fc_per_40': False, '3par': True, 'ppg': True, 'oppg': False, 'stl': True, 'blk': True, 'ast': True}
 
+ZERO_REAL = {"net_rtg"}     # 11/30: Santa Monica's net 0.0 was left out ("#3/98")
+
 def state_rank(c, key, val=None, hb=None):
     val = c.me[key] if val is None else val; hb = HB[key] if hb is None else hb
-    vals = sorted([t[key] for t in c.all_teams if t[key] != 0], reverse=hb)
+    real = (lambda v: v is not None) if key in ZERO_REAL else (lambda v: v != 0)   # 0 = no data, except a net rating
+    vals = sorted([t[key] for t in c.all_teams if real(t[key])], reverse=hb)
     rank = next((i + 1 for i, v in enumerate(vals) if (hb and v <= val) or (not hb and v >= val)), len(vals))
-    nz = [t[key] for t in c.all_teams if t[key] != 0]
+    nz = [t[key] for t in c.all_teams if real(t[key])]
     avg = sum(nz) / len(nz)
     return rank, len(vals), round(avg, 1), round(val - avg, 1)
 
