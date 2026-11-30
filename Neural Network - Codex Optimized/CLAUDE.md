@@ -90,6 +90,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   reads one team page (--view gamelog etc.) as a test. parse_old_season.py turns the team pages into players (with
   class), team game logs and ratings (work in progress). scrape_old_boxes.py reads the box scores the team pages link
   (30 a run, resumes, stops at the first refusal / 3 unreadable pages) -> boxes/<id>.json in parse_boxscore's format.
+  --conf <batch> (CONF_SLUGS: wsc-north, wsc-south, orange-empire, pcac, south-coast-south, south-coast-north,
+  inland-empire, coast-north, big-eight, coast-south, bay-valley, central-valley, golden-valley; today's conferences by
+  the 2016-17 team pages, a batch to scrape) fetches that batch's missing team pages first, up to --max 220 a run.
   A box score page that comes back as the site's empty shell is read again on the same page after 4 s and 8 s (the
   nightly's handling, no new request); still empty: kept in boxes/unreadable/ and tried again next run; empty a second
   time: boxes/<id>.json = {"empty": true} (no stats posted, never fetched again; readers skip it). One side posted, the

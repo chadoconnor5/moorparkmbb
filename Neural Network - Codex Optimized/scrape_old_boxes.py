@@ -21,7 +21,23 @@ from scrape import BudgetExhausted, Fetcher, Throttled
 from scrape_team import parse_boxscore
 from scrape_old_team import SITE, Tables
 
-CONF_SLUGS = {"wsc-north": ["allanhancock", "cuesta", "lapierce", "moorpark", "oxnard", "santabarbara", "ventura"]}
+CONF_SLUGS = {      # today's conferences, by the site's 2016-17 team pages (a batch to scrape, not that season's lineup)
+    "wsc-north": ["allanhancock", "cuesta", "lapierce", "moorpark", "oxnard", "santabarbara", "ventura"],
+    "wsc-south": ["antelopevalley", "bakersfield", "canyons", "citrus", "glendale", "lavalley", "santamonica", "westla"],
+    "orange-empire": ["cypress", "fullerton", "irvinevalley", "orangecoast", "riverside", "saddleback", "santaana"],
+    "pcac": ["cuyamaca", "grossmont", "imperialvalley", "miracosta", "palomar", "sandiego", "sandiegomesa",
+             "sandiegomiramar", "southwestern"],
+    "south-coast-south": ["cerritos", "eccomptoncenter", "elcamino", "laharbor", "lasouthwest", "longbeach"],
+    "south-coast-north": ["eastlosangeles", "latradetech", "mtsanantonio", "pasadenacity", "riohondo"],
+    "inland-empire": ["sanbernardino", "mtsanjacinto", "chaffey", "barstow", "cerrocoso", "victorvalley", "desert"],
+    "coast-north": ["sanfrancisco", "laspositas", "chabot", "canada", "ohlone", "deanza", "skyline"],
+    "big-eight": ["santarosa", "cosumnesriver", "sierra", "modesto", "sanjoaquindelta", "diablovalley", "sacramentocity",
+                  "americanriver"],
+    "coast-south": ["sanjose", "cabrillo", "foothill", "monterey", "gavilan", "hartnell"],
+    "bay-valley": ["yuba", "marin", "contracosta", "merritt", "losmedanos", "napa", "alameda", "mendocino", "solano"],
+    "central-valley": ["columbia", "sequoias", "merced", "reedley", "fresno", "porterville", "westhillscoalinga"],
+    "golden-valley": ["featherriver", "redwoods", "butte", "shasta", "siskiyous", "lassen"],
+}
 
 BOX_URL = "https://cccmbca.org/sports/mbkb/{season}/boxscores/{gid}.xml"
 RATE = re.compile(r"rate limited|bot traffic|too many requests|access denied", re.I)
