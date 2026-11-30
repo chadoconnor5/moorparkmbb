@@ -104,6 +104,17 @@ def main():
                 break
             box = parse_boxscore(html)
             n = sum(len(v) for v in box.get("teams", {}).values())
+            # some games come back as the site's empty shell and fill in a few seconds later (the nightly's
+            # handling, scrape.py): read the same open page again after 4 s and 8 s more -- no new request
+            for wait in (4000, 8000):
+                if n >= 10 and len(box.get("score") or {}) == 2:
+                    break
+                again = f.reread(wait)
+                if not again:
+                    break
+                html = again
+                box = parse_boxscore(html)
+                n = sum(len(v) for v in box.get("teams", {}).values())
             if n < 10 or len(box.get("score") or {}) != 2:
                 bad.mkdir(exist_ok=True)
                 (bad / f"{g}.html").write_text(html, encoding="utf-8")

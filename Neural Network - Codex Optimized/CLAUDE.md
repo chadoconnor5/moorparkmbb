@@ -90,8 +90,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   reads one team page (--view gamelog etc.) as a test. parse_old_season.py turns the team pages into players (with
   class), team game logs and ratings (work in progress). scrape_old_boxes.py reads the box scores the team pages link
   (30 a run, resumes, stops at the first refusal / 3 unreadable pages) -> boxes/<id>.json in parse_boxscore's format.
-  Some games are filed under a conference path (.../Conference/Western_State-East/boxscores/<id>.xml) and the plain link
-  serves a blank page (kept in boxes/unreadable/): open the game on the site, select all, copy, paste into a .txt file,
+  A box score page that comes back as the site's empty shell is read again on the same page after 4 s and 8 s (the
+  nightly's handling, no new request); still empty: kept in boxes/unreadable/ and tried again next run. As a last
+  resort: open the game on the site, select all, copy, paste into a .txt file,
   then python3 import_pasted_box.py <id> <file.txt> (checks each side's points against the score; 11/30: 20161125_a119
   Cuesta vs Barstow).
 - Box score screenshots read on the PC (no site, no AI): `2026-27 Box Score Screenshots/<Month>/<MMDD>/<Team MMDD>.png`,
