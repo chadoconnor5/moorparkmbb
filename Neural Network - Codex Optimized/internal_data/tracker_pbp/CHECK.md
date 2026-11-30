@@ -1,8 +1,7 @@
 # Tracker vs play-by-play: what to check on film
 
-## 2026-11-02 vs Antelope Valley: 254/269 matched, 8 to check
+## 2026-11-02 vs Antelope Valley: 254/269 matched, 7 to check
 
-- 2H ~04:40: tracker has Antelope Valley 3x (TEAM) the play-by-play doesn't [id mw050v08cjwa] (and its rebound)
 - 2H ~04:28: tracker has Moorpark 3x (TEAM) the play-by-play doesn't [id mw0516m6orkz] (and its rebound)
 - 2H ~04:28: tracker has Antelope Valley 2x (TEAM) the play-by-play doesn't [id mw051bnokhzz] (and its rebound)
 - 2H ~04:20: tracker has Moorpark 3x (TEAM) the play-by-play doesn't [id mw051n63prp9] (and its rebound)
