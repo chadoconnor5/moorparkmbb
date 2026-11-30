@@ -269,15 +269,20 @@ def build(season_files):
     for k in list(P):
         byname[k.split("|")[0]].append(k)
     C, C_OF = {}, {}
+    try:        # 11/30: Jason Hilliard (Santa Monica / San Bernardino Valley) lost his All-State 1st Team in the 2024-25
+                # rebuild, the join needed one, and his locked plaque vanished
+        _LOCKED_IN = set(json.loads(STORE.read_text())["inducted"]) if LOCKED else set()
+    except Exception:
+        _LOCKED_IN = set()
     for nm, ks in byname.items():
         if len(ks) < 2 or nm in CROSS_NOT:
             continue
         ks = sorted(ks, key=lambda k: min(P[k]["seasons"]))
         if not all(1 <= sidx[min(P[b]["seasons"])] - sidx[max(P[a]["seasons"])] <= 2 for a, b in zip(ks, ks[1:])):
             continue
-        if not any(P[k]["as1"] for k in ks):
-            continue
         ck = nm + "|" + " / ".join(k.split("|")[1] for k in ks)
+        if not any(P[k]["as1"] for k in ks) and ck not in _LOCKED_IN:   # a locked inductee's career stays joined
+            continue
         C[ck] = ks
         for k in ks:
             C_OF[k] = ck
