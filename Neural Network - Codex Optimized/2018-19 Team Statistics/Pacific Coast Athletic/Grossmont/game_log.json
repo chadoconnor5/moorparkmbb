@@ -785,7 +785,7 @@
     },
     {
       "date": "1/11/2019",
-      "visitor": "Grossmount",
+      "visitor": "Grossmont",
       "home": "Palomar",
       "location": "Away",
       "opponent": "Palomar",
@@ -794,7 +794,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 23,
         "FGA": 50,
         "3PM": 8,
@@ -810,6 +810,23 @@
         "TO": 10,
         "PF": 11,
         "PTS": 60
+      },
+      "opponent_stats": {
+        "FGM": 23,
+        "FGA": 50,
+        "3PM": 10,
+        "3PA": 30,
+        "FTM": 3,
+        "FTA": 6,
+        "OREB": 9,
+        "DREB": 22,
+        "REB": 31,
+        "AST": 17,
+        "STL": 7,
+        "BLK": 2,
+        "TO": 17,
+        "PF": 14,
+        "PTS": 59
       }
     },
     {

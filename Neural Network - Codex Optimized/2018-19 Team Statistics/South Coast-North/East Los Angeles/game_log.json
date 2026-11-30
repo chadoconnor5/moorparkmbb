@@ -3,7 +3,7 @@
   "games": [
     {
       "date": "11/1/2018",
-      "visitor": "TBA",
+      "visitor": "East Los Angeles",
       "home": "Canyons",
       "location": "Away",
       "opponent": "Canyons",
@@ -12,7 +12,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 29,
         "FGA": 55,
         "3PM": 5,
@@ -28,6 +28,23 @@
         "TO": 21,
         "PF": 28,
         "PTS": 86
+      },
+      "opponent_stats": {
+        "FGM": 25,
+        "FGA": 62,
+        "3PM": 7,
+        "3PA": 26,
+        "FTM": 17,
+        "FTA": 25,
+        "OREB": 9,
+        "DREB": 12,
+        "REB": 21,
+        "AST": 12,
+        "STL": 6,
+        "BLK": 1,
+        "TO": 19,
+        "PF": 25,
+        "PTS": 74
       }
     },
     {
@@ -262,7 +279,7 @@
     },
     {
       "date": "12/5/2018",
-      "visitor": "East L.A. Huskies",
+      "visitor": "East Los Angeles",
       "home": "Saddleback Gauchos",
       "location": "Neutral",
       "opponent": "Saddleback",
@@ -271,7 +288,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 18,
         "FGA": 51,
         "3PM": 5,
@@ -287,11 +304,28 @@
         "TO": 13,
         "PF": 21,
         "PTS": 62
+      },
+      "opponent_stats": {
+        "FGM": 16,
+        "FGA": 37,
+        "3PM": 5,
+        "3PA": 17,
+        "FTM": 19,
+        "FTA": 26,
+        "OREB": 3,
+        "DREB": 18,
+        "REB": 21,
+        "AST": 12,
+        "STL": 5,
+        "BLK": 4,
+        "TO": 17,
+        "PF": 18,
+        "PTS": 56
       }
     },
     {
       "date": "12/6/2018",
-      "visitor": "East L.A. Huskies",
+      "visitor": "East Los Angeles",
       "home": "Riverside Tigers",
       "location": "Away",
       "opponent": "Riverside",
@@ -300,7 +334,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 27,
         "FGA": 46,
         "3PM": 8,
@@ -316,11 +350,28 @@
         "TO": 21,
         "PF": 25,
         "PTS": 86
+      },
+      "opponent_stats": {
+        "FGM": 23,
+        "FGA": 59,
+        "3PM": 9,
+        "3PA": 33,
+        "FTM": 22,
+        "FTA": 27,
+        "OREB": 6,
+        "DREB": 12,
+        "REB": 18,
+        "AST": 16,
+        "STL": 8,
+        "BLK": 1,
+        "TO": 8,
+        "PF": 24,
+        "PTS": 77
       }
     },
     {
       "date": "12/8/2018",
-      "visitor": "East L.A. Huskies",
+      "visitor": "East Los Angeles",
       "home": "Copper Mountain Cacti",
       "location": "Neutral",
       "opponent": "Copper Mountain",
@@ -329,7 +380,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 27,
         "FGA": 60,
         "3PM": 2,
@@ -345,6 +396,23 @@
         "TO": 19,
         "PF": 20,
         "PTS": 78
+      },
+      "opponent_stats": {
+        "FGM": 22,
+        "FGA": 68,
+        "3PM": 3,
+        "3PA": 16,
+        "FTM": 13,
+        "FTA": 16,
+        "OREB": 13,
+        "DREB": 18,
+        "REB": 31,
+        "AST": 12,
+        "STL": 13,
+        "BLK": 5,
+        "TO": 18,
+        "PF": 25,
+        "PTS": 60
       }
     },
     {
@@ -1085,7 +1153,7 @@
     },
     {
       "date": "2/15/2019",
-      "visitor": "East L.A. Huskies",
+      "visitor": "East Los Angeles",
       "home": "Mt. San Antonio",
       "location": "Away",
       "opponent": "Mt. San Antonio",
@@ -1094,7 +1162,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": true,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 34,
         "FGA": 67,
         "3PM": 9,
@@ -1110,6 +1178,23 @@
         "TO": 12,
         "PF": 22,
         "PTS": 87
+      },
+      "opponent_stats": {
+        "FGM": 18,
+        "FGA": 55,
+        "3PM": 5,
+        "3PA": 25,
+        "FTM": 20,
+        "FTA": 28,
+        "OREB": 9,
+        "DREB": 21,
+        "REB": 30,
+        "AST": 10,
+        "STL": 6,
+        "BLK": 1,
+        "TO": 17,
+        "PF": 19,
+        "PTS": 61
       }
     },
     {

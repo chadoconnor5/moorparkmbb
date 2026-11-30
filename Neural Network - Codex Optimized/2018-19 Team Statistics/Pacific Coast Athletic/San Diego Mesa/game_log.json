@@ -187,16 +187,16 @@
     },
     {
       "date": "11/17/2018",
-      "visitor": "S.D. Mesa Olympians",
+      "visitor": "San Diego Mesa",
       "home": "Riverside Tigers",
       "location": "Away",
       "opponent": "Riverside",
-      "team_score": 113,
+      "team_score": 88,
       "opponent_score": 113,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 30,
         "FGA": 63,
         "3PM": 15,
@@ -212,6 +212,23 @@
         "TO": 17,
         "PF": 12,
         "PTS": 88
+      },
+      "opponent_stats": {
+        "FGM": 40,
+        "FGA": 70,
+        "3PM": 23,
+        "3PA": 43,
+        "FTM": 10,
+        "FTA": 13,
+        "OREB": 12,
+        "DREB": 28,
+        "REB": 40,
+        "AST": 30,
+        "STL": 9,
+        "BLK": 0,
+        "TO": 17,
+        "PF": 17,
+        "PTS": 113
       }
     },
     {
@@ -354,16 +371,16 @@
     },
     {
       "date": "12/14/2018",
-      "visitor": "S.D. Mesa Olympians",
+      "visitor": "San Diego Mesa",
       "home": "Copper Mountain Cacti",
       "location": "Neutral",
       "opponent": "Copper Mountain",
-      "team_score": 91,
+      "team_score": 89,
       "opponent_score": 91,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 34,
         "FGA": 63,
         "3PM": 14,
@@ -379,20 +396,37 @@
         "TO": 15,
         "PF": 16,
         "PTS": 89
+      },
+      "opponent_stats": {
+        "FGM": 30,
+        "FGA": 70,
+        "3PM": 7,
+        "3PA": 20,
+        "FTM": 24,
+        "FTA": 30,
+        "OREB": 26,
+        "DREB": 23,
+        "REB": 49,
+        "AST": 16,
+        "STL": 9,
+        "BLK": 6,
+        "TO": 16,
+        "PF": 14,
+        "PTS": 91
       }
     },
     {
       "date": "12/15/2018",
-      "visitor": "S.D. Mesa Olympians",
+      "visitor": "San Diego Mesa",
       "home": "Mt. San Jacinto",
       "location": "Away",
       "opponent": "Mt. San Jacinto",
-      "team_score": 106,
+      "team_score": 74,
       "opponent_score": 106,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 27,
         "FGA": 65,
         "3PM": 10,
@@ -408,6 +442,23 @@
         "TO": 19,
         "PF": 15,
         "PTS": 74
+      },
+      "opponent_stats": {
+        "FGM": 44,
+        "FGA": 80,
+        "3PM": 6,
+        "3PA": 24,
+        "FTM": 12,
+        "FTA": 17,
+        "OREB": 17,
+        "DREB": 25,
+        "REB": 42,
+        "AST": 21,
+        "STL": 11,
+        "BLK": 2,
+        "TO": 10,
+        "PF": 15,
+        "PTS": 106
       }
     },
     {

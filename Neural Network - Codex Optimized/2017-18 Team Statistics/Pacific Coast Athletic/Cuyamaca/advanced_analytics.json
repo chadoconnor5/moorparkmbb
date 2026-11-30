@@ -18,10 +18,364 @@
     "ind_drtg": 108.7,
     "pprod": 1241.0,
     "scposs": 593.7,
-    "possessions": 69.1,
-    "tempo": 69.1,
-    "ortg": 83.6,
-    "drtg": 114.1,
+    "game_ff": [
+      {
+        "date": "11/3/2017",
+        "opp": "Citrus",
+        "o": [
+          60.53,
+          45.9,
+          35.29,
+          44.74
+        ],
+        "d": [
+          40.0,
+          9.5,
+          42.22,
+          15.0
+        ]
+      },
+      {
+        "date": "11/4/2017",
+        "opp": "San Diego Mesa",
+        "o": [
+          50.91,
+          26.21,
+          33.33,
+          50.91
+        ],
+        "d": [
+          55.56,
+          16.61,
+          32.35,
+          12.5
+        ]
+      },
+      {
+        "date": "11/9/2017",
+        "opp": "MiraCosta",
+        "o": [
+          32.41,
+          19.38,
+          21.74,
+          55.56
+        ],
+        "d": [
+          44.81,
+          16.84,
+          42.22,
+          16.88
+        ]
+      },
+      {
+        "date": "11/16/2017",
+        "opp": "Irvine Valley",
+        "o": [
+          34.52,
+          22.37,
+          12.12,
+          35.71
+        ],
+        "d": [
+          55.93,
+          13.26,
+          31.25,
+          11.86
+        ]
+      },
+      {
+        "date": "11/17/2017",
+        "opp": "Long Beach",
+        "o": [
+          42.0,
+          22.98,
+          12.9,
+          18.0
+        ],
+        "d": [
+          42.73,
+          24.16,
+          31.25,
+          20.0
+        ]
+      },
+      {
+        "date": "12/1/2017",
+        "opp": "San Diego Miramar",
+        "o": [
+          41.49,
+          35.03,
+          19.44,
+          61.7
+        ],
+        "d": [
+          62.68,
+          18.77,
+          20.59,
+          15.49
+        ]
+      },
+      {
+        "date": "12/7/2017",
+        "opp": "Barstow",
+        "o": [
+          34.31,
+          31.03,
+          25.0,
+          50.98
+        ],
+        "d": [
+          60.53,
+          13.21,
+          25.81,
+          11.84
+        ]
+      },
+      {
+        "date": "12/8/2017",
+        "opp": "Irvine Valley",
+        "o": [
+          31.82,
+          30.28,
+          16.67,
+          22.73
+        ],
+        "d": [
+          43.64,
+          14.83,
+          29.03,
+          21.82
+        ]
+      },
+      {
+        "date": "12/14/2017",
+        "opp": "Santiago Canyon",
+        "o": [
+          50.0,
+          23.06,
+          10.34,
+          27.27
+        ],
+        "d": [
+          77.27,
+          14.57,
+          60.87,
+          21.21
+        ]
+      },
+      {
+        "date": "12/19/2017",
+        "opp": "Cypress",
+        "o": [
+          51.25,
+          29.7,
+          21.74,
+          40.0
+        ],
+        "d": [
+          66.95,
+          8.03,
+          24.0,
+          15.25
+        ]
+      },
+      {
+        "date": "12/28/2017",
+        "opp": "Cerro Coso",
+        "o": [
+          54.03,
+          24.3,
+          42.42,
+          27.42
+        ],
+        "d": [
+          52.24,
+          16.79,
+          38.24,
+          32.84
+        ]
+      },
+      {
+        "date": "1/6/2018",
+        "opp": "Victor Valley",
+        "o": [
+          40.62,
+          25.33,
+          14.29,
+          31.25
+        ],
+        "d": [
+          57.63,
+          12.64,
+          40.62,
+          8.47
+        ]
+      },
+      {
+        "date": "1/12/2018",
+        "opp": "San Diego City",
+        "o": [
+          28.12,
+          36.41,
+          11.76,
+          29.17
+        ],
+        "d": [
+          67.22,
+          11.13,
+          50.0,
+          6.67
+        ]
+      },
+      {
+        "date": "1/17/2018",
+        "opp": "Southwestern",
+        "o": [
+          47.56,
+          40.53,
+          13.46,
+          43.9
+        ],
+        "d": [
+          55.63,
+          13.12,
+          33.33,
+          15.49
+        ]
+      },
+      {
+        "date": "1/19/2018",
+        "opp": "San Diego Mesa",
+        "o": [
+          55.0,
+          27.36,
+          19.35,
+          16.0
+        ],
+        "d": [
+          48.36,
+          15.11,
+          32.35,
+          21.31
+        ]
+      },
+      {
+        "date": "1/24/2018",
+        "opp": "Grossmont",
+        "o": [
+          43.48,
+          25.73,
+          19.23,
+          36.96
+        ],
+        "d": [
+          56.9,
+          13.92,
+          33.33,
+          24.14
+        ]
+      },
+      {
+        "date": "1/26/2018",
+        "opp": "Imperial Valley",
+        "o": [
+          59.8,
+          24.06,
+          32.26,
+          39.22
+        ],
+        "d": [
+          55.93,
+          19.1,
+          37.5,
+          28.81
+        ]
+      },
+      {
+        "date": "2/2/2018",
+        "opp": "San Diego City",
+        "o": [
+          45.56,
+          36.72,
+          12.82,
+          46.67
+        ],
+        "d": [
+          68.94,
+          21.67,
+          48.94,
+          24.24
+        ]
+      },
+      {
+        "date": "2/7/2018",
+        "opp": "Southwestern",
+        "o": [
+          41.82,
+          26.97,
+          30.43,
+          40.0
+        ],
+        "d": [
+          56.78,
+          7.26,
+          39.47,
+          25.42
+        ]
+      },
+      {
+        "date": "2/9/2018",
+        "opp": "San Diego Mesa",
+        "o": [
+          51.0,
+          22.33,
+          21.21,
+          24.0
+        ],
+        "d": [
+          57.14,
+          13.32,
+          19.35,
+          32.14
+        ]
+      },
+      {
+        "date": "2/14/2018",
+        "opp": "Grossmont",
+        "o": [
+          33.33,
+          18.98,
+          5.71,
+          22.92
+        ],
+        "d": [
+          62.28,
+          7.12,
+          39.29,
+          22.81
+        ]
+      },
+      {
+        "date": "2/16/2018",
+        "opp": "Imperial Valley",
+        "o": [
+          49.14,
+          16.48,
+          30.3,
+          46.55
+        ],
+        "d": [
+          72.03,
+          8.32,
+          31.58,
+          28.81
+        ]
+      }
+    ],
+    "possessions": 68.9,
+    "tempo": 68.9,
+    "ortg": 83.9,
+    "drtg": 114.4,
     "net_rtg": -30.5,
     "game_ratings": [
       {
@@ -101,9 +455,9 @@
       },
       {
         "date": "11/28/2017",
-        "opponent": "Santa Ana",
-        "canonical_opponent": "Santa Ana",
-        "in_system": true,
+        "opponent": "SANTAANA",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Away",
         "team_score": 54,
@@ -389,391 +743,21 @@
     "opp_tov_pct": 14.2,
     "opp_ft_rate": 19.6,
     "opp_ts_pct": 58.1,
-    "opp_ortg": 101.0,
-    "opp_drtg": 102.0,
-    "sos": -1.2,
-    "ncsos": -1.5,
-    "opp_adjust": -0.918,
-    "pace_adjust": -0.658,
-    "game_ff": [
-      {
-        "date": "11/3/2017",
-        "opp": "Citrus",
-        "o": [
-          60.53,
-          45.9,
-          35.29,
-          44.74
-        ],
-        "d": [
-          40.0,
-          9.5,
-          42.22,
-          15.0
-        ]
-      },
-      {
-        "date": "11/4/2017",
-        "opp": "San Diego Mesa",
-        "o": [
-          50.91,
-          26.21,
-          33.33,
-          50.91
-        ],
-        "d": [
-          55.56,
-          16.61,
-          32.35,
-          12.5
-        ]
-      },
-      {
-        "date": "11/9/2017",
-        "opp": "MiraCosta",
-        "o": [
-          32.41,
-          19.38,
-          21.74,
-          55.56
-        ],
-        "d": [
-          44.81,
-          16.84,
-          42.22,
-          16.88
-        ]
-      },
-      {
-        "date": "11/16/2017",
-        "opp": "Irvine Valley",
-        "o": [
-          34.52,
-          22.37,
-          12.12,
-          35.71
-        ],
-        "d": [
-          55.93,
-          13.26,
-          31.25,
-          11.86
-        ]
-      },
-      {
-        "date": "11/17/2017",
-        "opp": "Long Beach",
-        "o": [
-          42.0,
-          22.98,
-          12.9,
-          18.0
-        ],
-        "d": [
-          42.73,
-          24.16,
-          31.25,
-          20.0
-        ]
-      },
-      {
-        "date": "11/28/2017",
-        "opp": "Santa Ana",
-        "o": [
-          43.4,
-          19.95,
-          8.57,
-          24.53
-        ],
-        "d": [
-          42.25,
-          13.42,
-          38.1,
-          28.17
-        ]
-      },
-      {
-        "date": "12/1/2017",
-        "opp": "San Diego Miramar",
-        "o": [
-          41.49,
-          35.03,
-          19.44,
-          61.7
-        ],
-        "d": [
-          62.68,
-          18.77,
-          20.59,
-          15.49
-        ]
-      },
-      {
-        "date": "12/7/2017",
-        "opp": "Barstow",
-        "o": [
-          34.31,
-          31.03,
-          25.0,
-          50.98
-        ],
-        "d": [
-          60.53,
-          13.21,
-          25.81,
-          11.84
-        ]
-      },
-      {
-        "date": "12/8/2017",
-        "opp": "Irvine Valley",
-        "o": [
-          31.82,
-          30.28,
-          16.67,
-          22.73
-        ],
-        "d": [
-          43.64,
-          14.83,
-          29.03,
-          21.82
-        ]
-      },
-      {
-        "date": "12/14/2017",
-        "opp": "Santiago Canyon",
-        "o": [
-          50.0,
-          23.06,
-          10.34,
-          27.27
-        ],
-        "d": [
-          77.27,
-          14.57,
-          60.87,
-          21.21
-        ]
-      },
-      {
-        "date": "12/19/2017",
-        "opp": "Cypress",
-        "o": [
-          51.25,
-          29.7,
-          21.74,
-          40.0
-        ],
-        "d": [
-          66.95,
-          8.03,
-          24.0,
-          15.25
-        ]
-      },
-      {
-        "date": "12/28/2017",
-        "opp": "Cerro Coso",
-        "o": [
-          54.03,
-          24.3,
-          42.42,
-          27.42
-        ],
-        "d": [
-          52.24,
-          16.79,
-          38.24,
-          32.84
-        ]
-      },
-      {
-        "date": "1/6/2018",
-        "opp": "Victor Valley",
-        "o": [
-          40.62,
-          25.33,
-          14.29,
-          31.25
-        ],
-        "d": [
-          57.63,
-          12.64,
-          40.62,
-          8.47
-        ]
-      },
-      {
-        "date": "1/12/2018",
-        "opp": "San Diego City",
-        "o": [
-          28.12,
-          36.41,
-          11.76,
-          29.17
-        ],
-        "d": [
-          67.22,
-          11.13,
-          50.0,
-          6.67
-        ]
-      },
-      {
-        "date": "1/17/2018",
-        "opp": "Southwestern",
-        "o": [
-          47.56,
-          40.53,
-          13.46,
-          43.9
-        ],
-        "d": [
-          55.63,
-          13.12,
-          33.33,
-          15.49
-        ]
-      },
-      {
-        "date": "1/19/2018",
-        "opp": "San Diego Mesa",
-        "o": [
-          55.0,
-          27.36,
-          19.35,
-          16.0
-        ],
-        "d": [
-          48.36,
-          15.11,
-          32.35,
-          21.31
-        ]
-      },
-      {
-        "date": "1/24/2018",
-        "opp": "Grossmont",
-        "o": [
-          43.48,
-          25.73,
-          19.23,
-          36.96
-        ],
-        "d": [
-          56.9,
-          13.92,
-          33.33,
-          24.14
-        ]
-      },
-      {
-        "date": "1/26/2018",
-        "opp": "Imperial Valley",
-        "o": [
-          59.8,
-          24.06,
-          32.26,
-          39.22
-        ],
-        "d": [
-          55.93,
-          19.1,
-          37.5,
-          28.81
-        ]
-      },
-      {
-        "date": "2/2/2018",
-        "opp": "San Diego City",
-        "o": [
-          45.56,
-          36.72,
-          12.82,
-          46.67
-        ],
-        "d": [
-          68.94,
-          21.67,
-          48.94,
-          24.24
-        ]
-      },
-      {
-        "date": "2/7/2018",
-        "opp": "Southwestern",
-        "o": [
-          41.82,
-          26.97,
-          30.43,
-          40.0
-        ],
-        "d": [
-          56.78,
-          7.26,
-          39.47,
-          25.42
-        ]
-      },
-      {
-        "date": "2/9/2018",
-        "opp": "San Diego Mesa",
-        "o": [
-          51.0,
-          22.33,
-          21.21,
-          24.0
-        ],
-        "d": [
-          57.14,
-          13.32,
-          19.35,
-          32.14
-        ]
-      },
-      {
-        "date": "2/14/2018",
-        "opp": "Grossmont",
-        "o": [
-          33.33,
-          18.98,
-          5.71,
-          22.92
-        ],
-        "d": [
-          62.28,
-          7.12,
-          39.29,
-          22.81
-        ]
-      },
-      {
-        "date": "2/16/2018",
-        "opp": "Imperial Valley",
-        "o": [
-          49.14,
-          16.48,
-          30.3,
-          46.55
-        ],
-        "d": [
-          72.03,
-          8.32,
-          31.58,
-          28.81
-        ]
-      }
-    ],
+    "opp_ortg": 101.3,
+    "opp_drtg": 102.2,
+    "sos": -1.1,
+    "ncsos": -1.3,
+    "opp_adjust": -0.896,
+    "pace_adjust": -0.685,
     "adj_ff": {
-      "efg_pct": 45.8,
-      "tov_pct": 25.0,
-      "oreb_pct": 23.2,
-      "ft_rate": 35.0,
-      "opp_efg_pct": 54.7,
+      "efg_pct": 45.9,
+      "tov_pct": 25.1,
+      "oreb_pct": 23.6,
+      "ft_rate": 35.2,
+      "opp_efg_pct": 55.1,
       "opp_tov_pct": 15.6,
-      "dreb_pct": 65.6,
-      "opp_ft_rate": 23.3
+      "dreb_pct": 65.8,
+      "opp_ft_rate": 23.2
     }
   },
   "players": [
@@ -781,253 +765,337 @@
       "name": "Saiyeed Mershon",
       "efg_pct": 50.5,
       "tov_pct": 34.1,
-      "oreb_pct": 20.5,
+      "oreb_pct": 7.0,
       "ft_rate": 51.9,
       "ts_pct": 52.1,
-      "dreb_pct": 50.8,
-      "usage_pct": 73.9,
-      "shot_pct": 66.9,
-      "ast_rate": 128.6,
+      "dreb_pct": 20.7,
+      "usage_pct": 31.6,
+      "shot_pct": 29.5,
+      "ast_rate": 7.9,
       "to_rate": 30.0,
-      "blk_pct": 1.9,
-      "stl_pct": 1.3,
-      "fc_per_40": 3.0,
-      "fd_per_40": 10.9,
-      "ind_ortg": 71.5,
-      "ind_drtg": 103.0,
-      "pprod": 236.83,
-      "scposs": 127.72
+      "blk_pct": 0.4,
+      "stl_pct": 0.9,
+      "fc_per_40": 3.1,
+      "fd_per_40": 8.8,
+      "ind_ortg": 76.5,
+      "ind_drtg": 116.0,
+      "pprod": 106.81,
+      "scposs": 56.58,
+      "ind_ortg_est": 74.9,
+      "pprod_est": 255.11,
+      "scposs_est": 136.86,
+      "poss_share_est": 21.3,
+      "min_pct_est": 75.5,
+      "usage_est": 28.2,
+      "role_est": "Primary"
     },
     {
       "name": "Frankie Gutierrez",
       "efg_pct": 45.0,
       "tov_pct": 21.3,
-      "oreb_pct": 6.4,
+      "oreb_pct": 3.0,
       "ft_rate": 30.0,
       "ts_pct": 47.7,
-      "dreb_pct": 32.8,
-      "usage_pct": 61.9,
-      "shot_pct": 67.2,
-      "ast_rate": 151.3,
+      "dreb_pct": 8.8,
+      "usage_pct": 20.8,
+      "shot_pct": 20.3,
+      "ast_rate": 23.1,
       "to_rate": 20.3,
-      "blk_pct": 0.8,
-      "stl_pct": 4.5,
-      "fc_per_40": 0.7,
-      "fd_per_40": 7.1,
-      "ind_ortg": 85.8,
-      "ind_drtg": 104.7,
-      "pprod": 237.14,
-      "scposs": 109.55
+      "blk_pct": 0.0,
+      "stl_pct": 1.6,
+      "fc_per_40": 0.8,
+      "fd_per_40": 6.9,
+      "ind_ortg": 68.8,
+      "ind_drtg": 120.3,
+      "pprod": 63.12,
+      "scposs": 28.37,
+      "ind_ortg_est": 84.1,
+      "pprod_est": 229.91,
+      "scposs_est": 106.48,
+      "poss_share_est": 17.1,
+      "min_pct_est": 74.4,
+      "usage_est": 23.0,
+      "role_est": "Rotation"
     },
     {
       "name": "Abe Ali",
       "efg_pct": 39.9,
       "tov_pct": 22.8,
-      "oreb_pct": 3.1,
+      "oreb_pct": 1.9,
       "ft_rate": 26.4,
       "ts_pct": 41.9,
-      "dreb_pct": 26.5,
-      "usage_pct": 50.4,
-      "shot_pct": 54.3,
-      "ast_rate": 78.1,
+      "dreb_pct": 12.3,
+      "usage_pct": 25.8,
+      "shot_pct": 29.0,
+      "ast_rate": 16.9,
       "to_rate": 22.2,
-      "blk_pct": 1.4,
-      "stl_pct": 3.4,
-      "fc_per_40": 1.4,
-      "fd_per_40": 5.6,
-      "ind_ortg": 75.2,
-      "ind_drtg": 108.9,
-      "pprod": 177.31,
-      "scposs": 79.37
+      "blk_pct": 0.7,
+      "stl_pct": 1.3,
+      "fc_per_40": 1.5,
+      "fd_per_40": 7.3,
+      "ind_ortg": 72.1,
+      "ind_drtg": 118.9,
+      "pprod": 86.48,
+      "scposs": 40.12,
+      "ind_ortg_est": 74.0,
+      "pprod_est": 173.22,
+      "scposs_est": 77.73,
+      "poss_share_est": 15.3,
+      "min_pct_est": 69.0,
+      "usage_est": 21.2,
+      "role_est": "Rotation"
     },
     {
       "name": "Erick Ruiz",
       "efg_pct": 53.1,
       "tov_pct": 21.3,
-      "oreb_pct": 5.8,
+      "oreb_pct": 0.0,
       "ft_rate": 21.2,
       "ts_pct": 54.3,
-      "dreb_pct": 24.0,
-      "usage_pct": 62.4,
-      "shot_pct": 76.3,
-      "ast_rate": 122.9,
+      "dreb_pct": 3.1,
+      "usage_pct": 17.8,
+      "shot_pct": 19.4,
+      "ast_rate": 7.7,
       "to_rate": 20.5,
-      "blk_pct": 2.4,
-      "stl_pct": 5.7,
-      "fc_per_40": 1.6,
-      "fd_per_40": 6.1,
-      "ind_ortg": 81.2,
-      "ind_drtg": 104.4,
-      "pprod": 107.17,
-      "scposs": 44.21
+      "blk_pct": 0.9,
+      "stl_pct": 1.0,
+      "fc_per_40": 1.8,
+      "fd_per_40": 5.9,
+      "ind_ortg": 70.2,
+      "ind_drtg": 123.5,
+      "pprod": 24.63,
+      "scposs": 10.02,
+      "ind_ortg_est": 86.3,
+      "pprod_est": 117.03,
+      "scposs_est": 47.82,
+      "poss_share_est": 9.3,
+      "min_pct_est": 45.1,
+      "usage_est": 18.8,
+      "role_est": "Rotation"
     },
     {
       "name": "Calvin Harris",
       "efg_pct": 49.3,
       "tov_pct": 43.0,
-      "oreb_pct": 17.6,
+      "oreb_pct": 7.3,
       "ft_rate": 69.9,
       "ts_pct": 54.5,
-      "dreb_pct": 43.7,
-      "usage_pct": 33.9,
-      "shot_pct": 25.7,
-      "ast_rate": 16.2,
+      "dreb_pct": 19.0,
+      "usage_pct": 12.3,
+      "shot_pct": 8.5,
+      "ast_rate": 3.2,
       "to_rate": 32.6,
-      "blk_pct": 7.1,
-      "stl_pct": 1.2,
-      "fc_per_40": 5.1,
-      "fd_per_40": 6.5,
-      "ind_ortg": 80.3,
-      "ind_drtg": 102.8,
-      "pprod": 110.2,
-      "scposs": 57.81
+      "blk_pct": 1.7,
+      "stl_pct": 0.3,
+      "fc_per_40": 5.4,
+      "fd_per_40": 7.1,
+      "ind_ortg": 58.1,
+      "ind_drtg": 117.3,
+      "pprod": 28.49,
+      "scposs": 15.58,
+      "ind_ortg_est": 80.7,
+      "pprod_est": 111.13,
+      "scposs_est": 58.26,
+      "poss_share_est": 8.6,
+      "min_pct_est": 58.9,
+      "usage_est": 14.6,
+      "role_est": "Limited"
     },
     {
       "name": "Terrell McKay",
       "efg_pct": 31.3,
       "tov_pct": 36.0,
-      "oreb_pct": 5.7,
+      "oreb_pct": 1.4,
       "ft_rate": 32.3,
       "ts_pct": 35.0,
-      "dreb_pct": 22.2,
-      "usage_pct": 35.8,
-      "shot_pct": 30.3,
-      "ast_rate": 55.7,
+      "dreb_pct": 12.4,
+      "usage_pct": 14.9,
+      "shot_pct": 14.6,
+      "ast_rate": 15.1,
       "to_rate": 33.3,
-      "blk_pct": 0.4,
-      "stl_pct": 3.2,
-      "fc_per_40": 2.1,
-      "fd_per_40": 4.4,
-      "ind_ortg": 63.5,
-      "ind_drtg": 111.4,
-      "pprod": 105.88,
-      "scposs": 50.48
+      "blk_pct": 0.0,
+      "stl_pct": 1.3,
+      "fc_per_40": 2.2,
+      "fd_per_40": 6.0,
+      "ind_ortg": 63.1,
+      "ind_drtg": 119.1,
+      "pprod": 43.41,
+      "scposs": 19.95,
+      "ind_ortg_est": 62.7,
+      "pprod_est": 104.25,
+      "scposs_est": 49.77,
+      "poss_share_est": 10.4,
+      "min_pct_est": 58.3,
+      "usage_est": 17.8,
+      "role_est": "Rotation"
     },
     {
       "name": "Brandon Rumley",
       "efg_pct": 41.0,
       "tov_pct": 7.7,
-      "oreb_pct": 4.9,
+      "oreb_pct": 2.6,
       "ft_rate": 16.4,
       "ts_pct": 43.3,
-      "dreb_pct": 18.6,
-      "usage_pct": 24.2,
-      "shot_pct": 34.6,
-      "ast_rate": 16.7,
+      "dreb_pct": 15.1,
+      "usage_pct": 17.4,
+      "shot_pct": 25.2,
+      "ast_rate": 15.1,
       "to_rate": 7.1,
       "blk_pct": 2.0,
       "stl_pct": 0.4,
       "fc_per_40": 1.6,
-      "fd_per_40": 3.3,
-      "ind_ortg": 88.3,
-      "ind_drtg": 118.4,
-      "pprod": 53.71,
-      "scposs": 23.27
+      "fd_per_40": 6.5,
+      "ind_ortg": 100.8,
+      "ind_drtg": 119.1,
+      "pprod": 44.9,
+      "scposs": 19.23,
+      "ind_ortg_est": 88.5,
+      "pprod_est": 53.9,
+      "scposs_est": 23.34,
+      "poss_share_est": 8.0,
+      "min_pct_est": 20.9,
+      "usage_est": 18.2,
+      "role_est": "Rotation"
     },
     {
       "name": "Jacob Colton",
       "efg_pct": 51.4,
       "tov_pct": 38.0,
-      "oreb_pct": 14.0,
+      "oreb_pct": 4.7,
       "ft_rate": 48.6,
       "ts_pct": 55.7,
-      "dreb_pct": 28.7,
-      "usage_pct": 22.8,
-      "shot_pct": 20.1,
-      "ast_rate": 16.4,
+      "dreb_pct": 8.7,
+      "usage_pct": 9.3,
+      "shot_pct": 6.9,
+      "ast_rate": 5.6,
       "to_rate": 27.1,
-      "blk_pct": 6.8,
-      "stl_pct": 2.0,
-      "fc_per_40": 1.1,
-      "fd_per_40": 4.4,
-      "ind_ortg": 90.7,
-      "ind_drtg": 108.6,
-      "pprod": 51.27,
-      "scposs": 26.49
+      "blk_pct": 2.2,
+      "stl_pct": 0.4,
+      "fc_per_40": 1.2,
+      "fd_per_40": 6.8,
+      "ind_ortg": 81.2,
+      "ind_drtg": 121.8,
+      "pprod": 17.71,
+      "scposs": 9.48,
+      "ind_ortg_est": 90.9,
+      "pprod_est": 51.43,
+      "scposs_est": 26.56,
+      "poss_share_est": 3.7,
+      "min_pct_est": 33.6,
+      "usage_est": 10.5,
+      "role_est": "Limited"
     },
     {
       "name": "Dayvieon Crawford",
       "efg_pct": 44.9,
       "tov_pct": 24.3,
-      "oreb_pct": 6.1,
+      "oreb_pct": 3.4,
       "ft_rate": 46.2,
       "ts_pct": 49.4,
-      "dreb_pct": 12.2,
-      "usage_pct": 41.2,
-      "shot_pct": 41.8,
-      "ast_rate": 27.4,
+      "dreb_pct": 10.9,
+      "usage_pct": 25.1,
+      "shot_pct": 30.2,
+      "ast_rate": 12.8,
       "to_rate": 22.7,
-      "blk_pct": 1.3,
+      "blk_pct": 0.0,
       "stl_pct": 0.8,
-      "fc_per_40": 3.5,
-      "fd_per_40": 6.9,
-      "ind_ortg": 79.6,
-      "ind_drtg": 119.9,
-      "pprod": 43.73,
-      "scposs": 20.37
+      "fc_per_40": 3.7,
+      "fd_per_40": 7.0,
+      "ind_ortg": 69.6,
+      "ind_drtg": 120.8,
+      "pprod": 22.94,
+      "scposs": 10.7,
+      "ind_ortg_est": 80.1,
+      "pprod_est": 44.14,
+      "scposs_est": 20.53,
+      "poss_share_est": 6.6,
+      "min_pct_est": 18.8,
+      "usage_est": 18.3,
+      "role_est": "Rotation"
     },
     {
       "name": "Jaxon Davis",
       "efg_pct": 45.8,
       "tov_pct": 24.4,
-      "oreb_pct": 4.8,
+      "oreb_pct": 1.4,
       "ft_rate": 10.4,
       "ts_pct": 45.7,
-      "dreb_pct": 12.1,
-      "usage_pct": 34.7,
-      "shot_pct": 40.7,
-      "ast_rate": 34.1,
+      "dreb_pct": 4.0,
+      "usage_pct": 13.5,
+      "shot_pct": 12.4,
+      "ast_rate": 5.7,
       "to_rate": 22.9,
-      "blk_pct": 1.0,
-      "stl_pct": 4.2,
-      "fc_per_40": 1.6,
-      "fd_per_40": 3.0,
-      "ind_ortg": 75.9,
-      "ind_drtg": 113.2,
-      "pprod": 44.27,
-      "scposs": 17.41
+      "blk_pct": 0.0,
+      "stl_pct": 2.0,
+      "fc_per_40": 1.8,
+      "fd_per_40": 6.0,
+      "ind_ortg": 41.1,
+      "ind_drtg": 121.4,
+      "pprod": 8.52,
+      "scposs": 4.03,
+      "ind_ortg_est": 75.7,
+      "pprod_est": 44.17,
+      "scposs_est": 17.37,
+      "poss_share_est": 4.0,
+      "min_pct_est": 30.3,
+      "usage_est": 12.0,
+      "role_est": "Limited"
     },
     {
       "name": "Jonah Howard",
       "efg_pct": 31.5,
       "tov_pct": 29.9,
-      "oreb_pct": 7.6,
+      "oreb_pct": 5.4,
       "ft_rate": 92.6,
       "ts_pct": 39.9,
-      "dreb_pct": 11.3,
-      "usage_pct": 31.2,
-      "shot_pct": 23.9,
-      "ast_rate": 25.3,
+      "dreb_pct": 7.5,
+      "usage_pct": 21.9,
+      "shot_pct": 17.9,
+      "ast_rate": 17.9,
       "to_rate": 26.5,
       "blk_pct": 0.0,
       "stl_pct": 0.6,
-      "fc_per_40": 4.1,
-      "fd_per_40": 7.6,
-      "ind_ortg": 69.7,
-      "ind_drtg": 120.9,
-      "pprod": 35.09,
-      "scposs": 19.18
+      "fc_per_40": 4.2,
+      "fd_per_40": 9.0,
+      "ind_ortg": 72.8,
+      "ind_drtg": 122.5,
+      "pprod": 26.15,
+      "scposs": 13.99,
+      "ind_ortg_est": 69.5,
+      "pprod_est": 34.98,
+      "scposs_est": 19.12,
+      "poss_share_est": 10.3,
+      "min_pct_est": 15.0,
+      "usage_est": 21.0,
+      "role_est": "Rotation"
     },
     {
       "name": "Randy Marve",
       "efg_pct": 27.5,
       "tov_pct": 33.5,
-      "oreb_pct": 2.6,
+      "oreb_pct": 2.8,
       "ft_rate": 30.0,
       "ts_pct": 32.8,
-      "dreb_pct": 15.6,
-      "usage_pct": 38.4,
-      "shot_pct": 36.5,
-      "ast_rate": 5.8,
+      "dreb_pct": 12.8,
+      "usage_pct": 28.2,
+      "shot_pct": 29.5,
+      "ast_rate": 6.0,
       "to_rate": 32.5,
-      "blk_pct": 2.2,
-      "stl_pct": 7.7,
-      "fc_per_40": 5.1,
-      "fd_per_40": 4.7,
-      "ind_ortg": 46.8,
-      "ind_drtg": 102.3,
-      "pprod": 14.08,
-      "scposs": 6.22
+      "blk_pct": 0.0,
+      "stl_pct": 5.0,
+      "fc_per_40": 5.2,
+      "fd_per_40": 7.2,
+      "ind_ortg": 47.9,
+      "ind_drtg": 110.2,
+      "pprod": 10.72,
+      "scposs": 4.41,
+      "ind_ortg_est": 47.0,
+      "pprod_est": 14.14,
+      "scposs_est": 6.24,
+      "poss_share_est": 10.8,
+      "min_pct_est": 15.0,
+      "usage_est": 12.6,
+      "role_est": "Limited"
     },
     {
       "name": "Alex Torres",
@@ -1036,19 +1104,26 @@
       "oreb_pct": 0.0,
       "ft_rate": 0.0,
       "ts_pct": 42.9,
-      "dreb_pct": 20.3,
-      "usage_pct": 28.3,
-      "shot_pct": 33.3,
+      "dreb_pct": 14.7,
+      "usage_pct": 16.0,
+      "shot_pct": 15.9,
       "ast_rate": 0.0,
       "to_rate": 30.0,
       "blk_pct": 0.0,
-      "stl_pct": 3.3,
-      "fc_per_40": 4.4,
-      "fd_per_40": 1.9,
-      "ind_ortg": 55.1,
-      "ind_drtg": 111.2,
-      "pprod": 4.68,
-      "scposs": 1.56
+      "stl_pct": 0.0,
+      "fc_per_40": 5.0,
+      "fd_per_40": 5.3,
+      "ind_ortg": 55.2,
+      "ind_drtg": 120.6,
+      "pprod": 2.44,
+      "scposs": 0.81,
+      "ind_ortg_est": 56.0,
+      "pprod_est": 4.77,
+      "scposs_est": 1.59,
+      "poss_share_est": 1.5,
+      "min_pct_est": 15.0,
+      "usage_est": 3.5,
+      "role_est": "Limited"
     }
   ],
   "formulas": {

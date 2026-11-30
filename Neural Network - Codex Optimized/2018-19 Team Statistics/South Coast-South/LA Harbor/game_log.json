@@ -1015,16 +1015,16 @@
     },
     {
       "date": "2/6/2019",
-      "visitor": "Los Angeles Harbor",
+      "visitor": "LA Harbor",
       "home": "Cerritos Falcons",
       "location": "Away",
       "opponent": "Cerritos",
-      "team_score": 64,
+      "team_score": 61,
       "opponent_score": 64,
-      "result": "T",
+      "result": "L",
       "MIN": 40,
       "is_conference": true,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 24,
         "FGA": 60,
         "3PM": 9,
@@ -1040,6 +1040,23 @@
         "TO": 8,
         "PF": 14,
         "PTS": 61
+      },
+      "opponent_stats": {
+        "FGM": 23,
+        "FGA": 61,
+        "3PM": 2,
+        "3PA": 21,
+        "FTM": 16,
+        "FTA": 20,
+        "OREB": 14,
+        "DREB": 31,
+        "REB": 45,
+        "AST": 6,
+        "STL": 6,
+        "BLK": 3,
+        "TO": 9,
+        "PF": 9,
+        "PTS": 64
       }
     },
     {

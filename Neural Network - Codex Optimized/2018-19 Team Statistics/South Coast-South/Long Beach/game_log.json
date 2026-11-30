@@ -3,7 +3,7 @@
   "games": [
     {
       "date": "11/1/2018",
-      "visitor": "LONGBEAC",
+      "visitor": "Long Beach",
       "home": "SANTAANA",
       "location": "Away",
       "opponent": "SANTAANA",
@@ -12,7 +12,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 22,
         "FGA": 69,
         "3PM": 9,
@@ -28,11 +28,28 @@
         "TO": 16,
         "PF": 24,
         "PTS": 74
+      },
+      "opponent_stats": {
+        "FGM": 22,
+        "FGA": 55,
+        "3PM": 6,
+        "3PA": 21,
+        "FTM": 21,
+        "FTA": 28,
+        "OREB": 4,
+        "DREB": 31,
+        "REB": 35,
+        "AST": 13,
+        "STL": 8,
+        "BLK": 5,
+        "TO": 23,
+        "PF": 29,
+        "PTS": 71
       }
     },
     {
       "date": "11/2/2018",
-      "visitor": "LONGBEAC",
+      "visitor": "Long Beach",
       "home": "SANTIAGO",
       "location": "Neutral",
       "opponent": "SANTIAGO",
@@ -41,7 +58,7 @@
       "result": "W",
       "MIN": 40,
       "is_conference": false,
-      "opponent_stats": {
+      "team_stats": {
         "FGM": 28,
         "FGA": 61,
         "3PM": 6,
@@ -57,6 +74,23 @@
         "TO": 18,
         "PF": 22,
         "PTS": 74
+      },
+      "opponent_stats": {
+        "FGM": 21,
+        "FGA": 62,
+        "3PM": 3,
+        "3PA": 26,
+        "FTM": 17,
+        "FTA": 22,
+        "OREB": 9,
+        "DREB": 24,
+        "REB": 33,
+        "AST": 12,
+        "STL": 8,
+        "BLK": 1,
+        "TO": 17,
+        "PF": 22,
+        "PTS": 62
       }
     },
     {

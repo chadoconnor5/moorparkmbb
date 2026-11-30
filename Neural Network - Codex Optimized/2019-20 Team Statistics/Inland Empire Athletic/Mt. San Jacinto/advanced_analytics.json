@@ -18,11 +18,413 @@
     "ind_drtg": 94.6,
     "pprod": 2307.0,
     "scposs": 1075.77,
-    "possessions": 78.4,
-    "tempo": 78.0,
-    "ortg": 101.7,
-    "drtg": 95.2,
-    "net_rtg": 6.5,
+    "game_ff": [
+      {
+        "date": "11/1/2019",
+        "opp": "West LA",
+        "o": [
+          48.63,
+          15.1,
+          23.08,
+          42.47
+        ],
+        "d": [
+          56.25,
+          17.98,
+          45.95,
+          26.25
+        ]
+      },
+      {
+        "date": "11/2/2019",
+        "opp": "Grossmont",
+        "o": [
+          58.55,
+          22.0,
+          48.48,
+          30.26
+        ],
+        "d": [
+          41.51,
+          31.78,
+          16.67,
+          56.6
+        ]
+      },
+      {
+        "date": "11/8/2019",
+        "opp": "Rio Hondo",
+        "o": [
+          51.97,
+          18.92,
+          41.03,
+          23.68
+        ],
+        "d": [
+          46.34,
+          13.73,
+          15.0,
+          14.63
+        ]
+      },
+      {
+        "date": "11/15/2019",
+        "opp": "Imperial Valley",
+        "o": [
+          60.0,
+          27.95,
+          51.85,
+          18.46
+        ],
+        "d": [
+          29.82,
+          34.87,
+          23.68,
+          22.81
+        ]
+      },
+      {
+        "date": "11/16/2019",
+        "opp": "LA Valley",
+        "o": [
+          53.33,
+          23.38,
+          29.41,
+          20.0
+        ],
+        "d": [
+          72.73,
+          13.78,
+          38.24,
+          30.91
+        ]
+      },
+      {
+        "date": "11/23/2019",
+        "opp": "Fullerton",
+        "o": [
+          32.46,
+          19.7,
+          24.24,
+          29.82
+        ],
+        "d": [
+          48.15,
+          20.77,
+          37.5,
+          44.44
+        ]
+      },
+      {
+        "date": "11/30/2019",
+        "opp": "Ventura",
+        "o": [
+          46.15,
+          23.14,
+          27.27,
+          42.31
+        ],
+        "d": [
+          65.38,
+          24.76,
+          36.84,
+          26.92
+        ]
+      },
+      {
+        "date": "12/5/2019",
+        "opp": "Saddleback",
+        "o": [
+          41.67,
+          17.81,
+          35.56,
+          31.82
+        ],
+        "d": [
+          55.43,
+          26.97,
+          19.23,
+          47.83
+        ]
+      },
+      {
+        "date": "12/7/2019",
+        "opp": "Riverside",
+        "o": [
+          35.61,
+          20.96,
+          40.0,
+          39.39
+        ],
+        "d": [
+          51.02,
+          25.06,
+          17.86,
+          55.1
+        ]
+      },
+      {
+        "date": "12/14/2019",
+        "opp": "Riverside",
+        "o": [
+          39.81,
+          19.86,
+          23.33,
+          37.04
+        ],
+        "d": [
+          37.5,
+          27.87,
+          30.0,
+          25.0
+        ]
+      },
+      {
+        "date": "1/2/2020",
+        "opp": "Barstow",
+        "o": [
+          55.63,
+          17.0,
+          28.57,
+          42.25
+        ],
+        "d": [
+          36.11,
+          32.42,
+          10.26,
+          40.74
+        ]
+      },
+      {
+        "date": "1/4/2020",
+        "opp": "Cerro Coso",
+        "o": [
+          42.31,
+          17.61,
+          33.33,
+          49.23
+        ],
+        "d": [
+          50.86,
+          21.47,
+          13.89,
+          46.55
+        ]
+      },
+      {
+        "date": "1/8/2020",
+        "opp": "Victor Valley",
+        "o": [
+          48.25,
+          22.17,
+          37.14,
+          57.89
+        ],
+        "d": [
+          50.0,
+          17.33,
+          25.93,
+          48.33
+        ]
+      },
+      {
+        "date": "1/11/2020",
+        "opp": "Chaffey",
+        "o": [
+          31.25,
+          14.76,
+          20.0,
+          28.12
+        ],
+        "d": [
+          43.64,
+          18.1,
+          25.0,
+          49.09
+        ]
+      },
+      {
+        "date": "1/15/2020",
+        "opp": "Desert",
+        "o": [
+          54.11,
+          16.54,
+          40.54,
+          21.92
+        ],
+        "d": [
+          41.55,
+          16.48,
+          26.32,
+          29.58
+        ]
+      },
+      {
+        "date": "1/20/2020",
+        "opp": "Palo Verde",
+        "o": [
+          63.7,
+          13.21,
+          43.75,
+          38.36
+        ],
+        "d": [
+          38.89,
+          20.73,
+          17.07,
+          30.16
+        ]
+      },
+      {
+        "date": "1/22/2020",
+        "opp": "San Bernardino Valley",
+        "o": [
+          33.87,
+          18.36,
+          37.78,
+          43.55
+        ],
+        "d": [
+          57.5,
+          8.82,
+          25.0,
+          31.67
+        ]
+      },
+      {
+        "date": "1/25/2020",
+        "opp": "Copper Mountain",
+        "o": [
+          50.79,
+          17.34,
+          40.74,
+          33.33
+        ],
+        "d": [
+          46.61,
+          12.6,
+          18.42,
+          37.29
+        ]
+      },
+      {
+        "date": "1/29/2020",
+        "opp": "Barstow",
+        "o": [
+          50.72,
+          20.78,
+          45.0,
+          18.84
+        ],
+        "d": [
+          41.38,
+          31.35,
+          30.3,
+          8.62
+        ]
+      },
+      {
+        "date": "2/1/2020",
+        "opp": "Cerro Coso",
+        "o": [
+          58.45,
+          7.65,
+          23.68,
+          30.99
+        ],
+        "d": [
+          50.88,
+          23.05,
+          13.89,
+          29.82
+        ]
+      },
+      {
+        "date": "2/5/2020",
+        "opp": "Victor Valley",
+        "o": [
+          44.35,
+          20.66,
+          27.03,
+          45.16
+        ],
+        "d": [
+          34.85,
+          20.96,
+          21.43,
+          22.73
+        ]
+      },
+      {
+        "date": "2/8/2020",
+        "opp": "Chaffey",
+        "o": [
+          48.44,
+          8.47,
+          31.43,
+          39.06
+        ],
+        "d": [
+          60.91,
+          15.73,
+          25.0,
+          41.82
+        ]
+      },
+      {
+        "date": "2/12/2020",
+        "opp": "Desert",
+        "o": [
+          51.67,
+          11.38,
+          29.73,
+          46.67
+        ],
+        "d": [
+          42.31,
+          12.17,
+          25.58,
+          35.38
+        ]
+      },
+      {
+        "date": "2/19/2020",
+        "opp": "Palo Verde",
+        "o": [
+          70.45,
+          11.26,
+          42.86,
+          28.79
+        ],
+        "d": [
+          62.5,
+          13.3,
+          9.09,
+          61.54
+        ]
+      },
+      {
+        "date": "2/26/2020",
+        "opp": "West LA",
+        "o": [
+          40.74,
+          8.64,
+          33.33,
+          25.93
+        ],
+        "d": [
+          49.36,
+          8.98,
+          36.96,
+          26.92
+        ]
+      }
+    ],
+    "possessions": 77.4,
+    "tempo": 77.4,
+    "ortg": 102.2,
+    "drtg": 95.6,
+    "net_rtg": 6.6,
     "game_ratings": [
       {
         "date": "11/1/2019",
@@ -101,9 +503,9 @@
       },
       {
         "date": "11/20/2019",
-        "opponent": "San Diego City",
-        "canonical_opponent": "San Diego City",
-        "in_system": true,
+        "opponent": "SD City",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 85,
@@ -146,9 +548,9 @@
       },
       {
         "date": "12/4/2019",
-        "opponent": "East Los Angeles",
-        "canonical_opponent": "East Los Angeles",
-        "in_system": true,
+        "opponent": "East L.A. Huskies",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 61,
@@ -206,9 +608,9 @@
       },
       {
         "date": "12/18/2019",
-        "opponent": "Copper Mountain",
-        "canonical_opponent": "Copper Mountain",
-        "in_system": true,
+        "opponent": "Copper Montain",
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 87,
@@ -464,471 +866,21 @@
     "opp_tov_pct": 20.8,
     "opp_ft_rate": 34.6,
     "opp_ts_pct": 52.6,
-    "opp_ortg": 100.1,
-    "opp_drtg": 98.9,
-    "sos": 2.3,
-    "ncsos": 6.1,
-    "opp_adjust": -0.831,
-    "pace_adjust": 0.607,
-    "game_ff": [
-      {
-        "date": "11/1/2019",
-        "opp": "West LA",
-        "o": [
-          48.63,
-          15.1,
-          23.08,
-          42.47
-        ],
-        "d": [
-          56.25,
-          17.98,
-          45.95,
-          26.25
-        ]
-      },
-      {
-        "date": "11/2/2019",
-        "opp": "Grossmont",
-        "o": [
-          58.55,
-          22.0,
-          48.48,
-          30.26
-        ],
-        "d": [
-          41.51,
-          31.78,
-          16.67,
-          56.6
-        ]
-      },
-      {
-        "date": "11/8/2019",
-        "opp": "Rio Hondo",
-        "o": [
-          51.97,
-          18.92,
-          41.03,
-          23.68
-        ],
-        "d": [
-          46.34,
-          13.73,
-          15.0,
-          14.63
-        ]
-      },
-      {
-        "date": "11/15/2019",
-        "opp": "Imperial Valley",
-        "o": [
-          60.0,
-          27.95,
-          51.85,
-          18.46
-        ],
-        "d": [
-          29.82,
-          34.87,
-          23.68,
-          22.81
-        ]
-      },
-      {
-        "date": "11/16/2019",
-        "opp": "LA Valley",
-        "o": [
-          53.33,
-          23.38,
-          29.41,
-          20.0
-        ],
-        "d": [
-          72.73,
-          13.78,
-          38.24,
-          30.91
-        ]
-      },
-      {
-        "date": "11/20/2019",
-        "opp": "San Diego City",
-        "o": [
-          48.7,
-          26.01,
-          33.33,
-          19.48
-        ],
-        "d": [
-          52.78,
-          23.98,
-          32.26,
-          31.94
-        ]
-      },
-      {
-        "date": "11/23/2019",
-        "opp": "Fullerton",
-        "o": [
-          32.46,
-          19.7,
-          24.24,
-          29.82
-        ],
-        "d": [
-          48.15,
-          20.77,
-          37.5,
-          44.44
-        ]
-      },
-      {
-        "date": "11/30/2019",
-        "opp": "Ventura",
-        "o": [
-          46.15,
-          23.14,
-          27.27,
-          42.31
-        ],
-        "d": [
-          65.38,
-          24.76,
-          36.84,
-          26.92
-        ]
-      },
-      {
-        "date": "12/4/2019",
-        "opp": "East Los Angeles",
-        "o": [
-          39.84,
-          26.49,
-          39.13,
-          31.25
-        ],
-        "d": [
-          58.7,
-          25.41,
-          15.38,
-          63.04
-        ]
-      },
-      {
-        "date": "12/5/2019",
-        "opp": "Saddleback",
-        "o": [
-          41.67,
-          17.81,
-          35.56,
-          31.82
-        ],
-        "d": [
-          55.43,
-          26.97,
-          19.23,
-          47.83
-        ]
-      },
-      {
-        "date": "12/7/2019",
-        "opp": "Riverside",
-        "o": [
-          35.61,
-          20.96,
-          40.0,
-          39.39
-        ],
-        "d": [
-          51.02,
-          25.06,
-          17.86,
-          55.1
-        ]
-      },
-      {
-        "date": "12/14/2019",
-        "opp": "Riverside",
-        "o": [
-          39.81,
-          19.86,
-          23.33,
-          37.04
-        ],
-        "d": [
-          37.5,
-          27.87,
-          30.0,
-          25.0
-        ]
-      },
-      {
-        "date": "12/18/2019",
-        "opp": "Copper Mountain",
-        "o": [
-          48.0,
-          21.62,
-          39.13,
-          33.33
-        ],
-        "d": [
-          44.0,
-          16.98,
-          32.56,
-          34.67
-        ]
-      },
-      {
-        "date": "1/2/2020",
-        "opp": "Barstow",
-        "o": [
-          55.63,
-          17.0,
-          28.57,
-          42.25
-        ],
-        "d": [
-          36.11,
-          32.42,
-          10.26,
-          40.74
-        ]
-      },
-      {
-        "date": "1/4/2020",
-        "opp": "Cerro Coso",
-        "o": [
-          42.31,
-          17.61,
-          33.33,
-          49.23
-        ],
-        "d": [
-          50.86,
-          21.47,
-          13.89,
-          46.55
-        ]
-      },
-      {
-        "date": "1/8/2020",
-        "opp": "Victor Valley",
-        "o": [
-          48.25,
-          22.17,
-          37.14,
-          57.89
-        ],
-        "d": [
-          50.0,
-          17.33,
-          25.93,
-          48.33
-        ]
-      },
-      {
-        "date": "1/11/2020",
-        "opp": "Chaffey",
-        "o": [
-          31.25,
-          14.76,
-          20.0,
-          28.12
-        ],
-        "d": [
-          43.64,
-          18.1,
-          25.0,
-          49.09
-        ]
-      },
-      {
-        "date": "1/15/2020",
-        "opp": "Desert",
-        "o": [
-          54.11,
-          16.54,
-          40.54,
-          21.92
-        ],
-        "d": [
-          41.55,
-          16.48,
-          26.32,
-          29.58
-        ]
-      },
-      {
-        "date": "1/20/2020",
-        "opp": "Palo Verde",
-        "o": [
-          63.7,
-          13.21,
-          43.75,
-          38.36
-        ],
-        "d": [
-          38.89,
-          20.73,
-          17.07,
-          30.16
-        ]
-      },
-      {
-        "date": "1/22/2020",
-        "opp": "San Bernardino Valley",
-        "o": [
-          33.87,
-          18.36,
-          37.78,
-          43.55
-        ],
-        "d": [
-          57.5,
-          8.82,
-          25.0,
-          31.67
-        ]
-      },
-      {
-        "date": "1/25/2020",
-        "opp": "Copper Mountain",
-        "o": [
-          50.79,
-          17.34,
-          40.74,
-          33.33
-        ],
-        "d": [
-          46.61,
-          12.6,
-          18.42,
-          37.29
-        ]
-      },
-      {
-        "date": "1/29/2020",
-        "opp": "Barstow",
-        "o": [
-          50.72,
-          20.78,
-          45.0,
-          18.84
-        ],
-        "d": [
-          41.38,
-          31.35,
-          30.3,
-          8.62
-        ]
-      },
-      {
-        "date": "2/1/2020",
-        "opp": "Cerro Coso",
-        "o": [
-          58.45,
-          7.65,
-          23.68,
-          30.99
-        ],
-        "d": [
-          50.88,
-          23.05,
-          13.89,
-          29.82
-        ]
-      },
-      {
-        "date": "2/5/2020",
-        "opp": "Victor Valley",
-        "o": [
-          44.35,
-          20.66,
-          27.03,
-          45.16
-        ],
-        "d": [
-          34.85,
-          20.96,
-          21.43,
-          22.73
-        ]
-      },
-      {
-        "date": "2/8/2020",
-        "opp": "Chaffey",
-        "o": [
-          48.44,
-          8.47,
-          31.43,
-          39.06
-        ],
-        "d": [
-          60.91,
-          15.73,
-          25.0,
-          41.82
-        ]
-      },
-      {
-        "date": "2/12/2020",
-        "opp": "Desert",
-        "o": [
-          51.67,
-          11.38,
-          29.73,
-          46.67
-        ],
-        "d": [
-          42.31,
-          12.17,
-          25.58,
-          35.38
-        ]
-      },
-      {
-        "date": "2/19/2020",
-        "opp": "Palo Verde",
-        "o": [
-          70.45,
-          11.26,
-          42.86,
-          28.79
-        ],
-        "d": [
-          62.5,
-          13.3,
-          9.09,
-          61.54
-        ]
-      },
-      {
-        "date": "2/26/2020",
-        "opp": "West LA",
-        "o": [
-          40.74,
-          8.64,
-          33.33,
-          25.93
-        ],
-        "d": [
-          49.36,
-          8.98,
-          36.96,
-          26.92
-        ]
-      }
-    ],
+    "opp_ortg": 99.4,
+    "opp_drtg": 99.6,
+    "sos": 0.8,
+    "ncsos": 4.0,
+    "opp_adjust": -0.892,
+    "pace_adjust": 0.925,
     "adj_ff": {
-      "efg_pct": 48.9,
-      "tov_pct": 18.6,
-      "oreb_pct": 33.3,
-      "ft_rate": 32.7,
+      "efg_pct": 49.1,
+      "tov_pct": 18.2,
+      "oreb_pct": 32.8,
+      "ft_rate": 33.5,
       "opp_efg_pct": 49.4,
-      "opp_tov_pct": 20.3,
-      "dreb_pct": 75.3,
-      "opp_ft_rate": 34.8
+      "opp_tov_pct": 20.1,
+      "dreb_pct": 75.2,
+      "opp_ft_rate": 34.7
     }
   },
   "players": [
@@ -951,7 +903,14 @@
       "ind_ortg": 109.1,
       "ind_drtg": 95.5,
       "pprod": 486.55,
-      "scposs": 216.54
+      "scposs": 216.54,
+      "ind_ortg_est": 109.4,
+      "pprod_est": 488.9,
+      "scposs_est": 217.51,
+      "poss_share_est": 19.7,
+      "min_pct_est": 76.2,
+      "usage_est": 25.8,
+      "role_est": "Primary"
     },
     {
       "name": "Lenzell Simmons",
@@ -972,7 +931,14 @@
       "ind_ortg": 97.0,
       "ind_drtg": 92.6,
       "pprod": 311.57,
-      "scposs": 153.34
+      "scposs": 153.34,
+      "ind_ortg_est": 97.2,
+      "pprod_est": 312.84,
+      "scposs_est": 153.91,
+      "poss_share_est": 14.7,
+      "min_pct_est": 55.5,
+      "usage_est": 25.5,
+      "role_est": "Primary"
     },
     {
       "name": "Kamien Cederlind",
@@ -993,7 +959,14 @@
       "ind_ortg": 125.4,
       "ind_drtg": 97.9,
       "pprod": 221.26,
-      "scposs": 88.35
+      "scposs": 88.35,
+      "ind_ortg_est": 125.3,
+      "pprod_est": 221.0,
+      "scposs_est": 88.25,
+      "poss_share_est": 7.8,
+      "min_pct_est": 49.8,
+      "usage_est": 15.6,
+      "role_est": "Limited"
     },
     {
       "name": "Mekhi Hill",
@@ -1014,7 +987,14 @@
       "ind_ortg": 115.3,
       "ind_drtg": 97.7,
       "pprod": 200.8,
-      "scposs": 98.85
+      "scposs": 98.85,
+      "ind_ortg_est": 115.5,
+      "pprod_est": 201.33,
+      "scposs_est": 99.11,
+      "poss_share_est": 7.7,
+      "min_pct_est": 53.1,
+      "usage_est": 14.5,
+      "role_est": "Limited"
     },
     {
       "name": "Chidi Okwarabizie",
@@ -1035,7 +1015,14 @@
       "ind_ortg": 101.2,
       "ind_drtg": 89.0,
       "pprod": 190.97,
-      "scposs": 101.71
+      "scposs": 101.71,
+      "ind_ortg_est": 101.3,
+      "pprod_est": 191.52,
+      "scposs_est": 101.98,
+      "poss_share_est": 8.9,
+      "min_pct_est": 51.4,
+      "usage_est": 16.2,
+      "role_est": "Rotation"
     },
     {
       "name": "Danilo Da Silva",
@@ -1056,7 +1043,14 @@
       "ind_ortg": 96.8,
       "ind_drtg": 96.1,
       "pprod": 146.84,
-      "scposs": 66.44
+      "scposs": 66.44,
+      "ind_ortg_est": 96.8,
+      "pprod_est": 146.84,
+      "scposs_est": 66.44,
+      "poss_share_est": 6.7,
+      "min_pct_est": 38.4,
+      "usage_est": 17.4,
+      "role_est": "Rotation"
     },
     {
       "name": "Brandon Fredrick",
@@ -1077,7 +1071,14 @@
       "ind_ortg": 104.5,
       "ind_drtg": 95.2,
       "pprod": 108.1,
-      "scposs": 43.82
+      "scposs": 43.82,
+      "ind_ortg_est": 104.5,
+      "pprod_est": 108.17,
+      "scposs_est": 43.85,
+      "poss_share_est": 14.7,
+      "min_pct_est": 16.4,
+      "usage_est": 27.8,
+      "role_est": "Primary"
     },
     {
       "name": "Michael Clark",
@@ -1098,7 +1099,14 @@
       "ind_ortg": 95.4,
       "ind_drtg": 93.8,
       "pprod": 120.72,
-      "scposs": 55.15
+      "scposs": 55.15,
+      "ind_ortg_est": 95.4,
+      "pprod_est": 120.68,
+      "scposs_est": 55.13,
+      "poss_share_est": 6.7,
+      "min_pct_est": 36.2,
+      "usage_est": 15.4,
+      "role_est": "Limited"
     },
     {
       "name": "Ethan Bell",
@@ -1119,7 +1127,14 @@
       "ind_ortg": 99.9,
       "ind_drtg": 98.4,
       "pprod": 118.31,
-      "scposs": 57.22
+      "scposs": 57.22,
+      "ind_ortg_est": 100.3,
+      "pprod_est": 119.3,
+      "scposs_est": 57.65,
+      "poss_share_est": 5.2,
+      "min_pct_est": 42.7,
+      "usage_est": 12.3,
+      "role_est": "Limited"
     },
     {
       "name": "Jernard Jackson",
@@ -1140,7 +1155,14 @@
       "ind_ortg": 84.3,
       "ind_drtg": 91.4,
       "pprod": 134.12,
-      "scposs": 59.39
+      "scposs": 59.39,
+      "ind_ortg_est": 84.4,
+      "pprod_est": 134.35,
+      "scposs_est": 59.48,
+      "poss_share_est": 7.3,
+      "min_pct_est": 50.0,
+      "usage_est": 14.0,
+      "role_est": "Limited"
     },
     {
       "name": "Jerron Hampton",
@@ -1161,7 +1183,14 @@
       "ind_ortg": 101.5,
       "ind_drtg": 92.5,
       "pprod": 103.96,
-      "scposs": 52.66
+      "scposs": 52.66,
+      "ind_ortg_est": 101.4,
+      "pprod_est": 103.85,
+      "scposs_est": 52.61,
+      "poss_share_est": 5.4,
+      "min_pct_est": 29.5,
+      "usage_est": 15.3,
+      "role_est": "Limited"
     },
     {
       "name": "Latravian Glover",
@@ -1182,7 +1211,14 @@
       "ind_ortg": 94.5,
       "ind_drtg": 90.9,
       "pprod": 81.32,
-      "scposs": 40.97
+      "scposs": 40.97,
+      "ind_ortg_est": 95.1,
+      "pprod_est": 82.29,
+      "scposs_est": 41.44,
+      "poss_share_est": 12.3,
+      "min_pct_est": 15.0,
+      "usage_est": 25.4,
+      "role_est": "Primary"
     },
     {
       "name": "Isaiah Williams",
@@ -1203,7 +1239,14 @@
       "ind_ortg": 81.7,
       "ind_drtg": 92.2,
       "pprod": 36.47,
-      "scposs": 17.36
+      "scposs": 17.36,
+      "ind_ortg_est": 81.8,
+      "pprod_est": 36.59,
+      "scposs_est": 17.42,
+      "poss_share_est": 3.6,
+      "min_pct_est": 17.4,
+      "usage_est": 11.3,
+      "role_est": "Limited"
     },
     {
       "name": "Massai Bates",
@@ -1224,7 +1267,14 @@
       "ind_ortg": 137.8,
       "ind_drtg": 91.2,
       "pprod": 19.51,
-      "scposs": 9.0
+      "scposs": 9.0,
+      "ind_ortg_est": 138.0,
+      "pprod_est": 19.58,
+      "scposs_est": 9.03,
+      "poss_share_est": 1.4,
+      "min_pct_est": 16.1,
+      "usage_est": 3.9,
+      "role_est": "Limited"
     },
     {
       "name": "Sebastian Zerpa",
@@ -1245,7 +1295,14 @@
       "ind_ortg": 105.8,
       "ind_drtg": 88.3,
       "pprod": 8.7,
-      "scposs": 4.1
+      "scposs": 4.1,
+      "ind_ortg_est": 105.8,
+      "pprod_est": 8.71,
+      "scposs_est": 4.1,
+      "poss_share_est": 2.1,
+      "min_pct_est": 15.0,
+      "usage_est": 2.4,
+      "role_est": "Limited"
     },
     {
       "name": "De-von Sullivan",
@@ -1266,7 +1323,14 @@
       "ind_ortg": 0.0,
       "ind_drtg": 0.0,
       "pprod": 0.0,
-      "scposs": 0.0
+      "scposs": 0.0,
+      "ind_ortg_est": null,
+      "pprod_est": null,
+      "scposs_est": null,
+      "poss_share_est": null,
+      "min_pct_est": null,
+      "usage_est": null,
+      "role_est": null
     }
   ],
   "formulas": {
