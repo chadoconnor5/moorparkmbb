@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 
 PBP_DIR = Path("2026-27 Play by Play")
+REB, MISS = {"oreb", "dreb"}, {"2x", "3x", "ftx"}   # TEAM rebound = out of bounds off a shot, no player: a real rebound
 OUT = Path("internal_data/tracker_pbp")
 KINDS = {"2m", "2x", "3m", "3x", "ftm", "ftx", "oreb", "dreb", "to", "stl"}   # tracker stl -> the other side's to
 
@@ -129,19 +130,29 @@ def match_game(g, fixes):
                     r, p = rows[i], prow[j]
                     last_clock = p["clock"]
                     tn = lambda x: "Moorpark" if x == "M" else g["opp"]
+                    out.append(r)
+                    if r["k"] in REB and p["k"] in REB and i > i1 and rows[i - 1]["k"] in MISS:
+                        check[-1] += f" (and its rebound: tracker {tn(r['team'])}, play-by-play {tn(p['team'])} {p['player']})"
+                        continue
                     check.append(f"{per} {p['clock']} ({p['score']}): tracker {tn(r['team'])} {r['k']} ({r['player']}), "
                                  f"play-by-play {tn(p['team'])} {p['k']} ({p['player']}) [id {r['id']}]")
-                    out.append(r)
                 n = min(i2 - i1, j2 - j1)
                 i1, j1 = i1 + n, j1 + n
             for i in range(i1, i2):
                 r = rows[i]
+                if r["k"] in REB and i > i1 and rows[i - 1]["k"] in MISS:     # the missed shot's rebound: one line
+                    check[-1] += " (and its rebound)"
+                    out.append(r)
+                    continue
                 check.append(f"{per} ~{last_clock}: tracker has {'Moorpark' if r['team'] == 'M' else g['opp']} "
                              f"{r['k']} ({r['player']}) the play-by-play doesn't [id {r['id']}]")
                 out.append(r)
             for j in range(j1, j2):
                 p = prow[j]
                 last_clock = p["clock"]
+                if p["k"] in REB and j > j1 and prow[j - 1]["k"] in MISS:
+                    check[-1] += f" (and its rebound, {p['player']})"
+                    continue
                 check.append(f"{per} {p['clock']} ({p['score']}): play-by-play has "
                              f"{'Moorpark' if p['team'] == 'M' else g['opp']} {p['k']} ({p['player']}) the tracker doesn't")
         val = {"2m": 2, "3m": 3, "ftm": 1}
