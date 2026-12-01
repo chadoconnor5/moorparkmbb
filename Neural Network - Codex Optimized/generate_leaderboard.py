@@ -11517,7 +11517,8 @@ function buildUniSidebar() {{
     const members = activeTeamData.filter(t => t.conference === c && t.net_rtg != null);
     confNetMap[c] = members.length ? members.reduce((s, t) => s + t.net_rtg, 0) / members.length : null;
   }});
-  const sortedConfs = [...ALL_CONFS].sort((a, b) => {{
+  // only the conferences that season had (12/1: 2026-27 listed Pacific Coast-North / -South and WSC East, 2017-19 ones)
+  const sortedConfs = [...ALL_CONFS].filter(c => confNetMap[c] != null).sort((a, b) => {{
     const av = confNetMap[a], bv = confNetMap[b];
     if (av == null && bv == null) return 0;
     if (av == null) return 1;
@@ -11616,7 +11617,7 @@ function renderUniverse() {{
   if (data.length === 0) return;
 
   let W = 750; const H = 700;
-  svg.setAttribute('viewBox', '0 0 750 700'); svg.style.width = ''; svg.style.display = ''; svg.style.margin = '';
+  svg.setAttribute('viewBox', '0 0 750 700'); svg.style.width = ''; svg.style.height = ''; svg.style.maxWidth = ''; svg.style.display = ''; svg.style.margin = '';
   const margin = {{ top: 25, right: 20, bottom: 25, left: 90 }};
   let plotW = W - margin.left - margin.right;
   const plotH = H - margin.top - margin.bottom;
@@ -11646,7 +11647,10 @@ function renderUniverse() {{
     if (2 * xRange * k <= plotW) {{ plotW = 2 * xRange * k; W = margin.left + plotW + margin.right; }}
     // (a plot that would need to be wider than before keeps its old shape)
     svg.setAttribute('viewBox', `0 0 ${{W.toFixed(1)}} ${{H}}`);
-    svg.style.width = (100 * W / 750).toFixed(2) + '%';
+    // as tall as the window allows (the chart is tall and narrow): height from the screen, width from the shape,
+    // never wider than the space beside the panel
+    if (((svg.parentNode && svg.parentNode.clientWidth) || 750) >= 520) {{ svg.style.height = 'max(560px, calc(100vh - 200px))'; svg.style.width = 'auto'; svg.style.maxWidth = '100%'; }}
+    else svg.style.width = '100%';     // a phone: the whole width, height from the shape
     svg.style.display = 'block'; svg.style.margin = '0 auto';
   }}
   const scaleX = v => margin.left + (v + xRange) / (2 * xRange) * plotW;
