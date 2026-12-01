@@ -1,0 +1,515 @@
+{
+ "visitor": "Cypress",
+ "home": "San Diego",
+ "date": "11/10/2016",
+ "score": {
+  "Cypress": 57,
+  "San Diego": 71
+ },
+ "teams": {
+  "Cypress": [
+   {
+    "name": "#2 Jordan Rohan",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-5",
+     "3PM-A": "0-2",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 O'Shae Williams",
+    "stats": {
+     "MIN": "34",
+     "FGM-A": "3-12",
+     "3PM-A": "0-2",
+     "FTM-A": "5-7",
+     "OREB": "3",
+     "DREB": "1",
+     "REB": "4",
+     "AST": "5",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Xavier Harris",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Brennon Palmer",
+    "stats": {
+     "MIN": "35",
+     "FGM-A": "3-5",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#50 Evan Zuniga",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#1 Chez Lister",
+    "stats": {
+     "MIN": "23",
+     "FGM-A": "10-13",
+     "3PM-A": "2-2",
+     "FTM-A": "2-3",
+     "OREB": "3",
+     "DREB": "0",
+     "REB": "3",
+     "AST": "1",
+     "STL": "3",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "24"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#3 Jonathan Mayorga",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 David Murrell",
+    "stats": {
+     "MIN": "23",
+     "FGM-A": "2-7",
+     "3PM-A": "0-1",
+     "FTM-A": "4-7",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Johnny Mims",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "1-7",
+     "3PM-A": "1-2",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Q Love",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#44 Christian Anderson",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "1-7",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "San Diego": [
+   {
+    "name": "#1 Darien McClain",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "2-5",
+     "3PM-A": "1-2",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Robert McCoy",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "2-7",
+     "3PM-A": "0-0",
+     "FTM-A": "3-4",
+     "OREB": "3",
+     "DREB": "7",
+     "REB": "10",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Wonder Smith",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "3-6",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Jahmere Mitchell",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "2-6",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#13 Alex Wilbourn",
+    "stats": {
+     "MIN": "17",
+     "FGM-A": "7-10",
+     "3PM-A": "0-0",
+     "FTM-A": "1-1",
+     "OREB": "4",
+     "DREB": "4",
+     "REB": "8",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Jaire Roberts",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "3-4",
+     "3PM-A": "0-0",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#2 Marcus Brumsey",
+    "stats": {
+     "MIN": "22",
+     "FGM-A": "4-8",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 Robert Taylor",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "3-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Romario Wilson",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Dijon Shepard",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Darius Lee",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Steven Dreifuss",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "3-4",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Nik DeWinne",
+    "stats": {
+     "MIN": "4",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Nate Edwards",
+    "stats": {
+     "MIN": "15",
+     "FGM-A": "2-5",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
