@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-11-29T21:54:02
+Updated 2026-11-30T22:52:50
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -9,7 +9,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Allan Hancock | 8 | 0 | 0 | 0 |
 | American River | 0 | 7 | 0 | 0 |
 | Antelope Valley | 6 | 0 | 0 | 0 |
-| Bakersfield | 6 | 1 | 1 | 0 |
+| Bakersfield | 6 | 1 | 2 | 0 |
 | Barstow | 8 | 2 | 0 | 0 |
 | Butte | 0 | 10 | 0 | 0 |
 | Cabrillo | 0 | 8 | 0 | 0 |
@@ -33,9 +33,9 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | De Anza | 0 | 6 | 0 | 0 |
 | Desert | 9 | 0 | 0 | 0 |
 | Diablo Valley | 7 | 1 | 0 | 0 |
-| East Los Angeles | 6 | 0 | 0 | 0 |
+| East Los Angeles | 7 | 0 | 0 | 0 |
 | El Camino | 7 | 1 | 0 | 0 |
-| Feather River | 0 | 10 | 0 | 0 |
+| Feather River | 0 | 11 | 0 | 0 |
 | Folsom Lake | 6 | 0 | 0 | 0 |
 | Foothill | 0 | 7 | 0 | 0 |
 | Fresno | 0 | 2 | 1 | 0 |
@@ -69,11 +69,12 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Mt. San Jacinto | 9 | 0 | 0 | 0 |
 | Napa Valley | 8 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
+| New Mexico Military Institute | 0 | 0 | 1 | 0 |
 | Ohlone | 0 | 7 | 0 | 0 |
 | Orange Coast | 4 | 3 | 0 | 0 |
 | Oxnard | 6 | 0 | 0 | 0 |
 | Palo Verde | 3 | 0 | 0 | 0 |
-| Palomar | 8 | 0 | 0 | 0 |
+| Palomar | 9 | 0 | 0 | 0 |
 | Pasadena City | 7 | 0 | 0 | 0 |
 | Porterville | 7 | 0 | 0 | 0 |
 | Redwoods | 7 | 1 | 0 | 0 |
@@ -82,7 +83,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Riverside | 8 | 0 | 0 | 0 |
 | Sacramento City | 5 | 0 | 0 | 0 |
 | Saddleback | 8 | 0 | 0 | 0 |
-| San Bernardino Valley | 7 | 0 | 0 | 0 |
+| San Bernardino Valley | 8 | 0 | 0 | 0 |
 | San Diego City | 6 | 0 | 0 | 0 |
 | San Diego Mesa | 5 | 2 | 0 | 0 |
 | San Diego Miramar | 2 | 5 | 0 | 0 |
@@ -104,11 +105,11 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Southwestern | 6 | 1 | 0 | 0 |
 | Ventura | 5 | 1 | 1 | 0 |
 | Victor Valley | 5 | 3 | 0 | 0 |
-| West LA | 6 | 0 | 0 | 0 |
+| West LA | 6 | 0 | 1 | 0 |
 | West Valley | 3 | 5 | 0 | 0 |
 | Yuba | 0 | 5 | 0 | 0 |
 
-## Games without real minutes (171)
+## Games without real minutes (174)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -280,6 +281,9 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-11-25 | Gavilan vs Lemoore | Gavilan: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261125_3jxu.xml |
 | 2026-11-25 | Merritt vs Ohlone | Ohlone: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261125_vjxe.xml |
 | 2026-11-27 | Ventura vs LA Southwest | LA Southwest: PLACEHOLDER (8 min), Ventura: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261127_y16x.xml |
-| 2026-11-28 | Cerro Coso vs Cypress | Cypress: PLACEHOLDER (5 min), Cerro Coso: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_7roc.xml |
+| 2026-11-28 | Cerro Coso vs Cypress | Cerro Coso: PLACEHOLDER (8 min), Cypress: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_7roc.xml |
 | 2026-11-28 | Columbia vs Redwoods | Columbia: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_h0ok.xml |
 | 2026-11-29 | Cerro Coso vs Southwestern | Southwestern: PLACEHOLDER (8 min), Cerro Coso: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml |
+| 2026-11-30 | Bakersfield vs East Los Angeles | Bakersfield: BENCH_ZERO (199 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_d4t6.xml |
+| 2026-11-30 | Feather River vs Sacramento City | Feather River: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml |
+| 2026-11-30 | West LA vs New Mexico Military Institute | New Mexico Military Institute: WRONG_TOTAL (100 min), West LA: WRONG_TOTAL (80 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_p8g3.xml |

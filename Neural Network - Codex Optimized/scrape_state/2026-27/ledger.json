@@ -8388,9 +8388,9 @@
  },
  "20261129|cerro_coso|southwestern|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-29T21:51:19",
+  "last_checked": "2026-11-30T22:52:50",
   "minutes": {
    "Cerro Coso": {
     "minutes": "PLACEHOLDER",
@@ -8411,9 +8411,9 @@
  },
  "20261129|coalinga|redwoods|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-29T21:52:57",
+  "last_checked": "2026-11-30T22:52:50",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -8424,9 +8424,9 @@
  },
  "20261129|columbia|folsom_lake|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-11-29T21:52:57",
+  "last_checked": "2026-11-30T22:52:50",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -8460,29 +8460,105 @@
   "status": "COMPLETE"
  },
  "20261130|bakersfield|east_los_angeles|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_d4t6.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-30T22:51:07",
+  "minutes": {
+   "Bakersfield": {
+    "minutes": "BENCH_ZERO",
+    "total": 199
+   },
+   "East Los Angeles": {
+    "box": "BENCH_ZERO",
+    "minutes": "PBP",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261130|chabot|lemoore|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-30T22:52:50",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261130|feather_river|sacramento_city|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-30T22:50:30",
+  "minutes": {
+   "Feather River": {
+    "minutes": "PLACEHOLDER",
+    "total": 12
+   }
+  },
+  "note": "",
+  "reason": "only Feather River posted stats; missing Sacramento City",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
  },
  "20261130|new_mexico_military_institute|west_la|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_p8g3.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-30T22:51:40",
+  "minutes": {
+   "New Mexico Military Institute": {
+    "minutes": "WRONG_TOTAL",
+    "total": 100
+   },
+   "West LA": {
+    "minutes": "WRONG_TOTAL",
+    "total": 80
+   }
+  },
+  "note": "West LA player points 62 vs score 64",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261130|palomar|san_bernardino_valley|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_r0ux.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-11-30T22:52:23",
+  "minutes": {
+   "Palomar": {
+    "minutes": "REAL",
+    "total": 199
+   },
+   "San Bernardino Valley": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261201|canyons|porterville|1": {
   "checks": 0,
