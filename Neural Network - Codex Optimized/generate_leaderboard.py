@@ -5088,6 +5088,13 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     storylines_1718_json = _embed(storylines_1718)
     players_json = _embed(players)
     teams_json = _embed(_slim_games(teams))
+    # the seasons each team has no data for (no team that year): its team page hides those season links
+    _st = {"2627": teams, "2526": teams_2025, "2425": teams_2024, "2324": teams_2023, "2223": teams_2022,
+           "2122": teams_2021, "1920": teams_2019, "1819": teams_1819, "1718": teams_1718}
+    _have = {k: {t_["team"] for t_ in (v or [])} for k, v in _st.items()}
+    _all = set().union(*_have.values())
+    season_missing_json = json.dumps({tm: [k for k in _st if tm not in _have[k]] for tm in sorted(_all)
+                                      if any(tm not in _have[k] for k in _st)}, separators=(",", ":"))
     conf_players_json = _embed(conf_players)
     conf_teams_json = _embed(_strip_conf_games(conf_teams))
     last5_teams_json = _embed(last5_teams)
@@ -8358,6 +8365,29 @@ const __seasonWaiters = {{}};
 // Each data file's version (a hash of its contents, stamp_season_versions): its address changes when the file does,
 // so a browser that saved the old copy (Safari on the iPad) fetches the new one
 const SD_VER = {{}}; // SD_VER
+// Seasons a team has no data for (no team that year): hidden from the season links on its team page.
+const SEASON_MISSING = {season_missing_json};
+function syncSeasonToggle(team) {{
+  const bar = document.getElementById('season-toggle');
+  if (!bar) return;
+  const miss = new Set(team ? (SEASON_MISSING[team] || []) : []);
+  const kids = [...bar.children];
+  kids.forEach(el => {{
+    if (el.tagName === 'BUTTON') {{
+      const m = (el.getAttribute('onclick') || '').match(/switchSeason\('(\d+)'\)/);
+      el.style.display = m && miss.has(m[1]) ? 'none' : '';
+    }}
+  }});
+  // a separator shows only between two visible links
+  kids.forEach((el, i) => {{
+    if (el.tagName !== 'SPAN') return;
+    const vis = x => x && x.tagName === 'BUTTON' && x.style.display !== 'none';
+    const before = kids.slice(0, i).reverse().find(x => x.tagName === 'BUTTON' && x.style.display !== 'none');
+    const after = kids.slice(i + 1).find(x => x.tagName === 'BUTTON' && x.style.display !== 'none');
+    const nextBtn = kids.slice(i + 1).find(x => x.tagName === 'BUTTON');
+    el.style.display = before && after && vis(nextBtn) ? '' : 'none';
+  }});
+}}
 function __sdv(f) {{ const k = f.replace(/^season_data\//, ''); return SD_VER[k] ? '?v=' + SD_VER[k] : ''; }}
 function __installSeason(key, payload) {{
   const vals = {{}};
@@ -10218,12 +10248,17 @@ function __switchSeasonNow(season) {{
   if (tdDiv && tdDiv.style.display !== 'none' && currentTeam) {{
     const teamName = currentTeam.team;
     // Look up team in the new season data
+    // only that season's own data: another season's numbers under this season's name misled (12/1: Palo Verde,
+    // no team in 2017-18, showed its 2026-27 page as "2017-18")
     const newT = activeTeamData.find(d => d.team === teamName)
-              || TEAM_DATA.find(d => d.team === teamName)
-              || (TEAM_DATA_2024 || []).find(d => d.team === teamName);
+              || activeFullTeamData().find(d => d.team === teamName);
     if (newT) {{
       currentTeam = newT;
       document.getElementById('team-detail-content').innerHTML = buildTeamDetail(newT);
+    }} else {{
+      const yr = '20' + activeSeason.slice(0, 2) + '-' + activeSeason.slice(2);
+      document.getElementById('team-detail-content').innerHTML =
+        `<div style="padding:40px 16px;text-align:center;color:#555"><div style="font-size:1.2rem;font-weight:600;margin-bottom:8px">${{teamName}}</div>No ${{yr}} season on file for ${{teamName}} (no team that year). Pick another season above.</div>`;
     }}
   }}
   // Team Stats / Minutes Matrix views stay open across a season switch:
@@ -11482,7 +11517,8 @@ function buildUniSidebar() {{
     const members = activeTeamData.filter(t => t.conference === c && t.net_rtg != null);
     confNetMap[c] = members.length ? members.reduce((s, t) => s + t.net_rtg, 0) / members.length : null;
   }});
-  const sortedConfs = [...ALL_CONFS].sort((a, b) => {{
+  // only the conferences that season had (12/1: 2026-27 listed Pacific Coast-North / -South and WSC East, 2017-19 ones)
+  const sortedConfs = [...ALL_CONFS].filter(c => confNetMap[c] != null).sort((a, b) => {{
     const av = confNetMap[a], bv = confNetMap[b];
     if (av == null && bv == null) return 0;
     if (av == null) return 1;
@@ -11581,7 +11617,7 @@ function renderUniverse() {{
   if (data.length === 0) return;
 
   let W = 750; const H = 700;
-  svg.setAttribute('viewBox', '0 0 750 700'); svg.style.width = ''; svg.style.display = ''; svg.style.margin = '';
+  svg.setAttribute('viewBox', '0 0 750 700'); svg.style.width = ''; svg.style.height = ''; svg.style.maxWidth = ''; svg.style.display = ''; svg.style.margin = '';
   const margin = {{ top: 25, right: 20, bottom: 25, left: 90 }};
   let plotW = W - margin.left - margin.right;
   const plotH = H - margin.top - margin.bottom;
@@ -11611,7 +11647,10 @@ function renderUniverse() {{
     if (2 * xRange * k <= plotW) {{ plotW = 2 * xRange * k; W = margin.left + plotW + margin.right; }}
     // (a plot that would need to be wider than before keeps its old shape)
     svg.setAttribute('viewBox', `0 0 ${{W.toFixed(1)}} ${{H}}`);
-    svg.style.width = (100 * W / 750).toFixed(2) + '%';
+    // as tall as the window allows (the chart is tall and narrow): height from the screen, width from the shape,
+    // never wider than the space beside the panel
+    if (((svg.parentNode && svg.parentNode.clientWidth) || 750) >= 520) {{ svg.style.height = 'max(560px, calc(100vh - 200px))'; svg.style.width = 'auto'; svg.style.maxWidth = '100%'; }}
+    else svg.style.width = '100%';     // a phone: the whole width, height from the shape
     svg.style.display = 'block'; svg.style.margin = '0 auto';
   }}
   const scaleX = v => margin.left + (v + xRange) / (2 * xRange) * plotW;
@@ -11953,6 +11992,7 @@ function showTeamDetail_inner(t, teamName) {{
 
   // Show team detail
   currentTeam = t;
+  syncSeasonToggle(teamName);
   const tdDiv = document.getElementById('team-detail-view');
   tdDiv.style.display = 'block';
   tdDiv.dataset.team = teamName;
@@ -14424,6 +14464,7 @@ function buildTeamDetail(t) {{
 // --- Toggle ---
 function showView(view) {{
   try {{ __curView = view; }} catch (e) {{}}
+  syncSeasonToggle(null);
   const indDiv = document.getElementById('individual-view');
   const teamDiv = document.getElementById('team-view');
   const chartsDiv = document.getElementById('charts-view');
