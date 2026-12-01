@@ -90,6 +90,7 @@ def main():
         raise SystemExit(f"COOL-DOWN: the site refused the last run. No requests for {left_h:.0f} more hour(s). Nothing read.")
     f = Fetcher(max_requests=a.max, browser=True)
     done, miss = 0, 0
+    shells = 0                                  # empty team pages in a row
     try:
         for s in sorted(only or []):          # the conference's team pages first, when not saved yet
             if (d / f"{s}.html").exists():
@@ -100,10 +101,29 @@ def main():
                 print("STOPPED: the site shows its rate-limit page. Nothing more read; wait a day.")
                 start_cooldown("rate-limit page", html)
                 return f.close()
+            # the empty shell (menus, no stats) fills in a few seconds later: read the same page again after 4 s
+            # and 8 s (no new request); still empty: skipped this run (12/1: 2016-17 Orange Coast), not a stop
+            for wait in (4000, 8000):
+                if "Basketball Statistics" in html:
+                    break
+                again = f.reread(wait)
+                if again:
+                    html = again
             if "Basketball Statistics" not in html:
+                if "Team Profile" in html and "Lineup" in html:
+                    shells += 1
+                    (d / "unreadable").mkdir(exist_ok=True)
+                    (d / "unreadable" / f"{s}.html").write_text(html, encoding="utf-8")
+                    print(f"  {s}: team page came back empty (kept in unreadable/); tried again next run")
+                    if shells >= 3:
+                        print("STOPPED: 3 empty team pages. Push and send this to Claude.")
+                        start_cooldown("3 empty team pages", html)
+                        return f.close()
+                    continue
                 print(f"STOPPED: {s}'s team page isn't a stats page (kept as last_refusal.html). Wait a day; push it.")
                 start_cooldown("not a stats page", html)
                 return f.close()
+            shells = 0
             tb = Tables()
             tb.feed(html)
             (d / f"{s}.html").write_text(html, encoding="utf-8")
