@@ -642,6 +642,9 @@
   .uni-reset:hover {
     text-decoration: underline;
   }
+  #universe-svg .uni-diag { stroke: #e3e7ee; stroke-width: 1; }
+  #universe-svg .uni-diag-lbl { fill: #b4bccb; font-size: 9px; }
+  #universe-svg .uni-diag-tick { fill: #a3abb9; font-size: 9.5px; }
   #universe-svg {
     background: #fff;
     border: 1px solid #ccc;
@@ -5717,6 +5720,73 @@ function renderUniverse() {
   const scaleY = v => margin.top + (yGridMax - v) / (yGridMax - yGridMin) * plotH;
 
   const ns = 'http://www.w3.org/2000/svg';
+
+  // Diagonal ORtg / DRtg lines (KenPom's): y = NetRtg = ORtg - DRtg and x = ORtg + DRtg - (avgOrtg + avgDrtg), so
+  // ORtg = c is the line x = 2c - S - y and DRtg = c is x = 2c - S + y (S = avgOrtg + avgDrtg). Drawn first (behind
+  // the NetRtg lines and the bubbles), clipped to the plot; every 5 points, every 10 on a narrow screen (no labels).
+  {
+    const S = avgOrtg + avgDrtg;
+    const narrow = (svg.clientWidth || 750) < 520;
+    const step = narrow ? 10 : 5;
+    const kx = plotW / (2 * xRange), ky = plotH / (yGridMax - yGridMin);
+    const clip = document.createElementNS(ns, 'clipPath');
+    clip.setAttribute('id', 'uni-plot-clip');
+    const cr = document.createElementNS(ns, 'rect');
+    cr.setAttribute('x', margin.left); cr.setAttribute('y', margin.top);
+    cr.setAttribute('width', plotW); cr.setAttribute('height', plotH);
+    clip.appendChild(cr);
+    const defs = document.createElementNS(ns, 'defs');
+    defs.appendChild(clip);
+    svg.appendChild(defs);
+    const grp = document.createElementNS(ns, 'g');
+    grp.setAttribute('clip-path', 'url(#uni-plot-clip)');
+    svg.appendChild(grp);
+    // the rating range the plot covers: x + y = 2*ORtg - S, x - y = 2*DRtg - S at the corners
+    const cs = [[-xRange, yGridMin], [-xRange, yGridMax], [xRange, yGridMin], [xRange, yGridMax]];
+    const span = f => { const v = cs.map(f); return [Math.min(...v), Math.max(...v)]; };
+    const oR = span(([x, y]) => (x + y + S) / 2), dR = span(([x, y]) => (x - y + S) / 2);
+    const inPlot = (x, y) => x >= -xRange - 1e-9 && x <= xRange + 1e-9 && y >= yGridMin - 1e-9 && y <= yGridMax + 1e-9;
+    const draw = (kind, c, sgn) => {       // x = 2c - S + sgn*y  (sgn -1: ORtg, +1: DRtg)
+      const xAt = y => 2 * c - S + sgn * y, yAt = x => sgn * (x - 2 * c + S);
+      const pts = [[xAt(yGridMin), yGridMin], [xAt(yGridMax), yGridMax], [-xRange, yAt(-xRange)], [xRange, yAt(xRange)]]
+        .filter(([x, y]) => inPlot(x, y)).sort((a, b) => b[1] - a[1]);
+      if (pts.length < 2) return;
+      const [a, b] = [pts[0], pts[pts.length - 1]];
+      const ln = document.createElementNS(ns, 'line');
+      ln.setAttribute('x1', scaleX(a[0])); ln.setAttribute('y1', scaleY(a[1]));
+      ln.setAttribute('x2', scaleX(b[0])); ln.setAttribute('y2', scaleY(b[1]));
+      ln.setAttribute('class', 'uni-diag');
+      grp.appendChild(ln);
+      if (narrow) return;
+      // label near the line's upper end (the plot's top corners are mostly empty), rotated to the line, read left to right
+      const ux = scaleX(a[0]), uy = scaleY(a[1]), vx = scaleX(b[0]) - ux, vy = scaleY(b[1]) - uy;
+      const len = Math.hypot(vx, vy);
+      if (len < 90) return;
+      const t = 34 / len, lx = ux + vx * t, ly = uy + vy * t;
+      let ang = Math.atan2(vy, vx) * 180 / Math.PI;
+      if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
+      const tx = document.createElementNS(ns, 'text');
+      tx.setAttribute('x', lx); tx.setAttribute('y', ly - 3);
+      tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('class', 'uni-diag-lbl');
+      tx.setAttribute('transform', `rotate(${ang.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})`);
+      tx.textContent = kind + '=' + c;
+      grp.appendChild(tx);
+    };
+    for (let c = Math.ceil(oR[0] / step) * step; c <= oR[1]; c += step) draw('ORtg', c, -1);
+    for (let c = Math.ceil(dR[0] / step) * step; c <= dR[1]; c += step) draw('DRtg', c, 1);
+    // the x-axis's own units along the bottom: distance from the center line
+    const xStep = xRange > 25 ? 10 : 5;
+    for (let v = -Math.floor(xRange / xStep) * xStep; v <= xRange; v += xStep) {
+      if (narrow && v % 20) continue;
+      const tk = document.createElementNS(ns, 'text');
+      tk.setAttribute('x', scaleX(v)); tk.setAttribute('y', H - margin.bottom + 15);
+      tk.setAttribute('text-anchor', 'middle');
+      tk.setAttribute('class', 'uni-diag-tick');
+      tk.textContent = v > 0 ? '+' + v : String(v);
+      svg.appendChild(tk);
+    }
+  }
 
   // Horizontal grid lines
   for (let gy = yGridMin; gy <= yGridMax; gy += 10) {
