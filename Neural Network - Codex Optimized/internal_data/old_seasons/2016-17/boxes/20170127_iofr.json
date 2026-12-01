@@ -1,0 +1,435 @@
+{
+ "visitor": "Chaffey",
+ "home": "East Los Angeles",
+ "date": "1/27/2017",
+ "score": {
+  "Chaffey": 85,
+  "East Los Angeles": 74
+ },
+ "teams": {
+  "Chaffey": [
+   {
+    "name": "#1 Brian Beard Jr.",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "9-17",
+     "3PM-A": "1-7",
+     "FTM-A": "14-17",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "4",
+     "STL": "6",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "33"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Kameron Curl",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-14",
+     "3PM-A": "2-9",
+     "FTM-A": "9-11",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "21"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Christian Carson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-10",
+     "3PM-A": "2-7",
+     "FTM-A": "3-3",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Anthony \"AJ\" Kirkwood Jr.",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "3",
+     "REB": "5",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "5",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#34 Jared Nyivih",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Choncey White",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Robert White",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-5",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "6",
+     "REB": "8",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Tyler Ginyard",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "2",
+     "DREB": "0",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Marquis Reed",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Antoneyo George",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "2",
+     "DREB": "8",
+     "REB": "10",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 Terrell Glover",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "East Los Angeles": [
+   {
+    "name": "#02 Zeno Lake",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-8",
+     "3PM-A": "0-0",
+     "FTM-A": "3-4",
+     "OREB": "6",
+     "DREB": "14",
+     "REB": "20",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "2",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#04 Chandler Redix",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-11",
+     "3PM-A": "5-7",
+     "FTM-A": "3-4",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "20"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Frank Bertz",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-7",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Sequan Walker",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-10",
+     "3PM-A": "4-8",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "4",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#33 Chima Wami",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-7",
+     "3PM-A": "0-0",
+     "FTM-A": "5-8",
+     "OREB": "2",
+     "DREB": "0",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#01 Robert Fuller",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "1-3",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#05 Jalen Gilmore",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Jesus Zesati",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Roderick Williams",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-9",
+     "3PM-A": "0-0",
+     "FTM-A": "3-9",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 Zavier Harris",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
