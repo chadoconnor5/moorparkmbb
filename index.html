@@ -5693,9 +5693,10 @@ function renderUniverse() {
   const data = activeTeamData.filter(t => t.ortg > 0 && t.drtg > 0);
   if (data.length === 0) return;
 
-  const W = 750, H = 700;
+  let W = 750; const H = 700;
+  svg.setAttribute('viewBox', '0 0 750 700'); svg.style.width = ''; svg.style.display = ''; svg.style.margin = '';
   const margin = { top: 25, right: 20, bottom: 25, left: 90 };
-  const plotW = W - margin.left - margin.right;
+  let plotW = W - margin.left - margin.right;
   const plotH = H - margin.top - margin.bottom;
 
   // Averages
@@ -5711,11 +5712,21 @@ function renderUniverse() {
 
   const xs = points.map(p => p.ux);
   const ys = points.map(p => p.uy);
-  const xRange = Math.max(Math.abs(Math.min(...xs)), Math.abs(Math.max(...xs))) * 1.2;
+  let xRange = Math.max(Math.abs(Math.min(...xs)), Math.abs(Math.max(...xs))) * 1.2;
   const yPad = (Math.max(...ys) - Math.min(...ys)) * 0.06;
   const yGridMin = Math.floor((Math.min(...ys) - yPad) / 10) * 10;
   const yGridMax = Math.ceil((Math.max(...ys) + yPad) / 10) * 10;
 
+  // the same scale across and up (KenPom's): one rating point is as wide as it is tall, so the ORtg / DRtg lines
+  // cross at right angles; the plot narrows to fit (centered), never wider than before
+  {
+    const k = plotH / (yGridMax - yGridMin);
+    if (2 * xRange * k <= plotW) { plotW = 2 * xRange * k; W = margin.left + plotW + margin.right; }
+    // (a plot that would need to be wider than before keeps its old shape)
+    svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H}`);
+    svg.style.width = (100 * W / 750).toFixed(2) + '%';
+    svg.style.display = 'block'; svg.style.margin = '0 auto';
+  }
   const scaleX = v => margin.left + (v + xRange) / (2 * xRange) * plotW;
   const scaleY = v => margin.top + (yGridMax - v) / (yGridMax - yGridMin) * plotH;
 
@@ -5726,7 +5737,7 @@ function renderUniverse() {
   // the NetRtg lines and the bubbles), clipped to the plot; every 5 points, every 10 on a narrow screen (no labels).
   {
     const S = avgOrtg + avgDrtg;
-    const narrow = (svg.clientWidth || 750) < 520;
+    const narrow = ((svg.parentNode && svg.parentNode.clientWidth) || 750) < 520;   // the chart area, not the (now narrower) svg
     const step = narrow ? 10 : 5;
     const kx = plotW / (2 * xRange), ky = plotH / (yGridMax - yGridMin);
     const clip = document.createElementNS(ns, 'clipPath');
@@ -5758,12 +5769,17 @@ function renderUniverse() {
       ln.setAttribute('class', 'uni-diag');
       grp.appendChild(ln);
       if (narrow) return;
-      // label near the line's upper end (the plot's top corners are mostly empty), rotated to the line, read left to right
-      const ux = scaleX(a[0]), uy = scaleY(a[1]), vx = scaleX(b[0]) - ux, vy = scaleY(b[1]) - uy;
-      const len = Math.hypot(vx, vy);
-      if (len < 90) return;
-      const t = 34 / len, lx = ux + vx * t, ly = uy + vy * t;
-      let ang = Math.atan2(vy, vx) * 180 / Math.PI;
+      // label where the line meets a side of the plot (the two sets of lines meet in pairs on the top and bottom
+      // edges, never on the sides): ORtg on the left side when it gets there, else the right; DRtg the reverse
+      const side = (xe) => { const y = yAt(xe); return y >= yGridMin && y <= yGridMax ? [xe, y] : null; };
+      const order = sgn < 0 ? [-xRange, xRange] : [xRange, -xRange];
+      const hit = side(order[0]) || side(order[1]);
+      if (!hit) return;
+      const inward = hit[0] < 0 ? 1 : -1;            // step along the line into the plot
+      const inset = sgn < 0 ? 22 : 62;                // the two sets meet in pairs on an edge: their labels sit apart
+      const dxp = inward * inset, dyp = -sgn * inward * inset;  // 45 degrees on screen: x and y move the same
+      const lx = scaleX(hit[0]) + dxp, ly = scaleY(hit[1]) + dyp;
+      let ang = Math.atan2(dyp, dxp) * 180 / Math.PI;
       if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
       const tx = document.createElementNS(ns, 'text');
       tx.setAttribute('x', lx); tx.setAttribute('y', ly - 3);
