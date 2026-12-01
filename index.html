@@ -5840,7 +5840,7 @@ function renderUniverse() {
   const statInfo = UNI_STATS.find(s => s.key === uniStat);
   const ranks = computeUniRanks(data, uniStat, statInfo ? statInfo.low : false);
 
-  const R = 15;
+  const R = 11;     // bubble radius (was 15)
   const GAP_PAD = 0; // line gaps cut exactly to bubble edge
 
   // Conference avg NetRtg lines — rendered BEFORE bubbles so dots sit on top
@@ -5938,7 +5938,7 @@ function renderUniverse() {
     const txt = document.createElementNS(ns, 'text');
     txt.setAttribute('x', px); txt.setAttribute('y', py + 4);
     txt.setAttribute('text-anchor', 'middle');
-    txt.setAttribute('font-size', uniMode === 'values' ? '9' : '10');
+    txt.setAttribute('font-size', uniMode === 'values' ? '7.5' : '8.5');
     txt.setAttribute('font-weight', '700');
     txt.setAttribute('fill', dimmed ? '#aaa' : '#000');
     txt.setAttribute('pointer-events', 'none');
