@@ -1,0 +1,375 @@
+{
+ "visitor": "Grossmont",
+ "home": "San Diego Mesa",
+ "date": "2/3/2017",
+ "score": {
+  "Grossmont": 73,
+  "San Diego Mesa": 63
+ },
+ "teams": {
+  "Grossmont": [
+   {
+    "name": "#1 Kyle Ruiz",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Corwin Feerick",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "3-4",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Daniel McCown",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-9",
+     "3PM-A": "3-7",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Bryce Parsons",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-11",
+     "3PM-A": "0-0",
+     "FTM-A": "2-2",
+     "OREB": "4",
+     "DREB": "2",
+     "REB": "6",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#25 LeAndre Powell",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-5",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 D'Aubre Doucette",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-5",
+     "3PM-A": "0-2",
+     "FTM-A": "5-6",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "7",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 Josh Moran",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-5",
+     "3PM-A": "3-5",
+     "FTM-A": "2-3",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Ronald Blain",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-7",
+     "3PM-A": "1-3",
+     "FTM-A": "2-5",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 David Wheeler",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-2",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "San Diego Mesa": [
+   {
+    "name": "#0 Armstrong Ojunkwu",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-10",
+     "3PM-A": "0-0",
+     "FTM-A": "3-4",
+     "OREB": "5",
+     "DREB": "6",
+     "REB": "11",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "6",
+     "PF": "4",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Sohn Walker",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-9",
+     "3PM-A": "0-0",
+     "FTM-A": "6-7",
+     "OREB": "2",
+     "DREB": "8",
+     "REB": "10",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "5",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Kajahn Patton",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-10",
+     "3PM-A": "3-8",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "5",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 James Rouser",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-11",
+     "3PM-A": "1-7",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#30 Kaleb Palmar",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Connell Warren",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Huthifah Abdel Jawad",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-10",
+     "3PM-A": "1-4",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Austin Henderson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Jacob Plum",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
