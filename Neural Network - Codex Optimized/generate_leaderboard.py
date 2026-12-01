@@ -573,6 +573,13 @@ def _sl_load_line_of_night(sched_dir: Path, game_dates: set, mvps: dict = None, 
                         if not date_str or date_str not in game_dates:
                             continue
                         gk = (date_str, frozenset(_box_norm(t) for t in data.get('teams', {})))
+                        # Lines o' the night are CCCAA players only: each box copy sits in a member team's folder, and
+                        # only that team's side counts from it (the opponent's comes from its own folder, if it is a
+                        # member). 12/1: New Mexico Military Institute's J Pinto showed up on FanMatch.
+                        import difflib
+                        sides = list(data.get('teams', {}))
+                        own = max(sides, key=lambda t: difflib.SequenceMatcher(
+                            None, _box_norm(t), _box_norm(team_dir.name)).ratio()) if sides else None
                         for team_name, players in data.get('teams', {}).items():
                             for p in players:
                                 name_raw = p.get('name', '')
@@ -613,9 +620,9 @@ def _sl_load_line_of_night(sched_dir: Path, game_dates: set, mvps: dict = None, 
                                     'twom': twom, 'twoa': twoa,
                                     'game_score': round(gs, 1),
                                 }
-                                if date_str not in lotn or gs > lotn[date_str]['game_score']:
+                                if team_name == own and (date_str not in lotn or gs > lotn[date_str]['game_score']):
                                     lotn[date_str] = rec
-                                if lotn2 is not None:   # the night's top lines, one per player (box copies repeat him)
+                                if lotn2 is not None and team_name == own:   # the night's top lines, one per player (box copies repeat him)
                                     day = lotn2.setdefault(date_str, {})
                                     pk = (name_clean, team_name)
                                     if pk not in day or gs > day[pk]['game_score']:
