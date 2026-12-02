@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-11-30T22:52:50
+Updated 2026-12-01T22:21:44
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -17,7 +17,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Canyons | 6 | 0 | 0 | 0 |
 | Cerritos | 6 | 0 | 0 | 0 |
 | Cerro Coso | 6 | 2 | 1 | 0 |
-| Chabot | 0 | 6 | 0 | 0 |
+| Chabot | 0 | 7 | 0 | 0 |
 | Chaffey | 10 | 0 | 0 | 0 |
 | Citrus | 6 | 1 | 0 | 0 |
 | Coalinga | 0 | 4 | 0 | 0 |
@@ -96,20 +96,20 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Santa Monica | 5 | 1 | 0 | 0 |
 | Santa Rosa | 1 | 6 | 0 | 0 |
 | Santiago Canyon | 8 | 0 | 0 | 0 |
-| Sequoias | 7 | 0 | 0 | 0 |
+| Sequoias | 8 | 0 | 0 | 0 |
 | Shasta | 0 | 6 | 0 | 0 |
 | Sierra | 0 | 5 | 0 | 0 |
 | Siskiyous | 0 | 8 | 0 | 0 |
 | Skyline | 0 | 7 | 0 | 0 |
 | Solano | 2 | 6 | 0 | 0 |
 | Southwestern | 6 | 1 | 0 | 0 |
-| Ventura | 5 | 1 | 1 | 0 |
+| Ventura | 6 | 1 | 1 | 0 |
 | Victor Valley | 5 | 3 | 0 | 0 |
 | West LA | 6 | 0 | 1 | 0 |
 | West Valley | 3 | 5 | 0 | 0 |
 | Yuba | 0 | 5 | 0 | 0 |
 
-## Games without real minutes (174)
+## Games without real minutes (175)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -283,7 +283,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-11-27 | Ventura vs LA Southwest | LA Southwest: PLACEHOLDER (8 min), Ventura: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261127_y16x.xml |
 | 2026-11-28 | Cerro Coso vs Cypress | Cerro Coso: PLACEHOLDER (8 min), Cypress: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_7roc.xml |
 | 2026-11-28 | Columbia vs Redwoods | Columbia: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_h0ok.xml |
-| 2026-11-29 | Cerro Coso vs Southwestern | Southwestern: PLACEHOLDER (8 min), Cerro Coso: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml |
+| 2026-11-29 | Cerro Coso vs Southwestern | Cerro Coso: PLACEHOLDER (9 min), Southwestern: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml |
 | 2026-11-30 | Bakersfield vs East Los Angeles | Bakersfield: BENCH_ZERO (199 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_d4t6.xml |
+| 2026-11-30 | Chabot vs Lemoore | Chabot: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_z5fo.xml |
 | 2026-11-30 | Feather River vs Sacramento City | Feather River: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml |
 | 2026-11-30 | West LA vs New Mexico Military Institute | New Mexico Military Institute: WRONG_TOTAL (100 min), West LA: WRONG_TOTAL (80 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_p8g3.xml |

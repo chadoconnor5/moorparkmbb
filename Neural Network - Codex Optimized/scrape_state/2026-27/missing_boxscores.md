@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-11-30T22:52:50
+Updated 2026-12-01T22:21:44
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -58,5 +58,9 @@ Updated 2026-11-30T22:52:50
 | 2026-11-29 | Cerro Coso vs Southwestern | PARTIAL | only Cerro Coso posted stats; missing Southwestern | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml | 2 | 2026-11-30T22:52 |
 | 2026-11-29 | Coalinga vs Redwoods | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-11-30T22:52 |
 | 2026-11-29 | Columbia vs Folsom Lake | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-11-30T22:52 |
-| 2026-11-30 | Chabot vs Lemoore | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-11-30T22:52 |
-| 2026-11-30 | Feather River vs Sacramento City | PARTIAL | only Feather River posted stats; missing Sacramento City | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml | 1 | 2026-11-30T22:50 |
+| 2026-11-30 | Chabot vs Lemoore | PARTIAL | only Chabot posted stats; missing Lemoore | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_z5fo.xml | 2 | 2026-12-01T22:19 |
+| 2026-11-30 | Feather River vs Sacramento City | PARTIAL | only Feather River posted stats; missing Sacramento City | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml | 2 | 2026-12-01T22:21 |
+| 2026-12-01 | Contra Costa vs Modesto | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
+| 2026-12-01 | Hartnell vs Ohlone | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
+| 2026-12-01 | Napa Valley vs San Joaquin Delta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
+| 2026-12-01 | San Mateo vs Santa Rosa | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
