@@ -1,0 +1,435 @@
+{
+ "visitor": "Desert",
+ "home": "San Bernardino",
+ "date": "1/20/2017",
+ "score": {
+  "Desert": 70,
+  "San Bernardino": 87
+ },
+ "teams": {
+  "Desert": [
+   {
+    "name": "#2 Kenny Lewis",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-7",
+     "3PM-A": "1-3",
+     "FTM-A": "5-7",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Shaquille Russell",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-10",
+     "3PM-A": "4-7",
+     "FTM-A": "6-9",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "6",
+     "PF": "0",
+     "PTS": "20"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Gunnar Mogolis",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-5",
+     "3PM-A": "1-1",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Dajuan Fulgham",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-7",
+     "3PM-A": "0-1",
+     "FTM-A": "3-4",
+     "OREB": "0",
+     "DREB": "12",
+     "REB": "12",
+     "AST": "4",
+     "STL": "3",
+     "BLK": "4",
+     "TO": "5",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Alex McGrath",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-5",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Donovan Wilson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-3",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Etienne Ettlinger",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Caleb Jones",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Dino Gegic",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Philippe Salawa",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-9",
+     "3PM-A": "0-1",
+     "FTM-A": "4-7",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "4",
+     "PF": "0",
+     "PTS": "12"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Anthony Ogrodnick",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "San Bernardino": [
+   {
+    "name": "#1 Tymorae Glover",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "3-9",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "3",
+     "DREB": "4",
+     "REB": "7",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Chidi Udendwu",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "4-5",
+     "3PM-A": "0-0",
+     "FTM-A": "6-9",
+     "OREB": "3",
+     "DREB": "4",
+     "REB": "7",
+     "AST": "1",
+     "STL": "3",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Ja Morgan",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "4-8",
+     "3PM-A": "1-3",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "5",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Brandon Jolley",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "4-11",
+     "3PM-A": "0-0",
+     "FTM-A": "3-3",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "3",
+     "PF": "5",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Jalen Thornton",
+    "stats": {
+     "MIN": "38",
+     "FGM-A": "4-9",
+     "3PM-A": "2-4",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "10",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Gloire Biongo",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "5-10",
+     "3PM-A": "2-3",
+     "FTM-A": "1-2",
+     "OREB": "3",
+     "DREB": "1",
+     "REB": "4",
+     "AST": "4",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#3 Demetrius Overstreet",
+    "stats": {
+     "MIN": "6",
+     "FGM-A": "2-4",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#13 Saladine Ganda",
+    "stats": {
+     "MIN": "6",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Chris Johnson",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-3",
+     "3PM-A": "1-3",
+     "FTM-A": "0-1",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Kevin McNeal",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "6-12",
+     "3PM-A": "0-0",
+     "FTM-A": "1-3",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "5",
+     "PF": "3",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
