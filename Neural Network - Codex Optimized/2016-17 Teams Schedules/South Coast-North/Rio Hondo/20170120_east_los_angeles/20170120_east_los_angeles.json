@@ -1,0 +1,395 @@
+{
+ "visitor": "East Los Angeles",
+ "home": "Rio Hondo",
+ "date": "1/20/2017",
+ "score": {
+  "East Los Angeles": 80,
+  "Rio Hondo": 66
+ },
+ "teams": {
+  "East Los Angeles": [
+   {
+    "name": "f 33 Chima Wami",
+    "stats": {
+     "MIN": "22",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 02 Zeno Lake",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "3-6",
+     "3PM-A": "0-1",
+     "FTM-A": "8-14",
+     "OREB": "1",
+     "DREB": "13",
+     "REB": "14",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 04 Chandler Redix",
+    "stats": {
+     "MIN": "33",
+     "FGM-A": "5-10",
+     "3PM-A": "2-3",
+     "FTM-A": "0-0",
+     "OREB": "4",
+     "DREB": "1",
+     "REB": "5",
+     "AST": "6",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "4",
+     "PF": "3",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 10 Frank Bertz",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-4",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 20 Sequan Walker",
+    "stats": {
+     "MIN": "34",
+     "FGM-A": "8-13",
+     "3PM-A": "6-8",
+     "FTM-A": "3-4",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "3",
+     "PTS": "25"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#01 Robert Fuller",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "3-5",
+     "3PM-A": "1-1",
+     "FTM-A": "6-7",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Jesus Zesati",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "5-9",
+     "3PM-A": "2-3",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Jermaine Small-Comacho",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 Zavier Harris",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Rio Hondo": [
+   {
+    "name": "f 23 Myles Jackson",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "4-6",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 24 Trevon Welch",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "3-6",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "c 41 Angelo Sandoval",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "1-6",
+     "3PM-A": "0-0",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 04 DeShaun Carr",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "1-7",
+     "3PM-A": "0-1",
+     "FTM-A": "5-7",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 11 Derek Ohara",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "2-6",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "3",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#02 Justin Ayala",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#03 Damian Salcedo",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "4-6",
+     "3PM-A": "0-1",
+     "FTM-A": "2-3",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "10"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Eric Fonseca",
+    "stats": {
+     "MIN": "2",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Jr. Hernandez",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "7-15",
+     "3PM-A": "3-8",
+     "FTM-A": "9-12",
+     "OREB": "5",
+     "DREB": "4",
+     "REB": "9",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "26"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#44 Josiah Sotomayor",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "1-3",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

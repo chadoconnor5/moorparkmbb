@@ -196,22 +196,6 @@
         ]
       },
       {
-        "date": "12/15/2017",
-        "opp": "West Hills Coalinga",
-        "o": [
-          50.0,
-          10.24,
-          35.9,
-          50.0
-        ],
-        "d": [
-          51.64,
-          14.87,
-          23.53,
-          54.1
-        ]
-      },
-      {
         "date": "1/2/2018",
         "opp": "Southwestern",
         "o": [
@@ -436,10 +420,10 @@
         ]
       }
     ],
-    "possessions": 77.9,
-    "tempo": 77.5,
-    "ortg": 97.8,
-    "drtg": 95.5,
+    "possessions": 77.8,
+    "tempo": 77.4,
+    "ortg": 97.4,
+    "drtg": 95.1,
     "net_rtg": 2.3,
     "game_ratings": [
       {
@@ -655,8 +639,8 @@
       {
         "date": "12/15/2017",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 90,
@@ -898,20 +882,20 @@
     "opp_ft_rate": 43.2,
     "opp_ts_pct": 51.0,
     "opp_ortg": 102.9,
-    "opp_drtg": 100.0,
-    "sos": 3.1,
-    "ncsos": 5.8,
-    "opp_adjust": -0.223,
-    "pace_adjust": 0.35,
+    "opp_drtg": 99.8,
+    "sos": 3.3,
+    "ncsos": 6.0,
+    "opp_adjust": -0.218,
+    "pace_adjust": 0.348,
     "adj_ff": {
       "efg_pct": 48.3,
-      "tov_pct": 18.4,
-      "oreb_pct": 32.1,
-      "ft_rate": 33.9,
-      "opp_efg_pct": 48.3,
-      "opp_tov_pct": 18.0,
-      "dreb_pct": 72.9,
-      "opp_ft_rate": 41.1
+      "tov_pct": 18.7,
+      "oreb_pct": 32.0,
+      "ft_rate": 33.5,
+      "opp_efg_pct": 48.2,
+      "opp_tov_pct": 18.1,
+      "dreb_pct": 72.7,
+      "opp_ft_rate": 40.7
     }
   },
   "players": [

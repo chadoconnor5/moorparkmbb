@@ -80,10 +80,11 @@ def prior_weight(n_games: int, day=None, season=None) -> float:
 
 
 # Season prior chain. Each season decays from the one before it, EXCEPT cold
-# starts: 2017-18 (no prior season exists) and 2021-22 (the 2020-21 COVID gap
+# starts: 2016-17 (no prior season exists) and 2021-22 (the 2020-21 COVID gap
 # means 2019-20 must NOT feed 2021-22). update_advanced_analytics auto-derives
 # the prior season from --season via this map unless --prior-season is given.
 PRIOR_CHAIN = {
+    "2017-18": "2016-17",   # 12/2/2026: 2016-17 scraped (build_old_season_folders.py); 2016-17 is the cold start
     "2018-19": "2017-18",
     "2019-20": "2018-19",
     # "2021-22": cold start — COVID gap, no 2020-21 season

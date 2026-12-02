@@ -84,22 +84,6 @@
         ]
       },
       {
-        "date": "11/25/2017",
-        "opp": "West Hills Coalinga",
-        "o": [
-          50.86,
-          13.7,
-          17.86,
-          36.21
-        ],
-        "d": [
-          55.88,
-          16.26,
-          37.04,
-          11.76
-        ]
-      },
-      {
         "date": "11/29/2017",
         "opp": "Fresno",
         "o": [
@@ -452,10 +436,10 @@
         ]
       }
     ],
-    "possessions": 75.0,
-    "tempo": 75.0,
-    "ortg": 100.3,
-    "drtg": 103.7,
+    "possessions": 75.1,
+    "tempo": 75.1,
+    "ortg": 100.1,
+    "drtg": 103.5,
     "net_rtg": -3.4,
     "game_ratings": [
       {
@@ -521,8 +505,8 @@
       {
         "date": "11/25/2017",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 77,
@@ -868,21 +852,21 @@
     "opp_tov_pct": 17.6,
     "opp_ft_rate": 30.0,
     "opp_ts_pct": 52.2,
-    "opp_ortg": 101.8,
+    "opp_ortg": 101.9,
     "opp_drtg": 100.3,
-    "sos": 1.3,
-    "ncsos": 2.3,
-    "opp_adjust": -0.131,
-    "pace_adjust": 0.672,
+    "sos": 1.4,
+    "ncsos": 2.4,
+    "opp_adjust": -0.124,
+    "pace_adjust": 0.682,
     "adj_ff": {
       "efg_pct": 52.1,
-      "tov_pct": 18.4,
-      "oreb_pct": 22.4,
-      "ft_rate": 34.0,
-      "opp_efg_pct": 49.8,
+      "tov_pct": 18.5,
+      "oreb_pct": 22.6,
+      "ft_rate": 33.9,
+      "opp_efg_pct": 49.6,
       "opp_tov_pct": 18.1,
-      "dreb_pct": 67.6,
-      "opp_ft_rate": 32.1
+      "dreb_pct": 67.8,
+      "opp_ft_rate": 32.7
     }
   },
   "players": [

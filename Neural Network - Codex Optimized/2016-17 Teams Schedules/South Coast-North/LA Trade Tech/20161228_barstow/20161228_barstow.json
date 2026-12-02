@@ -1,0 +1,475 @@
+{
+ "visitor": "LA TRADE TECH",
+ "home": "BARSTOW",
+ "date": "12/28/2016",
+ "score": {
+  "LA TRADE TECH": 77,
+  "BARSTOW": 103
+ },
+ "teams": {
+  "LA TRADE TECH": [
+   {
+    "name": "#01 Michael Murphy",
+    "stats": {
+     "MIN": "34",
+     "FGM-A": "9-20",
+     "3PM-A": "5-12",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "6",
+     "PF": "3",
+     "PTS": "24"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Philip Morgan",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "9-12",
+     "3PM-A": "1-1",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "3",
+     "PF": "1",
+     "PTS": "21"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#25 Jamey Morgan",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#33 Antonio Singleton",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-6",
+     "3PM-A": "0-3",
+     "FTM-A": "5-7",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "2",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#42 Rayshawn Bulger",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "4-4",
+     "3PM-A": "0-0",
+     "FTM-A": "2-4",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "5",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#02 Enrique Arana",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#05 Kalil Flowers",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "1-3",
+     "3PM-A": "1-3",
+     "FTM-A": "0-1",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#13 Leroy Jones",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "1-9",
+     "3PM-A": "0-3",
+     "FTM-A": "1-4",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "5",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Matthew Brown",
+    "stats": {
+     "MIN": "15",
+     "FGM-A": "1-3",
+     "3PM-A": "0-1",
+     "FTM-A": "2-4",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Braylin Simmons",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "1-5",
+     "3PM-A": "1-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Timothy Conner",
+    "stats": {
+     "MIN": "2",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Justin Clark",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "0-4",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "BARSTOW": [
+   {
+    "name": "#00 Jordan Rogers Garcia",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "6-13",
+     "3PM-A": "4-8",
+     "FTM-A": "4-6",
+     "OREB": "4",
+     "DREB": "2",
+     "REB": "6",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "20"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#04 Will Pierce",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "4-12",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "3",
+     "DREB": "2",
+     "REB": "5",
+     "AST": "4",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#05 William Pongrac",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "2-8",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "5",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 John Manjon Beristain",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "9-15",
+     "3PM-A": "0-0",
+     "FTM-A": "4-5",
+     "OREB": "7",
+     "DREB": "8",
+     "REB": "15",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "22"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#45 Borja Soriano March",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "3-5",
+     "3PM-A": "0-0",
+     "FTM-A": "2-6",
+     "OREB": "3",
+     "DREB": "5",
+     "REB": "8",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "6",
+     "PF": "3",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#01 Tyson Williams",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#02 Clay Evans",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "4-8",
+     "3PM-A": "2-5",
+     "FTM-A": "6-6",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "16"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#03 Elijah Woods",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Greg Dishman",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "2-8",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Jordan Dunning",
+    "stats": {
+     "MIN": "6",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Christian Drayton",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "9-11",
+     "3PM-A": "0-0",
+     "FTM-A": "1-1",
+     "OREB": "4",
+     "DREB": "8",
+     "REB": "12",
+     "AST": "4",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "19"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

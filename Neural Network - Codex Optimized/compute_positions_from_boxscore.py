@@ -43,7 +43,7 @@ from sklearn.preprocessing import StandardScaler
 # box-score-only (same quality as the ~95% of current players who also lack
 # height); returning players reuse their 2025-26 height for the Bayesian touch-up.
 TRAIN_SEASON = "2025-26"
-SEASONS = ["2017-18", "2018-19", "2019-20", "2021-22",
+SEASONS = ["2016-17", "2017-18", "2018-19", "2019-20", "2021-22",
            "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
 ROSTER_HEIGHT_SEASONS = {"2026-27"}   # heights from the typed-in rosters, not roster_heights_2025_26.csv
 HEIGHTS_CSV = Path("internal_data/roster_heights_2025_26.csv")

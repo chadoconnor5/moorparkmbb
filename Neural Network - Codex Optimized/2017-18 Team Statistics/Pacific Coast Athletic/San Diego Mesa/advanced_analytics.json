@@ -164,22 +164,6 @@
         ]
       },
       {
-        "date": "12/9/2017",
-        "opp": "West Hills Coalinga",
-        "o": [
-          45.97,
-          18.17,
-          44.74,
-          30.65
-        ],
-        "d": [
-          67.39,
-          14.01,
-          34.48,
-          7.25
-        ]
-      },
-      {
         "date": "12/13/2017",
         "opp": "Barstow",
         "o": [
@@ -388,11 +372,11 @@
         ]
       }
     ],
-    "possessions": 76.5,
-    "tempo": 76.5,
-    "ortg": 95.5,
-    "drtg": 105.4,
-    "net_rtg": -9.9,
+    "possessions": 76.8,
+    "tempo": 76.8,
+    "ortg": 95.3,
+    "drtg": 104.3,
+    "net_rtg": -9.0,
     "game_ratings": [
       {
         "date": "11/3/2017",
@@ -547,8 +531,8 @@
       {
         "date": "12/9/2017",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Away",
         "team_score": 71,
@@ -774,21 +758,21 @@
     "opp_tov_pct": 16.6,
     "opp_ft_rate": 25.8,
     "opp_ts_pct": 54.4,
-    "opp_ortg": 100.1,
+    "opp_ortg": 100.2,
     "opp_drtg": 101.5,
-    "sos": 0.1,
-    "ncsos": 2.0,
-    "opp_adjust": -0.23,
+    "sos": 0.3,
+    "ncsos": 2.2,
+    "opp_adjust": -0.227,
     "pace_adjust": -0.334,
     "adj_ff": {
-      "efg_pct": 50.0,
-      "tov_pct": 21.9,
-      "oreb_pct": 27.0,
-      "ft_rate": 37.1,
-      "opp_efg_pct": 51.6,
-      "opp_tov_pct": 17.2,
-      "dreb_pct": 68.0,
-      "opp_ft_rate": 28.3
+      "efg_pct": 50.1,
+      "tov_pct": 22.1,
+      "oreb_pct": 26.4,
+      "ft_rate": 37.3,
+      "opp_efg_pct": 51.1,
+      "opp_tov_pct": 17.3,
+      "dreb_pct": 68.1,
+      "opp_ft_rate": 28.9
     }
   },
   "players": [

@@ -1,0 +1,375 @@
+{
+ "visitor": "Cypress",
+ "home": "Santa Ana",
+ "date": "2/16/2017",
+ "score": {
+  "Cypress": 93,
+  "Santa Ana": 96
+ },
+ "teams": {
+  "Cypress": [
+   {
+    "name": "f 10 David Murrell",
+    "stats": {
+     "MIN": "42",
+     "FGM-A": "9-15",
+     "3PM-A": "2-3",
+     "FTM-A": "5-5",
+     "OREB": "3",
+     "DREB": "5",
+     "REB": "8",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "25"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 21 Pascal Evans",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "3-10",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "4",
+     "DREB": "3",
+     "REB": "7",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 24 Brennon Palmer",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "1-7",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 02 Jordan Rohan",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "1-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 20 Johnny Mims",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#01 Chez Lister",
+    "stats": {
+     "MIN": "35",
+     "FGM-A": "6-14",
+     "3PM-A": "0-2",
+     "FTM-A": "5-6",
+     "OREB": "4",
+     "DREB": "7",
+     "REB": "11",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "17"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#04 O'Shae Williams",
+    "stats": {
+     "MIN": "35",
+     "FGM-A": "11-24",
+     "3PM-A": "2-7",
+     "FTM-A": "16-19",
+     "OREB": "4",
+     "DREB": "9",
+     "REB": "13",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "8",
+     "PF": "4",
+     "PTS": "40"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Xavier Harris",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "0-5",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "5",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Q Love",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#45 Darrin Curtis",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Santa Ana": [
+   {
+    "name": "f 23 Xavier Gunter",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "10-13",
+     "3PM-A": "0-0",
+     "FTM-A": "3-3",
+     "OREB": "7",
+     "DREB": "8",
+     "REB": "15",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "23"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 25 Taurean Oram",
+    "stats": {
+     "MIN": "34",
+     "FGM-A": "1-9",
+     "3PM-A": "0-2",
+     "FTM-A": "2-2",
+     "OREB": "3",
+     "DREB": "7",
+     "REB": "10",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 04 Jason Walker",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "4-9",
+     "3PM-A": "2-5",
+     "FTM-A": "4-5",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 15 QV Johnson",
+    "stats": {
+     "MIN": "38",
+     "FGM-A": "11-30",
+     "3PM-A": "2-8",
+     "FTM-A": "12-17",
+     "OREB": "1",
+     "DREB": "7",
+     "REB": "8",
+     "AST": "6",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "2",
+     "PTS": "36"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 35 D' Caran Anderson",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "3-12",
+     "3PM-A": "0-9",
+     "FTM-A": "1-1",
+     "OREB": "2",
+     "DREB": "6",
+     "REB": "8",
+     "AST": "1",
+     "STL": "5",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Anthony Squalls",
+    "stats": {
+     "MIN": "10",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#31 Devon Jackson",
+    "stats": {
+     "MIN": "34",
+     "FGM-A": "3-8",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "2",
+     "DREB": "3",
+     "REB": "5",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "5",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Federico Galar",
+    "stats": {
+     "MIN": "15",
+     "FGM-A": "2-3",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

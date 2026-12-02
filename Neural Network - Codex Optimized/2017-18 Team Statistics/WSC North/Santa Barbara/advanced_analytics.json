@@ -52,22 +52,6 @@
         ]
       },
       {
-        "date": "11/5/2017",
-        "opp": "West Hills Coalinga",
-        "o": [
-          46.15,
-          21.37,
-          31.43,
-          27.69
-        ],
-        "d": [
-          48.36,
-          19.13,
-          27.27,
-          39.34
-        ]
-      },
-      {
         "date": "11/14/2017",
         "opp": "Bakersfield",
         "o": [
@@ -388,11 +372,11 @@
         ]
       }
     ],
-    "possessions": 73.7,
-    "tempo": 73.3,
-    "ortg": 88.1,
-    "drtg": 107.6,
-    "net_rtg": -19.5,
+    "possessions": 73.4,
+    "tempo": 73.0,
+    "ortg": 88.0,
+    "drtg": 107.8,
+    "net_rtg": -19.8,
     "game_ratings": [
       {
         "date": "11/3/2017",
@@ -427,8 +411,8 @@
       {
         "date": "11/5/2017",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 74,
@@ -746,19 +730,19 @@
     "opp_ts_pct": 57.1,
     "opp_ortg": 101.4,
     "opp_drtg": 101.6,
-    "sos": -0.5,
+    "sos": -0.4,
     "ncsos": -0.4,
     "opp_adjust": -0.242,
-    "pace_adjust": 0.057,
+    "pace_adjust": 0.049,
     "adj_ff": {
       "efg_pct": 47.1,
-      "tov_pct": 23.5,
-      "oreb_pct": 25.4,
-      "ft_rate": 32.7,
-      "opp_efg_pct": 53.4,
+      "tov_pct": 23.6,
+      "oreb_pct": 25.3,
+      "ft_rate": 32.9,
+      "opp_efg_pct": 53.5,
       "opp_tov_pct": 18.4,
-      "dreb_pct": 65.8,
-      "opp_ft_rate": 35.6
+      "dreb_pct": 65.6,
+      "opp_ft_rate": 35.5
     }
   },
   "players": [

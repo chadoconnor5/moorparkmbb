@@ -1,0 +1,335 @@
+{
+ "visitor": "Mendocino",
+ "home": "Napa",
+ "date": "1/3/2017",
+ "score": {
+  "Mendocino": 55,
+  "Napa": 66
+ },
+ "teams": {
+  "Mendocino": [
+   {
+    "name": "#0 Joe Barnes",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-10",
+     "3PM-A": "0-7",
+     "FTM-A": "6-6",
+     "OREB": "4",
+     "DREB": "3",
+     "REB": "7",
+     "AST": "3",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#1 Ronald Turkvan",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-24",
+     "3PM-A": "0-4",
+     "FTM-A": "1-2",
+     "OREB": "4",
+     "DREB": "2",
+     "REB": "6",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Gabriel Howard",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-2",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Corey James",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-9",
+     "3PM-A": "1-9",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Hermon Brown",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-14",
+     "3PM-A": "3-12",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "9",
+     "REB": "10",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Nathan Hale",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-1",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Mohammad Halaweh",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Theodore Avila",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "3",
+     "REB": "5",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Napa": [
+   {
+    "name": "#1 Malik Tyndale",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-8",
+     "3PM-A": "0-1",
+     "FTM-A": "7-12",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "10",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Jabriel Allen",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-13",
+     "3PM-A": "3-7",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Jordan Burnette",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Trent Rojas",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "8-15",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "15",
+     "REB": "15",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "7",
+     "PF": "0",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#34 James Ned",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-4",
+     "3PM-A": "0-1",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "8",
+     "REB": "8",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Darius Washington",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#2 Jaelon Robles",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "0-3",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 DeAngelo Gomez",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

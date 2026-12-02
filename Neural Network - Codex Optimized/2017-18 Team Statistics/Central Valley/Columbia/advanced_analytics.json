@@ -260,22 +260,6 @@
         ]
       },
       {
-        "date": "1/20/2018",
-        "opp": "West Hills Coalinga",
-        "o": [
-          50.0,
-          10.38,
-          21.88,
-          38.6
-        ],
-        "d": [
-          44.2,
-          9.64,
-          28.95,
-          23.19
-        ]
-      },
-      {
         "date": "1/24/2018",
         "opp": "Cerro Coso",
         "o": [
@@ -372,22 +356,6 @@
         ]
       },
       {
-        "date": "2/14/2018",
-        "opp": "West Hills Coalinga",
-        "o": [
-          52.59,
-          17.93,
-          22.22,
-          34.48
-        ],
-        "d": [
-          48.53,
-          15.53,
-          20.59,
-          13.24
-        ]
-      },
-      {
         "date": "2/17/2018",
         "opp": "Cerro Coso",
         "o": [
@@ -404,11 +372,11 @@
         ]
       }
     ],
-    "possessions": 69.0,
-    "tempo": 69.0,
-    "ortg": 104.4,
+    "possessions": 68.7,
+    "tempo": 68.7,
+    "ortg": 104.5,
     "drtg": 100.8,
-    "net_rtg": 3.6,
+    "net_rtg": 3.7,
     "game_ratings": [
       {
         "date": "11/2/2017",
@@ -638,8 +606,8 @@
       {
         "date": "1/20/2018",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 76,
@@ -743,8 +711,8 @@
       {
         "date": "2/14/2018",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Away",
         "team_score": 76,
@@ -790,21 +758,21 @@
     "opp_tov_pct": 15.7,
     "opp_ft_rate": 21.3,
     "opp_ts_pct": 50.4,
-    "opp_ortg": 100.4,
-    "opp_drtg": 101.8,
-    "sos": -1.8,
-    "ncsos": -0.2,
-    "opp_adjust": -0.022,
-    "pace_adjust": 0.45,
+    "opp_ortg": 100.5,
+    "opp_drtg": 101.5,
+    "sos": -1.4,
+    "ncsos": -0.1,
+    "opp_adjust": -0.026,
+    "pace_adjust": 0.46,
     "adj_ff": {
-      "efg_pct": 52.3,
-      "tov_pct": 18.5,
-      "oreb_pct": 29.1,
-      "ft_rate": 32.6,
-      "opp_efg_pct": 49.6,
-      "opp_tov_pct": 16.7,
-      "dreb_pct": 71.3,
-      "opp_ft_rate": 26.6
+      "efg_pct": 52.4,
+      "tov_pct": 18.7,
+      "oreb_pct": 29.6,
+      "ft_rate": 32.2,
+      "opp_efg_pct": 49.8,
+      "opp_tov_pct": 17.0,
+      "dreb_pct": 71.2,
+      "opp_ft_rate": 27.1
     }
   },
   "players": [

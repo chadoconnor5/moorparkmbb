@@ -1,0 +1,595 @@
+{
+ "visitor": "Imperial Valley",
+ "home": "Desert",
+ "date": "11/3/2016",
+ "score": {
+  "Imperial Valley": 81,
+  "Desert": 68
+ },
+ "teams": {
+  "Imperial Valley": [
+   {
+    "name": "#3 Perry Cromwell",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "2-5",
+     "3PM-A": "0-0",
+     "FTM-A": "6-6",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Marquis Ellison",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "1-5",
+     "3PM-A": "1-5",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Brandon Martinez",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "1-5",
+     "3PM-A": "0-0",
+     "FTM-A": "4-4",
+     "OREB": "4",
+     "DREB": "3",
+     "REB": "7",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Abraham Atondo",
+    "stats": {
+     "MIN": "10",
+     "FGM-A": "1-7",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "4",
+     "DREB": "1",
+     "REB": "5",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Jourdain Richards",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Kahyree Ellison",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "0-2",
+     "3PM-A": "0-1",
+     "FTM-A": "1-4",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#1 Marquis Golden",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "6-11",
+     "3PM-A": "1-6",
+     "FTM-A": "2-2",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "3",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "15"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#2 Marquice Brown",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Darien Broom",
+    "stats": {
+     "MIN": "6",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 Emanuelle Bradbury",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "3-11",
+     "3PM-A": "0-4",
+     "FTM-A": "2-4",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "4",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Javier Durazo",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Rick Cesena",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Eugene Rice",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "10-14",
+     "3PM-A": "1-1",
+     "FTM-A": "3-7",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "24"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#44 Luis Vizcaino",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "2-2",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "3",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "3",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Desert": [
+   {
+    "name": "#2 Kenny Lewis",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "2-3",
+     "3PM-A": "2-3",
+     "FTM-A": "4-4",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "6",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 James Burden",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Shaquille Russell",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "5-11",
+     "3PM-A": "1-5",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "7",
+     "PF": "2",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Dajuan Fulgham",
+    "stats": {
+     "MIN": "34",
+     "FGM-A": "4-7",
+     "3PM-A": "0-2",
+     "FTM-A": "5-8",
+     "OREB": "2",
+     "DREB": "6",
+     "REB": "8",
+     "AST": "6",
+     "STL": "3",
+     "BLK": "2",
+     "TO": "6",
+     "PF": "3",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#25 Emmanuel Olasogba",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Caleb Jones",
+    "stats": {
+     "MIN": "10",
+     "FGM-A": "3-4",
+     "3PM-A": "0-1",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#1 Andrew Small",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-5",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Gunnar Mogolis",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 Trevill Martin",
+    "stats": {
+     "MIN": "11",
+     "FGM-A": "1-3",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Etienne Ettlinger",
+    "stats": {
+     "MIN": "6",
+     "FGM-A": "1-1",
+     "3PM-A": "1-1",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Dino Gegic",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Philippe Salawa",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Mike Johnson",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-3",
+     "3PM-A": "0-2",
+     "FTM-A": "5-9",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Alex McGrath",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "0-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Anthony Ogrodnick",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
