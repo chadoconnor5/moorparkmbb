@@ -14,6 +14,7 @@ in a row that don't read as a box score (kept in boxes/unreadable/ to look at).
 """
 import argparse
 import json
+import urllib.error
 import re
 from pathlib import Path
 
@@ -135,7 +136,17 @@ def main():
               f"{len(todo)} to go (at most {a.max - f.count} this run)")
         for i, g in enumerate(todo):
             left = f"[{len(todo) - i - 1} left]"
-            html = f.get(BOX_URL.format(season=a.season, gid=g))
+            try:
+                html = f.get(BOX_URL.format(season=a.season, gid=g))
+            except urllib.error.HTTPError as ex:
+                if ex.code != 404:
+                    raise
+                # 12/2: a box score link on a team page that the site no longer has (404, a page that doesn't
+                # exist, not a refusal): recorded as no stats, never fetched again; the run goes on
+                (out / f"{g}.json").write_text(json.dumps({"empty": True, "note": "404: the site has no such box score"}),
+                                              encoding="utf-8")
+                print(f"  {left} {g}: the site has no such page (404) -- recorded, moving on")
+                continue
             if RATE.search(html[:30000]):
                 print("STOPPED: the site shows its rate-limit page. Nothing more read; wait a day.")
                 start_cooldown("rate-limit page", html)
