@@ -6,7 +6,8 @@ Per team: its games (both sides' team stats; the opponent's free throw attempts 
 date, estimated at the season's FT% for a non-CCCAA opponent), its players' season lines with class (Freshman /
 Sophomore), position and number (all games and conference games), and ratings from the game logs: possessions
 (FGA - OREB + TO + .475 FTA, the two sides averaged), ORtg / DRtg / net per 100, and an opponent-adjusted net with SOS
-(each team's net adjusted by its opponents' adjusted nets, iterated; CCCAA games only). Conferences: the 2017-18
+(each team's net adjusted by its opponents' adjusted nets, iterated; CCCAA games only), and opponent-adjusted
+ORtg / DRtg (each game against the opponent's adjusted defense / offense, iterated; adjusted net = their difference). Conferences: the 2017-18
 alignment (OLD_CONF), a team that moved is listed by its 2017-18 conference until checked.
 """
 import argparse
@@ -185,6 +186,26 @@ def main():
             new[tm] = sum(v) / len(v) if v else R[tm]["net"]
         m = sum(new.values()) / len(new)
         adj = {t: v - m for t, v in new.items()}
+    # opponent-adjusted ORtg / DRtg (CCCAA games): each game's points per 100 against the opponent's adjusted
+    # defense (offense) relative to the league, iterated; net = their difference
+    gl = [(tm, g, (poss(g["t"]) + poss(g["o"])) / 2) for tm, x in T.items() if tm in R for g in x["games"]
+          if g["ccc"] and g["opp"] in R and g["t"]["fga"]]
+    lg = sum(100 * g["pts"] / max(1, pp) for _, g, pp in gl) / max(1, len(gl))
+    ao = {t: r["ortg"] for t, r in R.items()}
+    ad = {t: r["drtg"] for t, r in R.items()}
+    for _ in range(40):
+        no, nd = defaultdict(list), defaultdict(list)
+        for tm, g, pp in gl:
+            no[tm].append(100 * g["pts"] / max(1, pp) - (ad[g["opp"]] - lg))
+            nd[tm].append(100 * g["opp_pts"] / max(1, pp) - (ao[g["opp"]] - lg))
+        ao = {t: sum(no[t]) / len(no[t]) if no[t] else R[t]["ortg"] for t in R}
+        ad = {t: sum(nd[t]) / len(nd[t]) if nd[t] else R[t]["drtg"] for t in R}
+        mo, md = sum(ao.values()) / len(ao), sum(ad.values()) / len(ad)
+        ao = {t: v - mo + lg for t, v in ao.items()}
+        ad = {t: v - md + lg for t, v in ad.items()}
+    adj = {t: ao[t] - ad[t] for t in R}
+    for tm, r in R.items():
+        r["adj_ortg"], r["adj_drtg"] = round(ao[tm], 1), round(ad[tm], 1)
     for tm, r in R.items():
         opps = [adj[g["opp"]] for g in T[tm]["games"] if g["ccc"] and g["opp"] in adj]
         r["adj_net"] = round(adj[tm], 1)

@@ -10718,35 +10718,6 @@
     }
    }
   },
-  "20261201|canyons|porterville|1": {
-   "date": "2026-12-01",
-   "date_label": "Dec 01",
-   "key": "20261201|canyons|porterville|1",
-   "names": [
-    "Canyons",
-    "Porterville"
-   ],
-   "sides": {
-    "Canyons": {
-     "home_away": "away",
-     "is_conference": false,
-     "location_tag": "at",
-     "notes": "",
-     "opponent": "Porterville",
-     "result": "",
-     "status": "5:00 PM PST ~"
-    },
-    "Porterville": {
-     "home_away": "home",
-     "is_conference": false,
-     "location_tag": "vs",
-     "notes": "",
-     "opponent": "Canyons",
-     "result": "",
-     "status": "5:00 PM PST ~"
-    }
-   }
-  },
   "20261201|contra_costa|modesto|1": {
    "date": "2026-12-01",
    "date_label": "Dec 01",
@@ -10771,35 +10742,6 @@
      "location_tag": "vs",
      "notes": "Cashless Entry - All tickets purchased through Hometown Ticketing",
      "opponent": "Contra Costa",
-     "result": "",
-     "status": "6:00 PM PST ~"
-    }
-   }
-  },
-  "20261201|desert|grossmont|1": {
-   "date": "2026-12-01",
-   "date_label": "Dec 01",
-   "key": "20261201|desert|grossmont|1",
-   "names": [
-    "Desert",
-    "Grossmont"
-   ],
-   "sides": {
-    "Desert": {
-     "home_away": "away",
-     "is_conference": false,
-     "location_tag": "at",
-     "notes": "",
-     "opponent": "Grossmont",
-     "result": "",
-     "status": "6:00 PM PST ~"
-    },
-    "Grossmont": {
-     "home_away": "home",
-     "is_conference": false,
-     "location_tag": "vs",
-     "notes": "",
-     "opponent": "Desert",
      "result": "",
      "status": "6:00 PM PST ~"
     }
@@ -13235,6 +13177,35 @@
      "opponent": "Cabrillo Tourney",
      "result": "",
      "status": "TBA ~"
+    }
+   }
+  },
+  "20261207|canyons|porterville|1": {
+   "date": "2026-12-07",
+   "date_label": "Dec 07",
+   "key": "20261207|canyons|porterville|1",
+   "names": [
+    "Canyons",
+    "Porterville"
+   ],
+   "sides": {
+    "Canyons": {
+     "home_away": "away",
+     "is_conference": false,
+     "location_tag": "at",
+     "notes": "",
+     "opponent": "Porterville",
+     "result": "",
+     "status": "3:00 PM PST ~"
+    },
+    "Porterville": {
+     "home_away": "home",
+     "is_conference": false,
+     "location_tag": "vs",
+     "notes": "",
+     "opponent": "Canyons",
+     "result": "",
+     "status": "3:00 PM PST ~"
     }
    }
   },
