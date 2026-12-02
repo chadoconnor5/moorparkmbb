@@ -180,6 +180,22 @@
         ]
       },
       {
+        "date": "12/16/2016",
+        "opp": "Pasadena City",
+        "o": [
+          56.35,
+          14.33,
+          35.48,
+          46.03
+        ],
+        "d": [
+          36.51,
+          12.55,
+          22.5,
+          52.38
+        ]
+      },
+      {
         "date": "12/17/2016",
         "opp": "Cerritos",
         "o": [
@@ -193,6 +209,22 @@
           22.36,
           21.74,
           34.48
+        ]
+      },
+      {
+        "date": "12/18/2016",
+        "opp": "San Bernardino Valley",
+        "o": [
+          42.55,
+          24.63,
+          12.12,
+          40.43
+        ],
+        "d": [
+          56.35,
+          17.01,
+          40.62,
+          28.57
         ]
       },
       {
@@ -388,6 +420,22 @@
         ]
       },
       {
+        "date": "2/11/2017",
+        "opp": "Coalinga",
+        "o": [
+          42.86,
+          10.01,
+          21.95,
+          32.86
+        ],
+        "d": [
+          44.85,
+          20.62,
+          32.56,
+          23.53
+        ]
+      },
+      {
         "date": "2/15/2017",
         "opp": "Reedley",
         "o": [
@@ -420,11 +468,11 @@
         ]
       }
     ],
-    "possessions": 73.0,
+    "possessions": 73.2,
     "tempo": 72.6,
-    "ortg": 97.9,
-    "drtg": 100.8,
-    "net_rtg": -2.9,
+    "ortg": 98.1,
+    "drtg": 100.5,
+    "net_rtg": -2.4,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -578,9 +626,9 @@
       },
       {
         "date": "12/16/2016",
-        "opponent": "PASADENA MEN",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Pasadena City",
+        "canonical_opponent": "Pasadena City",
+        "in_system": true,
         "is_conference": false,
         "location": "Home",
         "team_score": 90,
@@ -608,9 +656,9 @@
       },
       {
         "date": "12/18/2016",
-        "opponent": "SAN BERNARDINO",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Home",
         "team_score": 53,
@@ -803,9 +851,9 @@
       },
       {
         "date": "2/11/2017",
-        "opponent": "WESTHILLS MEN",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Coalinga",
+        "canonical_opponent": "Coalinga",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 78,
@@ -851,20 +899,20 @@
     "opp_tov_pct": 18.6,
     "opp_ft_rate": 34.6,
     "opp_ts_pct": 53.0,
-    "opp_ortg": 99.9,
-    "opp_drtg": 101.5,
-    "sos": -1.4,
-    "ncsos": 1.0,
-    "opp_adjust": -0.456,
-    "pace_adjust": 0.146,
+    "opp_ortg": 100.2,
+    "opp_drtg": 101.0,
+    "sos": -0.7,
+    "ncsos": 1.3,
+    "opp_adjust": -0.503,
+    "pace_adjust": 0.401,
     "adj_ff": {
-      "efg_pct": 49.8,
-      "tov_pct": 18.8,
-      "oreb_pct": 25.2,
-      "ft_rate": 35.9,
-      "opp_efg_pct": 50.7,
-      "opp_tov_pct": 17.6,
-      "dreb_pct": 73.3,
+      "efg_pct": 49.7,
+      "tov_pct": 18.6,
+      "oreb_pct": 25.0,
+      "ft_rate": 36.4,
+      "opp_efg_pct": 50.3,
+      "opp_tov_pct": 17.5,
+      "dreb_pct": 72.9,
       "opp_ft_rate": 34.6
     }
   },

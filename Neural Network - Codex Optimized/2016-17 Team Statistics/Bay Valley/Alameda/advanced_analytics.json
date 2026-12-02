@@ -180,6 +180,22 @@
         ]
       },
       {
+        "date": "1/5/2017",
+        "opp": "Napa Valley",
+        "o": [
+          59.48,
+          0.0,
+          0.0,
+          24.14
+        ],
+        "d": [
+          54.17,
+          12.77,
+          100.0,
+          33.33
+        ]
+      },
+      {
         "date": "1/7/2017",
         "opp": "Merritt",
         "o": [
@@ -292,6 +308,22 @@
         ]
       },
       {
+        "date": "2/1/2017",
+        "opp": "Napa Valley",
+        "o": [
+          51.75,
+          0.0,
+          0.0,
+          36.84
+        ],
+        "d": [
+          54.55,
+          21.51,
+          100.0,
+          43.64
+        ]
+      },
+      {
         "date": "2/3/2017",
         "opp": "Merritt",
         "o": [
@@ -356,11 +388,11 @@
         ]
       }
     ],
-    "possessions": 72.9,
-    "tempo": 72.9,
-    "ortg": 98.1,
-    "drtg": 113.9,
-    "net_rtg": -15.8,
+    "possessions": 72.6,
+    "tempo": 72.6,
+    "ortg": 98.4,
+    "drtg": 113.7,
+    "net_rtg": -15.3,
     "game_ratings": [
       {
         "date": "11/2/2016",
@@ -544,9 +576,9 @@
       },
       {
         "date": "1/5/2017",
-        "opponent": "Napa",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Napa Valley",
+        "canonical_opponent": "Napa Valley",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 76,
@@ -664,9 +696,9 @@
       },
       {
         "date": "2/1/2017",
-        "opponent": "Napa",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Napa Valley",
+        "canonical_opponent": "Napa Valley",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 71,
@@ -742,21 +774,21 @@
     "opp_tov_pct": 14.6,
     "opp_ft_rate": 41.0,
     "opp_ts_pct": 56.0,
-    "opp_ortg": 103.1,
-    "opp_drtg": 101.8,
-    "sos": 0.7,
-    "ncsos": 5.2,
-    "opp_adjust": -0.129,
-    "pace_adjust": 0.321,
+    "opp_ortg": 102.9,
+    "opp_drtg": 102.1,
+    "sos": 0.0,
+    "ncsos": 6.3,
+    "opp_adjust": -0.162,
+    "pace_adjust": 0.263,
     "adj_ff": {
-      "efg_pct": 50.0,
-      "tov_pct": 9.2,
-      "oreb_pct": 14.5,
-      "ft_rate": 33.7,
-      "opp_efg_pct": 52.1,
+      "efg_pct": 50.2,
+      "tov_pct": 8.8,
+      "oreb_pct": 14.1,
+      "ft_rate": 33.6,
+      "opp_efg_pct": 52.2,
       "opp_tov_pct": 16.2,
-      "dreb_pct": 30.5,
-      "opp_ft_rate": 40.7
+      "dreb_pct": 28.5,
+      "opp_ft_rate": 40.9
     }
   },
   "players": [

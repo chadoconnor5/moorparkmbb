@@ -84,6 +84,22 @@
         ]
       },
       {
+        "date": "11/20/2016",
+        "opp": "San Bernardino Valley",
+        "o": [
+          51.64,
+          19.39,
+          18.18,
+          54.1
+        ],
+        "d": [
+          42.45,
+          18.06,
+          22.58,
+          105.66
+        ]
+      },
+      {
         "date": "11/26/2016",
         "opp": "LA Pierce",
         "o": [
@@ -452,11 +468,11 @@
         ]
       }
     ],
-    "possessions": 75.6,
-    "tempo": 75.6,
-    "ortg": 107.8,
-    "drtg": 97.0,
-    "net_rtg": 10.8,
+    "possessions": 76.0,
+    "tempo": 76.0,
+    "ortg": 107.6,
+    "drtg": 97.1,
+    "net_rtg": 10.5,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -520,9 +536,9 @@
       },
       {
         "date": "11/20/2016",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 88,
@@ -914,20 +930,20 @@
     "opp_ft_rate": 38.3,
     "opp_ts_pct": 52.3,
     "opp_ortg": 100.7,
-    "opp_drtg": 99.8,
-    "sos": 0.8,
-    "ncsos": 1.6,
-    "opp_adjust": -0.719,
-    "pace_adjust": 0.08,
+    "opp_drtg": 99.9,
+    "sos": 0.7,
+    "ncsos": 1.5,
+    "opp_adjust": -0.666,
+    "pace_adjust": 0.013,
     "adj_ff": {
-      "efg_pct": 54.1,
+      "efg_pct": 54.0,
       "tov_pct": 18.6,
-      "oreb_pct": 36.6,
-      "ft_rate": 44.0,
-      "opp_efg_pct": 49.5,
+      "oreb_pct": 36.0,
+      "ft_rate": 44.2,
+      "opp_efg_pct": 49.4,
       "opp_tov_pct": 19.2,
-      "dreb_pct": 74.7,
-      "opp_ft_rate": 36.5
+      "dreb_pct": 74.8,
+      "opp_ft_rate": 38.2
     }
   },
   "players": [

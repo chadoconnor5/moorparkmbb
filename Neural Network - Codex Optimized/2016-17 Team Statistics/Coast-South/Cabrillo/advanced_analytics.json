@@ -260,6 +260,22 @@
         ]
       },
       {
+        "date": "1/11/2017",
+        "opp": "Monterey Peninsula",
+        "o": [
+          66.67,
+          19.02,
+          25.0,
+          33.33
+        ],
+        "d": [
+          51.14,
+          18.28,
+          13.16,
+          27.27
+        ]
+      },
+      {
         "date": "1/13/2017",
         "opp": "Gavilan",
         "o": [
@@ -273,6 +289,22 @@
           28.49,
           24.24,
           35.9
+        ]
+      },
+      {
+        "date": "1/18/2017",
+        "opp": "West Valley",
+        "o": [
+          63.79,
+          16.16,
+          30.77,
+          6.9
+        ],
+        "d": [
+          42.24,
+          9.55,
+          11.11,
+          10.34
         ]
       },
       {
@@ -321,6 +353,38 @@
           19.35,
           27.59,
           38.78
+        ]
+      },
+      {
+        "date": "2/3/2017",
+        "opp": "Monterey Peninsula",
+        "o": [
+          63.93,
+          16.59,
+          41.67,
+          14.75
+        ],
+        "d": [
+          43.75,
+          18.33,
+          30.0,
+          37.5
+        ]
+      },
+      {
+        "date": "2/10/2017",
+        "opp": "West Valley",
+        "o": [
+          51.92,
+          14.89,
+          35.48,
+          42.31
+        ],
+        "d": [
+          45.19,
+          12.94,
+          6.45,
+          15.38
         ]
       },
       {
@@ -388,11 +452,11 @@
         ]
       }
     ],
-    "possessions": 66.3,
-    "tempo": 66.3,
-    "ortg": 106.4,
-    "drtg": 98.4,
-    "net_rtg": 8.0,
+    "possessions": 65.4,
+    "tempo": 65.4,
+    "ortg": 108.3,
+    "drtg": 97.6,
+    "net_rtg": 10.7,
     "game_ratings": [
       {
         "date": "11/5/2016",
@@ -621,9 +685,9 @@
       },
       {
         "date": "1/11/2017",
-        "opponent": "Monterey",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Monterey Peninsula",
+        "canonical_opponent": "Monterey Peninsula",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 77,
@@ -652,9 +716,9 @@
       {
         "date": "1/18/2017",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
-        "is_conference": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
+        "is_conference": true,
         "location": "Away",
         "team_score": 77,
         "opponent_score": 55,
@@ -711,9 +775,9 @@
       },
       {
         "date": "2/3/2017",
-        "opponent": "Monterey",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Monterey Peninsula",
+        "canonical_opponent": "Monterey Peninsula",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 85,
@@ -742,9 +806,9 @@
       {
         "date": "2/10/2017",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
-        "is_conference": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
+        "is_conference": true,
         "location": "Home",
         "team_score": 67,
         "opponent_score": 51,
@@ -819,21 +883,21 @@
     "opp_tov_pct": 19.1,
     "opp_ft_rate": 29.2,
     "opp_ts_pct": 52.2,
-    "opp_ortg": 99.5,
-    "opp_drtg": 103.0,
-    "sos": -3.6,
-    "ncsos": -0.6,
-    "opp_adjust": -0.523,
-    "pace_adjust": -0.516,
+    "opp_ortg": 99.2,
+    "opp_drtg": 103.3,
+    "sos": -4.4,
+    "ncsos": -0.5,
+    "opp_adjust": -0.527,
+    "pace_adjust": -0.696,
     "adj_ff": {
-      "efg_pct": 51.7,
-      "tov_pct": 18.9,
-      "oreb_pct": 36.7,
-      "ft_rate": 37.8,
-      "opp_efg_pct": 50.3,
-      "opp_tov_pct": 19.1,
-      "dreb_pct": 73.3,
-      "opp_ft_rate": 32.4
+      "efg_pct": 52.6,
+      "tov_pct": 18.8,
+      "oreb_pct": 36.0,
+      "ft_rate": 36.4,
+      "opp_efg_pct": 50.1,
+      "opp_tov_pct": 18.7,
+      "dreb_pct": 74.1,
+      "opp_ft_rate": 31.4
     }
   },
   "players": [

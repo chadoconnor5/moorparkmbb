@@ -6,7 +6,7 @@
   "source": "scrape_old_season team page + scrape_old_boxes box scores",
   "records": {
     "Overall (.167)": "4-20",
-    "Conference (.100)": "1-9"
+    "Conference (.083)": "1-11"
   },
   "games": [
     {
@@ -193,7 +193,7 @@
       "result": "L, 73-58",
       "status": "Final",
       "notes": "",
-      "is_conference": false,
+      "is_conference": true,
       "boxscore_url": "/sports/mbkb/2016-17/boxscores/20170104_pkur.xml",
       "video_url": "",
       "win_loss": "L",
@@ -289,7 +289,7 @@
       "result": "L, 61-55",
       "status": "Final",
       "notes": "",
-      "is_conference": false,
+      "is_conference": true,
       "boxscore_url": "/sports/mbkb/2016-17/boxscores/20170127_yv2a.xml",
       "video_url": "",
       "win_loss": "L",

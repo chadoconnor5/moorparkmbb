@@ -180,6 +180,22 @@
         ]
       },
       {
+        "date": "12/16/2016",
+        "opp": "West Valley",
+        "o": [
+          54.9,
+          24.16,
+          36.36,
+          33.33
+        ],
+        "d": [
+          47.96,
+          19.99,
+          25.0,
+          38.78
+        ]
+      },
+      {
         "date": "12/17/2016",
         "opp": "Bakersfield",
         "o": [
@@ -292,6 +308,22 @@
         ]
       },
       {
+        "date": "1/13/2017",
+        "opp": "West Valley",
+        "o": [
+          59.26,
+          17.47,
+          37.5,
+          38.89
+        ],
+        "d": [
+          37.7,
+          17.25,
+          27.27,
+          29.51
+        ]
+      },
+      {
         "date": "1/18/2017",
         "opp": "Gavilan",
         "o": [
@@ -372,6 +404,22 @@
         ]
       },
       {
+        "date": "2/8/2017",
+        "opp": "West Valley",
+        "o": [
+          36.79,
+          13.67,
+          26.47,
+          50.94
+        ],
+        "d": [
+          50.98,
+          19.96,
+          19.35,
+          29.41
+        ]
+      },
+      {
         "date": "2/17/2017",
         "opp": "Hartnell",
         "o": [
@@ -388,11 +436,11 @@
         ]
       }
     ],
-    "possessions": 67.2,
-    "tempo": 67.2,
-    "ortg": 103.1,
-    "drtg": 109.4,
-    "net_rtg": -6.3,
+    "possessions": 67.0,
+    "tempo": 67.0,
+    "ortg": 103.0,
+    "drtg": 108.7,
+    "net_rtg": -5.7,
     "game_ratings": [
       {
         "date": "11/3/2016",
@@ -547,8 +595,8 @@
       {
         "date": "12/16/2016",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 68,
@@ -667,9 +715,9 @@
       {
         "date": "1/13/2017",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
-        "is_conference": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
+        "is_conference": true,
         "location": "Home",
         "team_score": 78,
         "opponent_score": 57,
@@ -757,9 +805,9 @@
       {
         "date": "2/8/2017",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
-        "is_conference": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
+        "is_conference": true,
         "location": "Away",
         "team_score": 56,
         "opponent_score": 62,
@@ -804,21 +852,21 @@
     "opp_tov_pct": 17.5,
     "opp_ft_rate": 31.5,
     "opp_ts_pct": 53.2,
-    "opp_ortg": 100.9,
-    "opp_drtg": 101.8,
-    "sos": -1.0,
-    "ncsos": 2.4,
-    "opp_adjust": -0.106,
-    "pace_adjust": 0.011,
+    "opp_ortg": 100.1,
+    "opp_drtg": 102.0,
+    "sos": -2.1,
+    "ncsos": 1.5,
+    "opp_adjust": -0.155,
+    "pace_adjust": -0.008,
     "adj_ff": {
-      "efg_pct": 50.5,
-      "tov_pct": 16.3,
-      "oreb_pct": 26.4,
-      "ft_rate": 44.1,
-      "opp_efg_pct": 51.2,
-      "opp_tov_pct": 16.4,
-      "dreb_pct": 67.5,
-      "opp_ft_rate": 33.5
+      "efg_pct": 50.3,
+      "tov_pct": 16.7,
+      "oreb_pct": 27.0,
+      "ft_rate": 44.0,
+      "opp_efg_pct": 51.1,
+      "opp_tov_pct": 16.7,
+      "dreb_pct": 67.8,
+      "opp_ft_rate": 34.1
     }
   },
   "players": [
