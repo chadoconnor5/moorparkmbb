@@ -24,7 +24,7 @@ from datetime import datetime
 from pathlib import Path
 
 CUR = "2627"                       # the season being played: its players aren't eligible yet
-LOCKED = True                      # True: once in, always in (hall_of_fame.json keeps every inductee); False: the rule alone decides
+LOCKED = False                     # True: once in, always in (hall_of_fame.json keeps every inductee); False: the rule alone decides
 EST_CAP = 0.90                     # an estimated impact (no real minutes) ranks no higher than this percentile, for the order
 JERSEYS_MAX = 999
 BEST_N = 100                     # Best Seasons: how many listed
@@ -271,7 +271,7 @@ def build(season_files):
     C, C_OF = {}, {}
     try:        # 11/30: Jason Hilliard (Santa Monica / San Bernardino Valley) lost his All-State 1st Team in the 2024-25
                 # rebuild, the join needed one, and his locked plaque vanished
-        _LOCKED_IN = set(json.loads(STORE.read_text())["inducted"]) if LOCKED else set()
+        _LOCKED_IN = set(json.loads(STORE.read_text())["inducted"])   # joins only (who is in is the rule's call)
     except Exception:
         _LOCKED_IN = set()
     for nm, ks in byname.items():
