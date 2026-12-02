@@ -1,4 +1,4 @@
-"""Record Book (leaderboard Misc -> Record Book): statewide and per-team records from every box score, 2017-18 on.
+"""Record Book (leaderboard Misc -> Record Book): statewide and per-team records from every box score, 2016-17 on.
 
 Two periods: all-time (every season we have) and each season. Groups:
     Individual   single game (box score lines) · season totals / per game · career totals / per game (all-time only:
@@ -29,7 +29,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SEASONS = ["2017-18", "2018-19", "2019-20", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
+SEASONS = ["2016-17", "2017-18", "2018-19", "2019-20", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
 TOP = 10
 TIE_MAX = 25
 FULL_G = 28

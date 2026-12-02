@@ -196,22 +196,6 @@
         ]
       },
       {
-        "date": "1/3/2018",
-        "opp": "West Hills Coalinga",
-        "o": [
-          50.0,
-          17.74,
-          12.0,
-          40.35
-        ],
-        "d": [
-          68.85,
-          20.91,
-          36.0,
-          16.39
-        ]
-      },
-      {
         "date": "1/6/2018",
         "opp": "Columbia",
         "o": [
@@ -305,22 +289,6 @@
           20.71,
           29.03,
           13.64
-        ]
-      },
-      {
-        "date": "1/27/2018",
-        "opp": "West Hills Coalinga",
-        "o": [
-          46.09,
-          14.93,
-          17.07,
-          37.5
-        ],
-        "d": [
-          42.59,
-          12.99,
-          27.45,
-          17.28
         ]
       },
       {
@@ -420,11 +388,11 @@
         ]
       }
     ],
-    "possessions": 74.1,
-    "tempo": 74.1,
-    "ortg": 98.7,
-    "drtg": 104.1,
-    "net_rtg": -5.4,
+    "possessions": 73.7,
+    "tempo": 73.7,
+    "ortg": 99.0,
+    "drtg": 103.9,
+    "net_rtg": -4.9,
     "game_ratings": [
       {
         "date": "11/7/2017",
@@ -609,8 +577,8 @@
       {
         "date": "1/3/2018",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Home",
         "team_score": 76,
@@ -714,8 +682,8 @@
       {
         "date": "1/27/2018",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": true,
         "location": "Away",
         "team_score": 75,
@@ -821,21 +789,21 @@
     "opp_tov_pct": 20.1,
     "opp_ft_rate": 26.3,
     "opp_ts_pct": 55.9,
-    "opp_ortg": 101.9,
-    "opp_drtg": 100.8,
-    "sos": 1.1,
+    "opp_ortg": 102.0,
+    "opp_drtg": 100.5,
+    "sos": 1.4,
     "ncsos": 3.0,
-    "opp_adjust": -0.735,
-    "pace_adjust": 0.054,
+    "opp_adjust": -0.795,
+    "pace_adjust": 0.078,
     "adj_ff": {
-      "efg_pct": 48.8,
+      "efg_pct": 48.9,
       "tov_pct": 18.0,
-      "oreb_pct": 26.5,
-      "ft_rate": 31.1,
-      "opp_efg_pct": 53.2,
-      "opp_tov_pct": 19.7,
-      "dreb_pct": 67.1,
-      "opp_ft_rate": 29.7
+      "oreb_pct": 27.3,
+      "ft_rate": 30.5,
+      "opp_efg_pct": 53.0,
+      "opp_tov_pct": 19.8,
+      "dreb_pct": 67.2,
+      "opp_ft_rate": 30.5
     }
   },
   "players": [

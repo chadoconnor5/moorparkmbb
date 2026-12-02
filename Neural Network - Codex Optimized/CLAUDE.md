@@ -105,6 +105,15 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   resort: open the game on the site, select all, copy, paste into a .txt file,
   then python3 import_pasted_box.py <id> <file.txt> (checks each side's points against the score; 11/30: 20161125_a119
   Cuesta vs Barstow).
+- 2016-17 on the site (12/2/2026): every conference scraped (1,319 box scores, 92 team pages), then
+  python3 parse_old_season.py --season 2016-17 (season.json) and python3 build_old_season_folders.py --season 2016-17
+  -> `2016-17 Teams Schedules/<conference>/<Team>/` (schedule.json from each team page's game log + its box scores, the
+  team's 2017-18 folder; conference games = same 2017-18 conference, home / away, Dec 18 - Feb, at most two a pair:
+  checked against each team page's conference split, 76 of 92 exact, the rest one off). Then the usual
+  generate_team_stats / update_advanced_analytics / calculate_wab / compute_wab_sim / compute_ccc_bpm /
+  compute_positions_from_boxscore with --season 2016-17. 2016-17's conferences = 2017-18's (SEASON_CONF_MOVES). The
+  leaderboard has a "17" season (key '1617'); 2017-18 is now rated with 2016-17 as its prior (PRIOR_CHAIN), Coach of
+  the Year / Freshman / Most Improved for 2017-18 use 2016-17, records and the Hall count 2016-17 on.
 - Box score screenshots read on the PC (no site, no AI): `2026-27 Box Score Screenshots/<Month>/<MMDD>/<Team MMDD>.png`,
   one per team box (images stay out of git; the folders are kept). python3 read_screenshots.py [--date 1031] reads them
   with the tracker's Tesseract in Chrome, checks points/rebounds/TOTALS/minutes, writes a CSV beside each (edit it to

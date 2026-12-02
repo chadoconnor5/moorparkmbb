@@ -25,7 +25,7 @@ import glob
 from dataclasses import dataclass, field
 
 # Seasons we have game logs for (COVID gap: no 2020-21).
-SEASONS = ["2017-18", "2018-19", "2019-20", "2021-22", "2022-23",
+SEASONS = ["2016-17", "2017-18", "2018-19", "2019-20", "2021-22", "2022-23",
            "2023-24", "2024-25", "2025-26"]
 
 # EvanMiya default analysis window: the most recent 5 seasons of data

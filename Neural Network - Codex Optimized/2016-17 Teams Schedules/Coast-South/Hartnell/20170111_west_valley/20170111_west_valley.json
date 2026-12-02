@@ -1,0 +1,395 @@
+{
+ "visitor": "West Valley",
+ "home": "Hartnell",
+ "date": "1/11/2017",
+ "score": {
+  "West Valley": 62,
+  "Hartnell": 68
+ },
+ "teams": {
+  "West Valley": [
+   {
+    "name": "#2 Swade Edwards",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-6",
+     "3PM-A": "1-1",
+     "FTM-A": "4-6",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Josh Verner",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-7",
+     "3PM-A": "3-5",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Mohammed Abdulrasul",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-13",
+     "3PM-A": "5-9",
+     "FTM-A": "7-8",
+     "OREB": "1",
+     "DREB": "9",
+     "REB": "10",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "6",
+     "PF": "0",
+     "PTS": "26"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Armando Huerta",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-6",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Rey Lowe",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-9",
+     "3PM-A": "1-6",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Christian Dela Cruz",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 Ben Fujii-Rios",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Brandon Sanders",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Colton Hill",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-8",
+     "3PM-A": "1-5",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Hartnell": [
+   {
+    "name": "#3 Colin Jenson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Riley Knowles",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-5",
+     "3PM-A": "0-2",
+     "FTM-A": "3-4",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Brad Bennett",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-3",
+     "3PM-A": "0-1",
+     "FTM-A": "1-1",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Mark Wolf",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#40 Jesus Salinas",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-7",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Mo Handy",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "1-3",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "4",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Jessy Hurtado",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "1-3",
+     "FTM-A": "2-3",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Jonah Ross",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-9",
+     "3PM-A": "1-4",
+     "FTM-A": "2-4",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "7",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#25 Skyler Fullmer",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "8-12",
+     "3PM-A": "4-5",
+     "FTM-A": "1-1",
+     "OREB": "2",
+     "DREB": "9",
+     "REB": "11",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "21"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Scott Hollingsworth",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "1-3",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

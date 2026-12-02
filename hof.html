@@ -231,7 +231,7 @@ details summary::-webkit-details-marker{display:none}
  <div class="crest">🏛️</div>
  <div class="rule">CALIFORNIA COMMUNITY COLLEGE BASKETBALL</div>
  <h1>HALL OF FAME</h1>
- <div class="rule">EST. 2017-18</div>
+ <div class="rule">EST. 2016-17</div>
  <p>Every inductee was a first-team All-State player whose whole resume ranks among the best of the era: how much his teams won, his impact, his honors, and how he played in the big games (every quad, Q1A to Q4). Every Region Player of the Year, two-time first-team All-State and elite scorer (a 19.8+ point season) is in automatically, and the role players who won with defense and toughness have their place too.</p>
  <div class="stats" id="stats"></div>
  <input class="search" id="q" placeholder="Find an inductee or school">
@@ -245,7 +245,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 <div id="out"></div>
 <div id="jm" onclick="jclose()"></div>
-<div class="foot">Every season since 2017-18 · signature games and big-game records from every box score</div>
+<div class="foot">Every season since 2016-17 · signature games and big-game records from every box score</div>
 <div id="hf-loading" style="text-align:center;color:#8a6a2a;font-style:italic;padding:40px">Opening the Hall…</div>
 <script>
 function hofStart(RAW){document.getElementById('hf-loading').remove();const D=RAW.hof,CAR=RAW.car;
@@ -272,7 +272,7 @@ const RES=RAW.res;const m=new Map();RAW.order.forEach(k=>{const [name,school]=k.
 D.forEach(d=>{const p=m.get(d.name+'|'+d.school);if(p)p.list.push(d)});
 const P=[...m.values()].map(p=>{p.list.sort((a,b)=>a.season.localeCompare(b.season)||ORDER.indexOf(a.code)-ORDER.indexOf(b.code));const k=p.name+'|'+p.school;p.car=CAR[k];p.res=RES[k];p.seasons=(RAW.hon[k]||[]).map(h=>h.s);return p});
 P.forEach((p,i)=>p.rank=i+1);
-document.getElementById('stats').innerHTML=[[P.length,'INDUCTEES'],[RAW.players.toLocaleString(),'PLAYERS SINCE 2017'],[(100*P.length/RAW.players).toFixed(1)+'%','ENSHRINED']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+document.getElementById('stats').innerHTML=[[P.length,'INDUCTEES'],[RAW.players.toLocaleString(),'PLAYERS SINCE 2016'],[(100*P.length/RAW.players).toFixed(1)+'%','ENSHRINED']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
 const WORD={1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'};
 
 const GM=RAW.games;
@@ -396,7 +396,7 @@ function progView(){const P=RAW.programs||{},s=PROG,x=P[s];if(!x)return '<p clas
  const coy=sea.filter(r=>r.honors.some(h=>h.startsWith('Coach of the Year')));
  const c=(RAW.colors||{})[s]||[],bg=c[0]||'#1f2330',fg=lum(bg)>.6?'#14161c':'#fff',ac=c[1]&&c[1]!==bg?c[1]:fg;JLIST=J;JCOL=[s,bg,fg,ac];
  const f1=v=>v==null?'—':(v>0?'+':'')+(+v).toFixed(1);
- let h=`<div class="aw2"><div class="plaque legend"><div class="hd"><div class="count" style="font-size:24px">${sea.length}</div><div class="who"><div class="cl">PROGRAM · SEASONS SINCE 2017-18</div><div class="name">${esc(s)}</div><div class="meta">${esc((sea[0]||{}).cname||'')}${coach?` · <i>Head coach ${esc(coach)} (${cs.length?yr(cs[cs.length-1].s):'2026-27'} – )</i>`:''}</div></div>`+
+ let h=`<div class="aw2"><div class="plaque legend"><div class="hd"><div class="count" style="font-size:24px">${sea.length}</div><div class="who"><div class="cl">PROGRAM · SEASONS SINCE 2016-17</div><div class="name">${esc(s)}</div><div class="meta">${esc((sea[0]||{}).cname||'')}${coach?` · <i>Head coach ${esc(coach)} (${cs.length?yr(cs[cs.length-1].s):'2026-27'} – )</i>`:''}</div></div>`+
   `<div class="peak"><div><b>${tot[0]}-${tot[1]}</b><span>RECORD</span></div><div><b>${sea.filter(r=>r.honors.includes('State Champions')).length}</b><span>STATE TITLES</span></div><div><b>${ct}</b><span>CONF TITLES</span></div><div><b>${hofs.length}</b><span>HALL OF FAMERS</span></div><div><b>${J.length}</b><span>JERSEYS</span></div><div><b>${best?'#'+best.rank[0]:'—'}</b><span>BEST NET RANK</span></div></div>`+
   `<div class="sum">${[coach&&cs.length?`<b>${ctot[0]}-${ctot[1]} under ${esc(coach)}</b>`:'',...sea.filter(r=>r.honors.some(h=>/Champions$|Runner-up|Final Four|Elite Eight/.test(h))).map(r=>yr(r.s)+' '+r.honors.filter(h=>!h.startsWith('Coach')).map(esc).join(', ')),...coy.map(r=>yr(r.s)+' Coach of the Year')].filter(Boolean).join('<i>✦</i>')}</div></div></div>`;
  h+=`<div class="ac"><h3>SEASON BY SEASON</h3><div style="overflow-x:auto"><table class="pst"><tr><th>Season</th><th>Record</th><th>Conf</th><th>Net</th><th>Rank</th><th>Coach</th><th>Team honors</th><th>Award winners</th></tr>`+
@@ -442,7 +442,7 @@ function teamsView(t){const TL=RAW.best_teams||[],sel=document.getElementById('t
    '<div class="rs">'+bars.map(([l,v])=>`<div class="bar"><div class="bl">${l}<b>${v}</b></div><div class="tr"><i style="width:${Math.max(3,Math.min(100,v))}%"></i></div></div>`).join('')+'</div>'+
    '<div class="qd">'+qs.map(([l,[w,lo]])=>`<div${l==='Q1+Q2'?' class="hl"':''}><span>${l}</span><b>${w}-${lo}</b></div>`).join('')+'</div>'+
    `</div><div class="orn">✦</div><div class="cols"><div>${left}</div><div>${right}</div></div></div>`};
- return '<p class="foot" style="margin:18px auto 14px;max-width:900px">The '+TL.length+' best teams since 2017-18, each season graded against every other: dominance 35% (net rating), winning 25% (win %, conference win %), postseason 20% (the state run, the conference title), schedule 20% (strength of schedule and results against Quad 1A-2). ★ Hall of Famer.</p><div class="bsl">'+L.map(card).join('')+'</div>'}
+ return '<p class="foot" style="margin:18px auto 14px;max-width:900px">The '+TL.length+' best teams since 2016-17, each season graded against every other: dominance 35% (net rating), winning 25% (win %, conference win %), postseason 20% (the state run, the conference title), schedule 20% (strength of schedule and results against Quad 1A-2). ★ Hall of Famer.</p><div class="bsl">'+L.map(card).join('')+'</div>'}
 function alltimeView(t){const A=RAW.alltime;if(!A)return '<p class="empty">No all-time teams yet.</p>';
  const f1=v=>(+v).toFixed(1),sch=k=>k.split('|')[1],nm=k=>k.split('|')[0],yy=c=>c.yrs.length>1?yr(c.yrs[0])+' – '+yr(c.yrs[c.yrs.length-1]):yr(c.yrs[0]);
  const card=c=>`<div class="atc"><div class="p">${esc(c.pos||'')}</div><div class="n">${esc(nm(c.k))}${c.hof?' <span style="color:var(--gold)">★</span>':''}</div><div class="s">${esc(sch(c.k))}</div><div class="y">${yy(c)}</div><div class="l">${f1(c.ppg)} pts · ${f1(c.rpg)} reb · ${f1(c.apg)} ast</div><span class="r">${f1(c.score)}</span></div>`;
@@ -451,7 +451,7 @@ function alltimeView(t){const A=RAW.alltime;if(!A)return '<p class="empty">No al
  let h='<div class="aw2"><div class="ac"><h3>ALL-TIME ALL-STATE · 1ST TEAM · '+A.state.first.length+'</h3><div class="at5">'+A.state.first.map(card).join('')+'</div><h3 style="margin-top:14px">HONORABLE MENTION · '+A.state.hm.length+'</h3>'+hm(A.state.hm)+'</div><div class="cg">';
  for(const [c,x] of Object.entries(A.conf)){if(t&&!x.first.concat(x.hm).some(hit)&&!c.toLowerCase().includes(t))continue;
   h+=`<div class="ac"><h3>ALL-TIME ${esc(c).toUpperCase()} · 1ST TEAM · ${x.first.length}</h3><div class="at1">${x.first.map(c=>`<div><b class="sc">${f1(c.score)}</b><span class="pp">${esc(c.pos||'')}</span><span class="nm">${esc(nm(c.k))}${c.hof?' <span style="color:var(--gold)">★</span>':''} <i>${esc(sch(c.k))} · ${yy(c)}</i></span><span class="ln">${f1(c.ppg)} pts · ${f1(c.rpg)} reb · ${f1(c.apg)} ast</span></div>`).join('')}</div>${x.hm.length?'<h3 style="margin-top:10px">HONORABLE MENTION · '+x.hm.length+'</h3>'+hm(x.hm):''}</div>`}
- return h+'</div><p class="foot" style="margin-top:8px">Finished careers since 2017-18, weighted toward production: impact 45% (PRPG! + BPM above his season: two strong seasons first, then one elite season with an okay one, and one truly historic season counts on its own), points / rebounds / assists 15%, honors 15%, winning 15%, big games 10% (his own Game Score against Quad 1A-2 opponents, not his team\u2019s record; the Hall\u2019s resume leans on winning: 35%). All-State: 24 on the 1st Team and 14 honorable mentions (a season\u2019s All-State size); each conference 15 and 10. A career counts for the conference he played the most games in. ★ Hall of Famer.</p></div>'}
+ return h+'</div><p class="foot" style="margin-top:8px">Finished careers since 2016-17, weighted toward production: impact 45% (PRPG! + BPM above his season: two strong seasons first, then one elite season with an okay one, and one truly historic season counts on its own), points / rebounds / assists 15%, honors 15%, winning 15%, big games 10% (his own Game Score against Quad 1A-2 opponents, not his team\u2019s record; the Hall\u2019s resume leans on winning: 35%). All-State: 24 on the 1st Team and 14 honorable mentions (a season\u2019s All-State size); each conference 15 and 10. A career counts for the conference he played the most games in. ★ Hall of Famer.</p></div>'}
 function bestView(t){const BL=RAW.best||[],sel=document.getElementById('bseason');
  if(!sel.options.length){const S=[...new Set(BL.map(r=>r.s))].sort().reverse();sel.innerHTML='<option value="all">All seasons</option>'+S.map(s=>`<option value="${s}">${yr(s)}</option>`).join('');sel.onchange=render}
  const L=BL.map((r,i)=>Object.assign({rank:i+1},r)).filter(r=>(sel.value==='all'||r.s===sel.value)&&(!t||r.k.replace('|',' ').toLowerCase().includes(t)));
@@ -472,7 +472,7 @@ function bestView(t){const BL=RAW.best||[],sel=document.getElementById('bseason'
   const right=r.games.length?`<div class="games"><div class="gh">BEST GAMES <span>· by Game Score</span></div>${r.games.map(gline).join('')}</div>`:'';
   return `<div class="plaque bsp${r.rank<=10?' legend':''}"><span class="num">No. ${r.rank}</span><div class="hd"><div class="count">${r.score.toFixed(1)}</div><div class="who"><div class="cl">SEASON SCORE · ${yr(r.s)}</div><div class="name">${esc(n)}${r.hof?' <span class="hofst" title="Hall of Famer">★</span>':''}</div><div class="meta">${esc(sc)} · <i>${yr(r.s)}</i> · ${S.gp||'—'} games</div>${(r.ht||r.pos)?`<div class="bio">${[r.ht,r.pos].filter(Boolean).map(esc).join(' · ')}</div>`:''}</div>`+
    `<div class="peak">${tiles.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><div class="sum">${sum.join('<i>✦</i>')}</div>${resBars({res})}</div><div class="orn">✦</div><div class="cols"><div>${left}</div><div>${right}</div></div></div>`};
- return '<p class="foot" style="margin:18px auto 14px;max-width:900px">The '+BL.length+' best single seasons since 2017-18, each graded against every season: impact 35% (PRPG! + BPM within his season), winning 25% (record, net rank, conference title, the state run, by his place on the team), honors 20%, big games 20% (his own Game Score against Quad 1A-2 opponents). ★ Hall of Famer.</p><div class="bsl">'+L.map(card).join('')+'</div>'}
+ return '<p class="foot" style="margin:18px auto 14px;max-width:900px">The '+BL.length+' best single seasons since 2016-17, each graded against every season: impact 35% (PRPG! + BPM within his season), winning 25% (record, net rank, conference title, the state run, by his place on the team), honors 20%, big games 20% (his own Game Score against Quad 1A-2 opponents). ★ Hall of Famer.</p><div class="bsl">'+L.map(card).join('')+'</div>'}
 // Records (the leaderboard's Misc -> Records, record_book.py): season_data/records_<state|team>.js + _cur.js, loaded when picked
 const HS0=new Set([...(RAW.order||[]),...Object.keys(RAW.alias||{})]);const RECS={};let RMETA=null,RGROUP='Individual · Single game';const RWAIT={};
 window.__installRecords=function(scope,d){const r=RECS[scope]||(RECS[scope]={lists:{},n:0});Object.assign(r.lists,d.lists||{});r.n++;if(d.cats)RMETA=d};
@@ -492,7 +492,7 @@ function recCols(c,state,tm){const p=c.slice(0,c.indexOf('_')),star=(n,t)=>HS0.h
 function recordsView(){const ts=document.getElementById('rteam'),ps=document.getElementById('rper');
  if(!RMETA){ensureRec('',()=>{});return '<p class="empty">Loading records…</p>'}
  if(!ts.options.length){ts.innerHTML='<option value="">Statewide</option>'+Object.keys(RMETA.teams).sort().map(t=>`<option>${esc(t)}</option>`).join('');
-  ps.innerHTML='<option value="all">All-time (2017-18 on)</option>'+RMETA.periods.slice().reverse().filter(p=>p!=='all').map(p=>`<option value="${p}">${p}</option>`).join('');ts.onchange=ps.onchange=render}
+  ps.innerHTML='<option value="all">All-time (2016-17 on)</option>'+RMETA.periods.slice().reverse().filter(p=>p!=='all').map(p=>`<option value="${p}">${p}</option>`).join('');ts.onchange=ps.onchange=render}
  const tm=ts.value,state=!tm,per=ps.value;
  const groups=[...new Set(RMETA.cats.map(c=>c[1]))].filter(g=>per==='all'||(!g.includes('Career')&&(state||!g.startsWith('Team · Season'))));
  if(!groups.includes(RGROUP))RGROUP=groups[0];
@@ -504,7 +504,7 @@ function recordsView(){const ts=document.getElementById('rteam'),ps=document.get
   const dub=/_(TO|PF)$/.test(c)&&!c.includes('_low_');return `<div class="rbc${dub?' dub':''}"><h4>${esc(label)}${dub?' <span class="dubl">DUBIOUS</span>':''}</h4><table><tr><th>#</th><th>${esc(label.split(' ')[0])}</th>${cols.map(x=>`<th>${x[0]}</th>`).join('')}</tr>`+
    rows.map((r,i)=>{if(r[0]!==prev){rank=i+1;prev=r[0]}const isCur=per==='all'&&r.some(x=>x===cur||recSeasonOf(x)===cur);
     return `<tr class="${isCur?'cur':''}"><td class="n">${rank}</td><td class="v">${recFmt(c,r[0])}</td>${cols.map(x=>`<td>${x[1](r)}</td>`).join('')}</tr>`}).join('')+'</table></div>'}).join('');
- return '<div class="rbg">'+(cards||'<p class="empty">No records for this choice.</p>')+'</div><p class="foot" style="margin-top:6px">Every CCCAA game since 2017-18 (record_book: the same lists as Misc → Records). Highlighted: this season. ★ Hall of Famer.</p>'}
+ return '<div class="rbg">'+(cards||'<p class="empty">No records for this choice.</p>')+'</div><p class="foot" style="margin-top:6px">Every CCCAA game since 2016-17 (record_book: the same lists as Misc → Records). Highlighted: this season. ★ Hall of Famer.</p>'}
 window.RGROUP_SET=g=>{RGROUP=g;render()};
 function render(){const t=document.getElementById('q').value.trim().toLowerCase();
  document.getElementById('jsel').style.display=VIEW==='jersey'?'block':'none';
@@ -527,7 +527,7 @@ function render(){const t=document.getElementById('q').value.trim().toLowerCase(
   let h='<div class="cls">'+ys.map(y=>`<a href="#c${y}" onclick="document.getElementById('c${y}').scrollIntoView({behavior:'smooth'});return false">${y}</a>`).join('<span style="color:var(--gold3)">·</span>')+'</div>';
   ys.forEach(y=>{const ps=by.get(y);h+=`<div class="tier" id="c${y}">CLASS OF ${y}<small>${ps.length} inductee${ps.length>1?'s':''} · their last season ${+y-1}-${y.slice(2)}</small></div><div class="grid">${ps.map(p=>plaque(p,false)).join('')}</div>`});
   document.getElementById('out').innerHTML=h;return}
- const tiers=[[1,10,'THE INNER CIRCLE','The ten greatest resumes since 2017-18'],[11,40,'ALL-TIME GREATS','Ranks 11 to 40'],[41,999,'HALL OF FAMERS','Ranks 41 and beyond']];
+ const tiers=[[1,10,'THE INNER CIRCLE','The ten greatest resumes since 2016-17'],[11,40,'ALL-TIME GREATS','Ranks 11 to 40'],[41,999,'HALL OF FAMERS','Ranks 41 and beyond']];
  let h='';for(const[a,b,n,s]of tiers){const ps=L.filter(p=>p.rank>=a&&p.rank<=b);if(ps.length)h+=`<div class="tier">${n}<small>${s}</small></div><div class="grid">${ps.map(p=>plaque(p,a===1)).join('')}</div>`}
  document.getElementById('out').innerHTML=h}
 let VIEW='rank';

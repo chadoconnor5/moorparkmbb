@@ -1,0 +1,455 @@
+{
+ "visitor": "Hartnell",
+ "home": "Diablo Valley",
+ "date": "12/15/2016",
+ "score": {
+  "Hartnell": 55,
+  "Diablo Valley": 83
+ },
+ "teams": {
+  "Hartnell": [
+   {
+    "name": "#10 Riley Knowles",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Brad Bennett",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-6",
+     "3PM-A": "1-2",
+     "FTM-A": "3-4",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Mark Wolf",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-10",
+     "3PM-A": "2-3",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Jonah Ross",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-9",
+     "3PM-A": "0-2",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#40 Jesus Salinas",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Colin Jenson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Mo Handy",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Jessy Hurtado",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "0-1",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#25 Skyler Fullmer",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-9",
+     "3PM-A": "1-2",
+     "FTM-A": "1-2",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Scott Hollingsworth",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-5",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Diablo Valley": [
+   {
+    "name": "#10 John Dong",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Victor Mijas",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-12",
+     "3PM-A": "5-9",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Jovontae Carelton",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-12",
+     "3PM-A": "3-5",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "3",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#33 Kevin Crosno",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#42 Eric Nielsen",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-6",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Rodney Pope",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "8-10",
+     "3PM-A": "0-0",
+     "FTM-A": "4-5",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "7",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "20"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Cory Lozow",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-5",
+     "3PM-A": "3-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Remy Dillard",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 James Tanner",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Elliott McParland",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#40 Anthony Buscemi",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "1",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#45 Trevor Hangen",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

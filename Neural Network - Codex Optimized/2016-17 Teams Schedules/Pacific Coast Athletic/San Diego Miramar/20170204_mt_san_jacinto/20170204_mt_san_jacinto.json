@@ -1,0 +1,455 @@
+{
+ "visitor": "Miramar",
+ "home": "MSJC",
+ "date": "2/4/2017",
+ "score": {
+  "Miramar": 70,
+  "MSJC": 75
+ },
+ "teams": {
+  "Miramar": [
+   {
+    "name": "f 23 Nikola Zivkovic",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "5-8",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 32 Dor Tut",
+    "stats": {
+     "MIN": "17",
+     "FGM-A": "1-4",
+     "3PM-A": "0-0",
+     "FTM-A": "2-3",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 03 Marc Williams",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "4-12",
+     "3PM-A": "1-6",
+     "FTM-A": "4-9",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 04 Takoda Browne",
+    "stats": {
+     "MIN": "33",
+     "FGM-A": "3-12",
+     "3PM-A": "1-6",
+     "FTM-A": "4-6",
+     "OREB": "4",
+     "DREB": "4",
+     "REB": "8",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 11 Javan Perry",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "8-17",
+     "3PM-A": "3-9",
+     "FTM-A": "1-2",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "20"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#01 Tyrell Jones",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#05 Dallas Haupt",
+    "stats": {
+     "MIN": "6",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 Chris Jones",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "1-6",
+     "3PM-A": "1-3",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Vernon Holden",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "1-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "2",
+     "DREB": "0",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#31 Stefan Zivkovic",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "2-5",
+     "3PM-A": "2-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Tim Strijaous",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "MSJC": [
+   {
+    "name": "f 01 Jeremy Bonifacio",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "2-4",
+     "3PM-A": "0-0",
+     "FTM-A": "2-2",
+     "OREB": "2",
+     "DREB": "9",
+     "REB": "11",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 24 Jaryn Taylor",
+    "stats": {
+     "MIN": "22",
+     "FGM-A": "5-9",
+     "3PM-A": "0-0",
+     "FTM-A": "1-1",
+     "OREB": "6",
+     "DREB": "2",
+     "REB": "8",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 05 Curtis Weathers",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "2-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "5",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 11 Tre Nottingham",
+    "stats": {
+     "MIN": "36",
+     "FGM-A": "4-16",
+     "3PM-A": "1-8",
+     "FTM-A": "11-13",
+     "OREB": "0",
+     "DREB": "8",
+     "REB": "8",
+     "AST": "4",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "1",
+     "PTS": "20"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 21 Jared Walsh",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#00 Orlando Quinones",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#02 Mat Bradshaw",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "4-7",
+     "3PM-A": "4-6",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "16"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 Travis Larmond",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-3",
+     "3PM-A": "2-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 De'Andre Snedecor",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Carl Brown",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-7",
+     "3PM-A": "1-6",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "6",
+     "REB": "7",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Mike Walker",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,415 @@
+{
+ "visitor": "De Anza",
+ "home": "Monterey",
+ "date": "1/27/2017",
+ "score": {
+  "De Anza": 80,
+  "Monterey": 76
+ },
+ "teams": {
+  "De Anza": [
+   {
+    "name": "#10 Michael Orlich",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-11",
+     "3PM-A": "1-4",
+     "FTM-A": "8-8",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "6",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Marquel Hodge",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-10",
+     "3PM-A": "0-0",
+     "FTM-A": "5-5",
+     "OREB": "3",
+     "DREB": "8",
+     "REB": "11",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Josh Bongers",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "5",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Chris Turner",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-13",
+     "3PM-A": "3-8",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Nemanja Rajic",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Anton Chamblee",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 Ifeanyi Ekechukwu",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-7",
+     "3PM-A": "0-0",
+     "FTM-A": "2-5",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "5",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "14"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Jeremy Ishimaru",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-1",
+     "FTM-A": "2-4",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Simon Fransis",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "1-2",
+     "FTM-A": "3-4",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Steven Garverick",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-11",
+     "3PM-A": "1-3",
+     "FTM-A": "0-1",
+     "OREB": "2",
+     "DREB": "7",
+     "REB": "9",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#40 Andrew Adams",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Monterey": [
+   {
+    "name": "#1 Deshawnte Collins",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-11",
+     "3PM-A": "0-1",
+     "FTM-A": "6-8",
+     "OREB": "4",
+     "DREB": "9",
+     "REB": "13",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "16"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Marcus Wallace",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-11",
+     "3PM-A": "4-8",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Elijah Nesbit",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-7",
+     "3PM-A": "0-2",
+     "FTM-A": "0-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "8",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Isaiah King-Halsey",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-9",
+     "3PM-A": "2-5",
+     "FTM-A": "3-3",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Jalen Carson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "0-0",
+     "FTM-A": "3-6",
+     "OREB": "5",
+     "DREB": "6",
+     "REB": "11",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Darnell White",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Elijah Floyd",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 John Rich",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-11",
+     "3PM-A": "2-6",
+     "FTM-A": "6-8",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "2",
+     "PTS": "18"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Ifeanyi Udoh",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

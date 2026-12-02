@@ -1,0 +1,395 @@
+{
+ "visitor": "Monterey",
+ "home": "Skyline",
+ "date": "12/20/2016",
+ "score": {
+  "Monterey": 76,
+  "Skyline": 84
+ },
+ "teams": {
+  "Monterey": [
+   {
+    "name": "#10 Marcus Wallace",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-9",
+     "3PM-A": "3-8",
+     "FTM-A": "4-5",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#14 John Rich",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-7",
+     "3PM-A": "0-1",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Elijah Nesbit",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-11",
+     "3PM-A": "0-2",
+     "FTM-A": "6-6",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "4",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "16"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Isaiah King-Halsey",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-7",
+     "3PM-A": "0-2",
+     "FTM-A": "5-5",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Jalen Carson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#1 Deshawnte Collins",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "0-1",
+     "FTM-A": "9-9",
+     "OREB": "1",
+     "DREB": "6",
+     "REB": "7",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#2 Darnell White",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-5",
+     "3PM-A": "2-5",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Elijah Floyd",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Ifeanyi Udoh",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-5",
+     "3PM-A": "1-2",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Sebastian Vroman-Nell",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Skyline": [
+   {
+    "name": "#3 Soren Carpenter",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-6",
+     "3PM-A": "0-0",
+     "FTM-A": "2-4",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Clayton Ladine",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-13",
+     "3PM-A": "2-8",
+     "FTM-A": "1-4",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "8",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "0",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Justin Gutang",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-12",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#30 KeDraun Buckner",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-10",
+     "3PM-A": "1-5",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "4",
+     "PF": "0",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#35 Antonio Hughes",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "10-13",
+     "3PM-A": "3-3",
+     "FTM-A": "4-4",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "27"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Jeremiah Batiste",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#10 Jacob Salinero",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Romel Greene",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "3-3",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Kylan Jones",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

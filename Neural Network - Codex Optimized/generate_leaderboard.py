@@ -898,7 +898,7 @@ _CACHE_DIR = Path("internal_data/cache/leaderboard")
 # the build reads, so every PC rebuilds its cache once instead of reusing files without it. v2: past-season player
 # files cached before the qualified flag ("q") and positions ("pos") existed kept every past season out of Similar
 # Players (only 2026-27 players matched, even on the 2024-25 pages).
-_CACHE_V = 2
+_CACHE_V = 3   # v3 (12/2/2026): 2016-17 added, 2017-18 re-rated with it as its prior
 STATS_DIR = Path("2026-27 Team Statistics")
 STATS_DIR_2025 = Path("2025-26 Team Statistics")
 STATS_DIR_2024 = Path("2024-25 Team Statistics")
@@ -908,6 +908,7 @@ STATS_DIR_2021 = Path("2021-22 Team Statistics")
 STATS_DIR_2019 = Path("2019-20 Team Statistics")
 STATS_DIR_1819 = Path("2018-19 Team Statistics")
 STATS_DIR_1718 = Path("2017-18 Team Statistics")
+STATS_DIR_1617 = Path("2016-17 Team Statistics")   # 12/2/2026: built from the scraped pages (build_old_season_folders.py)
 
 # ---------------------------------------------------------------------------
 # Coaches lookup: coaches.json maps {team_name: {season: coach_name_or_null}}
@@ -1238,6 +1239,7 @@ _STATS_DIR_TO_SEASON = {
     str(STATS_DIR_2019): "2019-20",
     str(STATS_DIR_1819): "2018-19",
     str(STATS_DIR_1718): "2017-18",
+    str(STATS_DIR_1617): "2016-17",
 }
 
 def _get_coach(team_name: str, stats_dir) -> str:
@@ -1315,7 +1317,8 @@ _PRE_IEAC = {"LA Pierce": "WSC South",
              **{t: "Pacific Coast-South" for t in ("Cuyamaca", "Grossmont", "Imperial Valley", "San Diego City",
                                                    "San Diego Mesa", "Southwestern")},
              "Cerro Coso": "Central Valley", "Chaffey": "South Coast-North", "Copper Mountain": "Orange Empire Athletic"}
-SEASON_CONF_MOVES = {"2017-18": {**_FOOTHILL_DEANZA, **_PRE_IEAC}, "2018-19": {**_FOOTHILL_DEANZA, **_PRE_IEAC},
+SEASON_CONF_MOVES = {"2016-17": {**_FOOTHILL_DEANZA, **_PRE_IEAC},   # 2016-17 = 2017-18 (checked 12/2/2026 against the team pages' conference splits)
+                     "2017-18": {**_FOOTHILL_DEANZA, **_PRE_IEAC}, "2018-19": {**_FOOTHILL_DEANZA, **_PRE_IEAC},
                      "2019-20": _FOOTHILL_DEANZA, "2021-22": _FOOTHILL_DEANZA, "2022-23": _FOOTHILL_DEANZA}
 OLD_CONF_REGION = {"WSC East": "South", OLD_DESERT_CONF: "South", "Pacific Coast-South": "South"}
 CONF_REGION = {**{c: v["region"] for c, v in CONFERENCES.items()}, **OLD_CONF_REGION}
@@ -1371,10 +1374,12 @@ _TEAM_DIR_ALIASES_1819 = {      # the real 2018-19 folders (under Other); the ol
     "Canada": "Cañada",
 }
 _TEAM_DIR_ALIASES_1718 = {}
+_TEAM_DIR_ALIASES_1617 = {}
 _SEASON_DIR_ALIASES = {
     str(STATS_DIR_2023): _TEAM_DIR_ALIASES_2023,
     str(STATS_DIR_1819): _TEAM_DIR_ALIASES_1819,
     str(STATS_DIR_1718): _TEAM_DIR_ALIASES_1718,
+    str(STATS_DIR_1617): _TEAM_DIR_ALIASES_1617,
 }
 
 def _find_team_stats_dir(stats_dir, conf_name, team_name):
@@ -3063,6 +3068,8 @@ def load_storylines(stats_dir=None) -> dict:
         prior_dir = STATS_DIR_1819
     elif stats_dir == STATS_DIR_1819:
         prior_dir = STATS_DIR_1718
+    elif stats_dir == STATS_DIR_1718:
+        prior_dir = STATS_DIR_1617
     else:
         prior_dir = None
     try:
@@ -4879,7 +4886,9 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
                   players_1819=None, conf_players_1819=None, storylines_1819=None,
                   teams_1718=None, conf_teams_1718=None,
                   players_1718=None, conf_players_1718=None, storylines_1718=None,
-                  rpi_data_1819=None, rpi_data_1718=None, height_data=None,
+                  teams_1617=None, conf_teams_1617=None,
+                  players_1617=None, conf_players_1617=None, storylines_1617=None,
+                  rpi_data_1819=None, rpi_data_1718=None, rpi_data_1617=None, height_data=None,
                   storylines_current=None, champion_data=None, game_boxes=None,
                   team_rosters=None, conf_ff=None, moorpark_lineups=None,
                   team_keys=None,
@@ -4983,10 +4992,22 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         conf_players_1718 = []
     if storylines_1718 is None:
         storylines_1718 = {}
+    if teams_1617 is None:
+        teams_1617 = []
+    if conf_teams_1617 is None:
+        conf_teams_1617 = []
+    if players_1617 is None:
+        players_1617 = []
+    if conf_players_1617 is None:
+        conf_players_1617 = []
+    if storylines_1617 is None:
+        storylines_1617 = {}
     if rpi_data_1819 is None:
         rpi_data_1819 = []
     if rpi_data_1718 is None:
         rpi_data_1718 = []
+    if rpi_data_1617 is None:
+        rpi_data_1617 = []
     if height_data is None:
         height_data = {"ranked": [], "missing": []}
     if champion_data is None:
@@ -5003,6 +5024,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         *(t.get("team", "") for t in teams_2019),
         *(t.get("team", "") for t in teams_1819),
         *(t.get("team", "") for t in teams_1718),
+        *(t.get("team", "") for t in teams_1617),
     } - {""})
     team_logos_json = _embed({name: f"team_logos/{_team_logo_slug(name)}.png" for name in team_logo_names})
     attach_player_jerseys(players, "2026-27 Teams Schedules")
@@ -5017,6 +5039,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         (players_2019, conf_players_2019, "2019-20 Teams Schedules"),
         (players_1819, conf_players_1819, "2018-19 Teams Schedules"),
         (players_1718, conf_players_1718, "2017-18 Teams Schedules"),
+        (players_1617, conf_players_1617, "2016-17 Teams Schedules"),
     ]:
         attach_player_jerseys(_pl, _dir)
         attach_player_jerseys(_cpl, _dir)
@@ -5031,6 +5054,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         (players_2019, teams_2019), (conf_players_2019, conf_teams_2019),
         (players_1819, teams_1819), (conf_players_1819, conf_teams_1819),
         (players_1718, teams_1718), (conf_players_1718, conf_teams_1718),
+        (players_1617, teams_1617), (conf_players_1617, conf_teams_1617),
     ]:
         attach_porpagatu(_pl, _tm)
         attach_win_shares_per(_pl, _tm)
@@ -5040,14 +5064,15 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
                 (players_2024, teams_2024, conf_players_2024, conf_teams_2024), (players_2023, teams_2023, conf_players_2023, conf_teams_2023),
                 (players_2022, teams_2022, conf_players_2022, conf_teams_2022), (players_2021, teams_2021, conf_players_2021, conf_teams_2021),
                 (players_2019, teams_2019, conf_players_2019, conf_teams_2019), (players_1819, teams_1819, conf_players_1819, conf_teams_1819),
-                (players_1718, teams_1718, conf_players_1718, conf_teams_1718)]
+                (players_1718, teams_1718, conf_players_1718, conf_teams_1718),
+                (players_1617, teams_1617, conf_players_1617, conf_teams_1617)]
     for _pl, _tm, _cp, _ct in _seasons:
         if _pl:
             attach_badges(_pl, [x[0] for x in _seasons if x[0] is not _pl and x[0]], _tm, _cp, _ct)
     attach_similar_players(
         {"2627": players, "2526": players_2025, "2425": players_2024, "2324": players_2023,
          "2223": players_2022, "2122": players_2021, "1920": players_2019,
-         "1819": players_1819, "1718": players_1718},
+         "1819": players_1819, "1718": players_1718, "1617": players_1617},
         team_rosters)
     rpi_data_2627_json = _embed(rpi_data_2627)
     rpi_data_2526_json = _embed(rpi_data_2526)
@@ -5063,6 +5088,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     storylines_2019_json = _embed(storylines_2019)
     rpi_data_1819_json = _embed(rpi_data_1819)
     rpi_data_1718_json = _embed(rpi_data_1718)
+    rpi_data_1617_json = _embed(rpi_data_1617)
     height_data_json = _embed(height_data)
     try:   # Misc -> Kills: kill shots (10-0 runs) and kills (3 stops in a row), current season's play-by-play
         import pbp_runs
@@ -5086,11 +5112,16 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     players_1718_json = _embed(players_1718)
     conf_players_1718_json = _embed(conf_players_1718)
     storylines_1718_json = _embed(storylines_1718)
+    teams_1617_json = _embed(_slim_games(teams_1617))
+    conf_teams_1617_json = _embed(_strip_conf_games(conf_teams_1617))
+    players_1617_json = _embed(players_1617)
+    conf_players_1617_json = _embed(conf_players_1617)
+    storylines_1617_json = _embed(storylines_1617)
     players_json = _embed(players)
     teams_json = _embed(_slim_games(teams))
     # the seasons each team has no data for (no team that year): its team page hides those season links
     _st = {"2627": teams, "2526": teams_2025, "2425": teams_2024, "2324": teams_2023, "2223": teams_2022,
-           "2122": teams_2021, "1920": teams_2019, "1819": teams_1819, "1718": teams_1718}
+           "2122": teams_2021, "1920": teams_2019, "1819": teams_1819, "1718": teams_1718, "1617": teams_1617}
     _have = {k: {t_["team"] for t_ in (v or [])} for k, v in _st.items()}
     _all = set().union(*_have.values())
     season_missing_json = json.dumps({tm: [k for k in _st if tm not in _have[k]] for tm in sorted(_all)
@@ -5722,6 +5753,31 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     league_avg_1718["shot_dist_fta"] = round(0.475 * t1718_fta / _sd1718_base * 100, 1)
     league_avg_1718_json = _embed(league_avg_1718)
 
+    # Compute 2016-17 league averages
+    valid_1617 = [t for t in teams_1617 if t.get("ortg", 0) > 0]
+    n1617 = len(valid_1617) if valid_1617 else 1
+    league_avg_1617 = {}
+    for key in ["ortg", "drtg", "tempo", "net_rtg", "efg_pct", "tov_pct", "oreb_pct",
+                "ft_rate", "ts_pct", "opp_efg_pct", "dreb_pct", "opp_tov_pct",
+                "opp_ft_rate", "opp_ts_pct", "sos", "ncsos"]:
+        league_avg_1617[key] = round(sum(t.get(key, 0) for t in valid_1617) / n1617, 1)
+    t1617_fgm = sum(t["totals"].get("FGM", 0) for t in valid_1617)
+    t1617_fga = sum(t["totals"].get("FGA", 0) for t in valid_1617)
+    t1617_3pm = sum(t["totals"].get("3PM", 0) for t in valid_1617)
+    t1617_3pa = sum(t["totals"].get("3PA", 0) for t in valid_1617)
+    t1617_ftm = sum(t["totals"].get("FTM", 0) for t in valid_1617)
+    t1617_fta = sum(t["totals"].get("FTA", 0) for t in valid_1617)
+    league_avg_1617["fg_pct"] = round(t1617_fgm / max(t1617_fga, 1) * 100, 1)
+    league_avg_1617["3p_pct"] = round(t1617_3pm / max(t1617_3pa, 1) * 100, 1)
+    league_avg_1617["ft_pct"] = round(t1617_ftm / max(t1617_fta, 1) * 100, 1)
+    league_avg_1617["2p_pct"] = round((t1617_fgm - t1617_3pm) / max(t1617_fga - t1617_3pa, 1) * 100, 1)
+    league_avg_1617["3pa_rate"] = round(t1617_3pa / max(t1617_fga, 1) * 100, 1)
+    _sd1617_base = max(t1617_fga + 0.475 * t1617_fta, 1)
+    league_avg_1617["shot_dist_2pa"] = round((t1617_fga - t1617_3pa) / _sd1617_base * 100, 1)
+    league_avg_1617["shot_dist_3pa"] = round(t1617_3pa / _sd1617_base * 100, 1)
+    league_avg_1617["shot_dist_fta"] = round(0.475 * t1617_fta / _sd1617_base * 100, 1)
+    league_avg_1617_json = _embed(league_avg_1617)
+
     # Compute Miyakawa-style Relative Ratings for both seasons
     def _compute_relative_ratings(team_list):
         """Iterative peer-adjusted relative rating (O-Rate, D-Rate, Rel-Rtg)."""
@@ -5788,6 +5844,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     rel_ratings_1920 = _compute_relative_ratings(teams_2019 or [])
     rel_ratings_1819 = _compute_relative_ratings(teams_1819 or [])
     rel_ratings_1718 = _compute_relative_ratings(teams_1718 or [])
+    rel_ratings_1617 = _compute_relative_ratings(teams_1617 or [])
     rel_ratings_2627_json = _embed(rel_ratings_2627)
     rel_ratings_2526_json = _embed(rel_ratings_2526)
     rel_ratings_2425_json = _embed(rel_ratings_2425)
@@ -5797,12 +5854,15 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     rel_ratings_1920_json = _embed(rel_ratings_1920)
     rel_ratings_1819_json = _embed(rel_ratings_1819)
     rel_ratings_1718_json = _embed(rel_ratings_1718)
+    rel_ratings_1617_json = _embed(rel_ratings_1617)
     daily_ranks_2019 = compute_daily_ranks(teams_2019 or [], prior_teams=teams_1819)
     daily_ranks_2019_json = _embed(daily_ranks_2019)
     daily_ranks_1819 = compute_daily_ranks(teams_1819 or [], prior_teams=teams_1718)
     daily_ranks_1819_json = _embed(daily_ranks_1819)
-    daily_ranks_1718 = compute_daily_ranks(teams_1718 or [])
+    daily_ranks_1718 = compute_daily_ranks(teams_1718 or [], prior_teams=teams_1617)
     daily_ranks_1718_json = _embed(daily_ranks_1718)
+    daily_ranks_1617 = compute_daily_ranks(teams_1617 or [])
+    daily_ranks_1617_json = _embed(daily_ranks_1617)
 
     # Past-season bulk datasets are written to sibling .js files and loaded
     # on demand by ensureSeason() in the page, keeping the HTML itself small.
@@ -5846,6 +5906,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
             "DATA_1718": players_1718_json, "TEAM_DATA_1718": teams_1718_json,
             "CONF_DATA_1718": conf_players_1718_json, "CONF_TEAM_DATA_1718": conf_teams_1718_json,
             "STORYLINES_1718": storylines_1718_json, "DAILY_RANKS_1718": daily_ranks_1718_json,
+        },
+        "1617": {
+            "DATA_1617": players_1617_json, "TEAM_DATA_1617": teams_1617_json,
+            "CONF_DATA_1617": conf_players_1617_json, "CONF_TEAM_DATA_1617": conf_teams_1617_json,
+            "STORYLINES_1617": storylines_1617_json, "DAILY_RANKS_1617": daily_ranks_1617_json,
         },
     }
     # Historical subset-scope datasets (Last 5/10/Playoffs) ride in each season's
@@ -7466,6 +7531,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
 <h1 id="page-title">Individual Statistics Leaderboard</h1>
 <div class="subtitle" id="page-subtitle">2026-27 Season — Per-Game Averages</div>
 <div class="season-toggle" id="season-toggle">
+  <button class="season-btn" id="btn-season-17" onclick="switchSeason('1617')">17</button>
+  <span style="color:#aaa;font-size:0.9rem">|</span>
   <button class="season-btn" id="btn-season-18" onclick="switchSeason('1718')">18</button>
   <span style="color:#aaa;font-size:0.9rem">|</span>
   <button class="season-btn" id="btn-season-19" onclick="switchSeason('1819')">19</button>
@@ -7959,7 +8026,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         <select id="rb-period" onchange="rbRender()"></select>
         <div id="rb-groups" class="rb-groups"></div>
       </div>
-      <div style="padding:2px 10px 10px;color:#888;font-size:0.75rem;text-align:center">Every box score since 2017-18 (2020-21 not played), games against CCCAA teams only. Season numbers add up the box-score games; per game needs half the team's games (10+ all-time); career = the same name on the same team (20+ games per game). Percentages need attempts (season FG% 150, 3P% / FT% 60, pro-rated; career 250 / 100 / 100). Ties are all listed. This season's entries are highlighted. Box lines that can't be right (a 61-assist game) are left out as typos. Minutes come only from box scores that kept real minutes (many list everyone at 1 minute), so a player's minute totals and minutes per game are over those games (G).</div>
+      <div style="padding:2px 10px 10px;color:#888;font-size:0.75rem;text-align:center">Every box score since 2016-17 (2020-21 not played), games against CCCAA teams only. Season numbers add up the box-score games; per game needs half the team's games (10+ all-time); career = the same name on the same team (20+ games per game). Percentages need attempts (season FG% 150, 3P% / FT% 60, pro-rated; career 250 / 100 / 100). Ties are all listed. This season's entries are highlighted. Box lines that can't be right (a 61-assist game) are left out as typos. Minutes come only from box scores that kept real minutes (many list everyone at 1 minute), so a player's minute totals and minutes per game are over those games (G).</div>
       <div id="rb-new"></div>
       <div id="rb-body" class="rb-body"></div>
     </div>
@@ -8016,6 +8083,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     <div id="sl-tab-rate" class="sl-tab-content" style="display:none">
       <div class="sl-wab-filter" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0 14px">
         <span style="font-size:13px;color:#555;font-weight:600">Season:</span>
+        <button class="sl-wab-btn" id="sl-rate-btn-17" onclick="slRateSeasonFilter('1617')">2016-17</button>
         <button class="sl-wab-btn" id="sl-rate-btn-18" onclick="slRateSeasonFilter('1718')">2017-18</button>
         <button class="sl-wab-btn" id="sl-rate-btn-19" onclick="slRateSeasonFilter('1819')">2018-19</button>
         <button class="sl-wab-btn" id="sl-rate-btn-20" onclick="slRateSeasonFilter('1920')">2019-20</button>
@@ -8143,6 +8211,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     <div id="sl-tab-rpi" class="sl-tab-content" style="display:none">
       <div class="sl-wab-filter" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0 14px">
         <span style="font-size:13px;color:#555;font-weight:600">Season:</span>
+        <button class="sl-wab-btn" id="sl-rpi-btn-17" onclick="slRpiSeasonFilter('1617')">2016-17</button>
         <button class="sl-wab-btn" id="sl-rpi-btn-18" onclick="slRpiSeasonFilter('1718')">2017-18</button>
         <button class="sl-wab-btn" id="sl-rpi-btn-19" onclick="slRpiSeasonFilter('1819')">2018-19</button>
         <button class="sl-wab-btn" id="sl-rpi-btn-20" onclick="slRpiSeasonFilter('1920')">2019-20</button>
@@ -8359,6 +8428,7 @@ const SEASON_SOURCES = {{
   '1920': 'season_data/season_1920.js',
   '1819': 'season_data/season_1819.js',
   '1718': 'season_data/season_1718.js',
+  '1617': 'season_data/season_1617.js',
 }};
 const __loadedSeasons = new Set(['2627']);
 const __seasonWaiters = {{}};
@@ -8954,10 +9024,12 @@ const LEAGUE_AVG_2021 = __unpack({league_avg_2021_json});
 const LEAGUE_AVG_1920 = __unpack({league_avg_2019_json});
 const LEAGUE_AVG_1819 = __unpack({league_avg_1819_json});
 const LEAGUE_AVG_1718 = __unpack({league_avg_1718_json});
+const LEAGUE_AVG_1617 = __unpack({league_avg_1617_json});
 const REL_RATINGS_2021 = __unpack({rel_ratings_2122_json});
 const REL_RATINGS_1920 = __unpack({rel_ratings_1920_json});
 const REL_RATINGS_1819 = __unpack({rel_ratings_1819_json});
 const REL_RATINGS_1718 = __unpack({rel_ratings_1718_json});
+const REL_RATINGS_1617 = __unpack({rel_ratings_1617_json});
 
 // Past-season datasets: declared here, populated on demand by
 // ensureSeason() from the SEASON_SOURCES files next to this page.
@@ -8969,6 +9041,7 @@ var DATA_2021, TEAM_DATA_2021, CONF_DATA_2021, CONF_TEAM_DATA_2021, STORYLINES_2
 var DATA_1920, TEAM_DATA_1920, CONF_DATA_1920, CONF_TEAM_DATA_1920, STORYLINES_1920, DAILY_RANKS_1920;
 var DATA_1819, TEAM_DATA_1819, CONF_DATA_1819, CONF_TEAM_DATA_1819, STORYLINES_1819, DAILY_RANKS_1819;
 var DATA_1718, TEAM_DATA_1718, CONF_DATA_1718, CONF_TEAM_DATA_1718, STORYLINES_1718, DAILY_RANKS_1718;
+var DATA_1617, TEAM_DATA_1617, CONF_DATA_1617, CONF_TEAM_DATA_1617, STORYLINES_1617, DAILY_RANKS_1617;
 
 // RPI data (Overall + Non-Conference) per season
 const RPI_DATA_2627 = __unpack({rpi_data_2627_json});
@@ -8980,6 +9053,7 @@ const RPI_DATA_2122 = __unpack({rpi_data_2122_json});
 const RPI_DATA_1920 = __unpack({rpi_data_1920_json});
 const RPI_DATA_1819 = __unpack({rpi_data_1819_json});
 const RPI_DATA_1718 = __unpack({rpi_data_1718_json});
+const RPI_DATA_1617 = __unpack({rpi_data_1617_json});
 
 // Active data references (swapped by toggle)
 let activeData = DATA;
@@ -9020,7 +9094,7 @@ function __bdgText(code, tier, est, abbr) {{
   const e = est ? ' (estimated: his team\u2019s box scores have no real minutes, so this is from his per-game numbers)' : '';
   if (b[3] === 'conf') return (abbr ? abbr + ' ' : '') + b[1] + ': ' + b[2] + e;
   const lv = BDG_TIER[tier] + ' ' + b[1] + ': ';
-  if (tier === 4) return lv + 'all-time top 3% in ' + b[4] + ' (every season since 2017-18 pooled, ' + BDG_HOF_GP + '+ games)' + e;
+  if (tier === 4) return lv + 'all-time top 3% in ' + b[4] + ' (every season since 2016-17 pooled, ' + BDG_HOF_GP + '+ games)' + e;
   if (b[3] === 'skill') return lv + 'top ' + BDG_SHARE[tier] + ' in the state in ' + b[2] + e;
   if (code === 'poy') return b[1] + ': the best player in his region by PRPG! and BPM blended' + e;
   if (code === 'allstate') return (tier === 3 ? 'All-State first team' : 'All-State honorable mention') + ' (24 first team, 14 honorable mention; PRPG! and BPM blended)' + e;
@@ -9072,7 +9146,7 @@ function ppBadgeGuide() {{
   el.innerHTML = '<div class="bdg-guide-box"><button class="bdg-x" onclick="ppBadgeGuideClose()">\u00d7</button><h2>Player Badges</h2>'
     + '<p class="bdg-note">Badges mark what a player did best in that season, against every qualified player in the state (the leaderboard\u2019s minutes / games bar). Four levels: '
     + '<b>Bronze</b>, <b>Silver</b> and <b>Gold</b> rank him in this season; <b>Hall of Fame</b> is the best of the best: the all-time top 3% for that badge, '
-    + 'every season since 2017-18 pooled together as if all those players were in one pool (not each season\u2019s top 3%), and only at ' + BDG_HOF_GP + '+ games, so a short hot stretch can\u2019t. Player pages show every level as hexagons; '
+    + 'every season since 2016-17 pooled together as if all those players were in one pool (not each season\u2019s top 3%), and only at ' + BDG_HOF_GP + '+ games, so a short hot stretch can\u2019t. Player pages show every level as hexagons; '
     + 'the tables show Gold and Hall of Fame as the emoji. Hover one for what it means.</p>'
     + '<p class="bdg-note">Teams whose box scores have no real minutes: their players qualify with half the team\u2019s games and 4+ points or 3+ rebounds a game, and the badges that need minutes come from per-game numbers placed on the same scale (Game Score for the ratings; rebounds, steals, blocks and assists a game for the rates). Those are marked <i>est.</i> and can\u2019t reach the Hall of Fame.</p>'
     + sect('Conference awards', 'conf', 'From conference games only; none for a conference until it has played conference games.') + sect('Ratings', 'rating') + sect('Skills', 'skill', 'Shooting badges use the percentage pulled toward the state\u2019s average by a few games\u2019 attempts, so a 9-for-15 start from three won\u2019t earn Sniper.') + sect('Roles', 'role')
@@ -9207,11 +9281,11 @@ function getFilteredTeams() {{
 }}
 
 function chartSeasonLabel() {{
-  return activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+  return activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
 }}
 
 function activeFullTeamData() {{
-  return activeSeason === '1718' ? TEAM_DATA_1718
+  return activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718
     : activeSeason === '1819' ? TEAM_DATA_1819
     : activeSeason === '1920' ? TEAM_DATA_1920
     : activeSeason === '2122' ? TEAM_DATA_2021
@@ -9223,7 +9297,7 @@ function activeFullTeamData() {{
 }}
 
 function activeFullPlayerData() {{
-  return activeSeason === '1718' ? DATA_1718
+  return activeSeason === '1617' ? DATA_1617 : activeSeason === '1718' ? DATA_1718
     : activeSeason === '1819' ? DATA_1819
     : activeSeason === '1920' ? DATA_1920
     : activeSeason === '2122' ? DATA_2021
@@ -9235,7 +9309,7 @@ function activeFullPlayerData() {{
 }}
 
 function activeConferencePlayerData() {{
-  return activeSeason === '1718' ? CONF_DATA_1718
+  return activeSeason === '1617' ? CONF_DATA_1617 : activeSeason === '1718' ? CONF_DATA_1718
     : activeSeason === '1819' ? CONF_DATA_1819
     : activeSeason === '1920' ? CONF_DATA_1920
     : activeSeason === '2122' ? CONF_DATA_2021
@@ -9247,7 +9321,7 @@ function activeConferencePlayerData() {{
 }}
 
 function activeConferenceTeamData() {{
-  return activeSeason === '1718' ? CONF_TEAM_DATA_1718
+  return activeSeason === '1617' ? CONF_TEAM_DATA_1617 : activeSeason === '1718' ? CONF_TEAM_DATA_1718
     : activeSeason === '1819' ? CONF_TEAM_DATA_1819
     : activeSeason === '1920' ? CONF_TEAM_DATA_1920
     : activeSeason === '2122' ? CONF_TEAM_DATA_2021
@@ -10110,7 +10184,9 @@ function applyFilters() {{
 
 function toggleConfMode(checked) {{
   confMode = checked;
-  if (activeSeason === '1718') {{
+  if (activeSeason === '1617') {{
+    activeData = checked ? CONF_DATA_1617 : DATA_1617;
+  }} else if (activeSeason === '1718') {{
     activeData = checked ? CONF_DATA_1718 : DATA_1718;
   }} else if (activeSeason === '1819') {{
     activeData = checked ? CONF_DATA_1819 : DATA_1819;
@@ -10129,7 +10205,9 @@ function toggleConfMode(checked) {{
   }} else {{
     activeData = checked ? CONF_DATA : DATA;
   }}
-  if (activeSeason === '1718') {{
+  if (activeSeason === '1617') {{
+    activeTeamData = checked ? CONF_TEAM_DATA_1617 : TEAM_DATA_1617;
+  }} else if (activeSeason === '1718') {{
     activeTeamData = checked ? CONF_TEAM_DATA_1718 : TEAM_DATA_1718;
   }} else if (activeSeason === '1819') {{
     activeTeamData = checked ? CONF_TEAM_DATA_1819 : TEAM_DATA_1819;
@@ -10174,6 +10252,7 @@ function __switchSeasonNow(season) {{
   const subLabel = isDefense
     ? 'Opponent Per-Game Averages & Defensive Analytics'
     : (mode === 'basic' ? 'Per-Game Averages' : 'Per-Game Averages & Advanced Analytics');
+  document.getElementById('btn-season-17').classList.remove('active');
   document.getElementById('btn-season-18').classList.remove('active');
   document.getElementById('btn-season-19').classList.remove('active');
   document.getElementById('btn-season-20').classList.remove('active');
@@ -10183,7 +10262,13 @@ function __switchSeasonNow(season) {{
   document.getElementById('btn-season-25').classList.remove('active');
   document.getElementById('btn-season-26').classList.remove('active');
   document.getElementById('btn-season-27').classList.remove('active');
-  if (season === '1718') {{
+  if (season === '1617') {{
+    activeTeamData = confMode ? CONF_TEAM_DATA_1617 : TEAM_DATA_1617;
+    activeData = confMode ? CONF_DATA_1617 : DATA_1617;
+    activeLeagueAvg = LEAGUE_AVG_1617;
+    document.getElementById('btn-season-17').classList.add('active');
+    document.getElementById('page-subtitle').textContent = '2016-17 Season \u2014 ' + subLabel;
+  }} else if (season === '1718') {{
     activeTeamData = confMode ? CONF_TEAM_DATA_1718 : TEAM_DATA_1718;
     activeData = confMode ? CONF_DATA_1718 : DATA_1718;
     activeLeagueAvg = LEAGUE_AVG_1718;
@@ -10292,6 +10377,7 @@ function __switchSeasonNow(season) {{
   }}
   // Sync Rate tab season filter buttons and re-render if active
   slRateSeason = season;
+  const rb17 = document.getElementById('sl-rate-btn-17');
   const rb18 = document.getElementById('sl-rate-btn-18');
   const rb19 = document.getElementById('sl-rate-btn-19');
   const rb20 = document.getElementById('sl-rate-btn-20');
@@ -10301,6 +10387,7 @@ function __switchSeasonNow(season) {{
   const rb25 = document.getElementById('sl-rate-btn-25');
   const rb26 = document.getElementById('sl-rate-btn-26');
   const rb27 = document.getElementById('sl-rate-btn-27');
+  if (rb17) rb17.classList.toggle('active', season === '1617');
   if (rb18) rb18.classList.toggle('active', season === '1718');
   if (rb19) rb19.classList.toggle('active', season === '1819');
   if (rb20) rb20.classList.toggle('active', season === '1920');
@@ -10318,7 +10405,7 @@ function __switchSeasonNow(season) {{
   // Update individual view subtitle if active
   const indDiv2 = document.getElementById('individual-view');
   if (indDiv2 && indDiv2.style.display !== 'none') {{
-    const yr2 = season === '1718' ? '2017-18' : season === '1819' ? '2018-19' : season === '1920' ? '2019-20' : season === '2122' ? '2021-22' : season === '2223' ? '2022-23' : season === '2324' ? '2023-24' : season === '2425' ? '2024-25' : season === '2526' ? '2025-26' : '2026-27';
+    const yr2 = season === '1617' ? '2016-17' : season === '1718' ? '2017-18' : season === '1819' ? '2018-19' : season === '1920' ? '2019-20' : season === '2122' ? '2021-22' : season === '2223' ? '2022-23' : season === '2324' ? '2023-24' : season === '2425' ? '2024-25' : season === '2526' ? '2025-26' : '2026-27';
     document.getElementById('page-title').textContent = 'Individual Statistics Leaderboard';
     document.getElementById('page-subtitle').textContent = yr2 + ' Season \u2014 Per-Game Averages';
   }}
@@ -11043,7 +11130,7 @@ function getPaceAdjMsg(team, val) {{
 
 // --- Team table ---
 function buildColRanks() {{
-  const _fsBR = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsBR = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   const valid = activeTeamData.filter(d => d.ortg > 0);
   const fsValid = _fsBR.filter(d => d.ortg > 0);
   function rankCol(pool, key, lowBetter) {{
@@ -11104,7 +11191,7 @@ function renderTeams(data) {{
     const rank = invert ? data.length - i : i + 1;
     const tr = document.createElement('tr');
     // Always use full-season data for Record, Conf, Opp ORTG, Opp DRTG, SOS, NCSOS
-    const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+    const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
     const fs = _fsPool.find(d => d.team === t.team) || t;
     tr.innerHTML = `
       <td>${{rank}}</td>
@@ -11146,7 +11233,7 @@ function renderTeamsBasic(data) {{
   const tb = document.getElementById('team-basic-tbody');
   if (!tb) return;
   tb.innerHTML = '';
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   data.forEach((t, i) => {{
     const fs = _fsPool.find(d => d.team === t.team) || t;
     const tr = document.createElement('tr');
@@ -11180,7 +11267,7 @@ function renderTeamsBasicDefense(data) {{
   const tb = document.getElementById('team-basic-defense-tbody');
   if (!tb) return;
   tb.innerHTML = '';
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   data.forEach((t, i) => {{
     const fs = _fsPool.find(d => d.team === t.team) || t;
     const tr = document.createElement('tr');
@@ -11247,7 +11334,7 @@ function doTeamSort(col, type) {{
     teamSortBest = type === 'str' ? 'asc' : bd;
   }}
   const FS_COLS = new Set(['gp','record','conf','opp_ortg','opp_drtg_sos','sos','ncsos','team']);
-  const _fsSortPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsSortPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   activeTeamData.sort((a, b) => {{
     let sa = a, sb = b;
     if (FS_COLS.has(col)) {{
@@ -11291,7 +11378,7 @@ function renderDefense(data) {{
     const rank = invert ? data.length - i : i + 1;
     const tr = document.createElement('tr');
     // Always use full-season data for Record, Conf, Opp ORTG, Opp DRTG, SOS, NCSOS
-    const _fsPool2 = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+    const _fsPool2 = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
     const fs = _fsPool2.find(d => d.team === t.team) || t;
     tr.innerHTML = `
       <td>${{rank}}</td>
@@ -13700,7 +13787,7 @@ function renderPlayerProfile() {{
   const chartOpts = PP_CHART_STATS.map(s => '<option value="' + s[0] + '">' + s[1] + '</option>').join('');
 
   // ── similar players (cross-season, precomputed at build)
-  const SIM_SEASON_LABELS = {{ '2627': '2026-27', '2526': '2025-26', '2425': '2024-25', '2324': '2023-24', '2223': '2022-23', '2122': '2021-22', '1920': '2019-20', '1819': '2018-19', '1718': '2017-18' }};
+  const SIM_SEASON_LABELS = {{ '2627': '2026-27', '2526': '2025-26', '2425': '2024-25', '2324': '2023-24', '2223': '2022-23', '2122': '2021-22', '1920': '2019-20', '1819': '2018-19', '1718': '2017-18', '1617': '2016-17' }};
   let simHtml = '';
   if (rRow.sim && rRow.sim.length) {{
     // Position-specific columns into the neighbor tuple (see attach_similar_players).
@@ -13766,7 +13853,7 @@ function renderPlayerProfile() {{
   }}).join('');
 
   // ── header bits
-  const seasonLabel = activeSeason === '2627' ? '2026-27' : activeSeason === '2526' ? '2025-26' : activeSeason === '2425' ? '2024-25' : activeSeason === '2324' ? '2023-24' : activeSeason === '2223' ? '2022-23' : activeSeason === '2122' ? '2021-22' : activeSeason === '1920' ? '2019-20' : activeSeason === '1819' ? '2018-19' : '2017-18';
+  const seasonLabel = activeSeason === '2627' ? '2026-27' : activeSeason === '2526' ? '2025-26' : activeSeason === '2425' ? '2024-25' : activeSeason === '2324' ? '2023-24' : activeSeason === '2223' ? '2022-23' : activeSeason === '2122' ? '2021-22' : activeSeason === '1920' ? '2019-20' : activeSeason === '1819' ? '2018-19' : activeSeason === '1718' ? '2017-18' : '2016-17';
   const starts = games.filter(g => g.me.st).length;
   const head = [];
   if (dRow && dRow.jersey) head.push('#' + dRow.jersey);
@@ -14013,7 +14100,7 @@ function computeRanks(teamName) {{
     return idx >= 0 ? idx + 1 : total;
   }};
   // Always rank SOS fields against full-season data for active season
-  const _fsData = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsData = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   const fsValid = _fsData.filter(d => d.ortg > 0);
   const fsTotal = fsValid.length;
   const rankForFS = (key, low) => {{
@@ -14210,7 +14297,7 @@ function buildTeamDetail(t) {{
   const total = ranks.total;
 
   // Full-season data for record and SOS (use active season's full data)
-  const _fsSource = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsSource = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   const fs = _fsSource.find(d => d.team === t.team) || t;
 
   // Compute shooting stats from totals
@@ -14292,7 +14379,7 @@ function buildTeamDetail(t) {{
     const dateStr = gr.date || '';
 
     // Team's own historical rank as of this game date
-    const _dayRanksSource = activeSeason === '1718' ? DAILY_RANKS_1718 : activeSeason === '1819' ? DAILY_RANKS_1819 : activeSeason === '1920' ? DAILY_RANKS_1920 : activeSeason === '2122' ? DAILY_RANKS_2021 : activeSeason === '2223' ? DAILY_RANKS_2022 : activeSeason === '2324' ? DAILY_RANKS_2023 : activeSeason === '2425' ? DAILY_RANKS_2024 : activeSeason === '2526' ? DAILY_RANKS_2025 : DAILY_RANKS;
+    const _dayRanksSource = activeSeason === '1617' ? DAILY_RANKS_1617 : activeSeason === '1718' ? DAILY_RANKS_1718 : activeSeason === '1819' ? DAILY_RANKS_1819 : activeSeason === '1920' ? DAILY_RANKS_1920 : activeSeason === '2122' ? DAILY_RANKS_2021 : activeSeason === '2223' ? DAILY_RANKS_2022 : activeSeason === '2324' ? DAILY_RANKS_2023 : activeSeason === '2425' ? DAILY_RANKS_2024 : activeSeason === '2526' ? DAILY_RANKS_2025 : DAILY_RANKS;
     // played games: the rank locked in before the game; of the games still to come only the next one shows (today's)
     // (a past date with no result yet, stats not in, isn't the next game)
     const _dk = s => {{ const [m, d, y] = String(s).split('/').map(Number); return (y || 0) * 10000 + (m || 0) * 100 + (d || 0); }};
@@ -14448,7 +14535,7 @@ function buildTeamDetail(t) {{
         </tbody></table>
       </div>
       <div class="td-schedule">
-        <div class="td-section-title">${{activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27'}} Schedule</div>
+        <div class="td-section-title">${{activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27'}} Schedule</div>
         <table><thead><tr>
           <th style="text-align:left">Date</th><th>Rk</th><th style="text-align:left">Opponent</th>
           <th>Box</th><th style="text-align:left">Result</th><th>Loc</th><th>Record</th><th>Conf</th><th>Tier</th>
@@ -14600,7 +14687,7 @@ function showView(view) {{
     document.getElementById('page-subtitle').style.display = '';
     document.getElementById('page-info').style.display = '';
     document.getElementById('season-toggle').style.display = 'flex';
-    const indYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+    const indYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
     title.textContent = 'Individual Statistics Leaderboard';
     subtitle.textContent = indYr + ' Season \u2014 Per-Game Averages';
     updateInfo();
@@ -14617,7 +14704,7 @@ function showTeamSub(sub) {{
   const subtitle   = document.getElementById('page-subtitle');
   const btnOff     = document.getElementById('btn-offense');
   const btnDef     = document.getElementById('btn-defense');
-  const yr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+  const yr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
 
   // Hide all tables first
   offDiv.style.display   = 'none';
@@ -14687,7 +14774,7 @@ function _basicSortHelper(col, type, curSortCol, curSortDir) {{
   }} else {{
     newDir = type === 'str' ? 'asc' : (lowBetter.has(col) ? 'asc' : 'desc');
   }}
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   const FS_COLS = new Set(['gp','record','conf']);
   activeTeamData.sort((a, b) => {{
     const fa = _fsPool.find(d => d.team === a.team) || a;
@@ -14727,7 +14814,7 @@ function renderTeamsAdvOffense(data) {{
   tb.innerHTML = '';
   const colRanks = buildColRanks();
   const rk = (col, team) => {{ const r = colRanks[col]?.[team]; return r ? `<span style="font-size:0.65rem;color:#8b95a3;margin-left:3px;vertical-align:middle">${{r}}</span>` : ''; }};
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   data.forEach((t, i) => {{
     const fs = _fsPool.find(d => d.team === t.team) || t;
     const tr = document.createElement('tr');
@@ -14765,7 +14852,7 @@ function doAdvOffSort(col, type) {{
   }}
   advOffSortDir = newDir;
   advOffSortCol = col;
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   activeTeamData.sort((a, b) => {{
     const fa = _fsPool.find(d => d.team === a.team) || a;
     const fb = _fsPool.find(d => d.team === b.team) || b;
@@ -14787,7 +14874,7 @@ function renderTeamsAdvDefense(data) {{
   tb.innerHTML = '';
   const colRanks = buildColRanks();
   const rk = (col, team) => {{ const r = colRanks[col]?.[team]; return r ? `<span style="font-size:0.65rem;color:#8b95a3;margin-left:3px;vertical-align:middle">${{r}}</span>` : ''; }};
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   data.forEach((t, i) => {{
     const fs = _fsPool.find(d => d.team === t.team) || t;
     const tr = document.createElement('tr');
@@ -14825,7 +14912,7 @@ function doAdvDefSort(col, type) {{
   }}
   advDefSortDir = newDir;
   advDefSortCol = col;
-  const _fsPool = activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
+  const _fsPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2324' ? TEAM_DATA_2023 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   const PF_COLS = new Set(['pf_total','pfpg','pf_eff','stl_pf','blk_pf']);
   activeTeamData.sort((a, b) => {{
     if (PF_COLS.has(col)) {{
@@ -14879,6 +14966,7 @@ let slFanmatchDates = [];
 let slFanmatchIdx = 0;
 
 function activeStorylines() {{
+  if (activeSeason === '1617') return STORYLINES_1617;
   if (activeSeason === '1718') return STORYLINES_1718;
   if (activeSeason === '1819') return STORYLINES_1819;
   if (activeSeason === '1920') return STORYLINES_1920;
@@ -14951,11 +15039,11 @@ function slSwitchTab(tab, label) {{
   const countEl = document.getElementById('sl-game-count');
   if (title) {{
     if (tab === 'wab') {{
-      const wabYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const wabYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = wabYr + ' Wins Above Bubble';
       if (countEl) countEl.style.display = 'none';
     }} else if (tab === 'rate') {{
-      const yr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const yr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = yr + ' Relative Ratings (O-Rate / D-Rate / Rel-Rtg)';
       if (countEl) countEl.style.display = 'none';
     }} else if (tab === 'records') {{
@@ -14975,17 +15063,17 @@ function slSwitchTab(tab, label) {{
       if (countEl) countEl.style.display = 'none';
       slRenderHeight();
     }} else if (tab === 'tiers') {{
-      const tiersYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const tiersYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = tiersYr + ' Tier Records (KenPom Location-Adjusted)';
       if (countEl) countEl.style.display = 'none';
       slRenderTiers('All');
     }} else if (tab === 'quads') {{
-      const quadsYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const quadsYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = quadsYr + ' Quadrant Records (NCAA-style, scaled for 100 teams)';
       if (countEl) countEl.style.display = 'none';
       slRenderQuads();
     }} else if (tab === 'trank') {{
-      const trankYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const trankYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = trankYr + ' T-Rank — Barthag (Bart Torvik Style)';
       if (countEl) countEl.style.display = 'none';
       slRenderTrank();
@@ -14994,12 +15082,12 @@ function slSwitchTab(tab, label) {{
       if (countEl) countEl.style.display = 'none';
       slRenderTrends();
     }} else if (tab === 'conf') {{
-      const confYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const confYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = confYr + ' Conference Four Factors';
       if (countEl) countEl.style.display = 'none';
       slRenderConf();
     }} else {{
-      const slYr = activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
+      const slYr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
       title.textContent = slYr + ' game attribute rankings (' + (label || tab) + ')';
       if (countEl) {{
         const _sl = activeStorylines();
@@ -15081,7 +15169,7 @@ function rbInit() {{
     if (!sel.options.length) {{
       sel.innerHTML = '<option value="">Statewide</option>' + Object.keys(RB_META.teams).sort().map(t => `<option>${{t}}</option>`).join('');
       document.getElementById('rb-period').innerHTML = RB_META.periods.slice().reverse().map(p => p === 'all' ? '' : `<option value="${{p}}">${{p}}</option>`).join('');
-      document.getElementById('rb-period').insertAdjacentHTML('afterbegin', '<option value="all" selected>All-time (2017-18 on)</option>');
+      document.getElementById('rb-period').insertAdjacentHTML('afterbegin', '<option value="all" selected>All-time (2016-17 on)</option>');
     }}
     rbRender();
   }});
@@ -15623,6 +15711,7 @@ let slRpiSortAsc = false;  // false = descending (best first for numeric cols)
 
 function slRpiSeasonFilter(season) {{
   slRpiSeason = season;
+  document.getElementById('sl-rpi-btn-17').classList.toggle('active', season === '1617');
   document.getElementById('sl-rpi-btn-18').classList.toggle('active', season === '1718');
   document.getElementById('sl-rpi-btn-19').classList.toggle('active', season === '1819');
   document.getElementById('sl-rpi-btn-20').classList.toggle('active', season === '1920');
@@ -15729,7 +15818,7 @@ function slRenderConf() {{
 function slRenderRpi() {{
   const body = document.getElementById('sl-body-rpi');
   if (!body) return;
-  const src = slRpiSeason === '1718' ? RPI_DATA_1718
+  const src = slRpiSeason === '1617' ? RPI_DATA_1617 : slRpiSeason === '1718' ? RPI_DATA_1718
     : slRpiSeason === '1819' ? RPI_DATA_1819
     : slRpiSeason === '1920' ? RPI_DATA_1920
     : slRpiSeason === '2122' ? RPI_DATA_2122
@@ -15839,6 +15928,7 @@ let slRateSortDir = 1; // 1 = asc for rank_rel, -1 = desc for values
 
 function slRateSeasonFilter(season) {{
   slRateSeason = season;
+  const b17 = document.getElementById('sl-rate-btn-17');
   const b18 = document.getElementById('sl-rate-btn-18');
   const b19 = document.getElementById('sl-rate-btn-19');
   const b20 = document.getElementById('sl-rate-btn-20');
@@ -15847,6 +15937,7 @@ function slRateSeasonFilter(season) {{
   const b25 = document.getElementById('sl-rate-btn-25');
   const b26 = document.getElementById('sl-rate-btn-26');
   const b27 = document.getElementById('sl-rate-btn-27');
+  if (b17) b17.classList.toggle('active', season === '1617');
   if (b18) b18.classList.toggle('active', season === '1718');
   if (b19) b19.classList.toggle('active', season === '1819');
   if (b20) b20.classList.toggle('active', season === '1920');
@@ -15858,7 +15949,7 @@ function slRateSeasonFilter(season) {{
   slRenderRate(season);
   const title = document.getElementById('sl-page-title');
   if (title && slActiveTab === 'rate') {{
-    const yr = season === '1718' ? '2017-18' : season === '1819' ? '2018-19' : season === '1920' ? '2019-20' : season === '2122' ? '2021-22' : season === '2223' ? '2022-23' : season === '2324' ? '2023-24' : season === '2425' ? '2024-25' : season === '2526' ? '2025-26' : '2026-27';;
+    const yr = season === '1617' ? '2016-17' : season === '1718' ? '2017-18' : season === '1819' ? '2018-19' : season === '1920' ? '2019-20' : season === '2122' ? '2021-22' : season === '2223' ? '2022-23' : season === '2324' ? '2023-24' : season === '2425' ? '2024-25' : season === '2526' ? '2025-26' : '2026-27';;
   }}
 }}
 
@@ -15875,7 +15966,7 @@ function slSortRate(col) {{
 
 function slRenderRate(season) {{
   const _s = season || slRateSeason;
-  const src = _s === '1718' ? REL_RATINGS_1718 : _s === '1819' ? REL_RATINGS_1819 : _s === '1920' ? REL_RATINGS_1920 : _s === '2122' ? REL_RATINGS_2021 : _s === '2223' ? REL_RATINGS_2022 : _s === '2324' ? REL_RATINGS_2023 : _s === '2425' ? REL_RATINGS_2024 : _s === '2526' ? REL_RATINGS_2025 : REL_RATINGS;
+  const src = _s === '1617' ? REL_RATINGS_1617 : _s === '1718' ? REL_RATINGS_1718 : _s === '1819' ? REL_RATINGS_1819 : _s === '1920' ? REL_RATINGS_1920 : _s === '2122' ? REL_RATINGS_2021 : _s === '2223' ? REL_RATINGS_2022 : _s === '2324' ? REL_RATINGS_2023 : _s === '2425' ? REL_RATINGS_2024 : _s === '2526' ? REL_RATINGS_2025 : REL_RATINGS;
   const body = document.getElementById('sl-body-rate');
   if (!body) return;
   if (!src || !src.length) {{
@@ -17017,8 +17108,9 @@ def main():
     teams_2019 = conf_teams_2019 = players_2019 = conf_players_2019 = rpi_1920 = empty
     teams_1819 = conf_teams_1819 = players_1819 = conf_players_1819 = rpi_1819 = empty
     teams_1718 = conf_teams_1718 = players_1718 = conf_players_1718 = rpi_1718 = empty
+    teams_1617 = conf_teams_1617 = players_1617 = conf_players_1617 = rpi_1617 = empty
     storylines_2025 = storylines_2024 = storylines_2023 = storylines_2022 = storylines_2021 = empty_storylines
-    storylines_2019 = storylines_1819 = storylines_1718 = empty_storylines
+    storylines_2019 = storylines_1819 = storylines_1718 = storylines_1617 = empty_storylines
     champion_data = {
         "2627": infer_champion(STATS_DIR),
         "2526": infer_champion(STATS_DIR_2025),
@@ -17029,6 +17121,7 @@ def main():
         "1920": None,
         "1819": infer_champion(STATS_DIR_1819),
         "1718": infer_champion(STATS_DIR_1718),
+        "1617": infer_champion(STATS_DIR_1617),
     }
 
     if args.fast:
@@ -17043,6 +17136,7 @@ def main():
             ("1920", "2019-20", STATS_DIR_2019),
             ("1819", "2018-19", STATS_DIR_1819),
             ("1718", "2017-18", STATS_DIR_1718),
+            ("1617", "2016-17", STATS_DIR_1617),
         ]
         loaded = {}
         for key, label, stats_dir in season_specs:
@@ -17127,6 +17221,12 @@ def main():
         conf_players_1718 = loaded["1718"]["conf_players"]
         storylines_1718 = loaded["1718"]["storylines"]
         rpi_1718 = loaded["1718"]["rpi"]
+        teams_1617 = loaded["1617"]["teams"]
+        conf_teams_1617 = loaded["1617"]["conf_teams"]
+        players_1617 = loaded["1617"]["players"]
+        conf_players_1617 = loaded["1617"]["conf_players"]
+        storylines_1617 = loaded["1617"]["storylines"]
+        rpi_1617 = loaded["1617"]["rpi"]
 
     # Subset (Last 5 / Last 10 / Playoffs) datasets by season — current inline, historical lazy.
     subset_by_season = {"2627": {
@@ -17165,13 +17265,16 @@ def main():
         teams_1718=teams_1718, conf_teams_1718=conf_teams_1718,
         players_1718=players_1718, conf_players_1718=conf_players_1718,
         storylines_1718=storylines_1718,
+        teams_1617=teams_1617, conf_teams_1617=conf_teams_1617,
+        players_1617=players_1617, conf_players_1617=conf_players_1617,
+        storylines_1617=storylines_1617,
         rpi_data_2627=rpi_2627, rpi_data_2526=rpi_2526, rpi_data_2425=rpi_2425,
         teams_2025=teams_2025, conf_teams_2025=conf_teams_2025,
         players_2025=players_2025, conf_players_2025=conf_players_2025,
         storylines_2025=storylines_2025,
         rpi_data_2324=rpi_2324, rpi_data_2223=rpi_2223,
         rpi_data_2122=rpi_2122, rpi_data_1920=rpi_1920,
-        rpi_data_1819=rpi_1819, rpi_data_1718=rpi_1718,
+        rpi_data_1819=rpi_1819, rpi_data_1718=rpi_1718, rpi_data_1617=rpi_1617,
         height_data=height_data, storylines_current=storylines_current,
         champion_data=champion_data, game_boxes=game_boxes,
         team_rosters=team_rosters, conf_ff=conf_ff,

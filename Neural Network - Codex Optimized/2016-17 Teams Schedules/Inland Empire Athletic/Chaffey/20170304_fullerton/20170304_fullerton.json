@@ -1,0 +1,455 @@
+{
+ "visitor": "Chaffey",
+ "home": "Fullerton",
+ "date": "3/4/2017",
+ "score": {
+  "Chaffey": 70,
+  "Fullerton": 86
+ },
+ "teams": {
+  "Chaffey": [
+   {
+    "name": "#1 Brian Beard Jr.",
+    "stats": {
+     "MIN": "40",
+     "FGM-A": "6-19",
+     "3PM-A": "1-7",
+     "FTM-A": "8-13",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "5",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "21"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Kameron Curl",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "1-11",
+     "3PM-A": "1-4",
+     "FTM-A": "4-5",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Anthony \"AJ\" Kirkwood Jr.",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Robert White",
+    "stats": {
+     "MIN": "22",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#35 Terrell Glover",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Christian Carson",
+    "stats": {
+     "MIN": "20",
+     "FGM-A": "9-14",
+     "3PM-A": "7-12",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "25"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Choncey White",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-4",
+     "3PM-A": "0-2",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Tyler Ginyard",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Antoneyo George",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "4-5",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "4",
+     "DREB": "8",
+     "REB": "12",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Jared Nyivih",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Fullerton": [
+   {
+    "name": "#3 Nick Anderson",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "2-5",
+     "3PM-A": "1-3",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Kenny Barnes",
+    "stats": {
+     "MIN": "37",
+     "FGM-A": "9-16",
+     "3PM-A": "0-0",
+     "FTM-A": "8-10",
+     "OREB": "6",
+     "DREB": "4",
+     "REB": "10",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "26"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Dillon Reise",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "3-9",
+     "3PM-A": "0-4",
+     "FTM-A": "0-1",
+     "OREB": "2",
+     "DREB": "3",
+     "REB": "5",
+     "AST": "5",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Ian Fox",
+    "stats": {
+     "MIN": "35",
+     "FGM-A": "6-15",
+     "3PM-A": "3-10",
+     "FTM-A": "1-1",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "16"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#44 Kendall Lauderdale",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "7-13",
+     "3PM-A": "0-0",
+     "FTM-A": "2-5",
+     "OREB": "4",
+     "DREB": "8",
+     "REB": "12",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "16"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Johnathon Ross",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "2-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 Jesse Ghee",
+    "stats": {
+     "MIN": "4",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Andre Kennedy",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 Rodney \"Rocket\" Henderson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Mitch Vines",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Nigel Carter",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "2-4",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Jordan Watkins",
+    "stats": {
+     "MIN": "4",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

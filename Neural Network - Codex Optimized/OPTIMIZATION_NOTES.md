@@ -300,6 +300,11 @@ This copy keeps the original project intact and starts consolidating the working
   2026-27 is the page's current season (key '2627', unsuffixed DATA / TEAM_DATA / ..., STATS_DIR = 2026-27); 2025-26
   moved to the lazy past seasons (key '2526', suffix _2025, season_data/season_2526.js), the same way every earlier
   season was shifted. Every season chain in the page has a '2526' branch; new label '2026-27'; buttons "27".
+  12/2/2026: 2016-17 added as the oldest lazy season (key '1617', suffix _1617, season_data/season_1617.js, button
+  "17", STATS_DIR_1617): every season chain has a '1617' branch before '1718'. Its folders are built from the scraped
+  team pages and box scores (build_old_season_folders.py), then the normal generate_team_stats /
+  update_advanced_analytics / WAB / BPM / positions steps. 2017-18 now has 2016-17 as its prior (PRIOR_CHAIN, daily
+  ranks, FanMatch storylines). _CACHE_V 3 so every PC rebuilds its cached past seasons once.
   Preseason: build_preseason.py writes each team's 2026-27 advanced_analytics.json with last season's ortg / drtg /
   net_rtg / tempo, and sos / ncsos / opp_ortg / opp_drtg = _compute_win50 over this season's typed-in schedule rated by
   last season's numbers (`preseason: true`). From a team's first game update_advanced_analytics.py owns the file and

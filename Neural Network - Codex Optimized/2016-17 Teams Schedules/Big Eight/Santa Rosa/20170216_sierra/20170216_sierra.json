@@ -1,0 +1,415 @@
+{
+ "visitor": "Santa Rosa",
+ "home": "Sierra",
+ "date": "2/16/2017",
+ "score": {
+  "Santa Rosa": 69,
+  "Sierra": 57
+ },
+ "teams": {
+  "Santa Rosa": [
+   {
+    "name": "#10 Justin Frazier",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-10",
+     "3PM-A": "1-8",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Cetrick Yeanay",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "2-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Keil Long",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-6",
+     "3PM-A": "2-5",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "3",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#44 Jon Montez",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-5",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#50 Erik Poulsen",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-11",
+     "3PM-A": "1-4",
+     "FTM-A": "4-5",
+     "OREB": "5",
+     "DREB": "17",
+     "REB": "22",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Alex Mostafavi",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-11",
+     "3PM-A": "6-11",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "18"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Jordan Graves",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "0-2",
+     "FTM-A": "5-6",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "2",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Gabe Knight",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 John McMillan",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Sierra": [
+   {
+    "name": "#1 Eric Toles",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "8-17",
+     "3PM-A": "2-8",
+     "FTM-A": "1-3",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "19"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Anthony Spencer",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Tyler Jennings",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-8",
+     "3PM-A": "2-6",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#14 Isiah Quintero",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-3",
+     "3PM-A": "0-0",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Tre Finch",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "4",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "1"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Josh Gonzales",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-4",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Kashdip Rai",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "2-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#13 Pindo Drammeh",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Nik Korakas",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Rashard Thornhill",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-7",
+     "3PM-A": "3-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Ryan Evans",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

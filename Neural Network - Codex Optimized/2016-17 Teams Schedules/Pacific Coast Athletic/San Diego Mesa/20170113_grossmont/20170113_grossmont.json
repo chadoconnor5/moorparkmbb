@@ -1,0 +1,355 @@
+{
+ "visitor": "San Diego Mesa",
+ "home": "Grossmont",
+ "date": "1/13/2017",
+ "score": {
+  "San Diego Mesa": 68,
+  "Grossmont": 65
+ },
+ "teams": {
+  "San Diego Mesa": [
+   {
+    "name": "#00 Armstrong Ojunkwu",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "5-15",
+     "3PM-A": "0-1",
+     "FTM-A": "1-5",
+     "OREB": "4",
+     "DREB": "5",
+     "REB": "9",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Huthifah Abdel Jawad",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "1-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Kajahn Patton",
+    "stats": {
+     "MIN": "43",
+     "FGM-A": "6-13",
+     "3PM-A": "3-5",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 James Rouser",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "3-6",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "4",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "5",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#30 Kaleb Palmar",
+    "stats": {
+     "MIN": "33",
+     "FGM-A": "2-4",
+     "3PM-A": "1-2",
+     "FTM-A": "4-4",
+     "OREB": "2",
+     "DREB": "6",
+     "REB": "8",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#03 Cody Crumsey",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Sohn Walker",
+    "stats": {
+     "MIN": "32",
+     "FGM-A": "7-9",
+     "3PM-A": "1-1",
+     "FTM-A": "6-9",
+     "OREB": "2",
+     "DREB": "9",
+     "REB": "11",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "5",
+     "PF": "3",
+     "PTS": "21"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Grossmont": [
+   {
+    "name": "#04 Corwin Feerick",
+    "stats": {
+     "MIN": "17",
+     "FGM-A": "0-4",
+     "3PM-A": "0-1",
+     "FTM-A": "3-6",
+     "OREB": "1",
+     "DREB": "7",
+     "REB": "8",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#05 Daniel McCown",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "1-4",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Josh Moran",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "1-7",
+     "3PM-A": "1-5",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Bryce Parsons",
+    "stats": {
+     "MIN": "40",
+     "FGM-A": "3-7",
+     "3PM-A": "0-0",
+     "FTM-A": "2-5",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Jonny Schirer",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "1-5",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#00 D'Aubre Doucette",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Oscar Limon",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "4-7",
+     "3PM-A": "0-1",
+     "FTM-A": "1-5",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "3",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Ronald Blain",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "4-5",
+     "3PM-A": "0-0",
+     "FTM-A": "2-4",
+     "OREB": "5",
+     "DREB": "5",
+     "REB": "10",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "10"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 David Wheeler",
+    "stats": {
+     "MIN": "23",
+     "FGM-A": "6-19",
+     "3PM-A": "3-12",
+     "FTM-A": "7-8",
+     "OREB": "3",
+     "DREB": "2",
+     "REB": "5",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "22"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#25 LeAndre Powell",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "2-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

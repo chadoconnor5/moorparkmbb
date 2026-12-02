@@ -1,0 +1,395 @@
+{
+ "visitor": "Santa Ana",
+ "home": "San Diego Mesa",
+ "date": "12/28/2016",
+ "score": {
+  "Santa Ana": 83,
+  "San Diego Mesa": 79
+ },
+ "teams": {
+  "Santa Ana": [
+   {
+    "name": "#3 Andrew Harper",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-16",
+     "3PM-A": "2-5",
+     "FTM-A": "6-8",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "0",
+     "PTS": "22"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Jason Walker",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-7",
+     "3PM-A": "2-4",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 QV Johnson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-10",
+     "3PM-A": "2-3",
+     "FTM-A": "6-8",
+     "OREB": "3",
+     "DREB": "7",
+     "REB": "10",
+     "AST": "7",
+     "STL": "3",
+     "BLK": "1",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "18"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Xavier Gunter",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-10",
+     "3PM-A": "0-0",
+     "FTM-A": "2-5",
+     "OREB": "4",
+     "DREB": "12",
+     "REB": "16",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#25 Taurean Oram",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-7",
+     "3PM-A": "1-2",
+     "FTM-A": "0-1",
+     "OREB": "3",
+     "DREB": "5",
+     "REB": "8",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Anthony Squalls",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "4",
+     "DREB": "5",
+     "REB": "9",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#31 Devon Jackson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Federico Galar",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 D' Caran Anderson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-6",
+     "3PM-A": "2-4",
+     "FTM-A": "0-2",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "San Diego Mesa": [
+   {
+    "name": "#0 Armstrong Ojunkwu",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-9",
+     "3PM-A": "0-0",
+     "FTM-A": "5-8",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "5",
+     "PTS": "19"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Huthifah Abdel Jawad",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-8",
+     "3PM-A": "2-3",
+     "FTM-A": "5-6",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "5",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "3",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Marc Cabrera",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-4",
+     "3PM-A": "0-0",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "5",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Kajahn Patton",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-11",
+     "3PM-A": "5-8",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#30 Kaleb Palmar",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "0-0",
+     "FTM-A": "4-4",
+     "OREB": "3",
+     "DREB": "8",
+     "REB": "11",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "5",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Cody Crumsey",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 Connell Warren",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 James Rouser",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "0-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "5",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Austin Henderson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "3-6",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Chris Shaw",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-3",
+     "3PM-A": "0-1",
+     "FTM-A": "4-5",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "5",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

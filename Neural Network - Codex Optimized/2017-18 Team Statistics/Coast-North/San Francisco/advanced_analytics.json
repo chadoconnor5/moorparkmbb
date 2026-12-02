@@ -452,22 +452,6 @@
         ]
       },
       {
-        "date": "2/24/2018",
-        "opp": "West Hills Coalinga",
-        "o": [
-          54.17,
-          17.47,
-          30.95,
-          20.83
-        ],
-        "d": [
-          39.86,
-          19.4,
-          11.11,
-          20.29
-        ]
-      },
-      {
         "date": "3/9/2018",
         "opp": "Allan Hancock",
         "o": [
@@ -516,11 +500,11 @@
         ]
       }
     ],
-    "possessions": 80.4,
-    "tempo": 80.4,
-    "ortg": 111.5,
-    "drtg": 90.7,
-    "net_rtg": 20.8,
+    "possessions": 80.3,
+    "tempo": 80.3,
+    "ortg": 111.7,
+    "drtg": 91.1,
+    "net_rtg": 20.6,
     "game_ratings": [
       {
         "date": "11/3/2017",
@@ -960,8 +944,8 @@
       {
         "date": "2/24/2018",
         "opponent": "West Hills Coalinga",
-        "canonical_opponent": "West Hills Coalinga",
-        "in_system": true,
+        "canonical_opponent": null,
+        "in_system": false,
         "is_conference": false,
         "location": "Home",
         "team_score": 84,
@@ -1025,18 +1009,18 @@
     "opp_ortg": 101.5,
     "opp_drtg": 99.8,
     "sos": 1.8,
-    "ncsos": 3.2,
-    "opp_adjust": -0.749,
-    "pace_adjust": 0.404,
+    "ncsos": 3.3,
+    "opp_adjust": -0.743,
+    "pace_adjust": 0.405,
     "adj_ff": {
       "efg_pct": 54.0,
       "tov_pct": 17.6,
-      "oreb_pct": 36.6,
-      "ft_rate": 33.7,
-      "opp_efg_pct": 46.1,
+      "oreb_pct": 36.8,
+      "ft_rate": 34.0,
+      "opp_efg_pct": 46.3,
       "opp_tov_pct": 20.2,
-      "dreb_pct": 75.0,
-      "opp_ft_rate": 30.2
+      "dreb_pct": 74.7,
+      "opp_ft_rate": 30.5
     }
   },
   "players": [
