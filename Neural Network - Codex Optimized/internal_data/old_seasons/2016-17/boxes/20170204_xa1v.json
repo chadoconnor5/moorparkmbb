@@ -1,0 +1,315 @@
+{
+ "visitor": "Sequoias",
+ "home": "Merced",
+ "date": "2/4/2017",
+ "score": {
+  "Sequoias": 90,
+  "Merced": 93
+ },
+ "teams": {
+  "Sequoias": [
+   {
+    "name": "#05 Isaiah Johnson",
+    "stats": {
+     "MIN": "40",
+     "FGM-A": "11-22",
+     "3PM-A": "5-10",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "4",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "29"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Kentrey Bynum",
+    "stats": {
+     "MIN": "43",
+     "FGM-A": "3-11",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "5",
+     "DREB": "10",
+     "REB": "15",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Connor Tuttle",
+    "stats": {
+     "MIN": "33",
+     "FGM-A": "4-11",
+     "3PM-A": "2-7",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#23 Austin Armstead",
+    "stats": {
+     "MIN": "37",
+     "FGM-A": "6-15",
+     "3PM-A": "1-2",
+     "FTM-A": "6-11",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "5",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "19"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Bobby Kazar",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "6-8",
+     "3PM-A": "0-0",
+     "FTM-A": "2-3",
+     "OREB": "2",
+     "DREB": "10",
+     "REB": "12",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#03 Zac Nuttall",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "4-8",
+     "3PM-A": "2-5",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Alphonse Manalo",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#42 Matt Boyd",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#50 Tre Bryant",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Merced": [
+   {
+    "name": "#1 Byron Brummel",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-3",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Anthony Nolen",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "8-21",
+     "3PM-A": "4-7",
+     "FTM-A": "2-2",
+     "OREB": "3",
+     "DREB": "0",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "22"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Deonta Woodard",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-13",
+     "3PM-A": "0-1",
+     "FTM-A": "12-16",
+     "OREB": "2",
+     "DREB": "9",
+     "REB": "11",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "4",
+     "PF": "4",
+     "PTS": "26"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#31 Joshua Willingham",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "9-12",
+     "3PM-A": "0-0",
+     "FTM-A": "3-8",
+     "OREB": "4",
+     "DREB": "4",
+     "REB": "8",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "4",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "21"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#33 Jose Gonzalez",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-9",
+     "3PM-A": "2-5",
+     "FTM-A": "1-1",
+     "OREB": "1",
+     "DREB": "9",
+     "REB": "10",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 John Zaragoza",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-10",
+     "3PM-A": "2-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
