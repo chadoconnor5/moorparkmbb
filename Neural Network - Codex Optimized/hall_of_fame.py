@@ -293,6 +293,17 @@ def build(season_files):
         if any(k in active for k in ks):
             active.add(ck)
     sch = lambda k, s: P[k]["seasons"][s]["school"]       # his school that season
+    TREC = {(s_, t_["team"]): (t_.get("record") or "", t_.get("conf") or "") for s_ in past for t_ in teams[s_]}
+
+    def wl(r_):
+        m_ = re.match(r"(\d+)-(\d+)", r_ or "")
+        return (int(m_[1]), int(m_[2])) if m_ else (0, 0)
+
+    def career_rec(k):
+        """His teams' records in his seasons: career W-L and each season's [season, record, conference record]."""
+        ss = [[s_, *TREC.get((s_, sch(k, s_)), ("", ""))] for s_ in sorted(P[k]["seasons"])]
+        w_, l_ = map(sum, zip(*[wl(x[1]) for x in ss])) if ss else (0, 0)
+        return (f"{w_}-{l_}" if w_ + l_ else ""), ss
 
     def runs(s, school):
         return {x[0] for x in TITLES.get(s, {}).get(school, [])}
@@ -793,7 +804,8 @@ def build(season_files):
             for code, rg in reversed(RA.get((s, k), [])):
                 bd.insert(0, [code, 3, 0, rg])
             hon[k].append({"s": s, "sch": sch(k, s), "region": p.get("region"), "conf": p.get("conference"), "b": bd,
-                           "team": TITLES.get(s, {}).get(sch(k, s), []), "gp": p.get("gp")})
+                           "team": TITLES.get(s, {}).get(sch(k, s), []), "gp": p.get("gp"),
+                           "rec": TREC.get((s, sch(k, s)), ("", ""))[0], "crec": TREC.get((s, sch(k, s)), ("", ""))[1]})
         gl = [g for g in GAMES.get(k, []) if g["ccc"]]
         okb = [g for g in gl if g["bpm"] is not None and (g["min"] or 0) >= 15]
         hiG = max(gl, key=lambda g: g["gs"]) if gl else None
@@ -839,7 +851,7 @@ def build(season_files):
             career[k] = {"gp": c["gp"], "ppg": round(c["pts"] / c["gp"], 1), "rpg": round(c["reb"] / c["gp"], 1),
                          "apg": round(c["ast"] / c["gp"], 1), "bpm": (lambda ss: round(sum(p_["bpm"] * p_["gp"] * (p_.get("mpg") or 1) for p_ in ss) / sum(p_["gp"] * (p_.get("mpg") or 1) for p_ in ss), 1) if ss else None)(
                              [p_ for p_ in P[k]["seasons"].values() if p_.get("bpm") is not None and p_.get("gp")]),
-                         "dd": c["dd"], "td": c["td"],
+                         "dd": c["dd"], "td": c["td"], "rec": career_rec(k)[0],
                          # career totals (CCCAA games)
                          "tot": {f: c[f] for f in ("pts", "reb", "ast", "stl", "blk", "tpm")}}
     res = {r["k"]: {"score": round(r["score_o"], 1), "win": round(100 * r["win_p"]), "impact": round(100 * r["impact_c_p"]),
@@ -937,7 +949,8 @@ def build(season_files):
         ps = [(p_.get("gp") or 0, s, p_.get("pos")) for s, p_ in v["seasons"].items() if p_.get("pos")]
         return {"k": k, "name": name, "j": nums.most_common(1)[0][0] if nums else "", "hof": C_OF.get(k, k) in K,
                 "ht": height(k, v), "pos": max(ps)[2] if ps else "",
-                "yrs": sorted(v["seasons"]), "why": parts, "recs": recs, "bad": bad_of(k), "best": best, "score": round(sc_of.get(k, 0), 1),
+                "yrs": sorted(v["seasons"]), "rec": career_rec(k)[0], "srec": career_rec(k)[1] if len(v["seasons"]) > 1 else [],
+                "why": parts, "recs": recs, "bad": bad_of(k), "best": best, "score": round(sc_of.get(k, 0), 1),
                 "tot": {f: sum(g[f] for g in gl) for f in ("pts", "reb", "ast", "stl", "blk", "tpm")} | {"gp": gp},
                 "line": (f"{sum(g['pts'] for g in gl) / gp:.1f} pts, {sum(g['reb'] for g in gl) / gp:.1f} reb, "
                          f"{sum(g['ast'] for g in gl) / gp:.1f} ast") if gp else ""}
