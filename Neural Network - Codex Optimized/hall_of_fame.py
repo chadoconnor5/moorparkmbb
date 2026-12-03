@@ -345,9 +345,12 @@ def build(season_files):
                 if not school:
                     continue
                 for r_ in pos_.players(json.loads(f_.read_text(encoding="utf-8")).get("tables", []), 0):
-                    yr = (r_.get("yr") or "").strip().lower()
-                    if yr[:2] in ("fr", "so"):
-                        CLS[(s, M(r_["name"]), school)] = yr[:2] == "fr"
+                    # "Fr", "So.", and redshirts: "*Fr", "Rs Fr", "R Fr.", "Redshirt Freshman", "RS-So.", "Redshirt Soph."
+                    # (a bare "Redshirt" says neither: guessed like an unlisted player)
+                    yr = re.sub(r"[^a-z]+", " ", (r_.get("yr") or "").lower()).split()
+                    cls_ = next((w[:2] for w in reversed(yr) if w[:2] in ("fr", "so")), None)
+                    if cls_:
+                        CLS[(s, M(r_["name"]), school)] = cls_ == "fr"
     except Exception as ex:
         print("  Freshman check: the saved team pages weren't read:", ex)
 
