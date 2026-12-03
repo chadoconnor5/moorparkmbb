@@ -60,7 +60,7 @@ IG_MIN_FLOOR = 41        # single-game minutes: 41+ only (a full 40 is standard)
 MIN_G_SEASON = 10        # all-time per-game season records; a season's own list pro-rates it
 MIN_G_CAREER = 20
 MIN_G_TEAM = 15
-MAX_CAREER_G = 72
+MAX_CAREER_G = 108       # 3 seasons x 36: a third season is real (2021-22 COVID year back, medical redshirts; 12/3/2026)
 
 
 def _i(v):
