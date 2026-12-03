@@ -1,22 +1,22 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-01T22:21:44
+Updated 2026-12-02T22:05:25
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
 | Team | Real | Placeholder | Wrong total | None |
 |---|---|---|---|---|
-| Allan Hancock | 8 | 0 | 0 | 0 |
+| Allan Hancock | 9 | 0 | 0 | 0 |
 | American River | 0 | 7 | 0 | 0 |
 | Antelope Valley | 6 | 0 | 0 | 0 |
-| Bakersfield | 6 | 1 | 2 | 0 |
+| Bakersfield | 7 | 1 | 2 | 0 |
 | Barstow | 8 | 2 | 0 | 0 |
 | Butte | 0 | 10 | 0 | 0 |
 | Cabrillo | 0 | 8 | 0 | 0 |
 | Canada | 0 | 6 | 0 | 0 |
 | Canyons | 6 | 0 | 0 | 0 |
 | Cerritos | 6 | 0 | 0 | 0 |
-| Cerro Coso | 6 | 2 | 1 | 0 |
+| Cerro Coso | 6 | 3 | 1 | 0 |
 | Chabot | 0 | 7 | 0 | 0 |
 | Chaffey | 10 | 0 | 0 | 0 |
 | Citrus | 6 | 1 | 0 | 0 |
@@ -28,50 +28,50 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Copper Mountain | 5 | 3 | 0 | 0 |
 | Cosumnes River | 2 | 3 | 0 | 0 |
 | Cuesta | 5 | 1 | 1 | 0 |
-| Cuyamaca | 4 | 2 | 0 | 0 |
+| Cuyamaca | 5 | 2 | 0 | 0 |
 | Cypress | 7 | 1 | 0 | 0 |
 | De Anza | 0 | 6 | 0 | 0 |
 | Desert | 9 | 0 | 0 | 0 |
 | Diablo Valley | 7 | 1 | 0 | 0 |
 | East Los Angeles | 7 | 0 | 0 | 0 |
-| El Camino | 7 | 1 | 0 | 0 |
+| El Camino | 8 | 1 | 0 | 0 |
 | Feather River | 0 | 11 | 0 | 0 |
 | Folsom Lake | 6 | 0 | 0 | 0 |
 | Foothill | 0 | 7 | 0 | 0 |
 | Fresno | 0 | 2 | 1 | 0 |
-| Fullerton | 7 | 0 | 0 | 0 |
+| Fullerton | 8 | 0 | 0 | 0 |
 | Gavilan | 2 | 7 | 0 | 0 |
-| Glendale | 8 | 0 | 0 | 0 |
+| Glendale | 9 | 0 | 0 | 0 |
 | Grossmont | 5 | 0 | 0 | 0 |
 | Hartnell | 1 | 5 | 0 | 0 |
 | Imperial Valley | 0 | 4 | 0 | 0 |
 | Irvine Valley | 5 | 1 | 0 | 0 |
 | LA Harbor | 5 | 1 | 0 | 0 |
-| LA Pierce | 6 | 2 | 0 | 0 |
-| LA Southwest | 6 | 2 | 0 | 0 |
+| LA Pierce | 7 | 2 | 0 | 0 |
+| LA Southwest | 6 | 3 | 0 | 0 |
 | LA Trade Tech | 6 | 3 | 0 | 0 |
 | LA Valley | 5 | 0 | 0 | 0 |
 | Las Positas | 7 | 0 | 0 | 0 |
 | Lassen | 0 | 10 | 0 | 0 |
 | Lemoore | 0 | 3 | 0 | 0 |
-| Long Beach | 6 | 0 | 0 | 0 |
-| Los Angeles City | 7 | 0 | 1 | 0 |
+| Long Beach | 7 | 0 | 0 | 0 |
+| Los Angeles City | 8 | 0 | 1 | 0 |
 | Los Medanos | 0 | 6 | 0 | 0 |
 | Marin | 6 | 0 | 0 | 0 |
 | Mendocino | 1 | 6 | 0 | 0 |
 | Merced | 0 | 8 | 0 | 0 |
 | Merritt | 0 | 2 | 0 | 0 |
 | MiraCosta | 7 | 0 | 0 | 0 |
-| Modesto | 1 | 2 | 0 | 0 |
+| Modesto | 1 | 3 | 0 | 0 |
 | Monterey Peninsula | 0 | 7 | 0 | 0 |
 | Moorpark | 6 | 0 | 0 | 0 |
 | Mt. San Antonio | 6 | 0 | 0 | 0 |
-| Mt. San Jacinto | 9 | 0 | 0 | 0 |
-| Napa Valley | 8 | 0 | 0 | 0 |
+| Mt. San Jacinto | 10 | 0 | 0 | 0 |
+| Napa Valley | 9 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
 | New Mexico Military Institute | 0 | 0 | 1 | 0 |
-| Ohlone | 0 | 7 | 0 | 0 |
-| Orange Coast | 4 | 3 | 0 | 0 |
+| Ohlone | 0 | 8 | 0 | 0 |
+| Orange Coast | 5 | 3 | 0 | 0 |
 | Oxnard | 6 | 0 | 0 | 0 |
 | Palo Verde | 3 | 0 | 0 | 0 |
 | Palomar | 9 | 0 | 0 | 0 |
@@ -80,21 +80,21 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Redwoods | 7 | 1 | 0 | 0 |
 | Reedley | 1 | 6 | 0 | 0 |
 | Rio Hondo | 9 | 0 | 0 | 0 |
-| Riverside | 8 | 0 | 0 | 0 |
+| Riverside | 9 | 0 | 0 | 0 |
 | Sacramento City | 5 | 0 | 0 | 0 |
 | Saddleback | 8 | 0 | 0 | 0 |
 | San Bernardino Valley | 8 | 0 | 0 | 0 |
 | San Diego City | 6 | 0 | 0 | 0 |
 | San Diego Mesa | 5 | 2 | 0 | 0 |
-| San Diego Miramar | 2 | 5 | 0 | 0 |
-| San Francisco | 3 | 3 | 0 | 0 |
-| San Joaquin Delta | 3 | 1 | 1 | 0 |
-| San Jose | 4 | 5 | 0 | 0 |
+| San Diego Miramar | 3 | 5 | 0 | 0 |
+| San Francisco | 4 | 3 | 0 | 0 |
+| San Joaquin Delta | 3 | 2 | 1 | 0 |
+| San Jose | 5 | 5 | 0 | 0 |
 | San Mateo | 0 | 6 | 0 | 0 |
-| Santa Ana | 5 | 1 | 0 | 0 |
+| Santa Ana | 6 | 1 | 0 | 0 |
 | Santa Barbara | 7 | 0 | 0 | 0 |
 | Santa Monica | 5 | 1 | 0 | 0 |
-| Santa Rosa | 1 | 6 | 0 | 0 |
+| Santa Rosa | 1 | 7 | 0 | 0 |
 | Santiago Canyon | 8 | 0 | 0 | 0 |
 | Sequoias | 8 | 0 | 0 | 0 |
 | Shasta | 0 | 6 | 0 | 0 |
@@ -109,7 +109,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 5 | 0 | 0 |
 | Yuba | 0 | 5 | 0 | 0 |
 
-## Games without real minutes (175)
+## Games without real minutes (180)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -288,3 +288,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-11-30 | Chabot vs Lemoore | Chabot: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_z5fo.xml |
 | 2026-11-30 | Feather River vs Sacramento City | Feather River: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml |
 | 2026-11-30 | West LA vs New Mexico Military Institute | New Mexico Military Institute: WRONG_TOTAL (100 min), West LA: WRONG_TOTAL (80 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_p8g3.xml |
+| 2026-12-01 | Contra Costa vs Modesto | Modesto: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_1zqo.xml |
+| 2026-12-01 | Hartnell vs Ohlone | Ohlone: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_koa7.xml |
+| 2026-12-01 | Napa Valley vs San Joaquin Delta | San Joaquin Delta: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_hys7.xml |
+| 2026-12-01 | San Mateo vs Santa Rosa | Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_ksuk.xml |
+| 2026-12-02 | Cerro Coso vs LA Southwest | Cerro Coso: PLACEHOLDER (11 min), LA Southwest: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_q4hs.xml |

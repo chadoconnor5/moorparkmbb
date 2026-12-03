@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-01T22:21:44
+Updated 2026-12-02T22:05:25
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -60,7 +60,14 @@ Updated 2026-12-01T22:21:44
 | 2026-11-29 | Columbia vs Folsom Lake | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-11-30T22:52 |
 | 2026-11-30 | Chabot vs Lemoore | PARTIAL | only Chabot posted stats; missing Lemoore | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_z5fo.xml | 2 | 2026-12-01T22:19 |
 | 2026-11-30 | Feather River vs Sacramento City | PARTIAL | only Feather River posted stats; missing Sacramento City | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261130_85w9.xml | 2 | 2026-12-01T22:21 |
-| 2026-12-01 | Contra Costa vs Modesto | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
-| 2026-12-01 | Hartnell vs Ohlone | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
-| 2026-12-01 | Napa Valley vs San Joaquin Delta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
-| 2026-12-01 | San Mateo vs Santa Rosa | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-01T22:21 |
+| 2026-12-01 | Contra Costa vs Modesto | PARTIAL | only Modesto posted stats; missing Contra Costa | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_1zqo.xml | 2 | 2026-12-02T21:56 |
+| 2026-12-01 | Hartnell vs Ohlone | PARTIAL | only Ohlone posted stats; missing Hartnell | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_koa7.xml | 2 | 2026-12-02T21:57 |
+| 2026-12-01 | Napa Valley vs San Joaquin Delta | PARTIAL | only Napa Valley posted stats; missing San Joaquin Delta | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_hys7.xml | 2 | 2026-12-02T21:56 |
+| 2026-12-01 | San Mateo vs Santa Rosa | PARTIAL | only Santa Rosa posted stats; missing San Mateo | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_ksuk.xml | 2 | 2026-12-02T21:57 |
+| 2026-12-02 | American River vs Fresno | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-02T22:04 |
+| 2026-12-02 | Canada vs Marin | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-02T22:04 |
+| 2026-12-02 | Cerro Coso vs LA Southwest | PARTIAL | only LA Southwest posted stats; missing Cerro Coso | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_q4hs.xml | 1 | 2026-12-02T22:03 |
+| 2026-12-02 | Chaffey vs Mt. San Antonio | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_by5d.xml | 2 | 2026-12-02T22:05 |
+| 2026-12-02 | Coalinga vs Cuesta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-02T22:04 |
+| 2026-12-02 | Diablo Valley vs Los Medanos | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-02T22:04 |
+| 2026-12-02 | Merced vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-02T22:04 |
