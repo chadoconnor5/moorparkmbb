@@ -132,6 +132,22 @@
         ]
       },
       {
+        "date": "11/27/2016",
+        "opp": "San Diego City",
+        "o": [
+          46.83,
+          16.19,
+          23.68,
+          44.44
+        ],
+        "d": [
+          66.45,
+          16.29,
+          42.86,
+          30.26
+        ]
+      },
+      {
         "date": "12/2/2016",
         "opp": "Desert",
         "o": [
@@ -438,9 +454,9 @@
     ],
     "possessions": 83.1,
     "tempo": 82.7,
-    "ortg": 97.9,
-    "drtg": 99.6,
-    "net_rtg": -1.7,
+    "ortg": 98.4,
+    "drtg": 101.0,
+    "net_rtg": -2.6,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -549,9 +565,9 @@
       },
       {
         "date": "11/27/2016",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 78,
@@ -867,21 +883,21 @@
     "opp_tov_pct": 18.3,
     "opp_ft_rate": 35.0,
     "opp_ts_pct": 51.6,
-    "opp_ortg": 100.9,
-    "opp_drtg": 102.1,
-    "sos": -1.4,
-    "ncsos": -2.5,
-    "opp_adjust": -0.395,
-    "pace_adjust": 0.171,
+    "opp_ortg": 100.8,
+    "opp_drtg": 101.7,
+    "sos": -1.1,
+    "ncsos": -2.0,
+    "opp_adjust": -0.593,
+    "pace_adjust": 0.168,
     "adj_ff": {
       "efg_pct": 51.3,
-      "tov_pct": 21.9,
-      "oreb_pct": 30.7,
+      "tov_pct": 21.6,
+      "oreb_pct": 30.4,
       "ft_rate": 36.6,
-      "opp_efg_pct": 49.5,
-      "opp_tov_pct": 18.5,
-      "dreb_pct": 71.3,
-      "opp_ft_rate": 34.9
+      "opp_efg_pct": 49.9,
+      "opp_tov_pct": 18.4,
+      "dreb_pct": 71.0,
+      "opp_ft_rate": 35.0
     }
   },
   "players": [

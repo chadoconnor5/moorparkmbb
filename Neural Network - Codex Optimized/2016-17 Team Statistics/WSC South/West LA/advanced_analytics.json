@@ -20,6 +20,22 @@
     "scposs": 898.23,
     "game_ff": [
       {
+        "date": "11/3/2016",
+        "opp": "San Bernardino Valley",
+        "o": [
+          42.62,
+          18.56,
+          28.57,
+          36.07
+        ],
+        "d": [
+          45.0,
+          26.46,
+          46.43,
+          90.0
+        ]
+      },
+      {
         "date": "11/4/2016",
         "opp": "Long Beach",
         "o": [
@@ -97,6 +113,22 @@
           14.45,
           43.75,
           23.86
+        ]
+      },
+      {
+        "date": "11/19/2016",
+        "opp": "San Bernardino Valley",
+        "o": [
+          38.6,
+          14.47,
+          35.71,
+          63.16
+        ],
+        "d": [
+          54.03,
+          18.14,
+          54.29,
+          53.23
         ]
       },
       {
@@ -373,16 +405,16 @@
       }
     ],
     "possessions": 74.6,
-    "tempo": 72.9,
-    "ortg": 103.5,
-    "drtg": 100.9,
-    "net_rtg": 2.6,
+    "tempo": 72.6,
+    "ortg": 102.9,
+    "drtg": 101.0,
+    "net_rtg": 1.9,
     "game_ratings": [
       {
         "date": "11/3/2016",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 67,
@@ -470,9 +502,9 @@
       },
       {
         "date": "11/19/2016",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 69,
@@ -773,21 +805,21 @@
     "opp_tov_pct": 19.7,
     "opp_ft_rate": 36.0,
     "opp_ts_pct": 50.3,
-    "opp_ortg": 100.2,
-    "opp_drtg": 100.5,
-    "sos": -0.5,
-    "ncsos": -1.1,
-    "opp_adjust": -0.794,
-    "pace_adjust": 0.089,
+    "opp_ortg": 100.8,
+    "opp_drtg": 100.4,
+    "sos": 0.3,
+    "ncsos": -0.1,
+    "opp_adjust": -0.855,
+    "pace_adjust": 0.117,
     "adj_ff": {
-      "efg_pct": 48.9,
-      "tov_pct": 16.3,
-      "oreb_pct": 31.8,
-      "ft_rate": 39.1,
-      "opp_efg_pct": 48.7,
-      "opp_tov_pct": 18.6,
-      "dreb_pct": 69.4,
-      "opp_ft_rate": 34.3
+      "efg_pct": 48.4,
+      "tov_pct": 16.2,
+      "oreb_pct": 32.0,
+      "ft_rate": 39.4,
+      "opp_efg_pct": 48.6,
+      "opp_tov_pct": 18.8,
+      "dreb_pct": 68.6,
+      "opp_ft_rate": 36.2
     }
   },
   "players": [

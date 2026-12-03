@@ -132,6 +132,22 @@
         ]
       },
       {
+        "date": "12/2/2016",
+        "opp": "San Diego City",
+        "o": [
+          42.19,
+          24.65,
+          37.5,
+          50.0
+        ],
+        "d": [
+          55.66,
+          22.62,
+          27.27,
+          69.81
+        ]
+      },
+      {
         "date": "12/3/2016",
         "opp": "Palomar",
         "o": [
@@ -161,6 +177,22 @@
           17.69,
           21.62,
           22.73
+        ]
+      },
+      {
+        "date": "12/15/2016",
+        "opp": "West Valley",
+        "o": [
+          55.47,
+          20.5,
+          50.0,
+          37.5
+        ],
+        "d": [
+          48.18,
+          27.6,
+          29.63,
+          30.91
         ]
       },
       {
@@ -404,11 +436,11 @@
         ]
       }
     ],
-    "possessions": 79.0,
-    "tempo": 77.5,
-    "ortg": 103.2,
-    "drtg": 102.4,
-    "net_rtg": 0.8,
+    "possessions": 78.8,
+    "tempo": 77.4,
+    "ortg": 103.6,
+    "drtg": 102.2,
+    "net_rtg": 1.4,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -517,9 +549,9 @@
       },
       {
         "date": "12/2/2016",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 75,
@@ -563,8 +595,8 @@
       {
         "date": "12/15/2016",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 87,
@@ -820,21 +852,21 @@
     "opp_tov_pct": 20.1,
     "opp_ft_rate": 37.9,
     "opp_ts_pct": 53.1,
-    "opp_ortg": 100.7,
-    "opp_drtg": 100.5,
-    "sos": 0.2,
-    "ncsos": -0.3,
-    "opp_adjust": -0.114,
-    "pace_adjust": 0.183,
+    "opp_ortg": 100.5,
+    "opp_drtg": 100.4,
+    "sos": -0.0,
+    "ncsos": -0.5,
+    "opp_adjust": -0.219,
+    "pace_adjust": 0.067,
     "adj_ff": {
-      "efg_pct": 48.2,
-      "tov_pct": 17.7,
-      "oreb_pct": 33.9,
-      "ft_rate": 42.7,
+      "efg_pct": 48.3,
+      "tov_pct": 17.8,
+      "oreb_pct": 34.2,
+      "ft_rate": 42.5,
       "opp_efg_pct": 50.2,
-      "opp_tov_pct": 18.7,
-      "dreb_pct": 67.5,
-      "opp_ft_rate": 37.0
+      "opp_tov_pct": 19.0,
+      "dreb_pct": 67.6,
+      "opp_ft_rate": 38.1
     }
   },
   "players": [

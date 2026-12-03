@@ -127,6 +127,8 @@ def main():
     names, conf17 = known_names()
     by_norm = {norm(n): n for n in names}
     slugs = sorted(set(re.findall(rf"/sports/mbkb/{re.escape(a.season)}/teams/([a-z0-9\-]+)", (d / "teams.html").read_text(encoding="utf-8"))))
+    # every saved team page too (12/2/2026: 2016-17 West Valley was saved by --conf coast-south but isn't on teams.html)
+    slugs = sorted(set(slugs) | {f.stem for f in d.glob("*.json") if f.stem not in ("teams", "season") and "_" not in f.stem and (d / f"{f.stem}.html").exists()})
     name_of = lambda s: SLUG_NAME.get(s) or by_norm.get(s) or s
     disp = {}                                # the site's display names -> ours (opponents in the game logs)
     T = {}

@@ -468,6 +468,13 @@ def compute_game_log(team_name: str, boxscores: list[dict], schedule: dict) -> l
         else:
             opponent = _resolve_alias(bs.get("home", ""))
             entry["location"] = "Away"
+        # a box score's own label the aliases don't know ("ELCAMINO", "San Bernardino Wolve", "Pasadena Lancers"):
+        # the schedule's opponent that day when it is a team of this season (12/2/2026: 2016-17 Compton's page)
+        if opponent not in _canonical_teams():
+            _dk = _bs_date_key(entry["date"])
+            _so = _resolve_alias((schedule_map.get(_dk, {}) if _dk else {}).get("opponent") or "")
+            if _so in _canonical_teams() and _so.lower() != team_name.lower():
+                opponent = _so
         entry["opponent"] = opponent
 
         # Score (resolve aliases before matching)

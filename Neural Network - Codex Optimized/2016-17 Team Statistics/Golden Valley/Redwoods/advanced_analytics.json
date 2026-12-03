@@ -180,6 +180,22 @@
         ]
       },
       {
+        "date": "12/10/2016",
+        "opp": "West Valley",
+        "o": [
+          43.64,
+          0.0,
+          33.33,
+          25.45
+        ],
+        "d": [
+          46.08,
+          19.49,
+          11.54,
+          23.53
+        ]
+      },
+      {
         "date": "12/11/2016",
         "opp": "Porterville",
         "o": [
@@ -372,11 +388,11 @@
         ]
       }
     ],
-    "possessions": 67.3,
-    "tempo": 67.3,
-    "ortg": 106.8,
-    "drtg": 113.3,
-    "net_rtg": -6.5,
+    "possessions": 67.0,
+    "tempo": 67.0,
+    "ortg": 106.6,
+    "drtg": 112.9,
+    "net_rtg": -6.3,
     "game_ratings": [
       {
         "date": "11/5/2016",
@@ -546,8 +562,8 @@
       {
         "date": "12/10/2016",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 58,
@@ -758,21 +774,21 @@
     "opp_tov_pct": 14.3,
     "opp_ft_rate": 28.1,
     "opp_ts_pct": 53.9,
-    "opp_ortg": 101.3,
-    "opp_drtg": 101.9,
-    "sos": -0.4,
-    "ncsos": -0.9,
-    "opp_adjust": -0.258,
-    "pace_adjust": 0.431,
+    "opp_ortg": 101.1,
+    "opp_drtg": 101.7,
+    "sos": -0.6,
+    "ncsos": -1.1,
+    "opp_adjust": -0.198,
+    "pace_adjust": 0.368,
     "adj_ff": {
-      "efg_pct": 50.5,
-      "tov_pct": 6.2,
-      "oreb_pct": 27.3,
-      "ft_rate": 36.2,
+      "efg_pct": 50.2,
+      "tov_pct": 6.1,
+      "oreb_pct": 27.5,
+      "ft_rate": 36.0,
       "opp_efg_pct": 51.3,
-      "opp_tov_pct": 15.7,
-      "dreb_pct": 71.3,
-      "opp_ft_rate": 31.9
+      "opp_tov_pct": 15.9,
+      "dreb_pct": 71.6,
+      "opp_ft_rate": 32.3
     }
   },
   "players": [

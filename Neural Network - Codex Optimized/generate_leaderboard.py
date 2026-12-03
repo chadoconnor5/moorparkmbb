@@ -5122,6 +5122,9 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     # the seasons each team has no data for (no team that year): its team page hides those season links
     _st = {"2627": teams, "2526": teams_2025, "2425": teams_2024, "2324": teams_2023, "2223": teams_2022,
            "2122": teams_2021, "1920": teams_2019, "1819": teams_1819, "1718": teams_1718, "1617": teams_1617}
+    # only seasons with data loaded: a --fast build has no past seasons, and hid every team's season links but "27"
+    # (12/2/2026)
+    _st = {k: v for k, v in _st.items() if v}
     _have = {k: {t_["team"] for t_ in (v or [])} for k, v in _st.items()}
     _all = set().union(*_have.values())
     season_missing_json = json.dumps({tm: [k for k in _st if tm not in _have[k]] for tm in sorted(_all)

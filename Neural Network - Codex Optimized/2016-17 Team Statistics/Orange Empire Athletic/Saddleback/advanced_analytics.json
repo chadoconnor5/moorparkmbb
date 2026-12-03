@@ -36,6 +36,22 @@
         ]
       },
       {
+        "date": "11/5/2016",
+        "opp": "West Valley",
+        "o": [
+          62.2,
+          22.97,
+          25.0,
+          39.02
+        ],
+        "d": [
+          36.61,
+          14.88,
+          13.33,
+          19.64
+        ]
+      },
+      {
         "date": "11/6/2016",
         "opp": "Sequoias",
         "o": [
@@ -100,6 +116,22 @@
         ]
       },
       {
+        "date": "11/26/2016",
+        "opp": "San Diego City",
+        "o": [
+          52.94,
+          9.78,
+          32.43,
+          29.41
+        ],
+        "d": [
+          59.78,
+          11.76,
+          43.48,
+          41.3
+        ]
+      },
+      {
         "date": "11/27/2016",
         "opp": "Southwestern",
         "o": [
@@ -129,6 +161,22 @@
           22.38,
           11.11,
           41.46
+        ]
+      },
+      {
+        "date": "12/7/2016",
+        "opp": "East Los Angeles",
+        "o": [
+          69.51,
+          29.0,
+          12.5,
+          51.22
+        ],
+        "d": [
+          50.0,
+          24.99,
+          20.0,
+          40.43
         ]
       },
       {
@@ -292,6 +340,22 @@
         ]
       },
       {
+        "date": "1/20/2017",
+        "opp": "Santa Ana",
+        "o": [
+          67.19,
+          18.02,
+          23.08,
+          18.75
+        ],
+        "d": [
+          47.41,
+          21.84,
+          26.32,
+          46.55
+        ]
+      },
+      {
         "date": "1/25/2017",
         "opp": "Fullerton",
         "o": [
@@ -420,11 +484,11 @@
         ]
       }
     ],
-    "possessions": 65.4,
-    "tempo": 65.4,
-    "ortg": 103.4,
-    "drtg": 90.0,
-    "net_rtg": 13.4,
+    "possessions": 65.3,
+    "tempo": 65.3,
+    "ortg": 104.7,
+    "drtg": 91.0,
+    "net_rtg": 13.7,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -444,8 +508,8 @@
       {
         "date": "11/5/2016",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 62,
@@ -518,9 +582,9 @@
       },
       {
         "date": "11/26/2016",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 60,
@@ -563,9 +627,9 @@
       },
       {
         "date": "12/7/2016",
-        "opponent": "East L.A. Huskies",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "East Los Angeles",
+        "canonical_opponent": "East Los Angeles",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 72,
@@ -728,9 +792,9 @@
       },
       {
         "date": "1/20/2017",
-        "opponent": "SANTAA~1",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Santa Ana",
+        "canonical_opponent": "Santa Ana",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 95,
@@ -866,21 +930,21 @@
     "opp_tov_pct": 17.9,
     "opp_ft_rate": 40.6,
     "opp_ts_pct": 46.9,
-    "opp_ortg": 101.6,
+    "opp_ortg": 101.4,
     "opp_drtg": 98.9,
-    "sos": 2.7,
-    "ncsos": 2.5,
-    "opp_adjust": -0.134,
-    "pace_adjust": 0.467,
+    "sos": 2.5,
+    "ncsos": 3.0,
+    "opp_adjust": -0.15,
+    "pace_adjust": 0.552,
     "adj_ff": {
-      "efg_pct": 53.5,
-      "tov_pct": 17.6,
-      "oreb_pct": 25.7,
-      "ft_rate": 40.3,
-      "opp_efg_pct": 44.4,
+      "efg_pct": 54.5,
+      "tov_pct": 17.7,
+      "oreb_pct": 25.4,
+      "ft_rate": 39.5,
+      "opp_efg_pct": 44.7,
       "opp_tov_pct": 18.1,
-      "dreb_pct": 75.8,
-      "opp_ft_rate": 39.9
+      "dreb_pct": 75.7,
+      "opp_ft_rate": 39.5
     }
   },
   "players": [
