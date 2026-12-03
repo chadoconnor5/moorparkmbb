@@ -414,6 +414,52 @@
         "PF": 16,
         "PTS": 82
       }
+    },
+    {
+      "date": "12/2/2026",
+      "visitor": "San Francisco",
+      "home": "San Jose",
+      "location": "Home",
+      "opponent": "San Francisco",
+      "team_score": 71,
+      "opponent_score": 84,
+      "result": "L",
+      "MIN": 45,
+      "is_conference": false,
+      "team_stats": {
+        "FGM": 27,
+        "FGA": 52,
+        "3PM": 7,
+        "3PA": 13,
+        "FTM": 10,
+        "FTA": 17,
+        "OREB": 5,
+        "DREB": 21,
+        "REB": 26,
+        "AST": 18,
+        "STL": 4,
+        "BLK": 2,
+        "TO": 22,
+        "PF": 25,
+        "PTS": 71
+      },
+      "opponent_stats": {
+        "FGM": 25,
+        "FGA": 50,
+        "3PM": 7,
+        "3PA": 21,
+        "FTM": 27,
+        "FTA": 37,
+        "OREB": 5,
+        "DREB": 21,
+        "REB": 26,
+        "AST": 15,
+        "STL": 11,
+        "BLK": 4,
+        "TO": 11,
+        "PF": 18,
+        "PTS": 84
+      }
     }
   ]
 }
