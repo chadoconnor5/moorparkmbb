@@ -259,6 +259,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   the as-of-date rating for those mornings, so a day changes only when a game before it comes in late. Ranks by net.
   The current column is the leaderboard. RATINGS_ARCHIVE in the page (lazy JSON tag, ~3 KB a date). 11/17: the first
   version rebuilt every morning from the adjustment alone and its ranks ran up to 9 places off what the leaderboard showed.
+- Overtimes (game lists, FanMatch) are inferred from the box score's minutes (5 a period), never for a win by more than
+  OT_MAX_MARGIN (15): scorekeepers' minutes run high (11/3/2016 Riverside 102, Moorpark 58 read as 4OT).
 - FanMatch daily table: FanMatch / Upset / Dom. / Tension headers sort (slFmSortBy; games without a value last); Dom.
   and Tension show the Misc tab's own value (2026-27: play-by-play Dominance / Tension) and, under it in dark blue, the
   game's rank on that tab when it made the list (Upsets / Dominance / Tension; slFmTabRanks).
