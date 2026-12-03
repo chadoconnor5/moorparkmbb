@@ -706,7 +706,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   - advanced_analytics.json
 
 ## Key Conventions
-- Eligibility (12/3/2026, the user's rule): a player can show up in THREE seasons at a school, not just two. Anyone who
+- Eligibility (12/3/2026, the user's rule): a player can show up in THREE seasons, at one school or split across
+  schools, not just two. Anyone who
   played in 2021-22 got that year back (COVID), and some players take a medical redshirt: commonly a season in which
   he played under 30% of his team's games doesn't count against him (so he can be a freshman again the next season). A third season is a real
   career, never a shared name or a data error (record_book.MAX_CAREER_G 108 / 3 seasons; Hall careers and Freshman /
