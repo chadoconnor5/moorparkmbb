@@ -191,7 +191,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   per game 20+; percentages FG% 150 / 3P% 60 / FT% 60 a season (pro-rated), 250 / 100 / 100 a career. Players match by
   team + exact name (Dayvon Gates, Mt. SAC, and Dayvion Gates, Canyons, are two players); a player spelt two ways is merged
   by NAME_FIX (Jamaal Unuakalu / Jamal Unuakhalu -> Jamaal Unuakhalu, Moorpark); a career
-  past 72 games or 3 seasons is a shared name (left out). Team folders under two conferences count once; old names follow
+  past 108 games or 3 seasons is a shared name (left out; 72 until 12/3/2026, which cut real 3-season careers). Team folders under two conferences count once; old names follow
   the school (TEAM_RENAME); box lines past SANE / SANE_TEAM are typos. Files: season_data/records_state.js and
   records_<team slug>.js (all-time + past seasons, change only when a record falls) + records_*_cur.js (the current
   season, rewritten nightly); ~40 MB in all, ~400 KB a team, loaded when picked. Team turnovers / fouls in a season are the FEWEST per game (LOW_TEAM; no season totals), over games whose box
@@ -706,6 +706,12 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   - advanced_analytics.json
 
 ## Key Conventions
+- Eligibility (12/3/2026, the user's rule): a player can show up in THREE seasons, at one school or split across
+  schools, not just two. Anyone who
+  played in 2021-22 got that year back (COVID), and some players take a medical redshirt: commonly a season in which
+  he played under 30% of his team's games doesn't count against him (so he can be a freshman again the next season). A third season is a real
+  career, never a shared name or a data error (record_book.MAX_CAREER_G 108 / 3 seasons; Hall careers and Freshman /
+  Most Improved checks must allow it too). Never assume a 2-year career limit.
 - Team and player names are case-sensitive and must match CCCMBCA listings.
 - All scripts are run from the project root.
 - Output files are overwritten on each run.
