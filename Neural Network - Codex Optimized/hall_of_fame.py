@@ -346,7 +346,10 @@ def build(season_files):
                     continue
                 for r_ in pos_.players(json.loads(f_.read_text(encoding="utf-8")).get("tables", []), 0):
                     # "Fr", "So.", and redshirts: "*Fr", "Rs Fr", "R Fr.", "Redshirt Freshman", "RS-So.", "Redshirt Soph."
-                    # (a bare "Redshirt" says neither: guessed like an unlisted player)
+                    # (a bare "Redshirt" says neither: guessed like an unlisted player). A row with no games
+                    # (redshirt year, gp "-") is discarded: no season, no class.
+                    if not r_.get("gp"):
+                        continue
                     yr = re.sub(r"[^a-z]+", " ", (r_.get("yr") or "").lower()).split()
                     cls_ = next((w[:2] for w in reversed(yr) if w[:2] in ("fr", "so")), None)
                     if cls_:
