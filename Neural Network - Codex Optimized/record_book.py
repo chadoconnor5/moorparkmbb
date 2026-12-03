@@ -15,7 +15,8 @@ left out of every list, season and career sums included).
 Each list keeps the top TOP and every tie at the cut (up to TIE_MAX). Players are told apart by team and exact name
 (after "#4" / "LAST,FIRST" clean-up): no spelling merges, so Dayvon Gates (Mt. San Antonio) and Dayvion Gates (Canyons)
 stay two players, and a misspelt box line splits a player. A "career" past MAX_CAREER_G games or 3 seasons is two
-players sharing a name and is left out. Box lines past SANE / SANE_TEAM are typos (2/13/2023 Shasta: 61 assists).
+players sharing a name and is left out. Box lines past SANE / SANE_TEAM are typos (2/13/2023 Shasta: 61 assists), and so is a line with more assists than his teammates made shots; a side
+with a typo line has no team record that game. A side's 220+ minutes in a game won by 16+ aren't an overtime (no minutes).
 
 Output, one lazy file each in ../season_data: records_state.js and records_<team slug>.js
 ({cats, periods, lists: {period: {cat: rows}}}); the state file also lists the teams and their slugs.
@@ -57,6 +58,8 @@ IG_SKIP = ("PF",)        # kept for the single-game loop below
 # REC_CATS) or a "New records" entry (recent): they're listed, never celebrated.
 SKIP_CATS = {"ig_PF", "tg_PF", "tspg_low_PF"}
 IG_MIN_FLOOR = 41        # single-game minutes: 41+ only (a full 40 is standard)
+OT_MAX_MARGIN = 15       # a side's minutes past 44 a man (220+ in all) in a game won by more than this aren't an
+                         # overtime: the scorekeeper's (1/6/2017 Southwestern 52-54 minutes in a 24-point loss)
 MIN_G_SEASON = 10        # all-time per-game season records; a season's own list pro-rates it
 MIN_G_CAREER = 20
 MIN_G_TEAM = 15
@@ -237,12 +240,26 @@ def build():
             tot = defaultdict(int)
             # minutes count only from a side whose minutes were kept: a game's worth (150-300), not all 1s, not an even split
             mins = [_i((r.get("stats") or {}).get("MIN")) for r in rows]
-            min_ok = 150 <= sum(mins) <= 300 and max(mins) > 1 and not box_minutes.even_split(mins)
-            for r in rows:
-                ln = _line(r.get("stats") or {})
+            min_ok = (150 <= sum(mins) <= 300 and max(mins) > 1 and not box_minutes.even_split(mins)
+                      and not (sum(mins) >= 220 and abs(pf - pa) > OT_MAX_MARGIN))
+            # impossible lines are typos too: more assists than his teammates made shots (1/6/2017 Eliot Harris, Chabot:
+            # 20 of 15 team makes). (A rebound check against the other side's misses was tried: its box's offensive
+            # rebounds are too often wrong, it caught real 15-rebound games.)
+            lines = [_line(r.get("stats") or {}) for r in rows]
+            team_fgm = sum(ln["FGM"] for ln in lines)
+
+            def bad(ln):
+                return any(ln[s] > SANE[s] for s in SANE) or (ln["AST"] >= 5 and ln["AST"] > team_fgm - ln["FGM"])
+            # a side with a typo line: its total for that game isn't a team record (1/20/2017 Chabot's 60 defensive
+            # rebounds counted Harris's 40) and the line stays out of its season sums
+            tainted = False
+            for r, ln in zip(rows, lines):
+                if bad(ln):
+                    tainted = True
+                    continue
                 for k, v in ln.items():
                     tot[k] += v
-                if not any(ln.values()) or any(ln[s] > SANE[s] for s in SANE):
+                if not any(ln.values()):
                     continue
                 nm = _name(r.get("name"))
                 pk = _key(nm)
@@ -269,7 +286,7 @@ def build():
             if pf > pa:
                 put("tg_margin", tm, season, pf - pa, row)
             for s in STATS[1:]:
-                if 0 < tot[s] <= SANE_TEAM[s]:
+                if 0 < tot[s] <= SANE_TEAM[s] and not tainted:
                     put("tg_" + s, tm, season, tot[s], row)
             ts = tseason[tm]
             ts["G"] += 1
@@ -279,7 +296,7 @@ def build():
             for s in STATS[1:]:
                 ts[s] += tot[s]
             for s in LOW_TEAM:
-                if tot[s] > 0:
+                if tot[s] > 0 and not tainted:
                     ts["n_" + s] = ts.get("n_" + s, 0) + 1
                     ts["v_" + s] = ts.get("v_" + s, 0) + tot[s]
         max_tg = max((t["G"] for t in tseason.values()), default=0)

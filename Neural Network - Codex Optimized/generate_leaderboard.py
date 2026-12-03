@@ -130,9 +130,14 @@ def _compute_game_ff(ts: dict, os_: dict, poss: float, game_min: int = 40) -> di
     return (tp + op) / 2
 
 
-def _sl_infer_ot(minutes) -> int:
+OT_MAX_MARGIN = 15   # an overtime game was tied after regulation: a win by more is a scorekeeper's minutes, not OT
+
+
+def _sl_infer_ot(minutes, margin=None) -> int:
     if minutes is None or minutes <= 40: return 0
     if minutes > 65: return 0  # corrupted MIN value, treat as regulation
+    # 11/3/2016 Riverside 102, Moorpark 58 read as 4OT (both sides' minutes added up to 300)
+    if margin is not None and margin > OT_MAX_MARGIN: return 0
     return max(0, int(round((minutes - 40) / 5)))
 
 
@@ -214,7 +219,7 @@ def _sl_dedupe(by_team: dict, system_teams: set, exclude_zero: bool) -> list:
                 "winner": winner, "loser": loser,
                 "winner_score": ws, "loser_score": ls,
                 "margin": abs(ws - ls), "minutes": mins,
-                "overtimes": _sl_infer_ot(mins), "possessions": poss,
+                "overtimes": _sl_infer_ot(mins, abs(ws - ls)), "possessions": poss,
                 "team_ortg": t_ortg, "team_drtg": t_drtg,
                 "opp_ortg": o_ortg, "opp_drtg": o_drtg,
                 "winner_ortg": w_ortg, "winner_drtg": w_drtg,

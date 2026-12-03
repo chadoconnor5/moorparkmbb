@@ -192,7 +192,10 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   team + exact name (Dayvon Gates, Mt. SAC, and Dayvion Gates, Canyons, are two players); a player spelt two ways is merged
   by NAME_FIX (Jamaal Unuakalu / Jamal Unuakhalu -> Jamaal Unuakhalu, Moorpark); a career
   past 108 games or 3 seasons is a shared name (left out; 72 until 12/3/2026, which cut real 3-season careers). Team folders under two conferences count once; old names follow
-  the school (TEAM_RENAME); box lines past SANE / SANE_TEAM are typos. Files: season_data/records_state.js and
+  the school (TEAM_RENAME); box lines past SANE / SANE_TEAM are typos, and so is more assists than his teammates' made shots (1/6/2017 Eliot
+  Harris, 20 of Chabot's 15 makes); a side with a typo line sets no team record that game (1/20/2017 Chabot's 60 defensive
+  rebounds counted Harris's 40); a side's 220+ minutes in a game won by 16+ (OT_MAX_MARGIN) aren't kept (1/6/2017
+  Southwestern 52-54 minutes in a 24-point loss). Files: season_data/records_state.js and
   records_<team slug>.js (all-time + past seasons, change only when a record falls) + records_*_cur.js (the current
   season, rewritten nightly); ~40 MB in all, ~400 KB a team, loaded when picked. Team turnovers / fouls in a season are the FEWEST per game (LOW_TEAM; no season totals), over games whose box
   recorded them, 90%+ of the team's games. Only games against CCCAA teams count (resolve_opponent; a non-member game, e.g. 11/12/2022 Moorpark 142 Cal
@@ -259,6 +262,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   the as-of-date rating for those mornings, so a day changes only when a game before it comes in late. Ranks by net.
   The current column is the leaderboard. RATINGS_ARCHIVE in the page (lazy JSON tag, ~3 KB a date). 11/17: the first
   version rebuilt every morning from the adjustment alone and its ranks ran up to 9 places off what the leaderboard showed.
+- Overtimes (game lists, FanMatch) are inferred from the box score's minutes (5 a period), never for a win by more than
+  OT_MAX_MARGIN (15): scorekeepers' minutes run high (11/3/2016 Riverside 102, Moorpark 58 read as 4OT).
 - FanMatch daily table: FanMatch / Upset / Dom. / Tension headers sort (slFmSortBy; games without a value last); Dom.
   and Tension show the Misc tab's own value (2026-27: play-by-play Dominance / Tension) and, under it in dark blue, the
   game's rank on that tab when it made the list (Upsets / Dominance / Tension; slFmTabRanks).
