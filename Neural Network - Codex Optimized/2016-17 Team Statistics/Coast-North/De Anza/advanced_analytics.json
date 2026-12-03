@@ -228,6 +228,38 @@
         ]
       },
       {
+        "date": "1/4/2017",
+        "opp": "Monterey Peninsula",
+        "o": [
+          41.55,
+          7.79,
+          23.08,
+          26.76
+        ],
+        "d": [
+          57.95,
+          16.23,
+          26.47,
+          79.55
+        ]
+      },
+      {
+        "date": "1/6/2017",
+        "opp": "West Valley",
+        "o": [
+          53.12,
+          12.11,
+          33.33,
+          56.25
+        ],
+        "d": [
+          49.11,
+          25.5,
+          29.73,
+          28.57
+        ]
+      },
+      {
         "date": "1/11/2017",
         "opp": "San Jose",
         "o": [
@@ -289,6 +321,38 @@
           15.87,
           41.38,
           49.12
+        ]
+      },
+      {
+        "date": "1/27/2017",
+        "opp": "Monterey Peninsula",
+        "o": [
+          46.03,
+          13.62,
+          22.58,
+          46.03
+        ],
+        "d": [
+          49.12,
+          18.37,
+          34.21,
+          50.88
+        ]
+      },
+      {
+        "date": "2/1/2017",
+        "opp": "West Valley",
+        "o": [
+          42.5,
+          14.1,
+          27.78,
+          38.33
+        ],
+        "d": [
+          43.97,
+          15.98,
+          11.11,
+          29.31
         ]
       },
       {
@@ -356,11 +420,11 @@
         ]
       }
     ],
-    "possessions": 71.7,
-    "tempo": 71.7,
-    "ortg": 102.0,
-    "drtg": 105.6,
-    "net_rtg": -3.6,
+    "possessions": 71.5,
+    "tempo": 71.5,
+    "ortg": 101.5,
+    "drtg": 105.3,
+    "net_rtg": -3.8,
     "game_ratings": [
       {
         "date": "11/5/2016",
@@ -559,9 +623,9 @@
       },
       {
         "date": "1/4/2017",
-        "opponent": "Monterey",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Monterey Peninsula",
+        "canonical_opponent": "Monterey Peninsula",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 70,
@@ -575,9 +639,9 @@
       {
         "date": "1/6/2017",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
-        "is_conference": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
+        "is_conference": true,
         "location": "Away",
         "team_score": 70,
         "opponent_score": 67,
@@ -649,9 +713,9 @@
       },
       {
         "date": "1/27/2017",
-        "opponent": "Monterey",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Monterey Peninsula",
+        "canonical_opponent": "Monterey Peninsula",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 80,
@@ -665,9 +729,9 @@
       {
         "date": "2/1/2017",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
-        "is_conference": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
+        "is_conference": true,
         "location": "Home",
         "team_score": 68,
         "opponent_score": 65,
@@ -742,21 +806,21 @@
     "opp_tov_pct": 19.8,
     "opp_ft_rate": 36.3,
     "opp_ts_pct": 56.3,
-    "opp_ortg": 100.1,
-    "opp_drtg": 100.9,
-    "sos": -0.3,
-    "ncsos": 3.2,
-    "opp_adjust": -0.494,
-    "pace_adjust": -0.391,
+    "opp_ortg": 100.0,
+    "opp_drtg": 101.7,
+    "sos": -1.5,
+    "ncsos": 3.4,
+    "opp_adjust": -0.365,
+    "pace_adjust": -0.301,
     "adj_ff": {
-      "efg_pct": 52.5,
-      "tov_pct": 18.5,
-      "oreb_pct": 25.7,
-      "ft_rate": 36.0,
-      "opp_efg_pct": 52.7,
-      "opp_tov_pct": 18.8,
+      "efg_pct": 51.6,
+      "tov_pct": 18.0,
+      "oreb_pct": 25.6,
+      "ft_rate": 36.9,
+      "opp_efg_pct": 52.5,
+      "opp_tov_pct": 19.0,
       "dreb_pct": 71.2,
-      "opp_ft_rate": 36.3
+      "opp_ft_rate": 37.8
     }
   },
   "players": [

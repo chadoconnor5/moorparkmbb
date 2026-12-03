@@ -148,6 +148,22 @@
         ]
       },
       {
+        "date": "12/1/2016",
+        "opp": "Napa Valley",
+        "o": [
+          50.86,
+          24.38,
+          30.3,
+          39.66
+        ],
+        "d": [
+          37.9,
+          12.91,
+          15.91,
+          19.35
+        ]
+      },
+      {
         "date": "12/2/2016",
         "opp": "Cosumnes River",
         "o": [
@@ -241,6 +257,22 @@
           22.46,
           17.02,
           23.81
+        ]
+      },
+      {
+        "date": "12/30/2016",
+        "opp": "Monterey Peninsula",
+        "o": [
+          50.77,
+          14.99,
+          36.84,
+          36.92
+        ],
+        "d": [
+          61.76,
+          7.46,
+          19.05,
+          27.45
         ]
       },
       {
@@ -436,11 +468,11 @@
         ]
       }
     ],
-    "possessions": 77.3,
-    "tempo": 77.3,
-    "ortg": 108.0,
-    "drtg": 97.5,
-    "net_rtg": 10.5,
+    "possessions": 76.7,
+    "tempo": 76.7,
+    "ortg": 108.1,
+    "drtg": 97.3,
+    "net_rtg": 10.8,
     "game_ratings": [
       {
         "date": "11/3/2016",
@@ -564,9 +596,9 @@
       },
       {
         "date": "12/1/2016",
-        "opponent": "Napa",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Napa Valley",
+        "canonical_opponent": "Napa Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 75,
@@ -669,9 +701,9 @@
       },
       {
         "date": "12/30/2016",
-        "opponent": "Monterey",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Monterey Peninsula",
+        "canonical_opponent": "Monterey Peninsula",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 78,
@@ -897,21 +929,21 @@
     "opp_tov_pct": 14.5,
     "opp_ft_rate": 28.8,
     "opp_ts_pct": 49.7,
-    "opp_ortg": 101.1,
-    "opp_drtg": 101.0,
-    "sos": 0.6,
-    "ncsos": -1.0,
-    "opp_adjust": -0.684,
-    "pace_adjust": 0.117,
+    "opp_ortg": 101.2,
+    "opp_drtg": 101.2,
+    "sos": 0.3,
+    "ncsos": -1.5,
+    "opp_adjust": -0.627,
+    "pace_adjust": 0.156,
     "adj_ff": {
-      "efg_pct": 52.1,
-      "tov_pct": 19.3,
-      "oreb_pct": 38.4,
-      "ft_rate": 36.6,
-      "opp_efg_pct": 48.2,
-      "opp_tov_pct": 15.3,
-      "dreb_pct": 74.3,
-      "opp_ft_rate": 32.8
+      "efg_pct": 52.0,
+      "tov_pct": 19.5,
+      "oreb_pct": 38.3,
+      "ft_rate": 36.9,
+      "opp_efg_pct": 48.3,
+      "opp_tov_pct": 15.1,
+      "dreb_pct": 74.8,
+      "opp_ft_rate": 32.4
     }
   },
   "players": [

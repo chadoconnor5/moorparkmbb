@@ -20,6 +20,22 @@
     "scposs": 946.51,
     "game_ff": [
       {
+        "date": "11/4/2016",
+        "opp": "West Valley",
+        "o": [
+          46.0,
+          0.0,
+          22.86,
+          22.0
+        ],
+        "d": [
+          45.1,
+          25.56,
+          32.35,
+          39.22
+        ]
+      },
+      {
         "date": "11/5/2016",
         "opp": "Sequoias",
         "o": [
@@ -129,6 +145,22 @@
           15.34,
           34.29,
           17.91
+        ]
+      },
+      {
+        "date": "12/1/2016",
+        "opp": "Mt. San Jacinto",
+        "o": [
+          45.37,
+          21.0,
+          25.0,
+          59.26
+        ],
+        "d": [
+          66.67,
+          16.98,
+          25.81,
+          28.57
         ]
       },
       {
@@ -436,17 +468,17 @@
         ]
       }
     ],
-    "possessions": 73.4,
-    "tempo": 72.7,
-    "ortg": 102.6,
-    "drtg": 103.8,
-    "net_rtg": -1.2,
+    "possessions": 72.9,
+    "tempo": 72.3,
+    "ortg": 101.8,
+    "drtg": 104.5,
+    "net_rtg": -2.7,
     "game_ratings": [
       {
         "date": "11/4/2016",
         "opponent": "West Valley",
-        "canonical_opponent": null,
-        "in_system": false,
+        "canonical_opponent": "West Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Home",
         "team_score": 53,
@@ -564,9 +596,9 @@
       },
       {
         "date": "12/1/2016",
-        "opponent": "MSJC",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Mt. San Jacinto",
+        "canonical_opponent": "Mt. San Jacinto",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 69,
@@ -867,21 +899,21 @@
     "opp_tov_pct": 18.5,
     "opp_ft_rate": 31.7,
     "opp_ts_pct": 54.6,
-    "opp_ortg": 100.6,
-    "opp_drtg": 101.0,
-    "sos": -0.6,
-    "ncsos": 2.3,
-    "opp_adjust": -0.391,
-    "pace_adjust": 0.37,
+    "opp_ortg": 100.2,
+    "opp_drtg": 101.1,
+    "sos": -1.1,
+    "ncsos": 1.7,
+    "opp_adjust": -0.28,
+    "pace_adjust": 0.438,
     "adj_ff": {
-      "efg_pct": 52.0,
-      "tov_pct": 18.3,
-      "oreb_pct": 27.0,
-      "ft_rate": 29.2,
-      "opp_efg_pct": 51.0,
-      "opp_tov_pct": 17.8,
-      "dreb_pct": 67.3,
-      "opp_ft_rate": 33.5
+      "efg_pct": 51.6,
+      "tov_pct": 18.0,
+      "oreb_pct": 26.6,
+      "ft_rate": 30.0,
+      "opp_efg_pct": 51.4,
+      "opp_tov_pct": 18.0,
+      "dreb_pct": 67.4,
+      "opp_ft_rate": 33.8
     }
   },
   "players": [

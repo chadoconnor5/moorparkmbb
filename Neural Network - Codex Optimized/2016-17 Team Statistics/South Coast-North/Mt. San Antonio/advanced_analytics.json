@@ -260,6 +260,22 @@
         ]
       },
       {
+        "date": "1/6/2017",
+        "opp": "San Bernardino Valley",
+        "o": [
+          57.78,
+          19.99,
+          26.32,
+          42.22
+        ],
+        "d": [
+          56.45,
+          23.11,
+          46.67,
+          29.03
+        ]
+      },
+      {
         "date": "1/18/2017",
         "opp": "East Los Angeles",
         "o": [
@@ -418,13 +434,29 @@
           39.29,
           45.65
         ]
+      },
+      {
+        "date": "2/24/2017",
+        "opp": "San Diego City",
+        "o": [
+          40.18,
+          27.53,
+          25.71,
+          41.07
+        ],
+        "d": [
+          51.02,
+          27.77,
+          32.35,
+          71.43
+        ]
       }
     ],
-    "possessions": 73.1,
-    "tempo": 73.1,
-    "ortg": 102.0,
-    "drtg": 97.5,
-    "net_rtg": 4.5,
+    "possessions": 72.9,
+    "tempo": 72.9,
+    "ortg": 101.9,
+    "drtg": 97.7,
+    "net_rtg": 4.2,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -668,9 +700,9 @@
       },
       {
         "date": "1/6/2017",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 65,
@@ -833,9 +865,9 @@
       },
       {
         "date": "2/24/2017",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 62,
@@ -851,20 +883,20 @@
     "opp_tov_pct": 26.3,
     "opp_ft_rate": 48.6,
     "opp_ts_pct": 54.0,
-    "opp_ortg": 101.4,
-    "opp_drtg": 99.5,
-    "sos": 2.0,
-    "ncsos": 3.1,
-    "opp_adjust": 0.098,
-    "pace_adjust": 0.047,
+    "opp_ortg": 101.7,
+    "opp_drtg": 99.0,
+    "sos": 2.9,
+    "ncsos": 4.7,
+    "opp_adjust": 0.011,
+    "pace_adjust": 0.099,
     "adj_ff": {
       "efg_pct": 51.9,
-      "tov_pct": 20.0,
-      "oreb_pct": 33.7,
-      "ft_rate": 40.2,
-      "opp_efg_pct": 49.5,
-      "opp_tov_pct": 23.4,
-      "dreb_pct": 72.1,
+      "tov_pct": 20.1,
+      "oreb_pct": 33.3,
+      "ft_rate": 40.0,
+      "opp_efg_pct": 49.7,
+      "opp_tov_pct": 23.5,
+      "dreb_pct": 71.7,
       "opp_ft_rate": 45.2
     }
   },

@@ -84,6 +84,38 @@
         ]
       },
       {
+        "date": "11/18/2016",
+        "opp": "Rio Hondo",
+        "o": [
+          45.37,
+          20.52,
+          14.71,
+          20.37
+        ],
+        "d": [
+          50.0,
+          29.77,
+          32.14,
+          26.0
+        ]
+      },
+      {
+        "date": "11/19/2016",
+        "opp": "MiraCosta",
+        "o": [
+          58.96,
+          15.16,
+          15.79,
+          19.4
+        ],
+        "d": [
+          53.68,
+          12.65,
+          47.22,
+          55.88
+        ]
+      },
+      {
         "date": "12/2/2016",
         "opp": "Palomar",
         "o": [
@@ -97,6 +129,22 @@
           29.53,
           16.13,
           52.08
+        ]
+      },
+      {
+        "date": "12/3/2016",
+        "opp": "San Diego City",
+        "o": [
+          35.85,
+          28.79,
+          18.18,
+          49.06
+        ],
+        "d": [
+          58.59,
+          27.14,
+          37.14,
+          26.56
         ]
       },
       {
@@ -177,6 +225,22 @@
           18.11,
           39.47,
           43.08
+        ]
+      },
+      {
+        "date": "1/4/2017",
+        "opp": "San Diego City",
+        "o": [
+          45.83,
+          15.93,
+          23.08,
+          43.33
+        ],
+        "d": [
+          54.48,
+          16.2,
+          42.42,
+          44.78
         ]
       },
       {
@@ -356,11 +420,11 @@
         ]
       }
     ],
-    "possessions": 75.6,
-    "tempo": 74.1,
-    "ortg": 100.4,
-    "drtg": 104.5,
-    "net_rtg": -4.1,
+    "possessions": 75.8,
+    "tempo": 74.5,
+    "ortg": 99.4,
+    "drtg": 104.6,
+    "net_rtg": -5.2,
     "game_ratings": [
       {
         "date": "11/3/2016",
@@ -424,9 +488,9 @@
       },
       {
         "date": "11/18/2016",
-        "opponent": "RIOHONDO",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Rio Hondo",
+        "canonical_opponent": "Rio Hondo",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 58,
@@ -439,9 +503,9 @@
       },
       {
         "date": "11/19/2016",
-        "opponent": "MIRACOST",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "MiraCosta",
+        "canonical_opponent": "MiraCosta",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 85,
@@ -469,9 +533,9 @@
       },
       {
         "date": "12/3/2016",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 56,
@@ -559,9 +623,9 @@
       },
       {
         "date": "1/4/2017",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 73,
@@ -742,21 +806,21 @@
     "opp_tov_pct": 20.0,
     "opp_ft_rate": 35.2,
     "opp_ts_pct": 56.2,
-    "opp_ortg": 99.2,
-    "opp_drtg": 101.6,
-    "sos": -2.6,
-    "ncsos": -1.1,
-    "opp_adjust": -0.494,
-    "pace_adjust": -0.191,
+    "opp_ortg": 99.3,
+    "opp_drtg": 100.9,
+    "sos": -1.9,
+    "ncsos": 0.3,
+    "opp_adjust": -0.441,
+    "pace_adjust": -0.237,
     "adj_ff": {
-      "efg_pct": 49.5,
-      "tov_pct": 15.8,
-      "oreb_pct": 23.9,
-      "ft_rate": 30.2,
-      "opp_efg_pct": 52.7,
-      "opp_tov_pct": 18.5,
-      "dreb_pct": 69.8,
-      "opp_ft_rate": 36.3
+      "efg_pct": 49.4,
+      "tov_pct": 16.1,
+      "oreb_pct": 22.9,
+      "ft_rate": 30.3,
+      "opp_efg_pct": 52.9,
+      "opp_tov_pct": 18.9,
+      "dreb_pct": 68.7,
+      "opp_ft_rate": 36.4
     }
   },
   "players": [

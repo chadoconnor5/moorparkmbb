@@ -6,7 +6,7 @@
   "source": "scrape_old_season team page + scrape_old_boxes box scores",
   "records": {
     "Overall (.370)": "10-17",
-    "Conference (.500)": "5-5"
+    "Conference (.500)": "6-6"
   },
   "games": [
     {
@@ -305,7 +305,7 @@
       "result": "W, 78-57",
       "status": "Final",
       "notes": "",
-      "is_conference": false,
+      "is_conference": true,
       "boxscore_url": "/sports/mbkb/2016-17/boxscores/20170113_g5vc.xml",
       "video_url": "",
       "win_loss": "W",
@@ -401,7 +401,7 @@
       "result": "L, 62-56",
       "status": "Final",
       "notes": "",
-      "is_conference": false,
+      "is_conference": true,
       "boxscore_url": "/sports/mbkb/2016-17/boxscores/20170208_vncf.xml",
       "video_url": "",
       "win_loss": "L",

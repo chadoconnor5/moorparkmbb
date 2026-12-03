@@ -100,6 +100,22 @@
         ]
       },
       {
+        "date": "11/18/2016",
+        "opp": "LA Trade Tech",
+        "o": [
+          49.34,
+          21.39,
+          41.3,
+          35.53
+        ],
+        "d": [
+          41.77,
+          12.07,
+          30.61,
+          43.04
+        ]
+      },
+      {
         "date": "11/19/2016",
         "opp": "Moorpark",
         "o": [
@@ -292,6 +308,38 @@
         ]
       },
       {
+        "date": "1/18/2017",
+        "opp": "San Bernardino Valley",
+        "o": [
+          54.81,
+          15.16,
+          18.18,
+          40.38
+        ],
+        "d": [
+          58.33,
+          25.4,
+          37.5,
+          42.59
+        ]
+      },
+      {
+        "date": "1/21/2017",
+        "opp": "Mt. San Jacinto",
+        "o": [
+          52.63,
+          19.91,
+          25.0,
+          45.61
+        ],
+        "d": [
+          58.59,
+          18.66,
+          33.33,
+          29.69
+        ]
+      },
+      {
         "date": "1/25/2017",
         "opp": "Palomar",
         "o": [
@@ -340,6 +388,22 @@
         ]
       },
       {
+        "date": "2/8/2017",
+        "opp": "San Bernardino Valley",
+        "o": [
+          49.19,
+          12.8,
+          3.45,
+          24.19
+        ],
+        "d": [
+          44.53,
+          12.73,
+          40.62,
+          57.81
+        ]
+      },
+      {
         "date": "2/15/2017",
         "opp": "Palomar",
         "o": [
@@ -372,11 +436,11 @@
         ]
       }
     ],
-    "possessions": 77.0,
-    "tempo": 77.0,
-    "ortg": 102.9,
-    "drtg": 102.3,
-    "net_rtg": 0.6,
+    "possessions": 77.1,
+    "tempo": 77.1,
+    "ortg": 102.8,
+    "drtg": 102.8,
+    "net_rtg": 0.0,
     "game_ratings": [
       {
         "date": "11/3/2016",
@@ -470,9 +534,9 @@
       },
       {
         "date": "11/18/2016",
-        "opponent": "LATRADET",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "LA Trade Tech",
+        "canonical_opponent": "LA Trade Tech",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 88,
@@ -680,9 +744,9 @@
       },
       {
         "date": "1/18/2017",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 71,
@@ -695,9 +759,9 @@
       },
       {
         "date": "1/21/2017",
-        "opponent": "MSJC",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Mt. San Jacinto",
+        "canonical_opponent": "Mt. San Jacinto",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 76,
@@ -755,9 +819,9 @@
       },
       {
         "date": "2/8/2017",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 70,
@@ -818,21 +882,21 @@
     "opp_tov_pct": 18.1,
     "opp_ft_rate": 36.9,
     "opp_ts_pct": 52.6,
-    "opp_ortg": 100.1,
-    "opp_drtg": 100.6,
-    "sos": -0.4,
-    "ncsos": 0.0,
-    "opp_adjust": -0.737,
-    "pace_adjust": 0.112,
+    "opp_ortg": 100.7,
+    "opp_drtg": 100.3,
+    "sos": 0.4,
+    "ncsos": -0.4,
+    "opp_adjust": -0.643,
+    "pace_adjust": 0.095,
     "adj_ff": {
-      "efg_pct": 50.3,
-      "tov_pct": 15.5,
-      "oreb_pct": 27.9,
-      "ft_rate": 39.2,
-      "opp_efg_pct": 50.7,
-      "opp_tov_pct": 18.4,
-      "dreb_pct": 66.9,
-      "opp_ft_rate": 36.0
+      "efg_pct": 50.5,
+      "tov_pct": 15.7,
+      "oreb_pct": 27.3,
+      "ft_rate": 38.4,
+      "opp_efg_pct": 50.6,
+      "opp_tov_pct": 18.1,
+      "dreb_pct": 67.1,
+      "opp_ft_rate": 36.4
     }
   },
   "players": [

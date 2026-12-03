@@ -68,6 +68,22 @@
         ]
       },
       {
+        "date": "11/18/2016",
+        "opp": "San Bernardino Valley",
+        "o": [
+          54.79,
+          11.92,
+          27.03,
+          31.51
+        ],
+        "d": [
+          62.71,
+          11.74,
+          26.92,
+          55.93
+        ]
+      },
+      {
         "date": "11/19/2016",
         "opp": "Riverside",
         "o": [
@@ -97,6 +113,22 @@
           19.23,
           39.39,
           33.75
+        ]
+      },
+      {
+        "date": "12/6/2016",
+        "opp": "East Los Angeles",
+        "o": [
+          50.0,
+          17.67,
+          9.68,
+          47.92
+        ],
+        "d": [
+          56.67,
+          14.4,
+          42.31,
+          36.67
         ]
       },
       {
@@ -324,11 +356,11 @@
         ]
       }
     ],
-    "possessions": 72.1,
-    "tempo": 71.7,
-    "ortg": 94.2,
-    "drtg": 102.1,
-    "net_rtg": -7.9,
+    "possessions": 72.3,
+    "tempo": 71.3,
+    "ortg": 94.9,
+    "drtg": 102.6,
+    "net_rtg": -7.7,
     "game_ratings": [
       {
         "date": "11/3/2016",
@@ -407,9 +439,9 @@
       },
       {
         "date": "11/18/2016",
-        "opponent": "San Bernardino",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Bernardino Valley",
+        "canonical_opponent": "San Bernardino Valley",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 92,
@@ -452,9 +484,9 @@
       },
       {
         "date": "12/6/2016",
-        "opponent": "East L.A. Huskies",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "East Los Angeles",
+        "canonical_opponent": "East Los Angeles",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 64,
@@ -710,21 +742,21 @@
     "opp_tov_pct": 20.8,
     "opp_ft_rate": 39.1,
     "opp_ts_pct": 56.1,
-    "opp_ortg": 101.4,
-    "opp_drtg": 100.5,
-    "sos": 0.8,
-    "ncsos": -1.1,
-    "opp_adjust": -0.097,
-    "pace_adjust": 0.236,
+    "opp_ortg": 101.8,
+    "opp_drtg": 100.2,
+    "sos": 1.6,
+    "ncsos": 0.5,
+    "opp_adjust": -0.024,
+    "pace_adjust": 0.299,
     "adj_ff": {
-      "efg_pct": 46.4,
-      "tov_pct": 17.4,
-      "oreb_pct": 27.4,
-      "ft_rate": 30.6,
-      "opp_efg_pct": 52.0,
-      "opp_tov_pct": 19.7,
-      "dreb_pct": 67.6,
-      "opp_ft_rate": 37.1
+      "efg_pct": 46.8,
+      "tov_pct": 17.2,
+      "oreb_pct": 27.0,
+      "ft_rate": 31.0,
+      "opp_efg_pct": 52.4,
+      "opp_tov_pct": 19.3,
+      "dreb_pct": 67.9,
+      "opp_ft_rate": 37.4
     }
   },
   "players": [

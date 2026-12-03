@@ -340,6 +340,22 @@
         ]
       },
       {
+        "date": "1/27/2017",
+        "opp": "Mt. San Jacinto",
+        "o": [
+          56.15,
+          8.28,
+          26.47,
+          33.85
+        ],
+        "d": [
+          42.98,
+          17.06,
+          28.21,
+          45.61
+        ]
+      },
+      {
         "date": "2/3/2017",
         "opp": "Palomar",
         "o": [
@@ -420,11 +436,11 @@
         ]
       }
     ],
-    "possessions": 74.7,
-    "tempo": 73.8,
-    "ortg": 106.7,
-    "drtg": 96.3,
-    "net_rtg": 10.4,
+    "possessions": 74.6,
+    "tempo": 73.7,
+    "ortg": 107.3,
+    "drtg": 95.9,
+    "net_rtg": 11.4,
     "game_ratings": [
       {
         "date": "11/3/2016",
@@ -758,9 +774,9 @@
       },
       {
         "date": "1/27/2017",
-        "opponent": "MSJC",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Mt. San Jacinto",
+        "canonical_opponent": "Mt. San Jacinto",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 90,
@@ -867,20 +883,20 @@
     "opp_ft_rate": 44.8,
     "opp_ts_pct": 52.1,
     "opp_ortg": 102.1,
-    "opp_drtg": 99.9,
-    "sos": 2.4,
-    "ncsos": 4.2,
-    "opp_adjust": -0.187,
-    "pace_adjust": -0.374,
+    "opp_drtg": 100.0,
+    "sos": 2.3,
+    "ncsos": 3.8,
+    "opp_adjust": -0.124,
+    "pace_adjust": -0.434,
     "adj_ff": {
-      "efg_pct": 50.9,
-      "tov_pct": 18.5,
-      "oreb_pct": 36.4,
-      "ft_rate": 47.9,
-      "opp_efg_pct": 49.5,
-      "opp_tov_pct": 19.9,
-      "dreb_pct": 74.7,
-      "opp_ft_rate": 41.8
+      "efg_pct": 51.1,
+      "tov_pct": 18.3,
+      "oreb_pct": 35.9,
+      "ft_rate": 47.5,
+      "opp_efg_pct": 49.3,
+      "opp_tov_pct": 19.8,
+      "dreb_pct": 74.6,
+      "opp_ft_rate": 42.2
     }
   },
   "players": [

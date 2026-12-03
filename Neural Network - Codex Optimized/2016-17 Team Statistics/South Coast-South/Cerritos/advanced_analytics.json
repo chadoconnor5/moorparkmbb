@@ -20,6 +20,22 @@
     "scposs": 1016.29,
     "game_ff": [
       {
+        "date": "11/3/2016",
+        "opp": "Rio Hondo",
+        "o": [
+          55.17,
+          24.87,
+          40.0,
+          41.38
+        ],
+        "d": [
+          55.0,
+          21.44,
+          17.24,
+          42.0
+        ]
+      },
+      {
         "date": "11/4/2016",
         "opp": "San Diego Miramar",
         "o": [
@@ -148,6 +164,22 @@
         ]
       },
       {
+        "date": "12/10/2016",
+        "opp": "Allan Hancock",
+        "o": [
+          72.22,
+          17.3,
+          30.77,
+          23.81
+        ],
+        "d": [
+          52.13,
+          29.82,
+          34.62,
+          61.7
+        ]
+      },
+      {
         "date": "12/16/2016",
         "opp": "Oxnard",
         "o": [
@@ -228,6 +260,38 @@
         ]
       },
       {
+        "date": "1/14/2017",
+        "opp": "Rio Hondo",
+        "o": [
+          59.09,
+          28.72,
+          26.09,
+          30.91
+        ],
+        "d": [
+          35.71,
+          21.46,
+          8.57,
+          18.57
+        ]
+      },
+      {
+        "date": "1/18/2017",
+        "opp": "Compton",
+        "o": [
+          61.21,
+          27.44,
+          20.0,
+          37.93
+        ],
+        "d": [
+          44.03,
+          20.58,
+          38.64,
+          61.19
+        ]
+      },
+      {
         "date": "1/20/2017",
         "opp": "LA Southwest",
         "o": [
@@ -241,6 +305,22 @@
           23.87,
           30.95,
           40.68
+        ]
+      },
+      {
+        "date": "1/25/2017",
+        "opp": "LA Harbor",
+        "o": [
+          46.92,
+          14.14,
+          32.43,
+          44.62
+        ],
+        "d": [
+          50.75,
+          13.24,
+          30.3,
+          26.87
         ]
       },
       {
@@ -324,6 +404,22 @@
         ]
       },
       {
+        "date": "2/17/2017",
+        "opp": "El Camino",
+        "o": [
+          56.4,
+          20.64,
+          34.78,
+          63.95
+        ],
+        "d": [
+          46.7,
+          18.78,
+          38.81,
+          38.68
+        ]
+      },
+      {
         "date": "2/24/2017",
         "opp": "Citrus",
         "o": [
@@ -340,17 +436,17 @@
         ]
       }
     ],
-    "possessions": 73.9,
-    "tempo": 72.6,
-    "ortg": 102.6,
-    "drtg": 96.3,
-    "net_rtg": 6.3,
+    "possessions": 76.6,
+    "tempo": 75.2,
+    "ortg": 103.2,
+    "drtg": 96.8,
+    "net_rtg": 6.4,
     "game_ratings": [
       {
         "date": "11/3/2016",
-        "opponent": "RIOHONDO",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Rio Hondo",
+        "canonical_opponent": "Rio Hondo",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 77,
@@ -498,9 +594,9 @@
       },
       {
         "date": "12/10/2016",
-        "opponent": "ALLANHAN",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Allan Hancock",
+        "canonical_opponent": "Allan Hancock",
+        "in_system": true,
         "is_conference": false,
         "location": "Home",
         "team_score": 103,
@@ -588,9 +684,9 @@
       },
       {
         "date": "1/14/2017",
-        "opponent": "RIOHONDO",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Rio Hondo",
+        "canonical_opponent": "Rio Hondo",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 78,
@@ -603,9 +699,9 @@
       },
       {
         "date": "1/18/2017",
-        "opponent": "ECC Compton Ctr",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Compton",
+        "canonical_opponent": "Compton",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 89,
@@ -633,9 +729,9 @@
       },
       {
         "date": "1/25/2017",
-        "opponent": "Los Angeles Harbor",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "LA Harbor",
+        "canonical_opponent": "LA Harbor",
+        "in_system": true,
         "is_conference": true,
         "location": "Home",
         "team_score": 81,
@@ -738,9 +834,9 @@
       },
       {
         "date": "2/17/2017",
-        "opponent": "ELCAMINO",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "El Camino",
+        "canonical_opponent": "El Camino",
+        "in_system": true,
         "is_conference": true,
         "location": "Away",
         "team_score": 129,
@@ -771,21 +867,21 @@
     "opp_tov_pct": 19.8,
     "opp_ft_rate": 38.2,
     "opp_ts_pct": 50.4,
-    "opp_ortg": 101.7,
-    "opp_drtg": 100.7,
-    "sos": 0.8,
-    "ncsos": 2.0,
-    "opp_adjust": -0.42,
-    "pace_adjust": -0.15,
+    "opp_ortg": 101.3,
+    "opp_drtg": 101.2,
+    "sos": -0.2,
+    "ncsos": 0.5,
+    "opp_adjust": -0.307,
+    "pace_adjust": -0.1,
     "adj_ff": {
-      "efg_pct": 49.9,
-      "tov_pct": 17.8,
-      "oreb_pct": 31.2,
-      "ft_rate": 41.8,
-      "opp_efg_pct": 48.2,
-      "opp_tov_pct": 18.8,
-      "dreb_pct": 71.6,
-      "opp_ft_rate": 36.3
+      "efg_pct": 51.0,
+      "tov_pct": 18.3,
+      "oreb_pct": 30.8,
+      "ft_rate": 42.0,
+      "opp_efg_pct": 48.1,
+      "opp_tov_pct": 19.0,
+      "dreb_pct": 71.9,
+      "opp_ft_rate": 37.3
     }
   },
   "players": [

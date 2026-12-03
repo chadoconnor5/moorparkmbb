@@ -52,6 +52,22 @@
         ]
       },
       {
+        "date": "11/5/2016",
+        "opp": "Monterey Peninsula",
+        "o": [
+          40.0,
+          13.57,
+          45.0,
+          29.09
+        ],
+        "d": [
+          48.96,
+          9.88,
+          36.36,
+          64.58
+        ]
+      },
+      {
         "date": "11/10/2016",
         "opp": "De Anza",
         "o": [
@@ -436,11 +452,11 @@
         ]
       }
     ],
-    "possessions": 71.4,
-    "tempo": 71.4,
-    "ortg": 101.7,
-    "drtg": 102.5,
-    "net_rtg": -0.8,
+    "possessions": 70.9,
+    "tempo": 70.9,
+    "ortg": 101.4,
+    "drtg": 103.1,
+    "net_rtg": -1.7,
     "game_ratings": [
       {
         "date": "11/1/2016",
@@ -489,9 +505,9 @@
       },
       {
         "date": "11/5/2016",
-        "opponent": "Monterey",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Monterey Peninsula",
+        "canonical_opponent": "Monterey Peninsula",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 56,
@@ -868,20 +884,20 @@
     "opp_ft_rate": 36.7,
     "opp_ts_pct": 51.6,
     "opp_ortg": 100.8,
-    "opp_drtg": 102.3,
+    "opp_drtg": 102.2,
     "sos": -1.5,
-    "ncsos": -1.7,
-    "opp_adjust": -0.17,
-    "pace_adjust": 0.099,
+    "ncsos": -1.8,
+    "opp_adjust": -0.107,
+    "pace_adjust": 0.301,
     "adj_ff": {
-      "efg_pct": 50.2,
-      "tov_pct": 19.0,
-      "oreb_pct": 30.6,
+      "efg_pct": 49.9,
+      "tov_pct": 18.9,
+      "oreb_pct": 30.9,
       "ft_rate": 31.7,
-      "opp_efg_pct": 48.6,
-      "opp_tov_pct": 18.4,
-      "dreb_pct": 68.2,
-      "opp_ft_rate": 36.1
+      "opp_efg_pct": 48.8,
+      "opp_tov_pct": 18.3,
+      "dreb_pct": 68.1,
+      "opp_ft_rate": 36.8
     }
   },
   "players": [

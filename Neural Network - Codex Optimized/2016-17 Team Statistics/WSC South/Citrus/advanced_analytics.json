@@ -36,6 +36,22 @@
         ]
       },
       {
+        "date": "11/5/2016",
+        "opp": "San Diego City",
+        "o": [
+          30.47,
+          20.79,
+          28.89,
+          57.81
+        ],
+        "d": [
+          53.45,
+          28.27,
+          42.86,
+          46.55
+        ]
+      },
+      {
         "date": "11/6/2016",
         "opp": "Mt. San Jacinto",
         "o": [
@@ -84,6 +100,22 @@
         ]
       },
       {
+        "date": "11/12/2016",
+        "opp": "San Diego City",
+        "o": [
+          44.34,
+          25.43,
+          23.33,
+          73.58
+        ],
+        "d": [
+          49.09,
+          28.0,
+          27.59,
+          56.36
+        ]
+      },
+      {
         "date": "11/16/2016",
         "opp": "LA Southwest",
         "o": [
@@ -97,6 +129,22 @@
           24.55,
           20.69,
           29.03
+        ]
+      },
+      {
+        "date": "11/19/2016",
+        "opp": "Desert",
+        "o": [
+          64.67,
+          14.6,
+          35.48,
+          17.33
+        ],
+        "d": [
+          33.8,
+          23.18,
+          36.0,
+          19.72
         ]
       },
       {
@@ -468,11 +516,11 @@
         ]
       }
     ],
-    "possessions": 78.4,
-    "tempo": 77.7,
-    "ortg": 105.9,
-    "drtg": 95.9,
-    "net_rtg": 10.0,
+    "possessions": 78.8,
+    "tempo": 78.2,
+    "ortg": 105.7,
+    "drtg": 94.9,
+    "net_rtg": 10.8,
     "game_ratings": [
       {
         "date": "11/4/2016",
@@ -491,9 +539,9 @@
       },
       {
         "date": "11/5/2016",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Away",
         "team_score": 60,
@@ -551,9 +599,9 @@
       },
       {
         "date": "11/12/2016",
-        "opponent": "San Diego",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "San Diego City",
+        "canonical_opponent": "San Diego City",
+        "in_system": true,
         "is_conference": false,
         "location": "Neutral",
         "team_score": 77,
@@ -581,9 +629,9 @@
       },
       {
         "date": "11/19/2016",
-        "opponent": "COD",
-        "canonical_opponent": null,
-        "in_system": false,
+        "opponent": "Desert",
+        "canonical_opponent": "Desert",
+        "in_system": true,
         "is_conference": false,
         "location": "Home",
         "team_score": 106,
@@ -944,21 +992,21 @@
     "opp_tov_pct": 22.8,
     "opp_ft_rate": 37.1,
     "opp_ts_pct": 51.2,
-    "opp_ortg": 100.7,
-    "opp_drtg": 99.7,
-    "sos": 0.9,
-    "ncsos": 1.9,
-    "opp_adjust": -0.451,
-    "pace_adjust": -0.321,
+    "opp_ortg": 100.6,
+    "opp_drtg": 99.3,
+    "sos": 1.2,
+    "ncsos": 2.3,
+    "opp_adjust": -0.581,
+    "pace_adjust": -0.324,
     "adj_ff": {
-      "efg_pct": 50.1,
-      "tov_pct": 17.6,
-      "oreb_pct": 32.6,
-      "ft_rate": 36.5,
-      "opp_efg_pct": 48.9,
-      "opp_tov_pct": 20.7,
-      "dreb_pct": 71.8,
-      "opp_ft_rate": 36.8
+      "efg_pct": 50.0,
+      "tov_pct": 17.7,
+      "oreb_pct": 32.3,
+      "ft_rate": 37.2,
+      "opp_efg_pct": 48.6,
+      "opp_tov_pct": 21.0,
+      "dreb_pct": 71.3,
+      "opp_ft_rate": 37.2
     }
   },
   "players": [
