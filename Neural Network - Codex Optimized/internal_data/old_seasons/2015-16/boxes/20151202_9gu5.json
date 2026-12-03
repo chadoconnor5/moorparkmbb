@@ -1,0 +1,435 @@
+{
+ "visitor": "LA Trade Tech",
+ "home": "Oxnard",
+ "date": "12/2/2015",
+ "score": {
+  "LA Trade Tech": 70,
+  "Oxnard": 81
+ },
+ "teams": {
+  "LA Trade Tech": [
+   {
+    "name": "#1 Michael Murphy",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-9",
+     "3PM-A": "1-4",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "8",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Leroy Jones",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-14",
+     "3PM-A": "1-8",
+     "FTM-A": "1-1",
+     "OREB": "1",
+     "DREB": "4",
+     "REB": "5",
+     "AST": "6",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "4",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Donte Medford",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-21",
+     "3PM-A": "4-16",
+     "FTM-A": "1-2",
+     "OREB": "9",
+     "DREB": "0",
+     "REB": "9",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "19"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Matthew Brown",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-18",
+     "3PM-A": "0-3",
+     "FTM-A": "1-2",
+     "OREB": "5",
+     "DREB": "5",
+     "REB": "10",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#33 Dajion Henderson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Cecil Works",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Philip Morgan",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Braylin Simmons",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-5",
+     "3PM-A": "1-1",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#31 Terrance Branch",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Antonio Singleton",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-15",
+     "3PM-A": "3-8",
+     "FTM-A": "3-4",
+     "OREB": "4",
+     "DREB": "3",
+     "REB": "7",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "16"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Oxnard": [
+   {
+    "name": "#4 DaShaun Nixon",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "2-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Jeremiah Wilson",
+    "stats": {
+     "MIN": "32",
+     "FGM-A": "5-8",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Terrance Nunnery",
+    "stats": {
+     "MIN": "32",
+     "FGM-A": "2-8",
+     "3PM-A": "2-7",
+     "FTM-A": "7-7",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 DeSean Scott",
+    "stats": {
+     "MIN": "36",
+     "FGM-A": "11-25",
+     "3PM-A": "1-5",
+     "FTM-A": "7-11",
+     "OREB": "3",
+     "DREB": "16",
+     "REB": "19",
+     "AST": "1",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "1",
+     "PTS": "30"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#34 Marte Tyler",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "3-5",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "4",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 MacDaniel DeJoya",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-3",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 Gregory Chew",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 D'dante Freeman",
+    "stats": {
+     "MIN": "2",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#30 Tristian Mason",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Darius Hamilton",
+    "stats": {
+     "MIN": "22",
+     "FGM-A": "7-16",
+     "3PM-A": "1-2",
+     "FTM-A": "1-1",
+     "OREB": "7",
+     "DREB": "3",
+     "REB": "10",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "16"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#44 Alvin Murry",
+    "stats": {
+     "MIN": "2",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
