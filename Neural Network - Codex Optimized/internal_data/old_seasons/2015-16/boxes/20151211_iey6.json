@@ -1,0 +1,455 @@
+{
+ "visitor": "Redwoods",
+ "home": "Bakersfield",
+ "date": "12/11/2015",
+ "score": {
+  "Redwoods": 66,
+  "Bakersfield": 95
+ },
+ "teams": {
+  "Redwoods": [
+   {
+    "name": "#4 Tule O'Rourke",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-10",
+     "3PM-A": "0-5",
+     "FTM-A": "3-4",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "3",
+     "BLK": "2",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Justin Claus",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-6",
+     "3PM-A": "0-5",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 DeAndre Winston",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-8",
+     "3PM-A": "1-3",
+     "FTM-A": "3-5",
+     "OREB": "0",
+     "DREB": "7",
+     "REB": "7",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Loris Hervey",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-15",
+     "3PM-A": "5-7",
+     "FTM-A": "4-4",
+     "OREB": "3",
+     "DREB": "2",
+     "REB": "5",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "21"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Will Ingersoll",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-8",
+     "3PM-A": "0-1",
+     "FTM-A": "4-6",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Rishod Abraham",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-6",
+     "3PM-A": "0-1",
+     "FTM-A": "8-10",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "10"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Devon Sanchez",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "1-3",
+     "FTM-A": "5-10",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Christian Reyes",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Bakersfield": [
+   {
+    "name": "f 15 CJ Johnson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 25 Sean Leflore",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 33 Dequan Green",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-10",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "f 40 Dathan Towns",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "2",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 1 Jameik Riviere",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-16",
+     "3PM-A": "2-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "11",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "16"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 3 Lawrence Moore",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "6-10",
+     "3PM-A": "1-2",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "4",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 10 Treyvon Armstrong",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-5",
+     "3PM-A": "3-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 21 JC Broussard",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 22 Shane Christie",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "0-0",
+     "FTM-A": "1-3",
+     "OREB": "2",
+     "DREB": "3",
+     "REB": "5",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 23 Deandre Dickson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-5",
+     "3PM-A": "0-0",
+     "FTM-A": "4-5",
+     "OREB": "2",
+     "DREB": "6",
+     "REB": "8",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "12"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "g 34 Arthur Tondin",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 James Pendleton",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-7",
+     "3PM-A": "0-2",
+     "FTM-A": "5-6",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "3",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "11"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Nick Velasquez",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-8",
+     "3PM-A": "3-4",
+     "FTM-A": "3-3",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "16"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#30 Sky Seay",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-3",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "3",
+     "DREB": "6",
+     "REB": "9",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "5",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

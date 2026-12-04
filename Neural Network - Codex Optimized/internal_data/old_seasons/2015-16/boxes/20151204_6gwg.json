@@ -1,0 +1,533 @@
+{
+ "visitor": "San Bernardino Valley",
+ "home": "Glendale",
+ "date": "2015-12-04",
+ "score": {
+  "San Bernardino Valley": 74,
+  "Glendale": 62
+ },
+ "teams": {
+  "San Bernardino Valley": [
+   {
+    "name": "#3 Ja Morgan",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "3-8",
+     "3PM-A": "1-3",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Trey Edwards",
+    "stats": {
+     "MIN": "20",
+     "FGM-A": "2-5",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "5",
+     "REB": "6",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Perris Hicks",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "7-11",
+     "3PM-A": "5-7",
+     "FTM-A": "2-3",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "0",
+     "PTS": "21"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Zach Rollins",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "0-7",
+     "3PM-A": "0-3",
+     "FTM-A": "2-2",
+     "OREB": "3",
+     "DREB": "2",
+     "REB": "5",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Robert Lewis",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "6-12",
+     "3PM-A": "0-4",
+     "FTM-A": "1-1",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "5",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Jacardo Hawkins",
+    "stats": {
+     "MIN": "20",
+     "FGM-A": "4-6",
+     "3PM-A": "0-0",
+     "FTM-A": "4-4",
+     "OREB": "1",
+     "DREB": "8",
+     "REB": "9",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "12"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Brandon Jolley",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "1-4",
+     "3PM-A": "0-0",
+     "FTM-A": "4-4",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#13 Dock Gooch",
+    "stats": {
+     "MIN": "9",
+     "FGM-A": "1-2",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Steven Adams",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "7",
+     "REB": "8",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Jalen Thornton",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "TM TEAM",
+    "stats": {
+     "MIN": "0-0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "2",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Glendale": [
+   {
+    "name": "#10 Juwan Thomas",
+    "stats": {
+     "MIN": "25",
+     "FGM-A": "2-7",
+     "3PM-A": "2-6",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Cesar Reyes",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "5-11",
+     "3PM-A": "5-9",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Cole Currie",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "1-6",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#40 Joshua Toms",
+    "stats": {
+     "MIN": "17",
+     "FGM-A": "2-7",
+     "3PM-A": "1-5",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#45 Ange-Michel Kuo",
+    "stats": {
+     "MIN": "17",
+     "FGM-A": "4-6",
+     "3PM-A": "0-1",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Elie Mutombo",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Deron Johnson",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#21 Michael Commey",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "3-4",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Jarrod Molnar",
+    "stats": {
+     "MIN": "14",
+     "FGM-A": "1-6",
+     "3PM-A": "1-3",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#30 Kenneth Daniel",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "1-4",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Roland Henderson",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "1"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Brandon Hardy",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "4-6",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#35 Raffi Jivagalian",
+    "stats": {
+     "MIN": "3",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#44 Adrian Gutierrez",
+    "stats": {
+     "MIN": "23",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "3-7",
+     "OREB": "2",
+     "DREB": "2",
+     "REB": "4",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "TM TEAM",
+    "stats": {
+     "MIN": "0-0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0",
+     "OREB": "4",
+     "DREB": "4",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

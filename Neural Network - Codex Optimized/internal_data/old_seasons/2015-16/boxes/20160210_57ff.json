@@ -1,0 +1,455 @@
+{
+ "visitor": "Santa Monica",
+ "home": "West LA",
+ "date": "2/10/2016",
+ "score": {
+  "Santa Monica": 87,
+  "West LA": 81
+ },
+ "teams": {
+  "Santa Monica": [
+   {
+    "name": "#5 Nicholas Smiley",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-5",
+     "3PM-A": "0-0",
+     "FTM-A": "6-8",
+     "OREB": "2",
+     "DREB": "6",
+     "REB": "8",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Brandon Baker",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "9-16",
+     "3PM-A": "6-10",
+     "FTM-A": "6-10",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "30"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#11 Brandon Crawford",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Isiah Ajiboye",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-9",
+     "3PM-A": "0-2",
+     "FTM-A": "4-7",
+     "OREB": "1",
+     "DREB": "6",
+     "REB": "7",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Duncan Douglas",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-11",
+     "3PM-A": "1-6",
+     "FTM-A": "6-6",
+     "OREB": "1",
+     "DREB": "11",
+     "REB": "12",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Erron Vaughn",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-8",
+     "3PM-A": "0-1",
+     "FTM-A": "5-6",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "13"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#3 Kristopher Berry",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 Ricky Bryant",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Carter Gallo",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "1-3",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#20 Jason Carter",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Jordan Starling",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "West LA": [
+   {
+    "name": "#0 Marvin Butler",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "2-5",
+     "3PM-A": "1-4",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "5",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#1 Malek Hijazi",
+    "stats": {
+     "MIN": "31",
+     "FGM-A": "3-5",
+     "3PM-A": "1-1",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "6",
+     "REB": "7",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Joseph Campos",
+    "stats": {
+     "MIN": "45",
+     "FGM-A": "6-15",
+     "3PM-A": "5-11",
+     "FTM-A": "2-4",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "4",
+     "STL": "4",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "19"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#3 Ovie Tomakili",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "4-9",
+     "3PM-A": "0-3",
+     "FTM-A": "2-4",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "2",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Craig Owens",
+    "stats": {
+     "MIN": "39",
+     "FGM-A": "1-16",
+     "3PM-A": "1-8",
+     "FTM-A": "2-4",
+     "OREB": "4",
+     "DREB": "8",
+     "REB": "12",
+     "AST": "4",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "5"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 Darryl Matthews",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#5 Bryon Flournoy",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Anthony Gilmer",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "3-7",
+     "3PM-A": "3-4",
+     "FTM-A": "0-0",
+     "OREB": "3",
+     "DREB": "0",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 Isiah Price",
+    "stats": {
+     "MIN": "8",
+     "FGM-A": "1-2",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#15 Marty Hestor",
+    "stats": {
+     "MIN": "2",
+     "FGM-A": "1-1",
+     "3PM-A": "1-1",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "3"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#25 Tyler Dukes",
+    "stats": {
+     "MIN": "27",
+     "FGM-A": "6-14",
+     "3PM-A": "0-4",
+     "FTM-A": "2-5",
+     "OREB": "3",
+     "DREB": "2",
+     "REB": "5",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "4",
+     "PTS": "14"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
