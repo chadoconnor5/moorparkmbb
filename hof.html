@@ -321,7 +321,7 @@ function honors(p){const l=HON[p.name+'|'+p.school]||[];if(!l.length)return'';
 function totals(o,cls){if(!o)return'';const L=[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL'],['blk','BLK'],['tpm','3PM']];
  return `<div class="${cls||'tot'}"><span class="tl">CAREER TOTALS</span>`+L.map(([k,l])=>`<span><b>${(o[k]||0).toLocaleString()}</b> ${l}</span>`).join('')+'</div>'}
 function peak(p){const c=(RAW.career||{})[p.name+'|'+p.school];if(!c)return'';
- const v=[[c.ppg,'PPG'],[c.rpg,'RPG'],[c.apg,'APG'],[c.bpm,'BPM'],[c.rec||null,'RECORD'],[c.gp,'GAMES'],[c.dd,'DBL-DBL'],[c.td,'TRP-DBL']].filter(x=>x[0]!=null);
+ const v=[[c.ppg,'PPG'],[c.rpg,'RPG'],[c.apg,'APG'],[c.bpm,'BPM'],[c.rec||null,'RECORD'],[c.gp,'GAMES']].filter(x=>x[0]!=null);
  const raw=['RECORD','GAMES','DBL-DBL','TRP-DBL'];
  return '<div class="peak">'+v.map(([x,l])=>`<div><b>${l==='BPM'&&x>0?'+':''}${raw.includes(l)?x:(+x).toFixed(1)}</b><span>${['GAMES','DBL-DBL','TRP-DBL'].includes(l)?'':'CAREER '}${l}</span></div>`).join('')+'</div>'}
 function resBars(p){const r=p.res;if(!r)return'';const b=[['WINNING',r.win],['IMPACT',r.impact],['HONORS',r.hon],['BIG GAMES',r.big]];
