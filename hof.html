@@ -91,7 +91,7 @@ details summary::-webkit-details-marker{display:none}
 .hd{display:flex;align-items:center;gap:18px;text-align:left;flex-wrap:wrap}
 .hd .count,.legend .hd .count{margin:0;flex:none;width:70px;height:78px;font-size:32px}
 .legend .hd .count{width:80px;height:90px;font-size:38px}
-.hd .who{flex:1 0 auto;min-width:220px}
+.hd .who{flex:1;min-width:220px}
 .hd .cl{margin:0 0 2px;font-size:10.5px}
 .hd .name,.legend .hd .name{font-size:clamp(26px,4.5vw,40px);line-height:1.05}
 .hd .meta{font-size:17px;margin-top:2px}
@@ -115,7 +115,7 @@ details summary::-webkit-details-marker{display:none}
 .hd .sum b{color:var(--gold2);font-weight:700}
 .hd .sum i{font-style:normal;color:var(--gold3);margin:0 12px;font-size:10px;vertical-align:2px}
 .tm.st{background:none;color:var(--gold2);padding:0;font-weight:700;letter-spacing:.12em}
-.peak{flex-wrap:wrap;max-width:100%;flex-shrink:1;justify-content:flex-end}
+.peak{flex-wrap:wrap;max-width:100%}
 @media(max-width:560px){.peak{width:100%;margin-left:0}.peak div{flex:1 0 22%;min-width:0;padding:5px 2px}.peak b{font-size:17px}.peak span{font-size:8px;letter-spacing:.08em}}
 .qd{display:flex;width:100%;margin-top:10px;border:1px solid rgba(216,178,90,.25);border-radius:3px}
 .qd div{flex:1;text-align:center;padding:5px 2px;border-left:1px solid rgba(216,178,90,.15)}.qd div:first-child{border-left:0}
@@ -321,7 +321,7 @@ function honors(p){const l=HON[p.name+'|'+p.school]||[];if(!l.length)return'';
 function totals(o,cls){if(!o)return'';const L=[['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL'],['blk','BLK'],['tpm','3PM']];
  return `<div class="${cls||'tot'}"><span class="tl">CAREER TOTALS</span>`+L.map(([k,l])=>`<span><b>${(o[k]||0).toLocaleString()}</b> ${l}</span>`).join('')+'</div>'}
 function peak(p){const c=(RAW.career||{})[p.name+'|'+p.school];if(!c)return'';
- const v=[[c.ppg,'PPG'],[c.rpg,'RPG'],[c.apg,'APG'],[c.bpm,'BPM'],[c.rec||null,'RECORD'],[c.gp,'GAMES'],[c.dd,'DBL-DBL'],[c.td,'TRP-DBL']].filter(x=>x[0]!=null);
+ const v=[[c.ppg,'PPG'],[c.rpg,'RPG'],[c.apg,'APG'],[c.bpm,'BPM'],[c.rec||null,'RECORD'],[c.gp,'GAMES']].filter(x=>x[0]!=null);
  const raw=['RECORD','GAMES','DBL-DBL','TRP-DBL'];
  return '<div class="peak">'+v.map(([x,l])=>`<div><b>${l==='BPM'&&x>0?'+':''}${raw.includes(l)?x:(+x).toFixed(1)}</b><span>${['GAMES','DBL-DBL','TRP-DBL'].includes(l)?'':'CAREER '}${l}</span></div>`).join('')+'</div>'}
 function resBars(p){const r=p.res;if(!r)return'';const b=[['WINNING',r.win],['IMPACT',r.impact],['HONORS',r.hon],['BIG GAMES',r.big]];
