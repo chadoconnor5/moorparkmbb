@@ -1,8 +1,8 @@
-# Box score minutes — 2026-27
+# Box score minutes â€” 2026-27
 
-Updated 2026-12-02T22:05:25
+Updated 2026-12-05T01:38:51
 
-REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
+REAL = real minutes (team total 190-275) Â· PLACEHOLDER = every player at 1 minute Â· WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) Â· NONE = no minutes Â· minutes rebuilt from the play-by-play count as real
 
 | Team | Real | Placeholder | Wrong total | None |
 |---|---|---|---|---|
@@ -10,81 +10,82 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | American River | 0 | 7 | 0 | 0 |
 | Antelope Valley | 6 | 0 | 0 | 0 |
 | Bakersfield | 7 | 1 | 2 | 0 |
-| Barstow | 8 | 2 | 0 | 0 |
+| Barstow | 9 | 2 | 0 | 0 |
 | Butte | 0 | 10 | 0 | 0 |
 | Cabrillo | 0 | 8 | 0 | 0 |
 | Canada | 0 | 6 | 0 | 0 |
 | Canyons | 6 | 0 | 0 | 0 |
-| Cerritos | 6 | 0 | 0 | 0 |
+| Cerritos | 7 | 0 | 0 | 0 |
 | Cerro Coso | 6 | 3 | 1 | 0 |
 | Chabot | 0 | 7 | 0 | 0 |
-| Chaffey | 10 | 0 | 0 | 0 |
-| Citrus | 6 | 1 | 0 | 0 |
-| Coalinga | 0 | 4 | 0 | 0 |
+| Chaffey | 11 | 0 | 0 | 0 |
+| Citrus | 7 | 1 | 0 | 0 |
+| Coalinga | 0 | 5 | 0 | 0 |
 | College of Marin | 1 | 0 | 0 | 0 |
+| College of the Siskiyous | 1 | 0 | 0 | 0 |
 | Columbia | 0 | 7 | 0 | 0 |
-| Compton | 7 | 0 | 0 | 0 |
+| Compton | 9 | 0 | 0 | 0 |
 | Contra Costa | 0 | 5 | 0 | 0 |
-| Copper Mountain | 5 | 3 | 0 | 0 |
-| Cosumnes River | 2 | 3 | 0 | 0 |
+| Copper Mountain | 6 | 3 | 0 | 0 |
+| Cosumnes River | 3 | 3 | 0 | 0 |
 | Cuesta | 5 | 1 | 1 | 0 |
 | Cuyamaca | 5 | 2 | 0 | 0 |
-| Cypress | 7 | 1 | 0 | 0 |
-| De Anza | 0 | 6 | 0 | 0 |
+| Cypress | 8 | 1 | 0 | 0 |
+| De Anza | 1 | 6 | 0 | 0 |
 | Desert | 9 | 0 | 0 | 0 |
 | Diablo Valley | 7 | 1 | 0 | 0 |
-| East Los Angeles | 7 | 0 | 0 | 0 |
-| El Camino | 8 | 1 | 0 | 0 |
+| East Los Angeles | 8 | 0 | 0 | 0 |
+| El Camino | 9 | 1 | 0 | 0 |
 | Feather River | 0 | 11 | 0 | 0 |
 | Folsom Lake | 6 | 0 | 0 | 0 |
 | Foothill | 0 | 7 | 0 | 0 |
 | Fresno | 0 | 2 | 1 | 0 |
-| Fullerton | 8 | 0 | 0 | 0 |
+| Fullerton | 9 | 0 | 0 | 0 |
 | Gavilan | 2 | 7 | 0 | 0 |
-| Glendale | 9 | 0 | 0 | 0 |
-| Grossmont | 5 | 0 | 0 | 0 |
-| Hartnell | 1 | 5 | 0 | 0 |
-| Imperial Valley | 0 | 4 | 0 | 0 |
+| Glendale | 10 | 0 | 0 | 0 |
+| Grossmont | 6 | 0 | 0 | 0 |
+| Hartnell | 1 | 6 | 0 | 0 |
+| Imperial Valley | 1 | 4 | 0 | 0 |
 | Irvine Valley | 5 | 1 | 0 | 0 |
-| LA Harbor | 5 | 1 | 0 | 0 |
-| LA Pierce | 7 | 2 | 0 | 0 |
+| LA Harbor | 6 | 1 | 0 | 0 |
+| LA Pierce | 8 | 2 | 0 | 0 |
 | LA Southwest | 6 | 3 | 0 | 0 |
-| LA Trade Tech | 6 | 3 | 0 | 0 |
-| LA Valley | 5 | 0 | 0 | 0 |
-| Las Positas | 7 | 0 | 0 | 0 |
-| Lassen | 0 | 10 | 0 | 0 |
+| LA Trade Tech | 7 | 3 | 0 | 0 |
+| LA Valley | 7 | 0 | 0 | 0 |
+| Las Positas | 8 | 0 | 0 | 0 |
+| Lassen | 1 | 10 | 0 | 0 |
 | Lemoore | 0 | 3 | 0 | 0 |
-| Long Beach | 7 | 0 | 0 | 0 |
-| Los Angeles City | 8 | 0 | 1 | 0 |
+| Long Beach | 8 | 0 | 0 | 0 |
+| Los Angeles City | 9 | 0 | 1 | 0 |
 | Los Medanos | 0 | 6 | 0 | 0 |
-| Marin | 6 | 0 | 0 | 0 |
+| Marin | 7 | 0 | 0 | 0 |
 | Mendocino | 1 | 6 | 0 | 0 |
 | Merced | 0 | 8 | 0 | 0 |
 | Merritt | 0 | 2 | 0 | 0 |
-| MiraCosta | 7 | 0 | 0 | 0 |
-| Modesto | 1 | 3 | 0 | 0 |
-| Monterey Peninsula | 0 | 7 | 0 | 0 |
-| Moorpark | 6 | 0 | 0 | 0 |
-| Mt. San Antonio | 6 | 0 | 0 | 0 |
-| Mt. San Jacinto | 10 | 0 | 0 | 0 |
+| MiraCosta | 8 | 0 | 0 | 0 |
+| Modesto | 2 | 3 | 0 | 0 |
+| Monterey Peninsula | 0 | 8 | 0 | 0 |
+| Moorpark | 7 | 0 | 0 | 0 |
+| Mt. San Antonio | 7 | 1 | 0 | 0 |
+| Mt. San Jacinto | 11 | 0 | 0 | 0 |
 | Napa Valley | 9 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
 | New Mexico Military Institute | 0 | 0 | 1 | 0 |
 | Ohlone | 0 | 8 | 0 | 0 |
-| Orange Coast | 5 | 3 | 0 | 0 |
-| Oxnard | 6 | 0 | 0 | 0 |
-| Palo Verde | 3 | 0 | 0 | 0 |
-| Palomar | 9 | 0 | 0 | 0 |
-| Pasadena City | 7 | 0 | 0 | 0 |
-| Porterville | 7 | 0 | 0 | 0 |
+| Orange Coast | 6 | 3 | 0 | 0 |
+| Oxnard | 7 | 0 | 0 | 0 |
+| Palo Verde | 5 | 0 | 0 | 0 |
+| Palomar | 10 | 0 | 0 | 0 |
+| Pasadena City | 8 | 0 | 0 | 0 |
+| Porterville | 8 | 0 | 0 | 0 |
 | Redwoods | 7 | 1 | 0 | 0 |
-| Reedley | 1 | 6 | 0 | 0 |
-| Rio Hondo | 9 | 0 | 0 | 0 |
-| Riverside | 9 | 0 | 0 | 0 |
+| Reedley | 2 | 7 | 0 | 0 |
+| Rio Hondo | 10 | 0 | 0 | 0 |
+| Riverside | 10 | 0 | 0 | 0 |
 | Sacramento City | 5 | 0 | 0 | 0 |
-| Saddleback | 8 | 0 | 0 | 0 |
-| San Bernardino Valley | 8 | 0 | 0 | 0 |
-| San Diego City | 6 | 0 | 0 | 0 |
+| Saddleback | 9 | 0 | 0 | 0 |
+| San Bernardino Valley | 9 | 0 | 0 | 0 |
+| San Diego City | 7 | 0 | 0 | 0 |
 | San Diego Mesa | 5 | 2 | 0 | 0 |
 | San Diego Miramar | 3 | 5 | 0 | 0 |
 | San Francisco | 4 | 3 | 0 | 0 |
@@ -92,24 +93,24 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | San Jose | 5 | 5 | 0 | 0 |
 | San Mateo | 0 | 6 | 0 | 0 |
 | Santa Ana | 6 | 1 | 0 | 0 |
-| Santa Barbara | 7 | 0 | 0 | 0 |
-| Santa Monica | 5 | 1 | 0 | 0 |
+| Santa Barbara | 9 | 0 | 0 | 0 |
+| Santa Monica | 6 | 1 | 0 | 0 |
 | Santa Rosa | 1 | 7 | 0 | 0 |
-| Santiago Canyon | 8 | 0 | 0 | 0 |
+| Santiago Canyon | 9 | 0 | 0 | 0 |
 | Sequoias | 8 | 0 | 0 | 0 |
-| Shasta | 0 | 6 | 0 | 0 |
+| Shasta | 1 | 6 | 0 | 0 |
 | Sierra | 0 | 5 | 0 | 0 |
-| Siskiyous | 0 | 8 | 0 | 0 |
+| Siskiyous | 0 | 9 | 0 | 0 |
 | Skyline | 0 | 7 | 0 | 0 |
 | Solano | 2 | 6 | 0 | 0 |
-| Southwestern | 6 | 1 | 0 | 0 |
+| Southwestern | 7 | 1 | 0 | 0 |
 | Ventura | 6 | 1 | 1 | 0 |
-| Victor Valley | 5 | 3 | 0 | 0 |
-| West LA | 6 | 0 | 1 | 0 |
+| Victor Valley | 6 | 3 | 0 | 0 |
+| West LA | 8 | 0 | 1 | 0 |
 | West Valley | 3 | 5 | 0 | 0 |
 | Yuba | 0 | 5 | 0 | 0 |
 
-## Games without real minutes (180)
+## Games without real minutes (186)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -293,3 +294,9 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-01 | Napa Valley vs San Joaquin Delta | San Joaquin Delta: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_hys7.xml |
 | 2026-12-01 | San Mateo vs Santa Rosa | Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_ksuk.xml |
 | 2026-12-02 | Cerro Coso vs LA Southwest | Cerro Coso: PLACEHOLDER (11 min), LA Southwest: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_q4hs.xml |
+| 2026-12-02 | Chaffey vs Mt. San Antonio | Mt. San Antonio: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_by5d.xml |
+| 2026-12-02 | Coalinga vs Cuesta | Coalinga: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_t4xj.xml |
+| 2026-12-02 | Merced vs Siskiyous | Siskiyous: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_lhc9.xml |
+| 2026-12-03 | Lassen vs Reedley | Reedley: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_b7dw.xml |
+| 2026-12-03 | Monterey Peninsula vs Santa Barbara | Monterey Peninsula: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_l42f.xml |
+| 2026-12-04 | Hartnell vs Santa Barbara | Hartnell: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_5v07.xml |
