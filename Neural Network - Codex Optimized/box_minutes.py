@@ -53,12 +53,38 @@ def even_split(mins):
     return len(m) >= 9 and max(m) - min(m) <= 2
 
 
+STARTERS_AT_40 = 36     # the starters' average box minutes that marks the starters-at-40 kind
+
+
 def bench_zero(players):
     """True when the side's minutes are the starters-at-40 / bench-at-0 kind: a player listed at 0 minutes has a stat,
-    while the column still adds up to a game (190+)."""
+    the column still adds up to a game (190+) and the starters average 36+ (STARTERS_AT_40). A box whose minutes are
+    real but leaves one or two bench players at 0 (12/4/2026 Citrus: starters 24-29, Beau Rudometkin 0 with a shot and
+    a turnover) keeps its own minutes: replacing them all with the play-by-play's would trade real minutes for estimates."""
     rows = [p for p in players or [] if not str(p.get("name", "")).upper().startswith(("TM", "TEAM"))]
-    total = sum(_int((p.get("stats") or {}).get("MIN")) for p in rows)
-    return total >= 190 and any(_int((p.get("stats") or {}).get("MIN")) == 0 and _active(p.get("stats")) for p in rows)
+    mn = lambda p: _int(p.get("min_box") if "min_box" in p else (p.get("stats") or {}).get("MIN"))
+    total = sum(mn(p) for p in rows)
+    st = [mn(p) for p in rows if p.get("is_starter")][:5] or [mn(p) for p in rows][:5]
+    return (total >= 190 and any(mn(p) == 0 and _active(p.get("stats")) for p in rows)
+            and bool(st) and sum(st) / len(st) >= STARTERS_AT_40)
+
+
+def restore(box):
+    """Undo an earlier play-by-play repair on a side that isn't the starters-at-40 kind: its box minutes back
+    (min_box), minutes_quality dropped. Returns the team labels restored."""
+    out = []
+    for lab, players in (box.get("teams") or {}).items():
+        q = (box.get("minutes_quality") or {}).get(lab)
+        if not (isinstance(q, dict) and q.get("box") == "BENCH_ZERO") or bench_zero(players):
+            continue
+        for p in players:
+            if "min_box" in p:
+                p.setdefault("stats", {})["MIN"] = p.pop("min_box")
+        box["minutes_quality"].pop(lab)
+        if not box["minutes_quality"]:
+            box.pop("minutes_quality")
+        out.append(lab)
+    return out
 
 
 def _labels(box, pbp):
@@ -133,7 +159,16 @@ def backfill(season, dry_run=False):
             box = json.load(open(f))
         except (OSError, ValueError):
             continue
-        if not isinstance(box, dict) or not box.get("teams") or "min_box" in json.dumps(box):
+        if not isinstance(box, dict) or not box.get("teams"):
+            continue
+        back = restore(box)
+        if back:
+            changed += 1
+            teams.add(f.parent.parent.name)
+            print(f"  {f.parent.name} ({f.parent.parent.name}): box minutes back for {', '.join(back)} (not starters at 40)")
+            if not dry_run:
+                json.dump(box, open(f, "w"), indent=2)
+        if "min_box" in json.dumps(box):
             continue
         day = f.parent.name[:8]
         pf = pdir / f"{day}_{_slug(box.get('visitor'))}_at_{_slug(box.get('home'))}.json"

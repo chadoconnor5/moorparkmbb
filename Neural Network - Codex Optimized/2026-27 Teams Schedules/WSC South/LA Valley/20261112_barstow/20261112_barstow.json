@@ -11,7 +11,7 @@
       {
         "name": "#1 Jamin Biteler",
         "stats": {
-          "MIN": "29",
+          "MIN": "31",
           "FGM-A": "1-8",
           "3PM-A": "1-7",
           "FTM-A": "0-0",
@@ -26,13 +26,12 @@
           "PTS": "3"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "31"
+        "is_starter": true
       },
       {
         "name": "#4 Arion Valentine",
         "stats": {
-          "MIN": "28",
+          "MIN": "27",
           "FGM-A": "6-15",
           "3PM-A": "2-9",
           "FTM-A": "0-0",
@@ -47,13 +46,12 @@
           "PTS": "14"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "27"
+        "is_starter": true
       },
       {
         "name": "#10 Trestyne Nguru",
         "stats": {
-          "MIN": "33",
+          "MIN": "35",
           "FGM-A": "4-15",
           "3PM-A": "2-9",
           "FTM-A": "0-0",
@@ -68,13 +66,12 @@
           "PTS": "10"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "35"
+        "is_starter": true
       },
       {
         "name": "#11 Asher Smith",
         "stats": {
-          "MIN": "14",
+          "MIN": "20",
           "FGM-A": "0-2",
           "3PM-A": "0-2",
           "FTM-A": "0-0",
@@ -89,13 +86,12 @@
           "PTS": "0"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "20"
+        "is_starter": true
       },
       {
         "name": "#13 Chris Holland",
         "stats": {
-          "MIN": "25",
+          "MIN": "26",
           "FGM-A": "1-6",
           "3PM-A": "0-2",
           "FTM-A": "0-2",
@@ -110,13 +106,12 @@
           "PTS": "2"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "26"
+        "is_starter": true
       },
       {
         "name": "#0 Evan Accilien",
         "stats": {
-          "MIN": "23",
+          "MIN": "15",
           "FGM-A": "1-5",
           "3PM-A": "1-3",
           "FTM-A": "0-1",
@@ -131,8 +126,7 @@
           "PTS": "3"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "15"
+        "is_starter": false
       },
       {
         "name": "#2 Jaedin Perry",
@@ -152,13 +146,12 @@
           "PTS": "2"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "11"
+        "is_starter": false
       },
       {
         "name": "#3 Elijah Baba",
         "stats": {
-          "MIN": "5",
+          "MIN": "6",
           "FGM-A": "0-1",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -173,13 +166,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "6"
+        "is_starter": false
       },
       {
         "name": "#5 Malcolm Wilson",
         "stats": {
-          "MIN": "18",
+          "MIN": "17",
           "FGM-A": "3-4",
           "3PM-A": "1-1",
           "FTM-A": "0-0",
@@ -194,13 +186,12 @@
           "PTS": "7"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "17"
+        "is_starter": false
       },
       {
         "name": "#12 Owen Bentea",
         "stats": {
-          "MIN": "2",
+          "MIN": "0",
           "FGM-A": "0-1",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -215,8 +206,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#15 Jacob Henry",
@@ -236,8 +226,7 @@
           "PTS": "2"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "12"
+        "is_starter": false
       },
       {
         "name": "#20 Ellion Bailey",
@@ -257,8 +246,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#21 Ar'Maun Pollock",
@@ -278,8 +266,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#24 Jeramiah Potts",
@@ -299,8 +286,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       }
     ],
     "LA Valley": [
@@ -507,11 +493,6 @@
     ]
   },
   "minutes_quality": {
-    "Barstow": {
-      "minutes": "PBP",
-      "total": 200,
-      "box": "BENCH_ZERO"
-    },
     "LA Valley": {
       "minutes": "REAL",
       "total": 199
