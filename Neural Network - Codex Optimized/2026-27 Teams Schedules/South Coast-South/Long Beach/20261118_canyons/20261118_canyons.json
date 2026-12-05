@@ -193,7 +193,7 @@
       {
         "name": "#10 Julius Washington",
         "stats": {
-          "MIN": "29",
+          "MIN": "36",
           "FGM-A": "3-11",
           "3PM-A": "1-4",
           "FTM-A": "6-6",
@@ -208,13 +208,12 @@
           "PTS": "13"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "36"
+        "is_starter": true
       },
       {
         "name": "#15 Thomas Pickens",
         "stats": {
-          "MIN": "37",
+          "MIN": "36",
           "FGM-A": "8-20",
           "3PM-A": "2-8",
           "FTM-A": "11-14",
@@ -229,13 +228,12 @@
           "PTS": "29"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "36"
+        "is_starter": true
       },
       {
         "name": "#20 Jeremiah Williams",
         "stats": {
-          "MIN": "33",
+          "MIN": "27",
           "FGM-A": "6-14",
           "3PM-A": "1-4",
           "FTM-A": "0-0",
@@ -250,13 +248,12 @@
           "PTS": "13"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "27"
+        "is_starter": true
       },
       {
         "name": "#54 Craig Irons",
         "stats": {
-          "MIN": "23",
+          "MIN": "21",
           "FGM-A": "1-5",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -271,13 +268,12 @@
           "PTS": "2"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "21"
+        "is_starter": true
       },
       {
         "name": "#55 Aten Hassan",
         "stats": {
-          "MIN": "21",
+          "MIN": "24",
           "FGM-A": "3-5",
           "3PM-A": "0-2",
           "FTM-A": "3-4",
@@ -292,13 +288,12 @@
           "PTS": "9"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "24"
+        "is_starter": true
       },
       {
         "name": "#11 Muhammad Butler",
         "stats": {
-          "MIN": "12",
+          "MIN": "10",
           "FGM-A": "1-2",
           "3PM-A": "1-2",
           "FTM-A": "0-0",
@@ -313,13 +308,12 @@
           "PTS": "3"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "10"
+        "is_starter": false
       },
       {
         "name": "#21 Braden White",
         "stats": {
-          "MIN": "5",
+          "MIN": "0",
           "FGM-A": "0-1",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -334,13 +328,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#25 Shu Kaneko",
         "stats": {
-          "MIN": "4",
+          "MIN": "10",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-1",
@@ -355,13 +348,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "10"
+        "is_starter": false
       },
       {
         "name": "#30 Emiliano Lopez",
         "stats": {
-          "MIN": "5",
+          "MIN": "3",
           "FGM-A": "1-2",
           "3PM-A": "1-2",
           "FTM-A": "0-0",
@@ -376,8 +368,7 @@
           "PTS": "3"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "3"
+        "is_starter": false
       },
       {
         "name": "#34 Fatani Bloomfield",
@@ -397,13 +388,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "10"
+        "is_starter": false
       },
       {
         "name": "#35 Jaiarby Brown",
         "stats": {
-          "MIN": "21",
+          "MIN": "23",
           "FGM-A": "1-1",
           "3PM-A": "0-0",
           "FTM-A": "3-4",
@@ -418,8 +408,7 @@
           "PTS": "5"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "23"
+        "is_starter": false
       }
     ]
   },
@@ -427,11 +416,6 @@
     "Long Beach": {
       "minutes": "REAL",
       "total": 200
-    },
-    "Canyons": {
-      "minutes": "PBP",
-      "total": 200,
-      "box": "BENCH_ZERO"
     }
   }
 }

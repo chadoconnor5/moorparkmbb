@@ -11,7 +11,7 @@
       {
         "name": "#1 Jaden Thomas",
         "stats": {
-          "MIN": "21",
+          "MIN": "22",
           "FGM-A": "1-4",
           "3PM-A": "0-3",
           "FTM-A": "0-0",
@@ -26,8 +26,7 @@
           "PTS": "2"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "22"
+        "is_starter": true
       },
       {
         "name": "#11 Rod Khollesi",
@@ -47,13 +46,12 @@
           "PTS": "11"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "9"
+        "is_starter": true
       },
       {
         "name": "#22 Ethan Nelson",
         "stats": {
-          "MIN": "31",
+          "MIN": "30",
           "FGM-A": "5-9",
           "3PM-A": "1-2",
           "FTM-A": "8-8",
@@ -68,8 +66,7 @@
           "PTS": "19"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "30"
+        "is_starter": true
       },
       {
         "name": "#23 Adam Grissom",
@@ -89,8 +86,7 @@
           "PTS": "13"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "30"
+        "is_starter": true
       },
       {
         "name": "#32 Gabaree Scott",
@@ -110,8 +106,7 @@
           "PTS": "4"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "16"
+        "is_starter": true
       },
       {
         "name": "#3 Ian Hunter",
@@ -131,8 +126,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#4 Jagger Hill Massarotti",
@@ -152,8 +146,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "2"
+        "is_starter": false
       },
       {
         "name": "#5 Jackson Cain",
@@ -173,13 +166,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "1"
+        "is_starter": false
       },
       {
         "name": "#10 Taavi Mateen",
         "stats": {
-          "MIN": "9",
+          "MIN": "8",
           "FGM-A": "0-1",
           "3PM-A": "0-0",
           "FTM-A": "1-2",
@@ -194,8 +186,7 @@
           "PTS": "1"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "8"
+        "is_starter": false
       },
       {
         "name": "#12 Max Choi",
@@ -215,8 +206,7 @@
           "PTS": "6"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "6"
+        "is_starter": false
       },
       {
         "name": "#20 Adrionne Marcus",
@@ -236,13 +226,12 @@
           "PTS": "12"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "21"
+        "is_starter": false
       },
       {
         "name": "#24 Imani Herring",
         "stats": {
-          "MIN": "14",
+          "MIN": "15",
           "FGM-A": "1-2",
           "3PM-A": "0-0",
           "FTM-A": "2-2",
@@ -257,8 +246,7 @@
           "PTS": "4"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "15"
+        "is_starter": false
       },
       {
         "name": "#25 Ali Thompson",
@@ -278,8 +266,7 @@
           "PTS": "3"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "29"
+        "is_starter": false
       },
       {
         "name": "#33 Carlos Sabido",
@@ -299,13 +286,12 @@
           "PTS": "2"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#35 Josiah James",
         "stats": {
-          "MIN": "11",
+          "MIN": "12",
           "FGM-A": "4-4",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -320,8 +306,7 @@
           "PTS": "8"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "12"
+        "is_starter": false
       },
       {
         "name": "#40 Lee'Andre Howard",
@@ -341,8 +326,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       }
     ],
     "Bakersfield": [
@@ -589,11 +573,6 @@
     ]
   },
   "minutes_quality": {
-    "East Los Angeles": {
-      "minutes": "PBP",
-      "total": 200,
-      "box": "BENCH_ZERO"
-    },
     "Bakersfield": {
       "minutes": "BENCH_ZERO",
       "total": 199
