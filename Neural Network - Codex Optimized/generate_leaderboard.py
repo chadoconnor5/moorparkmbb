@@ -682,7 +682,43 @@ def load_season_schedules(season="2026-27"):
                          neutral_host(g.get("notes")) if ha == "neutral" else None, _event_name(g.get("notes"))])
         if rows:
             out[f.parent.name] = rows
+    _fill_bracket_tbas(season, out)
     return out
+
+
+def _fill_bracket_tbas(season, sched):
+    """A tournament TBA row the bracket (brackets.json) has decided by now takes its opponent and tip time, as FanMatch
+    and the tracker show them (12/5/2026: LA Trade Tech's and Moorpark's Grossmont semifinal showed TBA on the team
+    pages). Results come from the season's game logs."""
+    try:
+        import brackets as _brk
+        from assemble_schedules import canon
+    except Exception:
+        return
+    results = {}
+    for gl in Path(f"{season} Team Statistics").glob("*/*/game_log.json"):
+        try:
+            d = json.load(open(gl))
+        except (OSError, ValueError):
+            continue
+        tm = gl.parent.name
+        for g in (d if isinstance(d, list) else d.get("games", [])):
+            opp = canon(g.get("opponent")) or g.get("opponent")
+            ts, os_ = g.get("team_score"), g.get("opponent_score")
+            if g.get("date") and opp and isinstance(ts, (int, float)) and isinstance(os_, (int, float)) and ts != os_:
+                results[(g["date"], frozenset((tm, opp)))] = tm if ts > os_ else opp
+    for t in _brk.load(season).values():
+        sides, _, _ = _brk._resolve(t, results)
+        for gm in t["games"]:
+            a_, b_ = sides[gm["id"]]
+            if not a_ or not b_:
+                continue
+            for team, opp in ((a_, b_), (b_, a_)):
+                row = next((r for r in sched.get(team, []) if r[0] == gm["date"] and not r[2]
+                            and str(r[1]).strip().upper() in ("TBA", "TBD")), None)
+                if row:
+                    row[1], row[2] = opp, opp
+                    row[5] = row[5] or gm["time"]
 
 
 def _sl_upcoming(stats_dir: Path, rows: list, hca_points: float, wp_scale: float) -> list:
