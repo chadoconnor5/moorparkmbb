@@ -253,7 +253,7 @@
       {
         "name": "#03 Lincoln Dean",
         "stats": {
-          "MIN": "29",
+          "MIN": "31",
           "FGM-A": "0-2",
           "3PM-A": "0-2",
           "FTM-A": "3-4",
@@ -268,13 +268,12 @@
           "PTS": "3"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "31"
+        "is_starter": true
       },
       {
         "name": "#04 Hayden Roberts",
         "stats": {
-          "MIN": "19",
+          "MIN": "21",
           "FGM-A": "1-4",
           "3PM-A": "1-2",
           "FTM-A": "1-1",
@@ -289,13 +288,12 @@
           "PTS": "4"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "21"
+        "is_starter": true
       },
       {
         "name": "#05 Giovanni Ofoegbu",
         "stats": {
-          "MIN": "25",
+          "MIN": "26",
           "FGM-A": "1-5",
           "3PM-A": "0-0",
           "FTM-A": "5-5",
@@ -310,8 +308,7 @@
           "PTS": "7"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "26"
+        "is_starter": true
       },
       {
         "name": "#15 Amaan Zavahir",
@@ -331,13 +328,12 @@
           "PTS": "20"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "37"
+        "is_starter": true
       },
       {
         "name": "#44 Nixon Savage",
         "stats": {
-          "MIN": "22",
+          "MIN": "26",
           "FGM-A": "3-4",
           "3PM-A": "0-1",
           "FTM-A": "0-2",
@@ -352,8 +348,7 @@
           "PTS": "6"
         },
         "role": "starter",
-        "is_starter": true,
-        "min_box": "26"
+        "is_starter": true
       },
       {
         "name": "#01 Jeremiah Graham",
@@ -373,13 +368,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "6"
+        "is_starter": false
       },
       {
         "name": "#02 Matt Martinez",
         "stats": {
-          "MIN": "2",
+          "MIN": "3",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -394,8 +388,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "3"
+        "is_starter": false
       },
       {
         "name": "#10 Malakhi Johnson",
@@ -415,8 +408,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#14 Adam Sanchez",
@@ -436,13 +428,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#20 Josh Baber",
         "stats": {
-          "MIN": "20",
+          "MIN": "19",
           "FGM-A": "2-5",
           "3PM-A": "2-4",
           "FTM-A": "0-0",
@@ -457,13 +448,12 @@
           "PTS": "6"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "19"
+        "is_starter": false
       },
       {
         "name": "#21 Keaton Lewis",
         "stats": {
-          "MIN": "17",
+          "MIN": "14",
           "FGM-A": "4-7",
           "3PM-A": "2-3",
           "FTM-A": "3-4",
@@ -478,8 +468,7 @@
           "PTS": "13"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "14"
+        "is_starter": false
       },
       {
         "name": "#23 Diego Boardman",
@@ -499,13 +488,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       },
       {
         "name": "#24 Andrew Castro",
         "stats": {
-          "MIN": "20",
+          "MIN": "15",
           "FGM-A": "2-6",
           "3PM-A": "0-2",
           "FTM-A": "6-6",
@@ -520,13 +508,12 @@
           "PTS": "10"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "15"
+        "is_starter": false
       },
       {
         "name": "#33 Deven Smith",
         "stats": {
-          "MIN": "2",
+          "MIN": "3",
           "FGM-A": "0-1",
           "3PM-A": "0-1",
           "FTM-A": "0-0",
@@ -541,13 +528,12 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "3"
+        "is_starter": false
       },
       {
         "name": "#50 Christian Stewart",
         "stats": {
-          "MIN": "1",
+          "MIN": "0",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -562,8 +548,7 @@
           "PTS": "0"
         },
         "role": "reserve",
-        "is_starter": false,
-        "min_box": "0"
+        "is_starter": false
       }
     ]
   },
@@ -571,11 +556,6 @@
     "Victor Valley": {
       "minutes": "REAL",
       "total": 199
-    },
-    "Cypress": {
-      "minutes": "PBP",
-      "total": 200,
-      "box": "BENCH_ZERO"
     }
   }
 }
