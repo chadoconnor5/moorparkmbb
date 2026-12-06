@@ -601,7 +601,7 @@ table{border-collapse:collapse}
     <button class="tab editor-only" id="nav-backup" title="Save every game, the roster, opponents and schedule to one file">⬇ Backup</button>
     <button class="tab editor-only" id="nav-roster">Roster</button>
     <span class="offline-dot" id="offline-dot" title="Whether this page can open with no network">Offline</span>
-    <span class="app-ver" title="Version of the tracker this device is running">v2026.10.11.60</span>
+    <span class="app-ver" title="Version of the tracker this device is running">v2026.10.11.61</span>
   </div>
 </div></nav>
 <input type="file" id="import-file" accept=".json,application/json" class="hidden">
@@ -667,11 +667,11 @@ const JERSEY = {
   'Josh Castaniero': '1', 'Quian Khawaja': '2', 'Eric Kubel': '3', 'Axel Ostergard': '4', 'Ashton Carraway': '5',
   'Brenden Banks-Speed': '10', 'SoulJah Niles': '12', 'Emmitt Claiborne': '14', 'Matthew Wilson': '15', 'Alex Bello': '20',
   'George Hees': '21', 'Jaylen Smith': '22', 'Sean Castro': '31', 'Finn Ortiz': '32',
-  'Jeremiah White': '',   // 6'0" guard, number to come (11/11/2026): set it here when it's known
 };
 /* Off the roster for good: dropped on every open, even when the practice tracker still lists them. */
 const REMOVED = new Set(['Mikey Duran-Morales', 'Reese Widerburg', 'Jonathan Galloway', 'CJ Temme', "Evan O'Daniel", 'KaLeke Singletary-Jinks',
-  'Jack Johnson']);   // redshirting 2026-27 (11/11/2026)
+  'Jack Johnson',   // redshirting 2026-27 (11/11/2026)
+  'Jeremiah White']);   // no longer active (12/6/2026)
 const SEED_ROSTER = Object.keys(JERSEY).map(n => ({ name: n, num: JERSEY[n], hidden: false }));
 /* Apply the lock: drop removed players, set locked numbers. Returns true if anything changed. */
 function lockRoster() {
