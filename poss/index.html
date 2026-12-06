@@ -1387,7 +1387,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.11.23.1';
+const VERSION = 'v2026.12.06.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7712,7 +7712,19 @@ async function fetchReports() {
    tracker's and the leaderboard's) and the game being tracked, kept on the iPad for offline gyms, refreshed when
    the leaderboard rebuilds. Any other team: teamFile(name) is there once its file has been fetched. */
 const LS_TEAM_FILES = 'pt2_team_files';
-const teamFiles = () => lsGet(LS_TEAM_FILES, {}) || {};
+/* Kept in IndexedDB (the 'gt_files' store), not localStorage: 25 team files are ~2.5 MB, half of Safari's 5 MB
+   localStorage for the whole site (12/5/2026: "Could not save — storage is full" mid-game). In memory once loaded;
+   an older copy still in localStorage moves over on first open and frees that space. */
+let TF_MEM = {};
+const teamFiles = () => TF_MEM;
+const saveTeamFiles = c => { TF_MEM = c; idbPut(LS_TEAM_FILES, c).catch(() => toast('Could not save the team files', 'bad')); return true; };
+const TF_READY = (async () => {
+  let old = null; try { old = JSON.parse(localStorage.getItem(LS_TEAM_FILES)); } catch (e) {}
+  if (old && typeof old === 'object') { TF_MEM = old; try { await idbPut(LS_TEAM_FILES, old); localStorage.removeItem(LS_TEAM_FILES); } catch (e) {} }
+  else { try { const v = await idbGet(LS_TEAM_FILES); if (v && typeof v === 'object') TF_MEM = v; } catch (e) {} }
+  PL_MEMO = null;
+  if (Object.keys(TF_MEM).length) { try { autoRosters(); bracketPicks(); render(); } catch (e) {} }
+})();
 function teamFile(name) {
   const R = ratingsData(); if (!R || !R.teams || !name) return null;
   const t = resolveTeam(name, R); return t ? teamFiles()[t] || null : null;
@@ -7733,9 +7745,12 @@ function bracketPicks() {
 }
 function fetchTeamFiles(R) {
   if (!R || !R.teamFiles || !window.fetch) return;
+  TF_READY.then(() => fetchTeamFiles2(R));
+}
+function fetchTeamFiles2(R) {
   // One season only: files from another season (or no longer published) leave the iPad.
   { const c = teamFiles(); let gone = 0; Object.keys(c).forEach(t => { if (!R.teamFiles[t] || (c[t] && c[t].season && c[t].season !== R.season)) { delete c[t]; gone++; } });
-    if (gone) { lsSet(LS_TEAM_FILES, c); PL_MEMO = null; } }
+    if (gone) { saveTeamFiles(c); PL_MEMO = null; } }
   const want = new Set([...(R.scheduled || []), ...schedule().map(s => s.opp), ...games.filter(g => !g.final).map(g => g.opp), ...oppStore().map(o => o.name), ...readyList(), 'Moorpark'].map(n => resolveTeam(n, R)).filter(t => t && R.teamFiles[t]));
   const have = teamFiles(), todo = [...want].filter(t => !have[t] || have[t].generatedAt !== R.generatedAt);
   if (!todo.length) return;
@@ -7743,7 +7758,7 @@ function fetchTeamFiles(R) {
     .then(L => { const cur = teamFiles(); let n = 0; L.forEach(d => { if (d && d.kind === 'team-file' && d.name) { cur[d.name] = d; n++; } });
       // Only teams we play (or keep a roster for) are kept, so the iPad's storage stays small.
       Object.keys(cur).forEach(t => { if (!want.has(t)) delete cur[t]; });
-      if (n && lsSet(LS_TEAM_FILES, cur)) { PL_MEMO = null; autoRosters(); try { bracketPicks(); } catch (e) {} if (UI.tab !== 'sched') render(); else { const c = document.querySelector('.rd-list'); if (c) c.closest('.card').outerHTML = readyCard(); } } });
+      if (n && saveTeamFiles(cur)) { PL_MEMO = null; autoRosters(); try { bracketPicks(); } catch (e) {} if (UI.tab !== 'sched') render(); else { const c = document.querySelector('.rd-list'); if (c) c.closest('.card').outerHTML = readyCard(); } } });
 }
 /* Published rosters (poss/rosters.json, export_ratings.py: the rosters typed in off the teams' sites) are the teams'
    season rosters. Every team on our schedule, in a tournament field, in the roster list or typed in as an opponent gets

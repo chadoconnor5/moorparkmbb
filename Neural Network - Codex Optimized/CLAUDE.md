@@ -760,3 +760,7 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 ## See Also
 - Terminal Commands README.md for more detailed usage examples.
 - Add additional rules or skills in `.claude/rules/` if the project grows.
+- Possession tracker team files (pt2_team_files, ~2.5 MB for 25 teams) live in IndexedDB ('gt_files' store), in memory
+  as TF_MEM once TF_READY resolves; an old localStorage copy moves over on first open. Safari gives the whole site
+  ~5 MB of localStorage (game, practice and possession trackers share it): 12/5/2026 "Could not save — storage is
+  full" came from that cache. Keep anything big out of localStorage.
