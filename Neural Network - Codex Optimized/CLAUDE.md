@@ -365,7 +365,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   FGA and 7 FTA made a 700 leader).
 - Moorpark roster changes that reach every device: game tracker REMOVED / JERSEY (lockRoster adds a locked player a
   device lacks); possession tracker OFF_ROSTER / ADD_ROSTER (rosterFix). 11/11/2026: Jack Johnson off (redshirt),
-  Jeremiah White on (6'0" G, number to come: set it in JERSEY and ADD_ROSTER).
+  Jeremiah White on (6'0" G); 12/6/2026: Jeremiah White off (no longer active: REMOVED / OFF_ROSTER).
 - Possession tracker saved opponent rosters are found under any of a team's names (oppFind: exact name first, else
   the same leaderboard team): the Rosters picker shows the leaderboard's name ("East Los Angeles") while a tournament
   field saves the roster under its short one ("East LA"); 11/11 ELAC showed an empty roster on the iPad.
