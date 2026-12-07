@@ -550,7 +550,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   numbers keep every game. 11/13: Compton's Synergy box (no minutes) gave Markus Sykes a 40% assist rate on 1.3 a game;
   24 teams had such games (usage up to 714%).
 - Box score fixes typed in by hand keep where they came from in the box ("to_source"): 11/9 Redwoods at Cuesta,
-  Cuesta's turnovers (the site posted 0) from Synergy's player box. Rebuild the two teams after such a fix:
+  Cuesta's turnovers (the site posted 0) from Synergy's player box. 12/6 De Anza vs Moorpark: Brovelli (wore #2) and
+  Karamoldoev lines swapped back (the site credited by roster number). Rebuild the two teams after such a fix:
   python3 generate_team_stats.py --season 2026-27 --teams A B, then update_advanced_analytics.py --teams A B.
   Alongside it for the same players: TORate (est) (the TO% itself, needs no minutes: tov_est), a 3-tier role (est)
   in place of %Poss (role_est: Primary over 24% usage, Rotation 16-24, Limited under 16; KenPom's 6 bands are not
