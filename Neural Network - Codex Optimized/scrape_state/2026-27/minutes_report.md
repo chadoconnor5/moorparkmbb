@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-05T22:56:17
+Updated 2026-12-06T21:53:37
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -8,7 +8,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 |---|---|---|---|---|
 | Allan Hancock | 9 | 0 | 0 | 0 |
 | American River | 0 | 7 | 0 | 0 |
-| Antelope Valley | 7 | 0 | 0 | 0 |
+| Antelope Valley | 8 | 0 | 0 | 0 |
 | Bakersfield | 7 | 1 | 2 | 0 |
 | Barstow | 9 | 2 | 0 | 0 |
 | Butte | 0 | 10 | 0 | 0 |
@@ -26,14 +26,14 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Columbia | 0 | 7 | 0 | 0 |
 | Compton | 10 | 0 | 0 | 0 |
 | Contra Costa | 0 | 5 | 0 | 0 |
-| Copper Mountain | 7 | 3 | 0 | 0 |
+| Copper Mountain | 8 | 3 | 0 | 0 |
 | Cosumnes River | 3 | 3 | 0 | 0 |
 | Cuesta | 5 | 1 | 1 | 0 |
 | Cuyamaca | 5 | 2 | 0 | 0 |
-| Cypress | 9 | 1 | 0 | 0 |
-| De Anza | 2 | 6 | 0 | 0 |
+| Cypress | 10 | 1 | 0 | 0 |
+| De Anza | 3 | 6 | 0 | 0 |
 | Desert | 10 | 0 | 0 | 0 |
-| Diablo Valley | 7 | 1 | 0 | 0 |
+| Diablo Valley | 7 | 2 | 0 | 0 |
 | East Los Angeles | 8 | 0 | 0 | 0 |
 | El Camino | 9 | 1 | 0 | 0 |
 | Feather River | 0 | 11 | 0 | 0 |
@@ -41,16 +41,16 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Foothill | 0 | 7 | 0 | 0 |
 | Fresno | 0 | 2 | 1 | 0 |
 | Fullerton | 9 | 0 | 0 | 0 |
-| Gavilan | 2 | 7 | 0 | 0 |
+| Gavilan | 2 | 8 | 0 | 0 |
 | Glendale | 10 | 0 | 0 | 0 |
-| Grossmont | 7 | 0 | 0 | 0 |
+| Grossmont | 7 | 0 | 1 | 0 |
 | Hartnell | 1 | 6 | 0 | 0 |
-| Imperial Valley | 2 | 4 | 0 | 0 |
+| Imperial Valley | 3 | 4 | 0 | 0 |
 | Irvine Valley | 5 | 1 | 0 | 0 |
-| LA Harbor | 7 | 1 | 0 | 0 |
-| LA Pierce | 9 | 2 | 0 | 0 |
+| LA Harbor | 8 | 1 | 0 | 0 |
+| LA Pierce | 10 | 2 | 0 | 0 |
 | LA Southwest | 6 | 3 | 0 | 0 |
-| LA Trade Tech | 8 | 3 | 0 | 0 |
+| LA Trade Tech | 9 | 3 | 0 | 0 |
 | LA Valley | 8 | 0 | 0 | 0 |
 | Las Positas | 8 | 0 | 0 | 0 |
 | Lassen | 1 | 10 | 0 | 0 |
@@ -65,27 +65,27 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | MiraCosta | 8 | 0 | 0 | 0 |
 | Modesto | 3 | 3 | 0 | 0 |
 | Monterey Peninsula | 0 | 8 | 0 | 0 |
-| Moorpark | 8 | 0 | 0 | 0 |
+| Moorpark | 9 | 0 | 0 | 0 |
 | Mt. San Antonio | 7 | 1 | 0 | 0 |
 | Mt. San Jacinto | 11 | 0 | 0 | 0 |
 | Napa Valley | 9 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
 | New Mexico Military Institute | 0 | 0 | 1 | 0 |
-| Ohlone | 0 | 8 | 0 | 0 |
+| Ohlone | 0 | 9 | 0 | 0 |
 | Orange Coast | 6 | 3 | 0 | 0 |
 | Oxnard | 8 | 0 | 0 | 0 |
 | Palo Verde | 6 | 0 | 0 | 0 |
-| Palomar | 11 | 0 | 0 | 0 |
-| Pasadena City | 9 | 0 | 0 | 0 |
+| Palomar | 12 | 0 | 0 | 0 |
+| Pasadena City | 10 | 0 | 0 | 0 |
 | Porterville | 9 | 0 | 0 | 0 |
 | Redwoods | 7 | 1 | 0 | 0 |
 | Reedley | 2 | 8 | 0 | 0 |
 | Rio Hondo | 11 | 0 | 0 | 0 |
 | Riverside | 10 | 0 | 0 | 0 |
 | Sacramento City | 5 | 0 | 0 | 0 |
-| Saddleback | 10 | 0 | 0 | 0 |
+| Saddleback | 11 | 0 | 0 | 0 |
 | San Bernardino Valley | 9 | 0 | 0 | 0 |
-| San Diego City | 8 | 0 | 0 | 0 |
+| San Diego City | 9 | 0 | 0 | 0 |
 | San Diego Mesa | 5 | 2 | 0 | 0 |
 | San Diego Miramar | 3 | 5 | 0 | 0 |
 | San Francisco | 4 | 3 | 0 | 0 |
@@ -104,13 +104,13 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Skyline | 0 | 7 | 0 | 0 |
 | Solano | 2 | 7 | 0 | 0 |
 | Southwestern | 8 | 1 | 0 | 0 |
-| Ventura | 7 | 1 | 1 | 0 |
-| Victor Valley | 7 | 3 | 0 | 0 |
+| Ventura | 8 | 1 | 1 | 0 |
+| Victor Valley | 8 | 3 | 0 | 0 |
 | West LA | 9 | 0 | 1 | 0 |
 | West Valley | 3 | 5 | 0 | 0 |
 | Yuba | 0 | 5 | 0 | 0 |
 
-## Games without real minutes (189)
+## Games without real minutes (192)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -301,5 +301,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-03 | Monterey Peninsula vs Santa Barbara | Monterey Peninsula: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_l42f.xml |
 | 2026-12-04 | Hartnell vs Santa Barbara | Hartnell: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_5v07.xml |
 | 2026-12-04 | San Francisco vs Santa Rosa | Santa Rosa: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_znqc.xml |
+| 2026-12-05 | Diablo Valley vs Skyline | Diablo Valley: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_6nb9.xml |
+| 2026-12-05 | Gavilan vs Ohlone | Gavilan: PLACEHOLDER (8 min), Ohlone: PLACEHOLDER (14 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_wgrd.xml |
 | 2026-12-05 | Reedley vs Shasta | Reedley: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_voh3.xml |
 | 2026-12-05 | Santa Barbara vs Solano | Solano: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_jv5t.xml |
+| 2026-12-06 | Saddleback vs Grossmont | Grossmont: WRONG_TOTAL (186 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261206_665z.xml |
