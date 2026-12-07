@@ -32,12 +32,28 @@ def _resolve(t, results):
     """Each game's teams (None until known) and winner, in bracket order. results: {(date, frozenset(pair)): winner}."""
     win, lose, sides = {}, {}, {}
     side = lambda ref: (win if ref[0] == "W" else lose).get(ref[2:]) if ref[:2] in ("W:", "L:") else ref
+    sub = t.get("sub", {})
     for g in t["games"]:
         a, b = side(g["a"]), side(g["b"])
+        if (a is None) != (b is None):
+            # One side is waiting on a feeder game with no result (e.g. an opening-round game against a team outside
+            # the CCC system). If the known team has played one of that feeder's teams on this date, that game tells
+            # us how the feeder went: fill it in so this game (and the rounds after it) resolve.
+            known, ref = (a, g["b"]) if a else (b, g["a"])
+            k = ref[2:]
+            if k in sides and all(sides[k]) and k not in win:
+                x, y = (sub.get(v, v) for v in sides[k])
+                for c, other in ((x, y), (y, x)):
+                    if (g["date"], frozenset((known, c))) in results:
+                        if ref[0] == "W":
+                            win[k], lose[k] = c, other
+                        else:
+                            win[k], lose[k] = other, c
+                        break
+                a, b = side(g["a"]), side(g["b"])
         sides[g["id"]] = (a, b)
         w = results.get((g["date"], frozenset((a, b)))) if a and b else None
-        if w:
-            sub = t.get("sub", {})   # a team that takes another's place after the opening round
+        if w:   # sub: a team that takes another's place after the opening round
             win[g["id"]], lose[g["id"]] = sub.get(w, w), sub.get(b if w == a else a, b if w == a else a)
     return sides, win, lose
 
