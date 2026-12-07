@@ -2,20 +2,20 @@
   "team": {
     "efg_pct": 43.2,
     "tov_pct": 27.7,
-    "oreb_pct": 15.1,
+    "oreb_pct": 13.9,
     "ft_rate": 34.2,
     "ts_pct": 46.7,
-    "dreb_pct": 51.3,
-    "usage_pct": 89.4,
+    "dreb_pct": 50.0,
+    "usage_pct": 89.9,
     "shot_pct": 90.0,
     "ast_rate": 559.7,
     "to_rate": 26.1,
-    "blk_pct": 3.0,
+    "blk_pct": 2.7,
     "stl_pct": 6.3,
     "fc_per_40": 12.3,
     "fd_per_40": 9.0,
-    "ind_ortg": 73.7,
-    "ind_drtg": 92.0,
+    "ind_ortg": 73.3,
+    "ind_drtg": 101.7,
     "pprod": 632.0,
     "scposs": 297.49,
     "game_ff": [
@@ -164,6 +164,22 @@
         ]
       },
       {
+        "date": "12/3/2026",
+        "opp": "Skyline",
+        "o": [
+          34.88,
+          26.69,
+          6.06,
+          27.91
+        ],
+        "d": [
+          79.69,
+          9.4,
+          52.94,
+          9.38
+        ]
+      },
+      {
         "date": "12/5/2026",
         "opp": "Ohlone",
         "o": [
@@ -182,8 +198,8 @@
     ],
     "possessions": 79.4,
     "tempo": 79.4,
-    "ortg": 75.3,
-    "drtg": 127.8,
+    "ortg": 75.2,
+    "drtg": 127.7,
     "net_rtg": -52.5,
     "game_ratings": [
       {
@@ -331,10 +347,10 @@
         "team_score": 38,
         "opponent_score": 107,
         "result": "L",
-        "ortg": 59.7,
-        "drtg": 168.0,
-        "possessions": 63.7,
-        "tempo": 63.7
+        "ortg": 59.6,
+        "drtg": 167.8,
+        "possessions": 63.8,
+        "tempo": 63.8
       },
       {
         "date": "12/5/2026",
@@ -352,25 +368,25 @@
         "tempo": 71.8
       }
     ],
-    "opp_efg_pct": 57.6,
-    "opp_tov_pct": 17.6,
-    "opp_ft_rate": 25.1,
-    "opp_ts_pct": 59.1,
+    "opp_efg_pct": 59.3,
+    "opp_tov_pct": 17.0,
+    "opp_ft_rate": 23.8,
+    "opp_ts_pct": 60.6,
     "opp_ortg": 97.9,
     "opp_drtg": 101.7,
     "sos": -3.8,
     "ncsos": -3.8,
-    "opp_adjust": -0.233,
-    "pace_adjust": 0.385,
+    "opp_adjust": -0.231,
+    "pace_adjust": 0.386,
     "adj_ff": {
-      "efg_pct": 46.8,
-      "tov_pct": 23.0,
-      "oreb_pct": 22.6,
-      "ft_rate": 36.0,
-      "opp_efg_pct": 53.9,
-      "opp_tov_pct": 18.0,
-      "dreb_pct": 61.0,
-      "opp_ft_rate": 31.1
+      "efg_pct": 46.2,
+      "tov_pct": 23.1,
+      "oreb_pct": 22.0,
+      "ft_rate": 35.7,
+      "opp_efg_pct": 55.1,
+      "opp_tov_pct": 17.6,
+      "dreb_pct": 60.4,
+      "opp_ft_rate": 30.3
     }
   },
   "players": [
@@ -394,12 +410,12 @@
       "ind_drtg": 122.8,
       "pprod": 24.55,
       "scposs": 11.73,
-      "ind_ortg_est": 93.1,
-      "pprod_est": 102.59,
-      "scposs_est": 49.64,
+      "ind_ortg_est": 92.7,
+      "pprod_est": 102.56,
+      "scposs_est": 49.62,
       "poss_share_est": 17.6,
-      "min_pct_est": 44.0,
-      "usage_est": 29.0,
+      "min_pct_est": 43.9,
+      "usage_est": 29.2,
       "role_est": "Primary"
     },
     {
@@ -422,12 +438,12 @@
       "ind_drtg": 133.0,
       "pprod": 30.58,
       "scposs": 11.82,
-      "ind_ortg_est": 80.5,
-      "pprod_est": 93.2,
-      "scposs_est": 37.65,
-      "poss_share_est": 13.4,
-      "min_pct_est": 64.6,
-      "usage_est": 20.8,
+      "ind_ortg_est": 79.9,
+      "pprod_est": 93.12,
+      "scposs_est": 37.62,
+      "poss_share_est": 13.5,
+      "min_pct_est": 64.4,
+      "usage_est": 21.0,
       "role_est": "Rotation"
     },
     {
@@ -450,12 +466,12 @@
       "ind_drtg": 135.1,
       "pprod": 5.93,
       "scposs": 3.26,
-      "ind_ortg_est": 66.5,
-      "pprod_est": 64.48,
-      "scposs_est": 31.64,
-      "poss_share_est": 11.2,
-      "min_pct_est": 63.3,
-      "usage_est": 17.7,
+      "ind_ortg_est": 66.1,
+      "pprod_est": 64.46,
+      "scposs_est": 31.63,
+      "poss_share_est": 11.3,
+      "min_pct_est": 63.2,
+      "usage_est": 17.9,
       "role_est": "Rotation"
     },
     {
@@ -478,12 +494,12 @@
       "ind_drtg": 129.3,
       "pprod": 14.19,
       "scposs": 5.76,
-      "ind_ortg_est": 60.5,
+      "ind_ortg_est": 60.1,
       "pprod_est": 53.31,
       "scposs_est": 25.03,
-      "poss_share_est": 10.2,
-      "min_pct_est": 61.3,
-      "usage_est": 16.7,
+      "poss_share_est": 10.3,
+      "min_pct_est": 61.2,
+      "usage_est": 16.8,
       "role_est": "Rotation"
     },
     {
@@ -506,12 +522,12 @@
       "ind_drtg": 132.1,
       "pprod": 5.54,
       "scposs": 2.37,
-      "ind_ortg_est": 69.0,
-      "pprod_est": 56.58,
-      "scposs_est": 24.76,
-      "poss_share_est": 9.5,
-      "min_pct_est": 58.7,
-      "usage_est": 16.2,
+      "ind_ortg_est": 68.7,
+      "pprod_est": 56.59,
+      "scposs_est": 24.77,
+      "poss_share_est": 9.6,
+      "min_pct_est": 58.6,
+      "usage_est": 16.3,
       "role_est": "Rotation"
     },
     {
@@ -534,12 +550,12 @@
       "ind_drtg": 130.1,
       "pprod": 0.48,
       "scposs": 0.22,
-      "ind_ortg_est": 65.5,
+      "ind_ortg_est": 65.2,
       "pprod_est": 42.19,
       "scposs_est": 22.3,
-      "poss_share_est": 16.4,
-      "min_pct_est": 19.1,
-      "usage_est": 39.1,
+      "poss_share_est": 16.5,
+      "min_pct_est": 19.0,
+      "usage_est": 39.5,
       "role_est": "Primary"
     },
     {
@@ -562,12 +578,12 @@
       "ind_drtg": 129.7,
       "pprod": 5.54,
       "scposs": 3.02,
-      "ind_ortg_est": 91.2,
-      "pprod_est": 48.12,
-      "scposs_est": 22.93,
+      "ind_ortg_est": 90.9,
+      "pprod_est": 48.14,
+      "scposs_est": 22.94,
       "poss_share_est": 6.1,
       "min_pct_est": 38.8,
-      "usage_est": 15.7,
+      "usage_est": 15.8,
       "role_est": "Limited"
     },
     {
@@ -590,12 +606,12 @@
       "ind_drtg": 132.3,
       "pprod": 7.03,
       "scposs": 3.49,
-      "ind_ortg_est": 62.4,
-      "pprod_est": 35.39,
-      "scposs_est": 15.69,
-      "poss_share_est": 12.0,
-      "min_pct_est": 26.5,
-      "usage_est": 24.8,
+      "ind_ortg_est": 62.0,
+      "pprod_est": 35.36,
+      "scposs_est": 15.68,
+      "poss_share_est": 12.1,
+      "min_pct_est": 26.4,
+      "usage_est": 25.1,
       "role_est": "Primary"
     },
     {
@@ -618,12 +634,12 @@
       "ind_drtg": 0.0,
       "pprod": 0.0,
       "scposs": 0.0,
-      "ind_ortg_est": 82.9,
-      "pprod_est": 37.54,
-      "scposs_est": 19.34,
-      "poss_share_est": 19.2,
+      "ind_ortg_est": 82.5,
+      "pprod_est": 37.58,
+      "scposs_est": 19.35,
+      "poss_share_est": 19.4,
       "min_pct_est": 15.0,
-      "usage_est": 35.0,
+      "usage_est": 35.2,
       "role_est": "Primary"
     },
     {
@@ -646,12 +662,12 @@
       "ind_drtg": 127.2,
       "pprod": 8.75,
       "scposs": 3.91,
-      "ind_ortg_est": 73.5,
-      "pprod_est": 40.39,
-      "scposs_est": 18.37,
+      "ind_ortg_est": 73.3,
+      "pprod_est": 40.42,
+      "scposs_est": 18.38,
       "poss_share_est": 6.4,
       "min_pct_est": 52.1,
-      "usage_est": 12.2,
+      "usage_est": 12.3,
       "role_est": "Limited"
     },
     {
@@ -674,12 +690,12 @@
       "ind_drtg": 136.2,
       "pprod": 0.48,
       "scposs": 0.22,
-      "ind_ortg_est": 65.9,
+      "ind_ortg_est": 65.5,
       "pprod_est": 20.12,
       "scposs_est": 10.1,
       "poss_share_est": 7.8,
-      "min_pct_est": 15.7,
-      "usage_est": 22.6,
+      "min_pct_est": 15.6,
+      "usage_est": 22.8,
       "role_est": "Rotation"
     },
     {
@@ -702,12 +718,12 @@
       "ind_drtg": 124.4,
       "pprod": 6.38,
       "scposs": 3.43,
-      "ind_ortg_est": 73.3,
-      "pprod_est": 20.7,
-      "scposs_est": 11.49,
-      "poss_share_est": 7.2,
-      "min_pct_est": 15.5,
-      "usage_est": 21.1,
+      "ind_ortg_est": 73.0,
+      "pprod_est": 20.78,
+      "scposs_est": 11.52,
+      "poss_share_est": 7.3,
+      "min_pct_est": 15.4,
+      "usage_est": 21.5,
       "role_est": "Rotation"
     },
     {
@@ -730,12 +746,12 @@
       "ind_drtg": 125.2,
       "pprod": 0.99,
       "scposs": 0.41,
-      "ind_ortg_est": 29.3,
-      "pprod_est": 7.88,
+      "ind_ortg_est": 29.0,
+      "pprod_est": 7.87,
       "scposs_est": 3.13,
       "poss_share_est": 3.1,
       "min_pct_est": 30.8,
-      "usage_est": 10.1,
+      "usage_est": 10.2,
       "role_est": "Limited"
     }
   ],
@@ -796,15 +812,15 @@
       "tempo": 67.8,
       "efg_pct": 35.9,
       "tov_pct": 30.9,
-      "oreb_pct": 55.1,
+      "oreb_pct": 14.2,
       "ft_rate": 29.4,
       "twop": 43.1,
       "tpp": 21.6,
       "tpa_pct": 51.7,
       "ftp": 71.8,
       "ast_pct": 65.3,
-      "blk_pct": 50.0,
-      "stl_pct": 2001.4
+      "blk_pct": 0.8,
+      "stl_pct": 4.5
     }
   }
 }
