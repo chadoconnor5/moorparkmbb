@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-07T12:21:37
+Updated 2026-12-07T12:53:40
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -59,7 +59,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Los Angeles City | 9 | 0 | 1 | 0 |
 | Los Medanos | 0 | 6 | 0 | 0 |
 | Marin | 8 | 0 | 0 | 0 |
-| Mendocino | 1 | 7 | 0 | 0 |
+| Mendocino | 1 | 8 | 0 | 0 |
 | Merced | 0 | 9 | 0 | 0 |
 | Merritt | 0 | 5 | 1 | 0 |
 | MiraCosta | 8 | 0 | 0 | 0 |
@@ -110,7 +110,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 6 | 0 | 0 |
 | Yuba | 0 | 6 | 0 | 0 |
 
-## Games without real minutes (222)
+## Games without real minutes (223)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -318,13 +318,14 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-03 | Gavilan vs Skyline | Gavilan: PLACEHOLDER (9 min), Skyline: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_iz2v.xml |
 | 2026-12-03 | Hartnell vs Solano | Hartnell: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_ocek.xml |
 | 2026-12-03 | Las Positas vs Shasta | Shasta: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_y2kv.xml |
-| 2026-12-03 | Lassen vs Reedley | Reedley: PLACEHOLDER (13 min), Lassen: PLACEHOLDER (14 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_b7dw.xml |
+| 2026-12-03 | Lassen vs Reedley | Lassen: PLACEHOLDER (14 min), Reedley: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_b7dw.xml |
 | 2026-12-03 | Mendocino vs Redwoods | Mendocino: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_mos8.xml |
 | 2026-12-03 | Monterey Peninsula vs Santa Barbara | Monterey Peninsula: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_l42f.xml |
 | 2026-12-04 | Columbia vs Cabrillo Tournament | Cabrillo: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_eons.xml |
 | 2026-12-04 | Foothill vs Cabrillo Tourney | Foothill: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_c4rh.xml |
 | 2026-12-04 | Chabot vs West Valley | West Valley: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_gjcw.xml |
-| 2026-12-04 | Hartnell vs Santa Barbara | Hartnell: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_5v07.xml |
+| 2026-12-04 | Hartnell vs Santa Barbara | Hartnell: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_5v07.xml |
+| 2026-12-04 | Southerwestern Oregon vs Mendocino | Mendocino: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_wuce.xml |
 | 2026-12-04 | San Francisco vs Santa Rosa | Santa Rosa: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_znqc.xml |
 | 2026-12-05 | Columbia vs Cabrillo Tournament | Cabrillo: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_eaq0.xml |
 | 2026-12-05 | Foothill vs Cabrillo Tourney | Foothill: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_wrxi.xml |
