@@ -7,7 +7,148 @@
     "Cabrillo": 84
   },
   "teams": {
-    "Merritt": [],
+    "Merritt": [
+      {
+        "name": "#0 Nate Grube",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "8-15",
+          "3PM-A": "4-8",
+          "FTM-A": "2-2",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "22"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#5 Carmelo Clarke-Tarver",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-13",
+          "3PM-A": "1-2",
+          "FTM-A": "1-2",
+          "OREB": "2",
+          "DREB": "3",
+          "REB": "5",
+          "AST": "6",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "12"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#10 Ayden Thompson",
+        "stats": {
+          "MIN": "6",
+          "FGM-A": "6-11",
+          "3PM-A": "0-1",
+          "FTM-A": "6-13",
+          "OREB": "3",
+          "DREB": "9",
+          "REB": "12",
+          "AST": "3",
+          "STL": "2",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "18"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#13 Zephan Scott",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-4",
+          "3PM-A": "1-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "6",
+          "REB": "6",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "1",
+          "TO": "5",
+          "PF": "0",
+          "PTS": "5"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#24 Rashawn Richard",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-9",
+          "3PM-A": "0-3",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "5",
+          "REB": "5",
+          "AST": "4",
+          "STL": "0",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "8"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Ravi Silverberg",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "1"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#23 Jabez Rubio",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-6",
+          "3PM-A": "2-3",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "5",
+          "PF": "0",
+          "PTS": "8"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
     "Cabrillo": [
       {
         "name": "#0 Garrett Fettinger",
@@ -192,6 +333,10 @@
     ]
   },
   "minutes_quality": {
+    "Merritt": {
+      "minutes": "WRONG_TOTAL",
+      "total": 12
+    },
     "Cabrillo": {
       "minutes": "PLACEHOLDER",
       "total": 9

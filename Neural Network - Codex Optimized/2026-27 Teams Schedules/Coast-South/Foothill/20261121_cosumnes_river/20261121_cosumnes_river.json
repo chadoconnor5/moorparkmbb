@@ -229,12 +229,257 @@
         "is_starter": false
       }
     ],
-    "Cosumnes River": []
+    "Cosumnes River": [
+      {
+        "name": "#0 Kingston Carmona",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-6",
+          "3PM-A": "1-2",
+          "FTM-A": "1-3",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "1",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "10"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#1 Devin Lewis",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-2",
+          "3PM-A": "0-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "2"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Brandon Wasserman",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-8",
+          "3PM-A": "3-7",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "11"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#8 Jaden High",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-7",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "2",
+          "REB": "3",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "1",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "6"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#20 Beni Njomo",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#4 Manno Jenkins",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "7-12",
+          "3PM-A": "1-3",
+          "FTM-A": "2-3",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "3",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "17"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#10 Michael Kirby Jr.",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-7",
+          "3PM-A": "1-5",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "8"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Jaedyn Lewis",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#15 Jaeden Goodman",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-7",
+          "3PM-A": "0-0",
+          "FTM-A": "0-2",
+          "OREB": "6",
+          "DREB": "3",
+          "REB": "9",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "10"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#22 Benny Ambriz",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-3",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "2"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#23 Akili Johnson",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-2",
+          "3PM-A": "1-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#33 Jordan Williams",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-3",
+          "3PM-A": "0-0",
+          "FTM-A": "1-5",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ]
   },
   "minutes_quality": {
     "Foothill": {
       "minutes": "PLACEHOLDER",
       "total": 11
+    },
+    "Cosumnes River": {
+      "minutes": "PLACEHOLDER",
+      "total": 12
     }
   }
 }

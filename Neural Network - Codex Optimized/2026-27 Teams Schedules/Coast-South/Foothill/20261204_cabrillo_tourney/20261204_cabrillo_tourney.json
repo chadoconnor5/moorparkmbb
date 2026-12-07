@@ -1,0 +1,220 @@
+{
+  "visitor": "Yuba",
+  "home": "Foothill",
+  "date": "12/4/2026",
+  "score": {
+    "Yuba": 82,
+    "Foothill": 70
+  },
+  "teams": {
+    "Yuba": [],
+    "Foothill": [
+      {
+        "name": "#0 Kai Groleau",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-3",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "4",
+          "REB": "4",
+          "AST": "1",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "5",
+          "PTS": "0"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#3 Jayden Minor",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-12",
+          "3PM-A": "2-3",
+          "FTM-A": "3-5",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "6",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "13"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#5 Omari Smith",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-9",
+          "3PM-A": "2-4",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "4",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "4",
+          "PF": "4",
+          "PTS": "12"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#10 Christian Reid",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "7-22",
+          "3PM-A": "5-14",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "3",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "3",
+          "PTS": "20"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#24 Cordell Taylor",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "1-2",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "5"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#1 Eli Thorn",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-5",
+          "3PM-A": "2-4",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "2",
+          "REB": "3",
+          "AST": "1",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Jacob Sutton",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-2",
+          "3PM-A": "1-1",
+          "FTM-A": "1-1",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "4"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#12 Elijah Nelson",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-4",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "5",
+          "DREB": "4",
+          "REB": "9",
+          "AST": "1",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#20 Seth Downey",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "1-3",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#23 Jakai Tutler",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-4",
+          "3PM-A": "1-3",
+          "FTM-A": "2-2",
+          "OREB": "1",
+          "DREB": "4",
+          "REB": "5",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "7"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ]
+  },
+  "minutes_quality": {
+    "Foothill": {
+      "minutes": "PLACEHOLDER",
+      "total": 10
+    }
+  }
+}

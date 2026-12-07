@@ -101,7 +101,7 @@
       "is_conference": false,
       "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261120_z111.xml",
       "video_url": "",
-      "has_boxscore": false,
+      "has_boxscore": true,
       "win_loss": "L",
       "team_score": 0,
       "opponent_score": 0
@@ -162,14 +162,17 @@
       "opponent": "Lassen",
       "home_away": "home",
       "location_tag": "vs",
-      "result": "",
-      "status": "4:00 PM PST ~",
+      "result": "W, 80-57",
+      "status": "Final ~",
       "time": "4:00 PM",
       "notes": "47th Annual James Clark Classic - Sacramento, California",
       "is_conference": false,
-      "boxscore_url": "",
+      "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261205_xxfs.xml",
       "video_url": "",
-      "has_boxscore": false
+      "has_boxscore": true,
+      "win_loss": "W",
+      "team_score": 80,
+      "opponent_score": 57
     },
     {
       "date": "Dec 10",
