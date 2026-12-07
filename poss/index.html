@@ -7262,7 +7262,7 @@ function editDist(a, b) {
     prev = cur; }
   return prev[b.length];
 }
-const SH3 = { K: 300, LG: 32.4, FT_K: 30, FT_LG: 68.8, FT_W: 0.3, HI: 33.5, LO: 30.9, MIN_A: 15, FULL_G: 28, MIN_CALL: 10 };   // export_ratings.SH3
+const SH3 = { K: 300, LG: 32.4, FT_K: 30, FT_LG: 68.8, FT_W: 0.3, HI: 33.5, LO: 30.9, MIN_A: 15, FULL_G: 28, MIN_CALL: 10, FLOOR: 18 };   // export_ratings.SH3
 function autoLabels(g, t, id) {
   let q = null; try { q = flPlayer(g, t, id); } catch (e) {}
   const { R, F } = autoRow(g, t, id), tot = (F && F.table && F.table.rankOf) || {}, rk = (R && R.rank) || {};
@@ -7304,7 +7304,9 @@ function autoLabels(g, t, id) {
      about 1.6 by game 3), or under 10% of his shots (10+ FGA). The est. already pulls a short sample toward 32.4%.
      est = his threes blended with SH3.K threes at a prior: the state's 32.4%, moved 0.3 per point his FT% sits above or
      below the state's 68.8% (FT% is the steadier sign of a shooter's touch). Shooter = top quarter of the state (33.5%+),
-     Poor 3PT = bottom quarter (under 30.9%). Fitted on 2021-22..2025-26 (export_ratings.SH3). */
+     Poor 3PT = bottom quarter (under 30.9%). Fitted on 2021-22..2025-26 (export_ratings.SH3).
+     FLOOR: under 18% on his 10+ threes is Poor 3PT whatever the est. says: the 300-three pull holds an ice-cold start near
+     average, and those players shot like the Poor group the rest of the way (export_ratings.SH3, 12/7). */
   const m3 = R ? R.tpm || 0 : q ? q.m3 || 0 : 0;
   const ftEst = R ? 100 * ((R.ftm || 0) + SH3.FT_K * SH3.FT_LG / 100) / ((R.fta || 0) + SH3.FT_K) : SH3.FT_LG;
   const est3 = 100 * (m3 + SH3.K * (SH3.LG + SH3.FT_W * (ftEst - SH3.FT_LG)) / 100) / (tpa + SH3.K);
@@ -7312,7 +7314,7 @@ function autoLabels(g, t, id) {
   const minA = SH3.MIN_A * Math.min(gpN, SH3.FULL_G) / SH3.FULL_G;   // 15 threes by game 28, scaled to the games he's played
   const nonShooter = tpa < minA || (fga >= 10 && rate != null && rate < 10);
   // Shooter / Avg 3PT / Poor 3PT need 10+ threes (export_ratings: 1 of 5 read Avg 3PT)
-  const call = nonShooter ? 'Non-shooter' : tpa < SH3.MIN_CALL ? '' : est3 >= SH3.HI ? 'Shooter' : est3 >= SH3.LO ? 'Avg 3PT' : 'Poor 3PT';
+  const call = nonShooter ? 'Non-shooter' : tpa < SH3.MIN_CALL ? '' : 100 * m3 / tpa < SH3.FLOOR ? 'Poor 3PT' : est3 >= SH3.HI ? 'Shooter' : est3 >= SH3.LO ? 'Avg 3PT' : 'Poor 3PT';
   const shooter = call === 'Shooter';
   const shootWhy3 = `${tpa ? `3P ${(100 * m3 / tpa).toFixed(1)}% (${m3}-${tpa})` : 'no threes'}${!nonShooter ? ` · est ${est3.toFixed(1)}% = ${(3 * est3 / 100).toFixed(2)} pts a three` : ''}${pg != null ? ` · ${pg.toFixed(1)} 3PA/g` : ''}`;
   const draws = hasC ? cut('slasher') : top('ft_rate', AUTO_CUT.draws) || top('fd_per_40', AUTO_CUT.draws) || (basic && rk.ft_rate == null && rk.fd_per_40 == null && q && q.ftr != null && q.ftr >= FL.FTR_HI);
@@ -7469,7 +7471,7 @@ const LABEL_GUIDE = [
     ['Struggles inside', '3+ 2PA a game; 2P% (plus Synergy at the rim) in the bottom 20%.'],
     ['Non-shooter', 'Sag off him: he barely takes threes (under 15 by game 28, scaled to his games; or under 10% of his shots).'],
     ['3PT heavy', '55%+ of his shots are threes, on 2.0+ a game: his shot diet, whether or not they go in.'],
-    ['Poor 3PT', 'Let him shoot: 10+ threes, est. 3P% under 30.9%, the state\'s bottom quarter.']]],
+    ['Poor 3PT', 'Let him shoot: 10+ threes, est. 3P% under 30.9%, the state\'s bottom quarter, or under 18% on his threes (an ice-cold start stays cold).']]],
   ['Glass', [
     ['Glass cleaner', 'Offensive and defensive rebound % both top 20%.'],
     ['Rebounder', 'Defensive rebound % top 20%.'],

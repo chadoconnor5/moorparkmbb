@@ -702,8 +702,13 @@ AUTO_CUT = {"top": 0.20, "topTight": 0.15, "shooter": 0.35, "draws": 0.25, "bott
 # that starts at the state's 32.4% and moves 0.3 points per point his FT% (pulled toward the state's 68.8% by 30 FTA) sits
 # above / below the state's. Error on next season's 3P%: 5.7 points (25-attempt pull alone: 6.6). HI / LO = the top / bottom
 # quarter of the estimate among 10+ attempt players (2023-24..2025-26).
+# FLOOR (12/7): under 18% on his 10+ threes is Poor 3PT whatever the estimate says. The 300-three pull is right on average
+# (re-tested 12/7 on 3,162 players, pre-conference threes -> conference 3P%: K 150-300 all within 0.5 MSE), but it holds an
+# ice-cold start near the state's average: 2021-26 players under 18% on 10+ pre-conference threes shot 30.0% in
+# conference (the Poor 3PT group: 30.2%), and the estimate called half of them Avg 3PT or Shooter. (12/6 De Anza's
+# Jordon North, 1 of 14, read Avg 3PT at est 30.94%.)
 SH3 = {"K": 300, "LG": 32.4, "FT_K": 30, "FT_LG": 68.8, "FT_W": 0.3, "HI": 33.5, "LO": 30.9, "MIN_A": 15, "FULL_G": 28,
-       "MIN_CALL": 10}
+       "MIN_CALL": 10, "FLOOR": 18}
 ORTG_BANDS = ["Go-to Guys", "Major Contributors", "Significant Contributors", "Role Players", "Limited Roles", "Nearly Invisible"]
 
 
@@ -765,7 +770,8 @@ def auto_labels(R, table):
     nonShooter = tpa < minA or (fga >= 10 and rate is not None and rate < 10)
     # Shooter / Avg 3PT / Poor 3PT need 10+ threes: on fewer the estimate is mostly the state's average (11/11 San
     # Bernardino Valley's Jaison Joyce, 1 of 5, read Avg 3PT)
-    call = ("Non-shooter" if nonShooter else None if tpa < SH3["MIN_CALL"] else "Shooter" if est3 >= SH3["HI"]
+    call = ("Non-shooter" if nonShooter else None if tpa < SH3["MIN_CALL"]
+            else "Poor 3PT" if 100 * m3 / tpa < SH3["FLOOR"] else "Shooter" if est3 >= SH3["HI"]
             else "Avg 3PT" if est3 >= SH3["LO"] else "Poor 3PT")
     shooter = call == "Shooter"
     shootWhy3 = ((f"3P {_fx(100 * m3 / tpa, 1)}% ({m3}-{tpa})" if tpa else "no threes")
