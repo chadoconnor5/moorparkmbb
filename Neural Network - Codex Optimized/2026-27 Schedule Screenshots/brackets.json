@@ -829,5 +829,102 @@
         "label": "Championship"
       }
     ]
+  },
+  "Saltwater Classic": {
+    "host": "Cabrillo",
+    "games": [
+      {
+        "id": "G1",
+        "date": "Dec 04",
+        "time": "1:00 PM",
+        "a": "Columbia",
+        "b": "Sacramento City"
+      },
+      {
+        "id": "G2",
+        "date": "Dec 04",
+        "time": "3:00 PM",
+        "a": "Yuba",
+        "b": "Foothill"
+      },
+      {
+        "id": "G3",
+        "date": "Dec 04",
+        "time": "5:00 PM",
+        "a": "Folsom Lake",
+        "b": "Cabrillo"
+      },
+      {
+        "id": "G4",
+        "date": "Dec 04",
+        "time": "7:00 PM",
+        "a": "Merritt",
+        "b": "Butte"
+      },
+      {
+        "id": "G5",
+        "date": "Dec 05",
+        "time": "1:00 PM",
+        "a": "L:G1",
+        "b": "L:G2",
+        "label": "Consolation semifinal"
+      },
+      {
+        "id": "G6",
+        "date": "Dec 05",
+        "time": "3:00 PM",
+        "a": "L:G4",
+        "b": "L:G3",
+        "label": "Consolation semifinal"
+      },
+      {
+        "id": "G7",
+        "date": "Dec 05",
+        "time": "5:00 PM",
+        "a": "W:G1",
+        "b": "W:G2",
+        "label": "Semifinal"
+      },
+      {
+        "id": "G8",
+        "date": "Dec 05",
+        "time": "7:00 PM",
+        "a": "W:G4",
+        "b": "W:G3",
+        "label": "Semifinal"
+      },
+      {
+        "id": "G9",
+        "date": "Dec 06",
+        "time": "10:00 AM",
+        "a": "L:G5",
+        "b": "L:G6",
+        "label": "7th place"
+      },
+      {
+        "id": "G10",
+        "date": "Dec 06",
+        "time": "12:00 PM",
+        "a": "W:G5",
+        "b": "W:G6",
+        "label": "Consolation championship"
+      },
+      {
+        "id": "G11",
+        "date": "Dec 06",
+        "time": "2:00 PM",
+        "a": "L:G7",
+        "b": "L:G8",
+        "label": "3rd place"
+      },
+      {
+        "id": "G12",
+        "date": "Dec 06",
+        "time": "4:00 PM",
+        "a": "W:G7",
+        "b": "W:G8",
+        "label": "Championship"
+      }
+    ]
   }
 }

@@ -36,6 +36,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   python3 scrape.py status      # what's missing (no network)
   python3 scrape.py rebuild     # stats, ratings, lineups, WAB/BPM, leaderboard, reports from disk, then push (no site requests)
   python3 scrape.py missing     # re-check older games missing stats (only when asked; --team/--conference/--date/--to)
+                                # least recently checked first, so the 40-request cap rotates through every missing game
 - Opponent-adjust the trackers' lineups (game tracker Season page, or possession tracker
   Lineups -> Season -> Lineup file); ratings AND four factors, the four factors against
   each opponent's opponent-adjusted factors (adj_ff, from update_advanced_analytics.py):
@@ -165,7 +166,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   lists first; aliases name Synergy's "Unknown Player" when the log doesn't). pbp_runs.synergy_plays reads it (players
   placed by the game's box score: word prefixes, else last name + first initial, else the side whose box is empty).
   The log has no clock, so it feeds only this table (not the win-probability chart, ranks or lineups). 11/17: 10/31
-  Santa Monica-Victor Valley, 11/7 Columbia-Las Positas, 11/13 Orange Coast-San Diego Miramar, 11/13 Citrus-Allan Hancock. 11/18: 11/10 Saddleback at San Diego Miramar
+  Santa Monica-Victor Valley, 11/7 Columbia-Las Positas, 11/13 Orange Coast-San Diego Miramar, 11/13 Citrus-Allan Hancock. 12/8: 12/4 San Francisco at Santa Rosa (76-64; Santa Rosa's points match its box player by player). 11/18: 11/10 Saddleback at San Diego Miramar
   (Synergy's running score drops Dorn's and-one three; the log went to OT, 65-65: both box copies got "game_minutes": 45
   and "ot_source", 75-73 in one overtime). 11/4 Bakersfield at Reedley (Synergy's log ends 65-62: Chambers made both
   free throws for Reedley 60-59, by film, and Clark's box-score free throw was placed by hand just before them). 11/7 LA Trade Tech at San Jose (two makes
@@ -549,6 +550,10 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   lacks minutes; update_advanced_analytics recomputes those keys from them. Counting stats, shooting % and per-game
   numbers keep every game. 11/13: Compton's Synergy box (no minutes) gave Markus Sykes a 40% assist rate on 1.3 a game;
   24 teams had such games (usage up to 714%).
+- A box in a team's folder whose two sides are both other known teams is never that team's game, even when its score
+  matches the team's schedule row (generate_team_stats._own_boxscores): 12/4/2026 Columbia's "Cabrillo Tournament" link
+  held Folsom Lake vs Cabrillo (79-55) and Columbia's site schedule carried Cabrillo's scores, so Folsom Lake's line was
+  renamed Columbia. Old seasons' score matches are unchanged (2018-19, 2019-20, 2022-23 checked).
 - Box score fixes typed in by hand keep where they came from in the box ("to_source"): 11/9 Redwoods at Cuesta,
   Cuesta's turnovers (the site posted 0) from Synergy's player box. 12/6 De Anza vs Moorpark: Brovelli (wore #2) and
   Karamoldoev lines swapped back (the site credited by roster number). Rebuild the two teams after such a fix:

@@ -206,6 +206,15 @@ def _own_boxscores(team_name: str, boxscores: list, schedule: dict) -> list:
         if _find_team_key(team_name, bs) is not None or not bs.get("teams"):
             out.append(bs)
             continue
+        sc0 = bs.get("score") or {}
+        canon_teams = set(_canonical_teams())
+        if len(sc0) == 2 and all(_resolve_team_name(k) in canon_teams and _resolve_team_name(k) != team_name
+                                 for k in sc0):
+            # Both sides are other known teams: another game's box in this folder, never renamed to the team even
+            # when its score happens to match (12/4/2026 Columbia's tournament link held Folsom Lake vs Cabrillo,
+            # and Columbia's schedule carried that 79-55 score).
+            dropped += 1
+            continue
         parts = (bs.get("date") or "").split("/")
         g = sched.get((int(parts[0]), int(parts[1]))) if len(parts) >= 2 and parts[0].isdigit() else None
         m = re.match(r"\s*([WLT])\s*,\s*(\d+)\s*-\s*(\d+)", (g or {}).get("result") or "")
