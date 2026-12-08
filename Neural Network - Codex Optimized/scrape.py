@@ -1292,7 +1292,10 @@ def cmd_missing(run: Run, args):
     want = MISSING | ({STALE, POSTPONED} if args.include_stale else set())
     start, end = date_range(args)
     keys = [k for k in select_games(state, teams=teams, start=start, end=end) if state.entry(k)["status"] in want]
-    print(f"Re-checking {len(keys)} games missing stats")
+    # Least recently checked first (never checked before all), so the 40-request cap rotates through the whole list
+    # instead of re-reading the oldest games every run (12/8/2026: two runs in a row stopped in early December).
+    keys.sort(key=lambda k: (state.entry(k).get("last_checked") or "", state.games[k]["date"]))
+    print(f"Re-checking {len(keys)} games missing stats (least recently checked first)")
     run.process(keys)
 
 
