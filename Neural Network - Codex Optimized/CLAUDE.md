@@ -36,7 +36,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   python3 scrape.py status      # what's missing (no network)
   python3 scrape.py rebuild     # stats, ratings, lineups, WAB/BPM, leaderboard, reports from disk, then push (no site requests)
   python3 scrape.py missing     # re-check older games missing stats (only when asked; --team/--conference/--date/--to)
-                                # least recently checked first, so the 40-request cap rotates through every missing game
+                                # games from the last 10 days first (teams post recent games late), then least recently
+                                # checked; an older game checked 10+ times waits 3 days between checks (--date/--team runs check it)
 - Opponent-adjust the trackers' lineups (game tracker Season page, or possession tracker
   Lineups -> Season -> Lineup file); ratings AND four factors, the four factors against
   each opponent's opponent-adjusted factors (adj_ff, from update_advanced_analytics.py):
