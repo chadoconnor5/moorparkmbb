@@ -17075,8 +17075,7 @@ def main():
         {"team": "Merritt", "coach": "Derrick Jones", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Monterey Peninsula", "coach": "Blake Spiering", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Napa Valley", "coach": "Steve Ball", "windows": ["5yr", "cur"], "tenure_unknown": True},
-        {"team": "Porterville", "coach": "Kyle Wallace", "windows": ["5yr", "cur"],
-         "seasons": ["2023-24", "2024-25", "2025-26"]},
+        {"team": "Porterville", "coach": "Matthew Fogarty", "windows": ["cur"]},   # took over for Kyle Wallace (2026-27)
         {"team": "Rio Hondo", "coach": "Steve Johnson", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "Sacramento City", "coach": "Brian Chavez", "windows": ["5yr", "cur"], "tenure_unknown": True},
         {"team": "San Diego Mesa", "coach": "Travis Nichols", "windows": ["5yr", "cur"], "tenure_unknown": True},
