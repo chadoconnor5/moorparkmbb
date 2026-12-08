@@ -549,6 +549,10 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   lacks minutes; update_advanced_analytics recomputes those keys from them. Counting stats, shooting % and per-game
   numbers keep every game. 11/13: Compton's Synergy box (no minutes) gave Markus Sykes a 40% assist rate on 1.3 a game;
   24 teams had such games (usage up to 714%).
+- A box in a team's folder whose two sides are both other known teams is never that team's game, even when its score
+  matches the team's schedule row (generate_team_stats._own_boxscores): 12/4/2026 Columbia's "Cabrillo Tournament" link
+  held Folsom Lake vs Cabrillo (79-55) and Columbia's site schedule carried Cabrillo's scores, so Folsom Lake's line was
+  renamed Columbia. Old seasons' score matches are unchanged (2018-19, 2019-20, 2022-23 checked).
 - Box score fixes typed in by hand keep where they came from in the box ("to_source"): 11/9 Redwoods at Cuesta,
   Cuesta's turnovers (the site posted 0) from Synergy's player box. 12/6 De Anza vs Moorpark: Brovelli (wore #2) and
   Karamoldoev lines swapped back (the site credited by roster number). Rebuild the two teams after such a fix:
