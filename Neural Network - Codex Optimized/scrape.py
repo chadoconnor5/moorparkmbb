@@ -1283,6 +1283,11 @@ def cmd_teams(run: Run, teams: list, args):
     run.process(select_games(state, teams=teams, start=start, end=end), discover=False)
 
 
+RECENT_DAYS = 10       # `missing`: games this recent go first (teams post recent games late)
+STALE_CHECKS = 10      # an older game checked this many times...
+STALE_GAP_DAYS = 3     # ...waits this long between checks in a plain `missing` run
+
+
 def cmd_missing(run: Run, args):
     state = run.state
     require_master(state)
@@ -1292,10 +1297,24 @@ def cmd_missing(run: Run, args):
     want = MISSING | ({STALE, POSTPONED} if args.include_stale else set())
     start, end = date_range(args)
     keys = [k for k in select_games(state, teams=teams, start=start, end=end) if state.entry(k)["status"] in want]
-    # Least recently checked first (never checked before all), so the 40-request cap rotates through the whole list
-    # instead of re-reading the oldest games every run (12/8/2026: two runs in a row stopped in early December).
-    keys.sort(key=lambda k: (state.entry(k).get("last_checked") or "", state.games[k]["date"]))
-    print(f"Re-checking {len(keys)} games missing stats (least recently checked first)")
+    # Teams post recent games late, so games from the last RECENT_DAYS go first; then the rest, least recently checked
+    # first, so the 40-request cap rotates through the whole list (12/8/2026: two runs in a row stopped in early
+    # December). An older game already checked STALE_CHECKS+ times waits STALE_GAP_DAYS between checks (the other side
+    # rarely posts by then); --date / --team runs still check it.
+    today = date.today()
+    recent = lambda k: (today - game_date(state.games[k])).days <= RECENT_DAYS
+    if not (args.date or args.team or args.conference):
+        def due(k):
+            e = state.entry(k)
+            if recent(k) or e.get("checks", 0) < STALE_CHECKS or not e.get("last_checked"):
+                return True
+            return (datetime.now() - datetime.fromisoformat(e["last_checked"][:19])).days >= STALE_GAP_DAYS
+        held = [k for k in keys if not due(k)]
+        keys = [k for k in keys if due(k)]
+        if held:
+            print(f"  {len(held)} older games checked {STALE_CHECKS}+ times wait (checked in the last {STALE_GAP_DAYS} days)")
+    keys.sort(key=lambda k: (not recent(k), state.entry(k).get("last_checked") or "", state.games[k]["date"]))
+    print(f"Re-checking {len(keys)} games missing stats (last {RECENT_DAYS} days first, then least recently checked)")
     run.process(keys)
 
 
