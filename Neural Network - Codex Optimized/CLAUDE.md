@@ -95,6 +95,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   reads one team page (--view gamelog etc.) as a test. parse_old_season.py turns the team pages into players (with
   class), team game logs and ratings (work in progress). scrape_old_boxes.py reads the box scores the team pages link
   (30 a run, resumes, stops at the first refusal / 3 unreadable pages) -> boxes/<id>.json in parse_boxscore's format.
+  A team page the site doesn't have that season (404) is skipped, not a stop: <slug>.nopage marks it, never asked for
+  again (2015-16 Compton: no page that season; its games come from its opponents' pages).
   EC-Compton Center (El Camino College Compton Center, slug eccomptoncenter) is Compton (parse_old_season.SLUG_NAME,
   generate_team_stats.TEAM_ALIASES).
   --conf <batch> (CONF_SLUGS: wsc-north, wsc-south, wsc-east (2016-19), orange-empire, pcac, south-coast-south, south-coast-north,

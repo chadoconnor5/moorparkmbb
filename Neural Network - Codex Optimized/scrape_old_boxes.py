@@ -95,10 +95,19 @@ def main():
     shells = 0                                  # empty team pages in a row
     try:
         for s in sorted(only or []):          # the conference's team pages first, when not saved yet
-            if (d / f"{s}.html").exists():
+            if (d / f"{s}.html").exists() or (d / f"{s}.nopage").exists():
                 continue
             url = f"{SITE}/{a.season}/teams/{s}?jsRendering=true"
-            html = f.get(url)
+            try:
+                html = f.get(url)
+            except urllib.error.HTTPError as err:
+                if err.code != 404:
+                    raise
+                # no such team page that season (2015-16 Compton: the site lists no page for it; its games are on
+                # its opponents' pages). Not a refusal: noted, skipped, never asked for again.
+                (d / f"{s}.nopage").write_text(url + "\n", encoding="utf-8")
+                print(f"  {s}: no {a.season} team page on the site (404); skipped, its games come from its opponents")
+                continue
             if RATE.search(html[:30000]):
                 print("STOPPED: the site shows its rate-limit page. Nothing more read; wait a day.")
                 start_cooldown("rate-limit page", html)
