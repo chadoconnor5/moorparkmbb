@@ -11,18 +11,18 @@
       {
         "name": "#0 Darnell Wyatt",
         "stats": {
-          "MIN": "1",
+          "MIN": "",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
-          "OREB": "0",
+          "OREB": "1",
           "DREB": "0",
-          "REB": "0",
+          "REB": "1",
           "AST": "0",
           "STL": "0",
           "BLK": "0",
-          "TO": "0",
-          "PF": "0",
+          "TO": "1",
+          "PF": "1",
           "PTS": "0"
         },
         "role": "reserve",
@@ -31,19 +31,19 @@
       {
         "name": "#1 AJ Green",
         "stats": {
-          "MIN": "1",
-          "FGM-A": "0-0",
-          "3PM-A": "0-0",
+          "MIN": "",
+          "FGM-A": "1-1",
+          "3PM-A": "1-1",
           "FTM-A": "0-0",
           "OREB": "0",
           "DREB": "0",
           "REB": "0",
-          "AST": "0",
-          "STL": "0",
+          "AST": "3",
+          "STL": "1",
           "BLK": "0",
-          "TO": "0",
-          "PF": "0",
-          "PTS": "0"
+          "TO": "1",
+          "PF": "1",
+          "PTS": "3"
         },
         "role": "reserve",
         "is_starter": false
@@ -51,13 +51,33 @@
       {
         "name": "#2 Aaron Owens",
         "stats": {
-          "MIN": "1",
-          "FGM-A": "0-0",
-          "3PM-A": "0-0",
+          "MIN": "",
+          "FGM-A": "3-7",
+          "3PM-A": "1-3",
+          "FTM-A": "2-2",
+          "OREB": "2",
+          "DREB": "1",
+          "REB": "3",
+          "AST": "2",
+          "STL": "2",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "9"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#3 Camron Bellamy",
+        "stats": {
+          "MIN": "",
+          "FGM-A": "0-1",
+          "3PM-A": "0-1",
           "FTM-A": "0-0",
           "OREB": "0",
-          "DREB": "0",
-          "REB": "0",
+          "DREB": "1",
+          "REB": "1",
           "AST": "0",
           "STL": "0",
           "BLK": "0",
@@ -71,19 +91,19 @@
       {
         "name": "#4 Darius Montgomery",
         "stats": {
-          "MIN": "1",
-          "FGM-A": "0-0",
-          "3PM-A": "0-0",
+          "MIN": "",
+          "FGM-A": "3-8",
+          "3PM-A": "2-6",
           "FTM-A": "0-0",
           "OREB": "0",
-          "DREB": "0",
-          "REB": "0",
+          "DREB": "2",
+          "REB": "2",
           "AST": "0",
           "STL": "0",
           "BLK": "0",
           "TO": "0",
-          "PF": "0",
-          "PTS": "0"
+          "PF": "1",
+          "PTS": "8"
         },
         "role": "reserve",
         "is_starter": false
@@ -91,19 +111,39 @@
       {
         "name": "#5 Adam Chemsi",
         "stats": {
-          "MIN": "1",
-          "FGM-A": "0-0",
+          "MIN": "",
+          "FGM-A": "0-1",
           "3PM-A": "0-0",
-          "FTM-A": "0-0",
-          "OREB": "0",
-          "DREB": "0",
-          "REB": "0",
-          "AST": "0",
-          "STL": "0",
+          "FTM-A": "2-2",
+          "OREB": "4",
+          "DREB": "7",
+          "REB": "11",
+          "AST": "2",
+          "STL": "1",
           "BLK": "0",
           "TO": "0",
+          "PF": "3",
+          "PTS": "2"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#6 Keoni Henson",
+        "stats": {
+          "MIN": "",
+          "FGM-A": "4-7",
+          "3PM-A": "2-5",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "5",
+          "REB": "5",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
           "PF": "0",
-          "PTS": "0"
+          "PTS": "10"
         },
         "role": "reserve",
         "is_starter": false
@@ -111,7 +151,27 @@
       {
         "name": "#8 Maseyo Elliott",
         "stats": {
-          "MIN": "1",
+          "MIN": "",
+          "FGM-A": "1-2",
+          "3PM-A": "0-0",
+          "FTM-A": "4-4",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#9 Mujahid Rivera",
+        "stats": {
+          "MIN": "",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -124,6 +184,46 @@
           "TO": "0",
           "PF": "0",
           "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Cole Soriano",
+        "stats": {
+          "MIN": "",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#13 Payton Hille",
+        "stats": {
+          "MIN": "",
+          "FGM-A": "1-2",
+          "3PM-A": "0-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "2"
         },
         "role": "reserve",
         "is_starter": false
@@ -131,19 +231,19 @@
       {
         "name": "#23 Morgan Luzey",
         "stats": {
-          "MIN": "1",
-          "FGM-A": "0-0",
-          "3PM-A": "0-0",
-          "FTM-A": "0-0",
+          "MIN": "",
+          "FGM-A": "2-3",
+          "3PM-A": "1-2",
+          "FTM-A": "1-1",
           "OREB": "0",
-          "DREB": "0",
-          "REB": "0",
-          "AST": "0",
-          "STL": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "1",
+          "STL": "1",
           "BLK": "0",
-          "TO": "0",
-          "PF": "0",
-          "PTS": "0"
+          "TO": "1",
+          "PF": "1",
+          "PTS": "6"
         },
         "role": "reserve",
         "is_starter": false
@@ -151,19 +251,19 @@
       {
         "name": "#30 Tres Luzey",
         "stats": {
-          "MIN": "1",
-          "FGM-A": "0-0",
-          "3PM-A": "0-0",
-          "FTM-A": "0-0",
-          "OREB": "0",
+          "MIN": "",
+          "FGM-A": "3-14",
+          "3PM-A": "1-4",
+          "FTM-A": "2-3",
+          "OREB": "2",
           "DREB": "0",
-          "REB": "0",
+          "REB": "2",
           "AST": "0",
-          "STL": "0",
+          "STL": "1",
           "BLK": "0",
-          "TO": "0",
-          "PF": "0",
-          "PTS": "0"
+          "TO": "3",
+          "PF": "2",
+          "PTS": "9"
         },
         "role": "reserve",
         "is_starter": false
@@ -355,11 +455,14 @@
   "minutes_quality": {
     "Southwestern": {
       "minutes": "PLACEHOLDER",
-      "total": 8
+      "total": 13
     },
     "Cerro Coso": {
       "minutes": "PLACEHOLDER",
       "total": 9
     }
+  },
+  "provisional": {
+    "Southwestern": "synergy box score (pasted 12/9/2026; steals / blocks / fouls checked on its play-by-play); the site's box replaces it"
   }
 }
