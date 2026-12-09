@@ -7,7 +7,228 @@
     "Siskiyous": 58
   },
   "teams": {
-    "Las Positas": [],
+    "Las Positas": [
+      {
+        "name": "#2 Tey Carter",
+        "stats": {
+          "MIN": "16",
+          "FGM-A": "3-4",
+          "3PM-A": "0-0",
+          "FTM-A": "1-1",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "4",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "4",
+          "PTS": "7"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#4 Bryant Clark",
+        "stats": {
+          "MIN": "25",
+          "FGM-A": "8-16",
+          "3PM-A": "1-5",
+          "FTM-A": "3-4",
+          "OREB": "2",
+          "DREB": "3",
+          "REB": "5",
+          "AST": "2",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "20"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#5 James Carraway",
+        "stats": {
+          "MIN": "33",
+          "FGM-A": "6-11",
+          "3PM-A": "0-2",
+          "FTM-A": "1-2",
+          "OREB": "1",
+          "DREB": "5",
+          "REB": "6",
+          "AST": "0",
+          "STL": "4",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "13"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#23 Ekam Sandhu",
+        "stats": {
+          "MIN": "28",
+          "FGM-A": "10-13",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "2",
+          "DREB": "2",
+          "REB": "4",
+          "AST": "4",
+          "STL": "5",
+          "BLK": "2",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "20"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#25 Ted Bigg-Wither",
+        "stats": {
+          "MIN": "25",
+          "FGM-A": "4-7",
+          "3PM-A": "0-0",
+          "FTM-A": "2-2",
+          "OREB": "3",
+          "DREB": "8",
+          "REB": "11",
+          "AST": "5",
+          "STL": "1",
+          "BLK": "4",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "10"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#0 Jacob Hudson",
+        "stats": {
+          "MIN": "17",
+          "FGM-A": "0-3",
+          "3PM-A": "0-2",
+          "FTM-A": "0-2",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "3",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "4",
+          "PF": "2",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#10 Diego Maldonaldo",
+        "stats": {
+          "MIN": "13",
+          "FGM-A": "4-8",
+          "3PM-A": "2-6",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "4",
+          "REB": "4",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "10"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Dante Vigil",
+        "stats": {
+          "MIN": "17",
+          "FGM-A": "2-3",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "4",
+          "REB": "4",
+          "AST": "6",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "1",
+          "PTS": "4"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#20 Zech Beatty",
+        "stats": {
+          "MIN": "12",
+          "FGM-A": "2-2",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "4"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#22 Drew Vixon",
+        "stats": {
+          "MIN": "6",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#24 Kenny Cloud",
+        "stats": {
+          "MIN": "8",
+          "FGM-A": "2-4",
+          "3PM-A": "2-3",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
     "Siskiyous": [
       {
         "name": "#2 CJ Crane",
@@ -332,6 +553,10 @@
     ]
   },
   "minutes_quality": {
+    "Las Positas": {
+      "minutes": "REAL",
+      "total": 200
+    },
     "Siskiyous": {
       "minutes": "PLACEHOLDER",
       "total": 16
