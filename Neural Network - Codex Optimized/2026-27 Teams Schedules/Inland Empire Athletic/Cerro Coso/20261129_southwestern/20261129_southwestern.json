@@ -11,7 +11,7 @@
       {
         "name": "#0 Darnell Wyatt",
         "stats": {
-          "MIN": "",
+          "MIN": "5",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -31,7 +31,7 @@
       {
         "name": "#1 AJ Green",
         "stats": {
-          "MIN": "",
+          "MIN": "21",
           "FGM-A": "1-1",
           "3PM-A": "1-1",
           "FTM-A": "0-0",
@@ -51,7 +51,7 @@
       {
         "name": "#2 Aaron Owens",
         "stats": {
-          "MIN": "",
+          "MIN": "15",
           "FGM-A": "3-7",
           "3PM-A": "1-3",
           "FTM-A": "2-2",
@@ -71,7 +71,7 @@
       {
         "name": "#3 Camron Bellamy",
         "stats": {
-          "MIN": "",
+          "MIN": "22",
           "FGM-A": "0-1",
           "3PM-A": "0-1",
           "FTM-A": "0-0",
@@ -91,7 +91,7 @@
       {
         "name": "#4 Darius Montgomery",
         "stats": {
-          "MIN": "",
+          "MIN": "14",
           "FGM-A": "3-8",
           "3PM-A": "2-6",
           "FTM-A": "0-0",
@@ -111,7 +111,7 @@
       {
         "name": "#5 Adam Chemsi",
         "stats": {
-          "MIN": "",
+          "MIN": "34",
           "FGM-A": "0-1",
           "3PM-A": "0-0",
           "FTM-A": "2-2",
@@ -131,7 +131,7 @@
       {
         "name": "#6 Keoni Henson",
         "stats": {
-          "MIN": "",
+          "MIN": "26",
           "FGM-A": "4-7",
           "3PM-A": "2-5",
           "FTM-A": "0-0",
@@ -151,7 +151,7 @@
       {
         "name": "#8 Maseyo Elliott",
         "stats": {
-          "MIN": "",
+          "MIN": "4",
           "FGM-A": "1-2",
           "3PM-A": "0-0",
           "FTM-A": "4-4",
@@ -171,7 +171,7 @@
       {
         "name": "#9 Mujahid Rivera",
         "stats": {
-          "MIN": "",
+          "MIN": "1",
           "FGM-A": "0-0",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -191,7 +191,7 @@
       {
         "name": "#11 Cole Soriano",
         "stats": {
-          "MIN": "",
+          "MIN": "4",
           "FGM-A": "0-1",
           "3PM-A": "0-0",
           "FTM-A": "0-0",
@@ -211,7 +211,7 @@
       {
         "name": "#13 Payton Hille",
         "stats": {
-          "MIN": "",
+          "MIN": "3",
           "FGM-A": "1-2",
           "3PM-A": "0-1",
           "FTM-A": "0-0",
@@ -231,7 +231,7 @@
       {
         "name": "#23 Morgan Luzey",
         "stats": {
-          "MIN": "",
+          "MIN": "15",
           "FGM-A": "2-3",
           "3PM-A": "1-2",
           "FTM-A": "1-1",
@@ -251,7 +251,7 @@
       {
         "name": "#30 Tres Luzey",
         "stats": {
-          "MIN": "",
+          "MIN": "36",
           "FGM-A": "3-14",
           "3PM-A": "1-4",
           "FTM-A": "2-3",
@@ -454,8 +454,8 @@
   },
   "minutes_quality": {
     "Southwestern": {
-      "minutes": "PLACEHOLDER",
-      "total": 13
+      "minutes": "REAL",
+      "total": 200
     },
     "Cerro Coso": {
       "minutes": "PLACEHOLDER",
@@ -463,6 +463,6 @@
     }
   },
   "provisional": {
-    "Southwestern": "synergy box score (pasted 12/9/2026; steals / blocks / fouls checked on its play-by-play); the site's box replaces it"
+    "Southwestern": "synergy box score (pasted 12/9/2026; steals / blocks / fouls checked on its play-by-play; Synergy's minutes added up to 225, scaled to 200); the site's box replaces it"
   }
 }
