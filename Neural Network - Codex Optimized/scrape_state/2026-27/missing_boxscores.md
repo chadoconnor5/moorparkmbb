@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-08T11:28:05
+Updated 2026-12-08T23:50:02
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -51,3 +51,6 @@ Updated 2026-12-08T11:28:05
 | 2026-12-05 | Santa Barbara vs Solano | PARTIAL | only Santa Barbara posted stats; missing Solano | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_jv5t.xml | 2 | 2026-12-06T21:52 |
 | 2026-12-06 | Columbia vs Cabrillo Tournament | PARTIAL | only Butte posted stats; missing Columbia | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261206_gqqw.xml | 2 | 2026-12-08T09:50 |
 | 2026-12-06 | Foothill vs Cabrillo Tourney | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-06T21:52 |
+| 2026-12-08 | Bakersfield vs Lemoore | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-08T23:50 |
+| 2026-12-08 | Hartnell vs Napa Valley | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-08T23:50 |
+| 2026-12-08 | Los Medanos vs West Valley | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-08T23:50 |
