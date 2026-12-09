@@ -540,7 +540,9 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   11/7 Feather River at Compton, Compton's side.
   12/9: 11/29 Southwestern at Cerro Coso, Southwestern's side (the site posted names only); its steal / block / foul
   columns were identified on the game's Synergy play-by-play. Its minutes added up to 225 a side (both teams; no overtime),
-  so Southwestern's were scaled to 200 (largest remainder) and count as real (the user's call: Synergy's minutes match the state's).
+  so both sides' were scaled to 200 (largest remainder) and count as real (the user's call: Synergy's minutes match the state's).
+  Cerro Coso's side is the site's with Synergy's minutes (the site posted 1 each): box["min_source"] = {team: note}
+  keeps hand-entered minutes through a re-scrape until the site's minutes for that side add up to 150+ (keep_provisional).
   Also from a pasted Synergy play log when Synergy's box is blank (10/31 Santa Monica vs Victor Valley, Santa Monica's
   side): counting stats per player from each play's header player (the detail lines sometimes name the wrong player),
   checked against the other side's posted box (the log matched Victor Valley's shooting within a few shots); no minutes;
