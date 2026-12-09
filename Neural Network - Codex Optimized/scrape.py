@@ -753,6 +753,25 @@ def keep_provisional(p, box):
             box.setdefault("provisional", {})[team] = src
         else:
             print(f"    {team}: the site's box score replaces the Synergy box")
+    # Minutes put in by hand (box["min_source"][team], e.g. Synergy's) stay while the site's minutes for that side
+    # still don't add up (under 150: placeholders like 1 for everyone); real site minutes replace them.
+    for team, src in (old.get("min_source") or {}).items():
+        rows = (box.get("teams") or {}).get(team) or []
+        def _m(r):
+            try:
+                return float(str((r.get("stats") or {}).get("MIN") or 0).split(":")[0])
+            except ValueError:
+                return 0.0
+        if rows and sum(_m(r) for r in rows) >= 150:
+            print(f"    {team}: the site's minutes replace the hand-entered ones")
+            continue
+        mins = {r["name"]: (r.get("stats") or {}).get("MIN") for r in (old.get("teams") or {}).get(team) or []}
+        for r in rows:
+            if r.get("name") in mins:
+                r.setdefault("stats", {})["MIN"] = mins[r["name"]]
+        if (old.get("minutes_quality") or {}).get(team):
+            box.setdefault("minutes_quality", {})[team] = old["minutes_quality"][team]
+        box.setdefault("min_source", {})[team] = src
 
 
 def save_box(state: State, g: dict, bs: dict) -> list:

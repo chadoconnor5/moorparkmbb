@@ -95,6 +95,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   reads one team page (--view gamelog etc.) as a test. parse_old_season.py turns the team pages into players (with
   class), team game logs and ratings (work in progress). scrape_old_boxes.py reads the box scores the team pages link
   (30 a run, resumes, stops at the first refusal / 3 unreadable pages) -> boxes/<id>.json in parse_boxscore's format.
+  A team page the site doesn't have that season (404) is skipped, not a stop: <slug>.nopage marks it, never asked for
+  again (2015-16 Compton: no page that season; its games come from its opponents' pages).
   EC-Compton Center (El Camino College Compton Center, slug eccomptoncenter) is Compton (parse_old_season.SLUG_NAME,
   generate_team_stats.TEAM_ALIASES).
   --conf <batch> (CONF_SLUGS: wsc-north, wsc-south, wsc-east (2016-19), orange-empire, pcac, south-coast-south, south-coast-north,
@@ -536,6 +538,17 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   it, but classify_box still counts that side missing (the game stays PARTIAL and is re-checked), and save_box keeps the
   Synergy rows while the site's side is empty, replacing them once the site posts (scrape.keep_provisional). 11/13:
   11/7 Feather River at Compton, Compton's side.
+  12/9: 11/29 Southwestern at Cerro Coso, Southwestern's side (the site posted names only); its steal / block / foul
+  columns were identified on the game's Synergy play-by-play. Its minutes added up to 225 a side (both teams; no overtime),
+  so both sides' were scaled to 200 (largest remainder) and count as real (the user's call: Synergy's minutes match the state's).
+  Cerro Coso's side is the site's with Synergy's minutes (the site posted 1 each): box["min_source"] = {team: note}
+  keeps hand-entered minutes through a re-scrape until the site's minutes for that side add up to 150+ (keep_provisional).
+  12/9: 12/3 Sierra at Irvine Valley, Irvine Valley's side from Synergy's box (no minutes in it; 61 of the official 63 points).
+  12/4 Irvine Valley vs Solano, Irvine's side: Synergy's box is regulation only (73-73; the official 87-77 went to
+  overtime), so its stats are 73 of 87. 12/5 Irvine Valley at Monterey Peninsula: the site posted nothing, not even a
+  score; both sides and the 73-46 score from Synergy's box (both provisional). Synergy box columns (tab-separated row
+  after the name): 1 PTS, 3 FGA, 4 FGM, 7 AST, 8 TO, 11 STL, 13 BLK, 17 REB, 18 OREB, 19 DREB, 21 PF, 30/31 2PA/2PM,
+  34/35 3PA/3PM, 39/40 FTA/FTM (0 = MIN, '-' when Synergy has none); STL / BLK / PF confirmed on a play-by-play.
   Also from a pasted Synergy play log when Synergy's box is blank (10/31 Santa Monica vs Victor Valley, Santa Monica's
   side): counting stats per player from each play's header player (the detail lines sometimes name the wrong player),
   checked against the other side's posted box (the log matched Victor Valley's shooting within a few shots); no minutes;
