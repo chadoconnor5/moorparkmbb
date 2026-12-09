@@ -544,6 +544,11 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   Cerro Coso's side is the site's with Synergy's minutes (the site posted 1 each): box["min_source"] = {team: note}
   keeps hand-entered minutes through a re-scrape until the site's minutes for that side add up to 150+ (keep_provisional).
   12/9: 12/3 Sierra at Irvine Valley, Irvine Valley's side from Synergy's box (no minutes in it; 61 of the official 63 points).
+  12/4 Irvine Valley vs Solano, Irvine's side: Synergy's box is regulation only (73-73; the official 87-77 went to
+  overtime), so its stats are 73 of 87. 12/5 Irvine Valley at Monterey Peninsula: the site posted nothing, not even a
+  score; both sides and the 73-46 score from Synergy's box (both provisional). Synergy box columns (tab-separated row
+  after the name): 1 PTS, 3 FGA, 4 FGM, 7 AST, 8 TO, 11 STL, 13 BLK, 17 REB, 18 OREB, 19 DREB, 21 PF, 30/31 2PA/2PM,
+  34/35 3PA/3PM, 39/40 FTA/FTM (0 = MIN, '-' when Synergy has none); STL / BLK / PF confirmed on a play-by-play.
   Also from a pasted Synergy play log when Synergy's box is blank (10/31 Santa Monica vs Victor Valley, Santa Monica's
   side): counting stats per player from each play's header player (the detail lines sometimes name the wrong player),
   checked against the other side's posted box (the log matched Victor Valley's shooting within a few shots); no minutes;
