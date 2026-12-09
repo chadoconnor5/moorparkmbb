@@ -1,0 +1,495 @@
+{
+ "visitor": "Chaffey Panthers",
+ "home": "Mt. San Jacinto Eagles",
+ "date": "12/5/2015",
+ "score": {
+  "Chaffey Panthers": 81,
+  "Mt. San Jacinto Eagles": 90
+ },
+ "teams": {
+  "Chaffey Panthers": [
+   {
+    "name": "#1 Brian Beard",
+    "stats": {
+     "MIN": "32",
+     "FGM-A": "4-12",
+     "3PM-A": "0-1",
+     "FTM-A": "10-15",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "5",
+     "STL": "5",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "18"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Mateu Vilakazi",
+    "stats": {
+     "MIN": "22",
+     "FGM-A": "1-2",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "2",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Chadney Dennis",
+    "stats": {
+     "MIN": "15",
+     "FGM-A": "3-9",
+     "3PM-A": "0-1",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "7",
+     "STL": "3",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "7"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Alfred Brown",
+    "stats": {
+     "MIN": "30",
+     "FGM-A": "5-14",
+     "3PM-A": "4-11",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "2",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "15"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Christopher Edward",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "9-11",
+     "3PM-A": "0-0",
+     "FTM-A": "2-4",
+     "OREB": "7",
+     "DREB": "3",
+     "REB": "10",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "20"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Victor Joseph",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "1-8",
+     "3PM-A": "1-4",
+     "FTM-A": "2-2",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 CD (Cedrequs) Wright",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 AC Kirkwood",
+    "stats": {
+     "MIN": "5",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Mark Borgeson",
+    "stats": {
+     "MIN": "0",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 Darrion Willies",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "3-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Donavan Taylor",
+    "stats": {
+     "MIN": "20",
+     "FGM-A": "1-4",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#24 Kameron Curl",
+    "stats": {
+     "MIN": "12",
+     "FGM-A": "2-8",
+     "3PM-A": "2-5",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "5",
+     "REB": "5",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Mt. San Jacinto Eagles": [
+   {
+    "name": "#5 Kendall Brown",
+    "stats": {
+     "MIN": "24",
+     "FGM-A": "2-2",
+     "3PM-A": "0-0",
+     "FTM-A": "4-4",
+     "OREB": "1",
+     "DREB": "1",
+     "REB": "2",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#12 Devin Fleming",
+    "stats": {
+     "MIN": "36",
+     "FGM-A": "7-13",
+     "3PM-A": "1-6",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "6",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Devin Shallowhorn",
+    "stats": {
+     "MIN": "21",
+     "FGM-A": "2-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Roosevelt Adams",
+    "stats": {
+     "MIN": "26",
+     "FGM-A": "7-11",
+     "3PM-A": "0-3",
+     "FTM-A": "2-4",
+     "OREB": "2",
+     "DREB": "10",
+     "REB": "12",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "2",
+     "PTS": "16"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#44 Nick Pete",
+    "stats": {
+     "MIN": "15",
+     "FGM-A": "2-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "5",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#0 Orlando Quinones",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "2-2",
+     "3PM-A": "0-0",
+     "FTM-A": "1-2",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "5"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#1 Rohjon Brett",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#11 Tre Nottingham",
+    "stats": {
+     "MIN": "16",
+     "FGM-A": "6-12",
+     "3PM-A": "4-7",
+     "FTM-A": "4-4",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "5",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "20"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#13 Matt Bradshaw",
+    "stats": {
+     "MIN": "4",
+     "FGM-A": "0-1",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Carl Brown",
+    "stats": {
+     "MIN": "18",
+     "FGM-A": "3-8",
+     "3PM-A": "2-7",
+     "FTM-A": "2-6",
+     "OREB": "3",
+     "DREB": "3",
+     "REB": "6",
+     "AST": "3",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "10"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#32 Tyler Cooper",
+    "stats": {
+     "MIN": "13",
+     "FGM-A": "3-6",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "4",
+     "REB": "6",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "1",
+     "PTS": "6"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#34 Robert Brooks",
+    "stats": {
+     "MIN": "7",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}

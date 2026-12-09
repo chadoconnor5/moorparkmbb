@@ -1,0 +1,335 @@
+{
+ "visitor": "Desert",
+ "home": "Chaffey",
+ "date": "2/3/2016",
+ "score": {
+  "Desert": 55,
+  "Chaffey": 95
+ },
+ "teams": {
+  "Desert": [
+   {
+    "name": "g 02 Kenny Lewis",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-8",
+     "3PM-A": "4-7",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "13"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#01 Gabe Solache",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-15",
+     "3PM-A": "6-7",
+     "FTM-A": "9-11",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "29"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#04 Cody Ryman",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "1-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "3"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Donovan Wilson",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-7",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Greg Hodgdon",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-2",
+     "3PM-A": "1-2",
+     "FTM-A": "1-2",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "4"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Carlos Martinez",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-5",
+     "3PM-A": "0-5",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#25 Jalohn Law",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-3",
+     "3PM-A": "0-0",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#33 Zach Waites",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-4",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "Chaffey": [
+   {
+    "name": "#1 Brian Beard",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "3-7",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "9",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Victor Joseph",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "10-18",
+     "3PM-A": "6-10",
+     "FTM-A": "3-3",
+     "OREB": "2",
+     "DREB": "5",
+     "REB": "7",
+     "AST": "6",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "29"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Alfred Brown",
+    "stats": {
+     "MIN": "29",
+     "FGM-A": "6-18",
+     "3PM-A": "5-17",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "17"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#22 Donavan Taylor",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "4-6",
+     "3PM-A": "3-3",
+     "FTM-A": "3-4",
+     "OREB": "2",
+     "DREB": "8",
+     "REB": "10",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "14"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Christopher Edward",
+    "stats": {
+     "MIN": "28",
+     "FGM-A": "3-6",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "4",
+     "DREB": "4",
+     "REB": "8",
+     "AST": "0",
+     "STL": "1",
+     "BLK": "4",
+     "TO": "1",
+     "PF": "2",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#4 CD (Cedrequs) Wright",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "3-4",
+     "3PM-A": "1-2",
+     "FTM-A": "1-2",
+     "OREB": "1",
+     "DREB": "0",
+     "REB": "1",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "1",
+     "PF": "3",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#12 Mark Borgeson",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "2-6",
+     "3PM-A": "1-4",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "4",
+     "REB": "4",
+     "AST": "3",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#14 Darrion Willies",
+    "stats": {
+     "MIN": "19",
+     "FGM-A": "4-7",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "6",
+     "REB": "6",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "8"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
