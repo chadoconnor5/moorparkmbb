@@ -1,0 +1,395 @@
+{
+ "visitor": "LA Trade Tech",
+ "home": "LA Harbor",
+ "date": "1/6/2016",
+ "score": {
+  "LA Trade Tech": 56,
+  "LA Harbor": 65
+ },
+ "teams": {
+  "LA Trade Tech": [
+   {
+    "name": "#13 Jonathan Wells",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#20 Philip Morgan",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "4-9",
+     "3PM-A": "2-3",
+     "FTM-A": "1-1",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "1",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#21 Matthew Brown",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "7-15",
+     "3PM-A": "2-3",
+     "FTM-A": "3-5",
+     "OREB": "3",
+     "DREB": "11",
+     "REB": "14",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "3",
+     "PTS": "19"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#24 Justin Hearn",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "1",
+     "DREB": "3",
+     "REB": "4",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Antonio Singleton",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "0-3",
+     "FTM-A": "2-2",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "1",
+     "PF": "0",
+     "PTS": "8"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#1 Michael Murphy",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-6",
+     "3PM-A": "1-4",
+     "FTM-A": "0-1",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "7"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#2 Leroy Jones",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-11",
+     "3PM-A": "0-4",
+     "FTM-A": "3-4",
+     "OREB": "5",
+     "DREB": "4",
+     "REB": "9",
+     "AST": "0",
+     "STL": "2",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "1",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#4 Donte Medford",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "1-10",
+     "3PM-A": "0-6",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "2",
+     "PF": "2",
+     "PTS": "2"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#23 Braylin Simmons",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#31 Terrance Branch",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-1",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ],
+  "LA Harbor": [
+   {
+    "name": "#1 Larry Taylor",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-3",
+     "3PM-A": "0-3",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "2",
+     "REB": "2",
+     "AST": "9",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "5",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#5 Chad Tiradeau",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-15",
+     "3PM-A": "0-1",
+     "FTM-A": "4-6",
+     "OREB": "7",
+     "DREB": "1",
+     "REB": "8",
+     "AST": "1",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "3",
+     "PTS": "10"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#10 Dushone Brown",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "13-24",
+     "3PM-A": "2-4",
+     "FTM-A": "1-1",
+     "OREB": "6",
+     "DREB": "7",
+     "REB": "13",
+     "AST": "0",
+     "STL": "3",
+     "BLK": "2",
+     "TO": "0",
+     "PF": "2",
+     "PTS": "29"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#15 Dharion Tanner",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "5-15",
+     "3PM-A": "1-6",
+     "FTM-A": "0-0",
+     "OREB": "5",
+     "DREB": "5",
+     "REB": "10",
+     "AST": "3",
+     "STL": "1",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "4",
+     "PTS": "11"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#32 Brandon Tisdale",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "2-4",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "3",
+     "REB": "3",
+     "AST": "2",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "2",
+     "PF": "0",
+     "PTS": "6"
+    },
+    "role": "starter",
+    "is_starter": true
+   },
+   {
+    "name": "#2 Paulo Hugo",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-2",
+     "3PM-A": "0-2",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "1",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "3",
+     "PF": "1",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#3 Dominique Street",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "3-8",
+     "3PM-A": "3-7",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "1",
+     "REB": "1",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "4",
+     "PTS": "9"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#22 Jerran Maybee",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "2-4",
+     "3PM-A": "0-1",
+     "FTM-A": "0-0",
+     "OREB": "2",
+     "DREB": "1",
+     "REB": "3",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "1",
+     "TO": "0",
+     "PF": "1",
+     "PTS": "4"
+    },
+    "role": "reserve",
+    "is_starter": false
+   },
+   {
+    "name": "#55 Cory Nomaaea",
+    "stats": {
+     "MIN": "1",
+     "FGM-A": "0-0",
+     "3PM-A": "0-0",
+     "FTM-A": "0-0",
+     "OREB": "0",
+     "DREB": "0",
+     "REB": "0",
+     "AST": "0",
+     "STL": "0",
+     "BLK": "0",
+     "TO": "0",
+     "PF": "0",
+     "PTS": "0"
+    },
+    "role": "reserve",
+    "is_starter": false
+   }
+  ]
+ }
+}
