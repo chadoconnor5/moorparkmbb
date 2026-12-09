@@ -543,6 +543,7 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   so both sides' were scaled to 200 (largest remainder) and count as real (the user's call: Synergy's minutes match the state's).
   Cerro Coso's side is the site's with Synergy's minutes (the site posted 1 each): box["min_source"] = {team: note}
   keeps hand-entered minutes through a re-scrape until the site's minutes for that side add up to 150+ (keep_provisional).
+  12/9: 12/3 Sierra at Irvine Valley, Irvine Valley's side from Synergy's box (no minutes in it; 61 of the official 63 points).
   Also from a pasted Synergy play log when Synergy's box is blank (10/31 Santa Monica vs Victor Valley, Santa Monica's
   side): counting stats per player from each play's header player (the detail lines sometimes name the wrong player),
   checked against the other side's posted box (the log matched Victor Valley's shooting within a few shots); no minutes;
