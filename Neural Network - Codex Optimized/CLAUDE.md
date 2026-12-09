@@ -99,7 +99,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   generate_team_stats.TEAM_ALIASES).
   --conf <batch> (CONF_SLUGS: wsc-north, wsc-south, wsc-east (2016-19), orange-empire, pcac, south-coast-south, south-coast-north,
   inland-empire, coast-north, big-eight, coast-south, bay-valley, central-valley, golden-valley; today's conferences by
-  the 2016-17 team pages, a batch to scrape) fetches that batch's missing team pages first, up to --max 220 a run.
+  the 2016-17 team pages, a batch to scrape; plus foothill = 2015-16's Foothill Conference (SBVC, Chaffey, Rio Hondo,
+  Victor Valley, Barstow, Desert) and Mt. San Jacinto in pcac (2015-16 PCAC North)) fetches that batch's missing team pages first, up to --max 220 a run.
   A box score page that comes back as the site's empty shell is read again on the same page after 4 s and 8 s (the
   nightly's handling, no new request); still empty: kept in boxes/unreadable/ and tried again next run; empty a second
   time: boxes/<id>.json = {"empty": true} (no stats posted, never fetched again; readers skip it). One side posted, the

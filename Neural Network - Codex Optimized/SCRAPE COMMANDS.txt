@@ -170,6 +170,9 @@ ONE CONFERENCE IN ONE GO (WSC North: its 5 missing team pages, then ~170 box sco
 python scrape_old_boxes.py --season 2016-17 --conf wsc-north --max 220
 It still stops by itself at the first rate-limit page or after 3 pages that don't read as box scores. Ctrl+C stops it.
 
+2015-16 FOOTHILL CONFERENCE (SBVC, Chaffey, Rio Hondo, Desert pages, then their box scores; Victor Valley / Barstow done):
+python scrape_old_boxes.py --season 2015-16 --conf foothill --max 220
+
 
 RULES TO STAY SAFE WITH THE WEBSITE
 -----------------------------------

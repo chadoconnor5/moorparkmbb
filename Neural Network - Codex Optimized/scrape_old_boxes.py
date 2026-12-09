@@ -28,7 +28,7 @@ CONF_SLUGS = {      # today's conferences, by the site's 2016-17 team pages (a b
     "wsc-east": ["antelopevalley", "barstow", "citrus", "glendale", "lavalley", "victorvalley"],   # 2016-19's WSC East
     "orange-empire": ["cypress", "fullerton", "irvinevalley", "orangecoast", "riverside", "saddleback", "santaana"],
     "pcac": ["cuyamaca", "grossmont", "imperialvalley", "miracosta", "palomar", "sandiego", "sandiegomesa",
-             "sandiegomiramar", "southwestern"],
+             "sandiegomiramar", "southwestern", "mtsanjacinto"],   # Mt. San Jacinto: 2015-16 PCAC North
     "south-coast-south": ["cerritos", "eccomptoncenter", "elcamino", "laharbor", "lasouthwest", "longbeach"],
     "south-coast-north": ["eastlosangeles", "latradetech", "mtsanantonio", "pasadenacity", "riohondo"],
     "inland-empire": ["sanbernardino", "mtsanjacinto", "chaffey", "barstow", "cerrocoso", "victorvalley", "desert"],
@@ -39,6 +39,7 @@ CONF_SLUGS = {      # today's conferences, by the site's 2016-17 team pages (a b
     "bay-valley": ["yuba", "marin", "contracosta", "merritt", "losmedanos", "napa", "alameda", "mendocino", "solano"],
     "central-valley": ["columbia", "sequoias", "merced", "reedley", "fresno", "porterville", "westhillscoalinga"],
     "golden-valley": ["featherriver", "redwoods", "butte", "shasta", "siskiyous", "lassen"],
+    "foothill": ["sanbernardino", "chaffey", "riohondo", "victorvalley", "barstow", "desert"],   # 2015-16's Foothill Conference
 }
 
 BOX_URL = "https://cccmbca.org/sports/mbkb/{season}/boxscores/{gid}.xml"
