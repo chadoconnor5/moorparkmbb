@@ -130,5 +130,90 @@
     "pps_rating": "Below Average"
    }
   }
+ },
+ {
+  "name": "Cameron Gibson",
+  "scoring_summary": "Spot Up 25% (Average, 0.839 PPP, 49th) \u00b7 Transition 20% (Average, 0.920 PPP, 42nd) \u00b7 Cut 9% (Excellent, 1.545 PPP, 93rd) \u00b7 Post-Up 9% (Poor, 0.364 PPP, 2nd) \u00b7 Miscellaneous 9% (Below Average, 0.273 PPP, 27th) \u00b7 Put Backs 8% (Excellent, 1.400 PPP, 88th) \u00b7 P&R BH 6% (0.571 PPP) \u00b7 Isolation 6% (0.571 PPP) \u00b7 P&R Roll 3% (0.750 PPP) \u00b7 Off Screen 2% (0.000 PPP) \u00b7 Handoffs 2% (0.000 PPP)",
+  "overall": {
+   "poss": 122,
+   "pts": 98,
+   "ppp": 0.803,
+   "ppp_rank": 46,
+   "ppp_rating": "Average",
+   "games": 10,
+   "transition": {
+    "poss": 25,
+    "ppp": 0.92,
+    "ppp_rank": 42,
+    "ppp_rating": "Average"
+   },
+   "half_court": {
+    "poss": 97,
+    "ppp": 0.773,
+    "ppp_rank": 45,
+    "ppp_rating": "Average"
+   },
+   "vs_press": {
+    "poss": 12,
+    "ppp": 0.833
+   },
+   "vs_zone": {
+    "poss": 9,
+    "ppp": 0.889
+   },
+   "after_timeouts": {
+    "poss": 16,
+    "ppp": 0.625,
+    "ppp_rank": 26,
+    "ppp_rating": "Below Average"
+   },
+   "oob_end": {
+    "poss": 11,
+    "ppp": 1.273,
+    "ppp_rank": 88,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 77,
+   "two_fg": "20-45",
+   "three_fg": "10-32",
+   "to_pct": 22.1
+  },
+  "drive_direction": {
+   "preferred": "right",
+   "drives_poss": 20,
+   "drives_ppp": 0.6,
+   "drives_fg": "3-11",
+   "drives_to_pct": 20.0,
+   "drives_ft_pct": 25.0,
+   "drives_right_poss": 12,
+   "drives_right_ppp": 0.5,
+   "drives_left_poss": 8,
+   "drives_left_ppp": 0.75,
+   "drives_straight_poss": 0
+  },
+  "spot_up": {
+   "drive_pct": 35.5
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    31,
+    0.839,
+    "no-dribble jumpers 19: 6 for 19, all threes (0.947 PPP); drove right 9 (2 for 4, 2 fouls drawn, 2 turnovers), left 2"
+   ],
+   [
+    "Post-Up",
+    11,
+    0.364,
+    "2 for 7, 36% turnovers"
+   ],
+   [
+    "Cut",
+    11,
+    1.545,
+    "7 for 9"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction), screenshots sent 12/10/2026, 10 games"
  }
 ]
