@@ -1387,7 +1387,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.06.2';
+const VERSION = 'v2026.12.10.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7432,8 +7432,9 @@ function autoLabels(g, t, id) {
   const SD = R.sd;
   if (SD && SD.n >= 15 && (SD.pct <= 25 || SD.pct >= 75)) add(SD.pct >= 75 ? 'Lockdown' : 'Attackable', `Synergy: ${(+SD.ppp).toFixed(3)} PPP allowed on ${(+SD.n).toFixed(0)} possessions (${ordinal(SD.pct)} pctile)` + (SD.asof ? ` · as of ${mdy(SD.asof)}` : ''));
   const DV = R.drv;
-  if (DV && DV[0] + DV[1] >= 10 && Math.max(...DV) >= 0.65 * (DV[0] + DV[1])) { const side = DV[0] > DV[1] ? 'left' : 'right';
-    add(`Drives ${side}`, `Synergy: drives ${side} ${Math.max(...DV)} of ${DV[0] + DV[1]} (${(100 * Math.max(...DV) / (DV[0] + DV[1])).toFixed(0)}%)`); }
+  // DV[2]: "left" / "right" set by hand on the player page (export_ratings), the label whatever the sample.
+  if (DV && (DV.length > 2 || (DV[0] + DV[1] >= 10 && Math.max(DV[0], DV[1]) >= 0.65 * (DV[0] + DV[1])))) { const side = DV.length > 2 ? DV[2] : DV[0] > DV[1] ? 'left' : 'right', n = side === 'left' ? DV[0] : DV[1];
+    add(`Drives ${side}`, `Synergy: drives ${side} ${n} of ${DV[0] + DV[1]}` + (DV[0] + DV[1] ? ` (${(100 * n / (DV[0] + DV[1])).toFixed(0)}%)` : '')); }
   return out;
 }
 // The labels a card shows from stats: minus the ones typed already and the ones vetoed for him.

@@ -687,7 +687,7 @@ def leaderboard_tables(teams=()):
                 row["sa"] = {"n": a["n"], "ast": round(100 * (a.get("%Ast") or 0), 1), "pct": a["pct"], "at": round(a.get("Ast/TO") or 0, 2),
                              "atp": a["atp"], "asof": boards["all_poss_assists_player_offensive"]["asof"]} if a else None
                 dv = (sp or {}).get("drive_direction") or {}
-                row["drv"] = [dv.get("drives_left_poss") or 0, dv.get("drives_right_poss") or 0] if dv else None
+                row["drv"] = ([dv.get("drives_left_poss") or 0, dv.get("drives_right_poss") or 0] + ([dv["label"]] if dv.get("label") in ("left", "right") else [])) if dv else None
         _TABLES = (rosters, ranks, totals)
     return _TABLES
 
@@ -918,10 +918,12 @@ def auto_labels(R, table):
             f"Synergy: {_fx(SD['ppp'], 3)} PPP allowed on {_fx(SD['n'], 0)} possessions ({_ordinal(SD['pct'])} pctile)"
             + (f" · as of {_mdy(SD['asof'])}" if SD.get("asof") else ""))
     # Hand: Synergy's drive direction (player pages), 10+ drives left or right (straight ones left out) with 65%+ one way.
+    # A player page's drive_direction "label" ("left" / "right", set by hand) gives the label whatever the sample (DV[2]).
     DV = R.get("drv")
-    if DV and DV[0] + DV[1] >= 10 and max(DV) >= 0.65 * (DV[0] + DV[1]):
-        side = "left" if DV[0] > DV[1] else "right"
-        add(f"Drives {side}", f"Synergy: drives {side} {max(DV)} of {DV[0] + DV[1]} ({_fx(100 * max(DV) / (DV[0] + DV[1]), 0)}%)")
+    if DV and (len(DV) > 2 or (DV[0] + DV[1] >= 10 and max(DV[:2]) >= 0.65 * (DV[0] + DV[1]))):
+        side = DV[2] if len(DV) > 2 else ("left" if DV[0] > DV[1] else "right")
+        n = DV[0] if side == "left" else DV[1]
+        add(f"Drives {side}", f"Synergy: drives {side} {n} of {DV[0] + DV[1]}" + (f" ({_fx(100 * n / (DV[0] + DV[1]), 0)}%)" if DV[0] + DV[1] else ""))
     return out
 
 

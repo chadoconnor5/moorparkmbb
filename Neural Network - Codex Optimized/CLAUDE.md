@@ -341,7 +341,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   percentile among the board's qualified players, SYN_MIN):
   Attackable / Lockdown: Overall Player Defensive (else his Defense tab's ppp_rank), 15+ possessions, points allowed
   per possession bottom / top 25% (row sd). Drives left / Drives right: player pages' drive direction, 10+ drives left
-  or right (straight ones not counted), 65%+ one way (row drv). The composites' Synergy factors (syn_rim / syn_three /
+  or right (straight ones not counted), 65%+ one way (row drv). A player page's drive_direction "label": "left" / "right" (set by
+  hand) gives the label whatever the sample (drv[2]; 12/10: Cerro Coso's Marc Vincent, 7 of 9 left). The composites' Synergy factors (syn_rim / syn_three /
   syn_cs / syn_pull) come from the At Rim / Long 3 / Catch and Shoot / Dribble Jumpers leaderboards' PPP percentiles
   when a player page has none, and the why lines' "Synergy:" shooting from them (row syn). All Poss + Assists (row
   sa, 20+): its Ast/TO is Floor general's ball security (not bottom 30%) and its numbers go in the why line; the assist

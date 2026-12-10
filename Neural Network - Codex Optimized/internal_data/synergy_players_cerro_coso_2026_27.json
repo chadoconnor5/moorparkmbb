@@ -1,0 +1,788 @@
+[
+ {
+  "name": "Jaylen Dickerson",
+  "scoring_summary": "Transition 28% (Below Average, 0.750 PPP, 22nd) \u00b7 Spot Up 20% (Average, 0.838 PPP, 49th) \u00b7 P&R BH 18% (Very Good, 0.970 PPP, 82nd) \u00b7 Isolation 10% (Very Good, 0.944 PPP, 68th) \u00b7 Miscellaneous 8% (Below Average, 0.200 PPP, 21st) \u00b7 Handoffs 7% (Poor, 0.308 PPP, 6th) \u00b7 Cut 3% (1.167 PPP) \u00b7 Put Backs 2% (0.500 PPP) \u00b7 Off Screen 2% (1.500 PPP) \u00b7 P&R Roll 2% (1.667 PPP) \u00b7 Post-Up 1% (1.000 PPP)",
+  "overall": {
+   "poss": 186,
+   "pts": 147,
+   "ppp": 0.79,
+   "games": 10
+  },
+  "drive_direction": {
+   "preferred": "right",
+   "drives_poss": 37,
+   "drives_ppp": 0.973,
+   "drives_fg": "14-27",
+   "drives_to_pct": 18.9,
+   "drives_ft_pct": 10.8,
+   "drives_right_poss": 23,
+   "drives_right_ppp": 0.826,
+   "drives_left_poss": 12,
+   "drives_left_ppp": 1.083,
+   "drives_straight_poss": 2
+  },
+  "spot_up": {
+   "drive_pct": 56.8
+  },
+  "pnr": {
+   "poss": 33,
+   "ppp": 0.97,
+   "parts": [
+    [
+     "high",
+     20,
+     15,
+     "6 for 13 (19 dribbling off the pick; the defense committed on 4: 0 points)"
+    ],
+    [
+     "right side",
+     7,
+     4,
+     "2 for 6"
+    ],
+    [
+     "left side",
+     6,
+     13,
+     "4 for 4, 1 three"
+    ]
+   ]
+  },
+  "breakdowns": [
+   [
+    "Transition",
+    52,
+    0.75,
+    "15 for 39 (2 for 11 from three), 17.3% turnovers"
+   ],
+   [
+    "Spot Up",
+    37,
+    0.838,
+    "no-dribble jumpers 15: 3 for 14 (3 for 13 from three); drove right 13: 1.000 PPP, 5 for 9; drove left 6: 1 for 6; straight 2"
+   ],
+   [
+    "Isolation",
+    18,
+    0.944,
+    "7 for 13"
+   ],
+   [
+    "Handoffs",
+    13,
+    0.308,
+    "1 for 9"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 128,
+   "all_fga_pps": 0.91,
+   "all_fga_pps_rank": 41,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 58.6,
+   "three_pt_att": 39,
+   "three_pt_fg_pct": 25.6,
+   "catch_shoot_pct_of_js": 38.7,
+   "catch_shoot_att": 29,
+   "catch_shoot_fg_pct": 17.2,
+   "catch_shoot_pps_rank": 9,
+   "catch_shoot_pps_rating": "Poor",
+   "catch_shoot_three": "5-27",
+   "catch_shoot_guarded_att": 19,
+   "catch_shoot_guarded_fg_pct": 15.8,
+   "catch_shoot_unguarded_att": 10,
+   "catch_shoot_unguarded_fg_pct": 20.0,
+   "dribble_jumper_att": 43,
+   "dribble_jumper_fg_pct": 46.5,
+   "dribble_jumper_pps_rank": 83,
+   "dribble_jumper_pps_rating": "Excellent",
+   "dribble_jumper_three": "5-12",
+   "runner_att": 8,
+   "runner_fg_pct": 62.5,
+   "at_rim_pct_fga": 35.2,
+   "at_rim_att": 45,
+   "at_rim_fg_pct": 48.9,
+   "at_rim_pps_rank": 28,
+   "at_rim_pps_rating": "Below Average",
+   "layup_att": 45,
+   "layup_fg_pct": 48.9,
+   "layup_pps_rank": 32,
+   "layup_pps_rating": "Average",
+   "dunk_att": 0,
+   "long_3_pct_of_jumpers": 52.0,
+   "short_17": {
+    "att": 19,
+    "fg_pct": 42.1,
+    "pps_rank": 62,
+    "pps_rating": "Good"
+   },
+   "mid_17_to_3": {
+    "att": 17,
+    "fg_pct": 47.1,
+    "pps_rank": 78,
+    "pps_rating": "Very Good"
+   },
+   "long_3": {
+    "att": 39,
+    "fg_pct": 25.6,
+    "pps_rank": 29,
+    "pps_rating": "Below Average"
+   }
+  }
+ },
+ {
+  "name": "Cameron Gibson",
+  "scoring_summary": "Spot Up 25% (Average, 0.839 PPP, 49th) \u00b7 Transition 20% (Average, 0.920 PPP, 42nd) \u00b7 Cut 9% (Excellent, 1.545 PPP, 93rd) \u00b7 Post-Up 9% (Poor, 0.364 PPP, 2nd) \u00b7 Miscellaneous 9% (Below Average, 0.273 PPP, 27th) \u00b7 Put Backs 8% (Excellent, 1.400 PPP, 88th) \u00b7 P&R BH 6% (0.571 PPP) \u00b7 Isolation 6% (0.571 PPP) \u00b7 P&R Roll 3% (0.750 PPP) \u00b7 Off Screen 2% (0.000 PPP) \u00b7 Handoffs 2% (0.000 PPP)",
+  "overall": {
+   "poss": 122,
+   "pts": 98,
+   "ppp": 0.803,
+   "ppp_rank": 46,
+   "ppp_rating": "Average",
+   "games": 10,
+   "transition": {
+    "poss": 25,
+    "ppp": 0.92,
+    "ppp_rank": 42,
+    "ppp_rating": "Average"
+   },
+   "half_court": {
+    "poss": 97,
+    "ppp": 0.773,
+    "ppp_rank": 45,
+    "ppp_rating": "Average"
+   },
+   "vs_press": {
+    "poss": 12,
+    "ppp": 0.833
+   },
+   "vs_zone": {
+    "poss": 9,
+    "ppp": 0.889
+   },
+   "after_timeouts": {
+    "poss": 16,
+    "ppp": 0.625,
+    "ppp_rank": 26,
+    "ppp_rating": "Below Average"
+   },
+   "oob_end": {
+    "poss": 11,
+    "ppp": 1.273,
+    "ppp_rank": 88,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 77,
+   "two_fg": "20-45",
+   "three_fg": "10-32",
+   "to_pct": 22.1
+  },
+  "drive_direction": {
+   "preferred": "right",
+   "drives_poss": 20,
+   "drives_ppp": 0.6,
+   "drives_fg": "3-11",
+   "drives_to_pct": 20.0,
+   "drives_ft_pct": 25.0,
+   "drives_right_poss": 12,
+   "drives_right_ppp": 0.5,
+   "drives_left_poss": 8,
+   "drives_left_ppp": 0.75,
+   "drives_straight_poss": 0
+  },
+  "spot_up": {
+   "drive_pct": 35.5
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    31,
+    0.839,
+    "no-dribble jumpers 19: 6 for 19, all threes (0.947 PPP); drove right 9 (2 for 4, 2 fouls drawn, 2 turnovers), left 2"
+   ],
+   [
+    "Post-Up",
+    11,
+    0.364,
+    "2 for 7, 36% turnovers"
+   ],
+   [
+    "Cut",
+    11,
+    1.545,
+    "7 for 9"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 77,
+   "all_fga_pps": 0.91,
+   "all_fga_pps_rank": 42,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 53.2,
+   "three_pt_att": 32,
+   "three_pt_fg_pct": 31.3,
+   "catch_shoot_pct_of_js": 73.2,
+   "catch_shoot_att": 30,
+   "catch_shoot_fg_pct": 33.3,
+   "catch_shoot_pps_rank": 58,
+   "catch_shoot_pps_rating": "Good",
+   "catch_shoot_three": "10-30",
+   "catch_shoot_guarded_att": 14,
+   "catch_shoot_guarded_fg_pct": 35.7,
+   "catch_shoot_unguarded_att": 16,
+   "catch_shoot_unguarded_fg_pct": 31.3,
+   "dribble_jumper_att": 7,
+   "dribble_jumper_fg_pct": 0.0,
+   "dribble_jumper_three": "0-2",
+   "runner_att": 0,
+   "at_rim_pct_fga": 45.5,
+   "at_rim_att": 35,
+   "at_rim_fg_pct": 51.4,
+   "at_rim_pps_rank": 36,
+   "at_rim_pps_rating": "Average",
+   "layup_att": 34,
+   "layup_fg_pct": 52.9,
+   "layup_pps_rank": 45,
+   "layup_pps_rating": "Average",
+   "dunk_att": 0,
+   "tip_att": 1,
+   "long_3_pct_of_jumpers": 78.0,
+   "short_17": {
+    "att": 8,
+    "fg_pct": 25.0
+   },
+   "mid_17_to_3": {
+    "att": 1,
+    "fg_pct": 0.0
+   },
+   "long_3": {
+    "att": 32,
+    "fg_pct": 31.3,
+    "pps_rank": 51,
+    "pps_rating": "Average"
+   }
+  }
+ },
+ {
+  "name": "Marc Vincent",
+  "scoring_summary": "Spot Up 33% (Very Good, 1.103 PPP, 80th) \u00b7 Transition 25% (Below Average, 0.818 PPP, 29th) \u00b7 Miscellaneous 9% (0.500 PPP) \u00b7 Cut 7% (0.833 PPP) \u00b7 Handoffs 7% (0.833 PPP) \u00b7 Put Backs 7% (0.333 PPP) \u00b7 P&R BH 6% (0.400 PPP) \u00b7 Isolation 4% (1.000 PPP) \u00b7 Off Screen 2% (0.000 PPP) \u00b7 P&R Roll 1% (0.000 PPP)",
+  "overall": {
+   "poss": 89,
+   "pts": 72,
+   "ppp": 0.809,
+   "ppp_rank": 47,
+   "ppp_rating": "Average",
+   "games": 10,
+   "transition": {
+    "poss": 22,
+    "ppp": 0.818,
+    "ppp_rank": 29,
+    "ppp_rating": "Below Average"
+   },
+   "half_court": {
+    "poss": 67,
+    "ppp": 0.806,
+    "ppp_rank": 51,
+    "ppp_rating": "Good"
+   },
+   "vs_press": {
+    "poss": 11,
+    "ppp": 1.727,
+    "ppp_rank": 100,
+    "ppp_rating": "Excellent"
+   },
+   "vs_zone": {
+    "poss": 7,
+    "ppp": 1.286
+   },
+   "after_timeouts": {
+    "poss": 12,
+    "ppp": 1.167,
+    "ppp_rank": 86,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 74,
+   "two_fg": "10-26",
+   "three_fg": "15-48",
+   "to_pct": 12.4
+  },
+  "drive_direction": {
+   "preferred": "left",
+   "drives_poss": 10,
+   "drives_ppp": 0.9,
+   "drives_fg": "3-8",
+   "drives_to_pct": 10.0,
+   "drives_ft_pct": 10.0,
+   "drives_left_poss": 7,
+   "drives_left_ppp": 0.857,
+   "drives_right_poss": 2,
+   "drives_right_ppp": 1.5,
+   "drives_straight_poss": 1,
+   "drives_two_fg": "2-4",
+   "drives_three_fg": "1-4",
+   "label": "left"
+  },
+  "spot_up": {
+   "drive_pct": 24.1
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    29,
+    1.103,
+    "no-dribble jumpers 22: 9 for 22, all threes (1.227 PPP); drove left 4 (1 for 4), right 2, straight 1"
+   ],
+   [
+    "Transition",
+    22,
+    0.818,
+    "7 for 18 (4 for 10 from three), 18.2% turnovers"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 74,
+   "all_fga_pps": 0.88,
+   "all_fga_pps_rank": 36,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 68.9,
+   "three_pt_att": 48,
+   "three_pt_fg_pct": 31.3,
+   "catch_shoot_pct_of_js": 66.7,
+   "catch_shoot_att": 34,
+   "catch_shoot_fg_pct": 35.3,
+   "catch_shoot_pps_rank": 63,
+   "catch_shoot_pps_rating": "Good",
+   "catch_shoot_three": "12-34",
+   "catch_shoot_guarded_att": 22,
+   "catch_shoot_guarded_fg_pct": 22.7,
+   "catch_shoot_guarded_pps_rank": 25,
+   "catch_shoot_guarded_pps_rating": "Below Average",
+   "catch_shoot_unguarded_att": 12,
+   "catch_shoot_unguarded_fg_pct": 58.3,
+   "catch_shoot_unguarded_pps_rank": 95,
+   "catch_shoot_unguarded_pps_rating": "Excellent",
+   "dribble_jumper_att": 17,
+   "dribble_jumper_fg_pct": 29.4,
+   "dribble_jumper_pps_rank": 50,
+   "dribble_jumper_pps_rating": "Average",
+   "dribble_jumper_three": "3-14",
+   "runner_att": 4,
+   "runner_fg_pct": 0.0,
+   "at_rim_pct_fga": 23.0,
+   "at_rim_att": 17,
+   "at_rim_fg_pct": 41.2,
+   "at_rim_pps_rank": 13,
+   "at_rim_pps_rating": "Poor",
+   "layup_att": 15,
+   "layup_fg_pct": 46.7,
+   "layup_pps_rank": 27,
+   "layup_pps_rating": "Below Average",
+   "dunk_att": 0,
+   "tip_att": 2,
+   "long_3_pct_of_jumpers": 92.2,
+   "short_17": {
+    "att": 2,
+    "fg_pct": 50.0
+   },
+   "mid_17_to_3": {
+    "att": 2,
+    "fg_pct": 50.0
+   },
+   "long_3": {
+    "att": 47,
+    "fg_pct": 31.9,
+    "pps_rank": 53,
+    "pps_rating": "Good"
+   }
+  }
+ },
+ {
+  "name": "Lance Bailey Jr.",
+  "scoring_summary": "Spot Up 37% (Excellent, 1.182 PPP, 86th) \u00b7 Transition 16% (Poor, 0.571 PPP, 8th) \u00b7 Off Screen 12% (Excellent, 1.364 PPP, 92nd) \u00b7 P&R BH 10% (0.000 PPP) \u00b7 P&R Roll 9% (0.625 PPP) \u00b7 Cut 6% (0.400 PPP) \u00b7 Put Backs 6% (0.200 PPP) \u00b7 Miscellaneous 3% (0.000 PPP) \u00b7 Handoffs 1% (0.000 PPP)",
+  "overall": {
+   "poss": 89,
+   "pts": 70,
+   "ppp": 0.787,
+   "ppp_rank": 43,
+   "ppp_rating": "Average",
+   "games": 10,
+   "transition": {
+    "poss": 14,
+    "ppp": 0.571,
+    "ppp_rank": 8,
+    "ppp_rating": "Poor"
+   },
+   "half_court": {
+    "poss": 75,
+    "ppp": 0.827,
+    "ppp_rank": 55,
+    "ppp_rating": "Good"
+   },
+   "vs_man": {
+    "poss": 62,
+    "ppp": 0.71,
+    "ppp_rank": 35,
+    "ppp_rating": "Average"
+   },
+   "vs_press": {
+    "poss": 6,
+    "ppp": 0.167
+   },
+   "vs_zone": {
+    "poss": 13,
+    "ppp": 1.385,
+    "ppp_rank": 94,
+    "ppp_rating": "Excellent"
+   },
+   "after_timeouts": {
+    "poss": 12,
+    "ppp": 0.583,
+    "ppp_rank": 21,
+    "ppp_rating": "Below Average"
+   },
+   "fga": 71,
+   "two_fg": "8-29",
+   "three_fg": "16-42",
+   "to_pct": 14.6
+  },
+  "drive_direction": {
+   "preferred": "left",
+   "drives_poss": 11,
+   "drives_ppp": 1.0,
+   "drives_fg": "5-8",
+   "drives_to_pct": 18.2,
+   "drives_ft_pct": 9.1,
+   "drives_left_poss": 8,
+   "drives_left_ppp": 0.875,
+   "drives_right_poss": 2,
+   "drives_right_ppp": 1.0,
+   "drives_straight_poss": 1,
+   "drives_two_fg": "5-8",
+   "drives_three_fg": "0-0"
+  },
+  "spot_up": {
+   "drive_pct": 27.3
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    33,
+    1.182,
+    "no-dribble jumpers 24: 10 for 24, all threes (1.250 PPP; guarded 5 for 17, open 5 for 7); drove left 7 (2 for 5), right 1, straight 1"
+   ],
+   [
+    "Transition",
+    14,
+    0.571,
+    "2 for 10 (1 for 5 from three), 21.4% turnovers"
+   ],
+   [
+    "Off Screen",
+    11,
+    1.364,
+    "5 for 10, all threes; to shooter's right 9 (1.667 PPP), left 2 (0 points)"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 71,
+   "all_fga_pps": 0.9,
+   "all_fga_pps_rank": 40,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 81.7,
+   "three_pt_att": 42,
+   "three_pt_fg_pct": 38.1,
+   "catch_shoot_pct_of_js": 75.9,
+   "catch_shoot_att": 43,
+   "catch_shoot_fg_pct": 37.2,
+   "catch_shoot_pps_rank": 69,
+   "catch_shoot_pps_rating": "Very Good",
+   "catch_shoot_three": "16-42",
+   "catch_shoot_guarded_att": 23,
+   "catch_shoot_guarded_fg_pct": 30.4,
+   "catch_shoot_guarded_pps_rank": 48,
+   "catch_shoot_guarded_pps_rating": "Average",
+   "catch_shoot_unguarded_att": 20,
+   "catch_shoot_unguarded_fg_pct": 45.0,
+   "catch_shoot_unguarded_pps_rank": 74,
+   "catch_shoot_unguarded_pps_rating": "Very Good",
+   "dribble_jumper_att": 11,
+   "dribble_jumper_fg_pct": 45.5,
+   "dribble_jumper_pps_rank": 70,
+   "dribble_jumper_pps_rating": "Very Good",
+   "dribble_jumper_three": "0-0",
+   "runner_att": 3,
+   "runner_fg_pct": 0.0,
+   "at_rim_pct_fga": 14.1,
+   "at_rim_att": 10,
+   "at_rim_fg_pct": 30.0,
+   "at_rim_pps_rank": 4,
+   "at_rim_pps_rating": "Poor",
+   "layup_att": 10,
+   "layup_fg_pct": 30.0,
+   "layup_pps_rank": 4,
+   "layup_pps_rating": "Poor",
+   "dunk_att": 0,
+   "tip_att": 0,
+   "long_3_pct_of_jumpers": 72.4,
+   "short_17": {
+    "att": 11,
+    "fg_pct": 36.4,
+    "pps_rank": 41,
+    "pps_rating": "Average"
+   },
+   "mid_17_to_3": {
+    "att": 5,
+    "fg_pct": 20.0
+   },
+   "long_3": {
+    "att": 42,
+    "fg_pct": 38.1,
+    "pps_rank": 75,
+    "pps_rating": "Very Good"
+   }
+  }
+ },
+ {
+  "name": "Issiakou Aminou",
+  "scoring_summary": "Post-Up 27% (Average, 0.783 PPP, 38th) \u00b7 Transition 24% (Very Good, 1.200 PPP, 80th) \u00b7 Cut 20% (Good, 1.176 PPP, 56th) \u00b7 Put Backs 11% (1.111 PPP) \u00b7 P&R Roll 8% (1.143 PPP) \u00b7 Miscellaneous 7% (0.500 PPP) \u00b7 Spot Up 4% (1.333 PPP)",
+  "overall": {
+   "poss": 85,
+   "pts": 87,
+   "ppp": 1.024,
+   "ppp_rank": 83,
+   "ppp_rating": "Very Good",
+   "games": 10,
+   "transition": {
+    "poss": 20,
+    "ppp": 1.2,
+    "ppp_rank": 80,
+    "ppp_rating": "Very Good"
+   },
+   "half_court": {
+    "poss": 65,
+    "ppp": 0.969,
+    "ppp_rank": 79,
+    "ppp_rating": "Very Good"
+   },
+   "vs_man": {
+    "poss": 59,
+    "ppp": 1.0,
+    "ppp_rank": 83,
+    "ppp_rating": "Excellent"
+   },
+   "vs_press": {
+    "poss": 6,
+    "ppp": 1.833
+   },
+   "vs_zone": {
+    "poss": 6,
+    "ppp": 0.667
+   },
+   "after_timeouts": {
+    "poss": 12,
+    "ppp": 1.167,
+    "ppp_rank": 86,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 66,
+   "two_fg": "40-66",
+   "three_fg": "0-0",
+   "to_pct": 15.3
+  },
+  "breakdowns": [
+   [
+    "Post-Up",
+    23,
+    0.783,
+    "9 for 18, 17.4% turnovers; left shoulder 12 (0.833 PPP), right shoulder 7 (0.571), post pin 3, face-up 1; left block 10 (1.000), right block 10 (0.600), flash middle 3"
+   ],
+   [
+    "Transition",
+    20,
+    1.2,
+    "12 for 18, 10.0% turnovers"
+   ],
+   [
+    "Cut",
+    17,
+    1.176,
+    "9 for 14"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "drive_direction": {
+   "drives_poss": 2,
+   "drives_ppp": 2.0,
+   "drives_fg": "2-2",
+   "drives_to_pct": 0.0,
+   "drives_ft_pct": 0.0,
+   "drives_left_poss": 1,
+   "drives_left_ppp": 2.0,
+   "drives_right_poss": 1,
+   "drives_right_ppp": 2.0,
+   "drives_straight_poss": 0,
+   "drives_two_fg": "2-2",
+   "drives_three_fg": "0-0"
+  },
+  "shot_types": {
+   "all_fga": 66,
+   "all_fga_pps": 1.21,
+   "all_fga_pps_rank": 87,
+   "all_fga_pps_rating": "Excellent",
+   "jump_shot_pct_fga": 3.0,
+   "three_pt_att": 0,
+   "three_pt_fg_pct": null,
+   "catch_shoot_pct_of_js": 50.0,
+   "catch_shoot_att": 1,
+   "catch_shoot_fg_pct": 0.0,
+   "catch_shoot_three": "0-0",
+   "catch_shoot_guarded_att": 0,
+   "catch_shoot_unguarded_att": 1,
+   "catch_shoot_unguarded_fg_pct": 0.0,
+   "dribble_jumper_att": 0,
+   "runner_att": 0,
+   "hook_att": 5,
+   "hook_fg_pct": 40.0,
+   "at_rim_pct_fga": 87.9,
+   "at_rim_att": 58,
+   "at_rim_fg_pct": 63.8,
+   "at_rim_pps_rank": 75,
+   "at_rim_pps_rating": "Very Good",
+   "layup_att": 47,
+   "layup_fg_pct": 59.6,
+   "layup_pps_rank": 67,
+   "layup_pps_rating": "Very Good",
+   "dunk_att": 11,
+   "dunk_fg_pct": 81.8,
+   "dunk_pps_rank": 44,
+   "dunk_pps_rating": "Average",
+   "tip_att": 0
+  }
+ },
+ {
+  "name": "Thomas McBride",
+  "scoring_summary": "Spot Up 43% (Excellent, 1.429 PPP, 96th) \u00b7 Transition 27% (Poor, 0.545 PPP, 7th) \u00b7 Cut 10% (1.000 PPP) \u00b7 Handoffs 6% (1.000 PPP) \u00b7 Off Screen 6% (0.600 PPP) \u00b7 P&R Roll 2% (2.500 PPP) \u00b7 Miscellaneous 2% (1.000 PPP) \u00b7 Put Backs 1% (0.000 PPP) \u00b7 Post-Up 1% (2.000 PPP)",
+  "overall": {
+   "poss": 81,
+   "pts": 87,
+   "ppp": 1.074,
+   "ppp_rank": 88,
+   "ppp_rating": "Excellent",
+   "games": 9,
+   "transition": {
+    "poss": 22,
+    "ppp": 0.545,
+    "ppp_rank": 7,
+    "ppp_rating": "Poor"
+   },
+   "half_court": {
+    "poss": 59,
+    "ppp": 1.271,
+    "ppp_rank": 98,
+    "ppp_rating": "Excellent"
+   },
+   "vs_man": {
+    "poss": 55,
+    "ppp": 1.291,
+    "ppp_rank": 98,
+    "ppp_rating": "Excellent"
+   },
+   "vs_press": {
+    "poss": 5,
+    "ppp": 1.0
+   },
+   "vs_zone": {
+    "poss": 4,
+    "ppp": 1.0
+   },
+   "after_timeouts": {
+    "poss": 11,
+    "ppp": 1.364,
+    "ppp_rank": 95,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 67,
+   "two_fg": "14-30",
+   "three_fg": "17-37",
+   "to_pct": 11.1
+  },
+  "spot_up": {
+   "drive_pct": 31.4
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    35,
+    1.429,
+    "no-dribble jumpers 24: 13 for 24, 13 for 23 from three (1.625 PPP); drove right 7 (1 for 4, 0.857 PPP), left 4 (2 for 4, 1.250)"
+   ],
+   [
+    "Transition",
+    22,
+    0.545,
+    "6 for 19 (0 for 6 from three), 13.6% turnovers; left wing 13 (0.615 PPP), right wing 4 (0 points)"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, shot types), screenshots sent 12/10/2026, 9 games",
+  "shot_types": {
+   "all_fga": 67,
+   "all_fga_pps": 1.18,
+   "all_fga_pps_rank": 84,
+   "all_fga_pps_rating": "Excellent",
+   "jump_shot_pct_fga": 74.6,
+   "three_pt_att": 37,
+   "three_pt_fg_pct": 45.9,
+   "catch_shoot_pct_of_js": 74.0,
+   "catch_shoot_att": 37,
+   "catch_shoot_fg_pct": 45.9,
+   "catch_shoot_pps_rank": 88,
+   "catch_shoot_pps_rating": "Excellent",
+   "catch_shoot_three": "16-35",
+   "catch_shoot_guarded_att": 19,
+   "catch_shoot_guarded_fg_pct": 47.4,
+   "catch_shoot_guarded_pps_rank": 89,
+   "catch_shoot_guarded_pps_rating": "Excellent",
+   "catch_shoot_unguarded_att": 18,
+   "catch_shoot_unguarded_fg_pct": 44.4,
+   "catch_shoot_unguarded_pps_rank": 74,
+   "catch_shoot_unguarded_pps_rating": "Very Good",
+   "dribble_jumper_att": 10,
+   "dribble_jumper_fg_pct": 40.0,
+   "dribble_jumper_pps_rank": 68,
+   "dribble_jumper_pps_rating": "Very Good",
+   "dribble_jumper_three": "1-2",
+   "runner_att": 2,
+   "runner_fg_pct": 0.0,
+   "at_rim_pct_fga": 22.4,
+   "at_rim_att": 15,
+   "at_rim_fg_pct": 53.3,
+   "at_rim_pps_rank": 42,
+   "at_rim_pps_rating": "Average",
+   "layup_att": 15,
+   "layup_fg_pct": 53.3,
+   "layup_pps_rank": 46,
+   "layup_pps_rating": "Average",
+   "dunk_att": 0,
+   "tip_att": 0,
+   "long_3_pct_of_jumpers": 74.0,
+   "short_17": {
+    "att": 6,
+    "fg_pct": 50.0
+   },
+   "mid_17_to_3": {
+    "att": 7,
+    "fg_pct": 42.9
+   },
+   "long_3": {
+    "att": 37,
+    "fg_pct": 45.9,
+    "pps_rank": 92,
+    "pps_rating": "Excellent"
+   }
+  }
+ }
+]
