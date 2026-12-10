@@ -319,7 +319,9 @@
    "drives_left_ppp": 0.857,
    "drives_right_poss": 2,
    "drives_right_ppp": 1.5,
-   "drives_straight_poss": 1
+   "drives_straight_poss": 1,
+   "drives_two_fg": "2-4",
+   "drives_three_fg": "1-4"
   },
   "spot_up": {
    "drive_pct": 24.1
@@ -338,6 +340,62 @@
     "7 for 18 (4 for 10 from three), 18.2% turnovers"
    ]
   ],
-  "source": "Synergy Sports player page (offense: overall, play types, drive direction), screenshots sent 12/10/2026, 10 games"
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 74,
+   "all_fga_pps": 0.88,
+   "all_fga_pps_rank": 36,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 68.9,
+   "three_pt_att": 48,
+   "three_pt_fg_pct": 31.3,
+   "catch_shoot_pct_of_js": 66.7,
+   "catch_shoot_att": 34,
+   "catch_shoot_fg_pct": 35.3,
+   "catch_shoot_pps_rank": 63,
+   "catch_shoot_pps_rating": "Good",
+   "catch_shoot_three": "12-34",
+   "catch_shoot_guarded_att": 22,
+   "catch_shoot_guarded_fg_pct": 22.7,
+   "catch_shoot_guarded_pps_rank": 25,
+   "catch_shoot_guarded_pps_rating": "Below Average",
+   "catch_shoot_unguarded_att": 12,
+   "catch_shoot_unguarded_fg_pct": 58.3,
+   "catch_shoot_unguarded_pps_rank": 95,
+   "catch_shoot_unguarded_pps_rating": "Excellent",
+   "dribble_jumper_att": 17,
+   "dribble_jumper_fg_pct": 29.4,
+   "dribble_jumper_pps_rank": 50,
+   "dribble_jumper_pps_rating": "Average",
+   "dribble_jumper_three": "3-14",
+   "runner_att": 4,
+   "runner_fg_pct": 0.0,
+   "at_rim_pct_fga": 23.0,
+   "at_rim_att": 17,
+   "at_rim_fg_pct": 41.2,
+   "at_rim_pps_rank": 13,
+   "at_rim_pps_rating": "Poor",
+   "layup_att": 15,
+   "layup_fg_pct": 46.7,
+   "layup_pps_rank": 27,
+   "layup_pps_rating": "Below Average",
+   "dunk_att": 0,
+   "tip_att": 2,
+   "long_3_pct_of_jumpers": 92.2,
+   "short_17": {
+    "att": 2,
+    "fg_pct": 50.0
+   },
+   "mid_17_to_3": {
+    "att": 2,
+    "fg_pct": 50.0
+   },
+   "long_3": {
+    "att": 47,
+    "fg_pct": 31.9,
+    "pps_rank": 53,
+    "pps_rating": "Good"
+   }
+  }
  }
 ]
