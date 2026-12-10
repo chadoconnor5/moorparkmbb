@@ -727,6 +727,62 @@
     "6 for 19 (0 for 6 from three), 13.6% turnovers; left wing 13 (0.615 PPP), right wing 4 (0 points)"
    ]
   ],
-  "source": "Synergy Sports player page (offense: overall, play types), screenshots sent 12/10/2026, 9 games"
+  "source": "Synergy Sports player page (offense: overall, play types, shot types), screenshots sent 12/10/2026, 9 games",
+  "shot_types": {
+   "all_fga": 67,
+   "all_fga_pps": 1.18,
+   "all_fga_pps_rank": 84,
+   "all_fga_pps_rating": "Excellent",
+   "jump_shot_pct_fga": 74.6,
+   "three_pt_att": 37,
+   "three_pt_fg_pct": 45.9,
+   "catch_shoot_pct_of_js": 74.0,
+   "catch_shoot_att": 37,
+   "catch_shoot_fg_pct": 45.9,
+   "catch_shoot_pps_rank": 88,
+   "catch_shoot_pps_rating": "Excellent",
+   "catch_shoot_three": "16-35",
+   "catch_shoot_guarded_att": 19,
+   "catch_shoot_guarded_fg_pct": 47.4,
+   "catch_shoot_guarded_pps_rank": 89,
+   "catch_shoot_guarded_pps_rating": "Excellent",
+   "catch_shoot_unguarded_att": 18,
+   "catch_shoot_unguarded_fg_pct": 44.4,
+   "catch_shoot_unguarded_pps_rank": 74,
+   "catch_shoot_unguarded_pps_rating": "Very Good",
+   "dribble_jumper_att": 10,
+   "dribble_jumper_fg_pct": 40.0,
+   "dribble_jumper_pps_rank": 68,
+   "dribble_jumper_pps_rating": "Very Good",
+   "dribble_jumper_three": "1-2",
+   "runner_att": 2,
+   "runner_fg_pct": 0.0,
+   "at_rim_pct_fga": 22.4,
+   "at_rim_att": 15,
+   "at_rim_fg_pct": 53.3,
+   "at_rim_pps_rank": 42,
+   "at_rim_pps_rating": "Average",
+   "layup_att": 15,
+   "layup_fg_pct": 53.3,
+   "layup_pps_rank": 46,
+   "layup_pps_rating": "Average",
+   "dunk_att": 0,
+   "tip_att": 0,
+   "long_3_pct_of_jumpers": 74.0,
+   "short_17": {
+    "att": 6,
+    "fg_pct": 50.0
+   },
+   "mid_17_to_3": {
+    "att": 7,
+    "fg_pct": 42.9
+   },
+   "long_3": {
+    "att": 37,
+    "fg_pct": 45.9,
+    "pps_rank": 92,
+    "pps_rating": "Excellent"
+   }
+  }
  }
 ]
