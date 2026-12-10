@@ -613,6 +613,54 @@
     "9 for 14"
    ]
   ],
-  "source": "Synergy Sports player page (offense: overall, play types), screenshots sent 12/10/2026, 10 games"
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "drive_direction": {
+   "drives_poss": 2,
+   "drives_ppp": 2.0,
+   "drives_fg": "2-2",
+   "drives_to_pct": 0.0,
+   "drives_ft_pct": 0.0,
+   "drives_left_poss": 1,
+   "drives_left_ppp": 2.0,
+   "drives_right_poss": 1,
+   "drives_right_ppp": 2.0,
+   "drives_straight_poss": 0,
+   "drives_two_fg": "2-2",
+   "drives_three_fg": "0-0"
+  },
+  "shot_types": {
+   "all_fga": 66,
+   "all_fga_pps": 1.21,
+   "all_fga_pps_rank": 87,
+   "all_fga_pps_rating": "Excellent",
+   "jump_shot_pct_fga": 3.0,
+   "three_pt_att": 0,
+   "three_pt_fg_pct": null,
+   "catch_shoot_pct_of_js": 50.0,
+   "catch_shoot_att": 1,
+   "catch_shoot_fg_pct": 0.0,
+   "catch_shoot_three": "0-0",
+   "catch_shoot_guarded_att": 0,
+   "catch_shoot_unguarded_att": 1,
+   "catch_shoot_unguarded_fg_pct": 0.0,
+   "dribble_jumper_att": 0,
+   "runner_att": 0,
+   "hook_att": 5,
+   "hook_fg_pct": 40.0,
+   "at_rim_pct_fga": 87.9,
+   "at_rim_att": 58,
+   "at_rim_fg_pct": 63.8,
+   "at_rim_pps_rank": 75,
+   "at_rim_pps_rating": "Very Good",
+   "layup_att": 47,
+   "layup_fg_pct": 59.6,
+   "layup_pps_rank": 67,
+   "layup_pps_rating": "Very Good",
+   "dunk_att": 11,
+   "dunk_fg_pct": 81.8,
+   "dunk_pps_rank": 44,
+   "dunk_pps_rating": "Average",
+   "tip_att": 0
+  }
  }
 ]
