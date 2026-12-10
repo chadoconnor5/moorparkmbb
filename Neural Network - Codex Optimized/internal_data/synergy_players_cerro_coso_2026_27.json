@@ -398,5 +398,152 @@
     "pps_rating": "Good"
    }
   }
+ },
+ {
+  "name": "Lance Bailey Jr.",
+  "scoring_summary": "Spot Up 37% (Excellent, 1.182 PPP, 86th) \u00b7 Transition 16% (Poor, 0.571 PPP, 8th) \u00b7 Off Screen 12% (Excellent, 1.364 PPP, 92nd) \u00b7 P&R BH 10% (0.000 PPP) \u00b7 P&R Roll 9% (0.625 PPP) \u00b7 Cut 6% (0.400 PPP) \u00b7 Put Backs 6% (0.200 PPP) \u00b7 Miscellaneous 3% (0.000 PPP) \u00b7 Handoffs 1% (0.000 PPP)",
+  "overall": {
+   "poss": 89,
+   "pts": 70,
+   "ppp": 0.787,
+   "ppp_rank": 43,
+   "ppp_rating": "Average",
+   "games": 10,
+   "transition": {
+    "poss": 14,
+    "ppp": 0.571,
+    "ppp_rank": 8,
+    "ppp_rating": "Poor"
+   },
+   "half_court": {
+    "poss": 75,
+    "ppp": 0.827,
+    "ppp_rank": 55,
+    "ppp_rating": "Good"
+   },
+   "vs_man": {
+    "poss": 62,
+    "ppp": 0.71,
+    "ppp_rank": 35,
+    "ppp_rating": "Average"
+   },
+   "vs_press": {
+    "poss": 6,
+    "ppp": 0.167
+   },
+   "vs_zone": {
+    "poss": 13,
+    "ppp": 1.385,
+    "ppp_rank": 94,
+    "ppp_rating": "Excellent"
+   },
+   "after_timeouts": {
+    "poss": 12,
+    "ppp": 0.583,
+    "ppp_rank": 21,
+    "ppp_rating": "Below Average"
+   },
+   "fga": 71,
+   "two_fg": "8-29",
+   "three_fg": "16-42",
+   "to_pct": 14.6
+  },
+  "drive_direction": {
+   "preferred": "left",
+   "drives_poss": 11,
+   "drives_ppp": 1.0,
+   "drives_fg": "5-8",
+   "drives_to_pct": 18.2,
+   "drives_ft_pct": 9.1,
+   "drives_left_poss": 8,
+   "drives_left_ppp": 0.875,
+   "drives_right_poss": 2,
+   "drives_right_ppp": 1.0,
+   "drives_straight_poss": 1,
+   "drives_two_fg": "5-8",
+   "drives_three_fg": "0-0"
+  },
+  "spot_up": {
+   "drive_pct": 27.3
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    33,
+    1.182,
+    "no-dribble jumpers 24: 10 for 24, all threes (1.250 PPP; guarded 5 for 17, open 5 for 7); drove left 7 (2 for 5), right 1, straight 1"
+   ],
+   [
+    "Transition",
+    14,
+    0.571,
+    "2 for 10 (1 for 5 from three), 21.4% turnovers"
+   ],
+   [
+    "Off Screen",
+    11,
+    1.364,
+    "5 for 10, all threes; to shooter's right 9 (1.667 PPP), left 2 (0 points)"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 71,
+   "all_fga_pps": 0.9,
+   "all_fga_pps_rank": 40,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 81.7,
+   "three_pt_att": 42,
+   "three_pt_fg_pct": 38.1,
+   "catch_shoot_pct_of_js": 75.9,
+   "catch_shoot_att": 43,
+   "catch_shoot_fg_pct": 37.2,
+   "catch_shoot_pps_rank": 69,
+   "catch_shoot_pps_rating": "Very Good",
+   "catch_shoot_three": "16-42",
+   "catch_shoot_guarded_att": 23,
+   "catch_shoot_guarded_fg_pct": 30.4,
+   "catch_shoot_guarded_pps_rank": 48,
+   "catch_shoot_guarded_pps_rating": "Average",
+   "catch_shoot_unguarded_att": 20,
+   "catch_shoot_unguarded_fg_pct": 45.0,
+   "catch_shoot_unguarded_pps_rank": 74,
+   "catch_shoot_unguarded_pps_rating": "Very Good",
+   "dribble_jumper_att": 11,
+   "dribble_jumper_fg_pct": 45.5,
+   "dribble_jumper_pps_rank": 70,
+   "dribble_jumper_pps_rating": "Very Good",
+   "dribble_jumper_three": "0-0",
+   "runner_att": 3,
+   "runner_fg_pct": 0.0,
+   "at_rim_pct_fga": 14.1,
+   "at_rim_att": 10,
+   "at_rim_fg_pct": 30.0,
+   "at_rim_pps_rank": 4,
+   "at_rim_pps_rating": "Poor",
+   "layup_att": 10,
+   "layup_fg_pct": 30.0,
+   "layup_pps_rank": 4,
+   "layup_pps_rating": "Poor",
+   "dunk_att": 0,
+   "tip_att": 0,
+   "long_3_pct_of_jumpers": 72.4,
+   "short_17": {
+    "att": 11,
+    "fg_pct": 36.4,
+    "pps_rank": 41,
+    "pps_rating": "Average"
+   },
+   "mid_17_to_3": {
+    "att": 5,
+    "fg_pct": 20.0
+   },
+   "long_3": {
+    "att": 42,
+    "fg_pct": 38.1,
+    "pps_rank": 75,
+    "pps_rating": "Very Good"
+   }
+  }
  }
 ]
