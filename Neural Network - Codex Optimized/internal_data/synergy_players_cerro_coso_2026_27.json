@@ -662,5 +662,71 @@
    "dunk_pps_rating": "Average",
    "tip_att": 0
   }
+ },
+ {
+  "name": "Thomas McBride",
+  "scoring_summary": "Spot Up 43% (Excellent, 1.429 PPP, 96th) \u00b7 Transition 27% (Poor, 0.545 PPP, 7th) \u00b7 Cut 10% (1.000 PPP) \u00b7 Handoffs 6% (1.000 PPP) \u00b7 Off Screen 6% (0.600 PPP) \u00b7 P&R Roll 2% (2.500 PPP) \u00b7 Miscellaneous 2% (1.000 PPP) \u00b7 Put Backs 1% (0.000 PPP) \u00b7 Post-Up 1% (2.000 PPP)",
+  "overall": {
+   "poss": 81,
+   "pts": 87,
+   "ppp": 1.074,
+   "ppp_rank": 88,
+   "ppp_rating": "Excellent",
+   "games": 9,
+   "transition": {
+    "poss": 22,
+    "ppp": 0.545,
+    "ppp_rank": 7,
+    "ppp_rating": "Poor"
+   },
+   "half_court": {
+    "poss": 59,
+    "ppp": 1.271,
+    "ppp_rank": 98,
+    "ppp_rating": "Excellent"
+   },
+   "vs_man": {
+    "poss": 55,
+    "ppp": 1.291,
+    "ppp_rank": 98,
+    "ppp_rating": "Excellent"
+   },
+   "vs_press": {
+    "poss": 5,
+    "ppp": 1.0
+   },
+   "vs_zone": {
+    "poss": 4,
+    "ppp": 1.0
+   },
+   "after_timeouts": {
+    "poss": 11,
+    "ppp": 1.364,
+    "ppp_rank": 95,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 67,
+   "two_fg": "14-30",
+   "three_fg": "17-37",
+   "to_pct": 11.1
+  },
+  "spot_up": {
+   "drive_pct": 31.4
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    35,
+    1.429,
+    "no-dribble jumpers 24: 13 for 24, 13 for 23 from three (1.625 PPP); drove right 7 (1 for 4, 0.857 PPP), left 4 (2 for 4, 1.250)"
+   ],
+   [
+    "Transition",
+    22,
+    0.545,
+    "6 for 19 (0 for 6 from three), 13.6% turnovers; left wing 13 (0.615 PPP), right wing 4 (0 points)"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types), screenshots sent 12/10/2026, 9 games"
  }
 ]
