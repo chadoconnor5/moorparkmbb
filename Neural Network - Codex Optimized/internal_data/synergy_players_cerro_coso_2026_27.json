@@ -1,0 +1,79 @@
+[
+ {
+  "name": "Jaylen Dickerson",
+  "scoring_summary": "Transition 28% (Below Average, 0.750 PPP, 22nd) \u00b7 Spot Up 20% (Average, 0.838 PPP, 49th) \u00b7 P&R BH 18% (Very Good, 0.970 PPP, 82nd) \u00b7 Isolation 10% (Very Good, 0.944 PPP, 68th) \u00b7 Miscellaneous 8% (Below Average, 0.200 PPP, 21st) \u00b7 Handoffs 7% (Poor, 0.308 PPP, 6th) \u00b7 Cut 3% (1.167 PPP) \u00b7 Put Backs 2% (0.500 PPP) \u00b7 Off Screen 2% (1.500 PPP) \u00b7 P&R Roll 2% (1.667 PPP) \u00b7 Post-Up 1% (1.000 PPP)",
+  "overall": {
+   "poss": 186,
+   "pts": 147,
+   "ppp": 0.79,
+   "games": 10
+  },
+  "drive_direction": {
+   "preferred": "right",
+   "drives_poss": 37,
+   "drives_ppp": 0.973,
+   "drives_fg": "14-27",
+   "drives_to_pct": 18.9,
+   "drives_ft_pct": 10.8,
+   "drives_right_poss": 23,
+   "drives_right_ppp": 0.826,
+   "drives_left_poss": 12,
+   "drives_left_ppp": 1.083,
+   "drives_straight_poss": 2
+  },
+  "spot_up": {
+   "drive_pct": 56.8
+  },
+  "pnr": {
+   "poss": 33,
+   "ppp": 0.97,
+   "parts": [
+    [
+     "high",
+     20,
+     15,
+     "6 for 13 (19 dribbling off the pick; the defense committed on 4: 0 points)"
+    ],
+    [
+     "right side",
+     7,
+     4,
+     "2 for 6"
+    ],
+    [
+     "left side",
+     6,
+     13,
+     "4 for 4, 1 three"
+    ]
+   ]
+  },
+  "breakdowns": [
+   [
+    "Transition",
+    52,
+    0.75,
+    "15 for 39 (2 for 11 from three), 17.3% turnovers"
+   ],
+   [
+    "Spot Up",
+    37,
+    0.838,
+    "no-dribble jumpers 15: 3 for 14 (3 for 13 from three); drove right 13: 1.000 PPP, 5 for 9; drove left 6: 1 for 6; straight 2"
+   ],
+   [
+    "Isolation",
+    18,
+    0.944,
+    "7 for 13"
+   ],
+   [
+    "Handoffs",
+    13,
+    0.308,
+    "1 for 9"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: play types, drive direction), screenshots sent 12/10/2026, 10 games"
+ }
+]
