@@ -921,7 +921,7 @@ def syn_key_numbers(c):
     sit = lambda side, name: next((x for x in (raw.get(side) or {}).get('overall') or [] if x.get('situation') == name), {})
     def pts(side):
         return [x for x in (raw.get(side) or {}).get('play_types') or [] if x.get('ppp') is not None and 'Miscellaneous' not in (x.get('play_type') or '')]
-    nm = lambda x: (x.get('play_type') or '').replace('Offensive Rebounds (Put Backs)', 'Putbacks')
+    nm = lambda x: x_((x.get('play_type') or '').replace('Offensive Rebounds (Put Backs)', 'Putbacks'))
     pt = lambda x, allowed=False: f'{nm(x)} {x["pct_time"]:.0f}% of possessions, {x["ppp"]:.3f} PPP{" allowed" if allowed else ""}' + mark(x.get('ppp_rating') or '')
     off_b, def_b = [], []
     po = sorted(pts('offense'), key=lambda x: -(x.get('poss') or 0))
