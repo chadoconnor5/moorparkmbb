@@ -264,5 +264,80 @@
     "pps_rating": "Average"
    }
   }
+ },
+ {
+  "name": "Marc Vincent",
+  "scoring_summary": "Spot Up 33% (Very Good, 1.103 PPP, 80th) \u00b7 Transition 25% (Below Average, 0.818 PPP, 29th) \u00b7 Miscellaneous 9% (0.500 PPP) \u00b7 Cut 7% (0.833 PPP) \u00b7 Handoffs 7% (0.833 PPP) \u00b7 Put Backs 7% (0.333 PPP) \u00b7 P&R BH 6% (0.400 PPP) \u00b7 Isolation 4% (1.000 PPP) \u00b7 Off Screen 2% (0.000 PPP) \u00b7 P&R Roll 1% (0.000 PPP)",
+  "overall": {
+   "poss": 89,
+   "pts": 72,
+   "ppp": 0.809,
+   "ppp_rank": 47,
+   "ppp_rating": "Average",
+   "games": 10,
+   "transition": {
+    "poss": 22,
+    "ppp": 0.818,
+    "ppp_rank": 29,
+    "ppp_rating": "Below Average"
+   },
+   "half_court": {
+    "poss": 67,
+    "ppp": 0.806,
+    "ppp_rank": 51,
+    "ppp_rating": "Good"
+   },
+   "vs_press": {
+    "poss": 11,
+    "ppp": 1.727,
+    "ppp_rank": 100,
+    "ppp_rating": "Excellent"
+   },
+   "vs_zone": {
+    "poss": 7,
+    "ppp": 1.286
+   },
+   "after_timeouts": {
+    "poss": 12,
+    "ppp": 1.167,
+    "ppp_rank": 86,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 74,
+   "two_fg": "10-26",
+   "three_fg": "15-48",
+   "to_pct": 12.4
+  },
+  "drive_direction": {
+   "preferred": "left",
+   "drives_poss": 10,
+   "drives_ppp": 0.9,
+   "drives_fg": "3-8",
+   "drives_to_pct": 10.0,
+   "drives_ft_pct": 10.0,
+   "drives_left_poss": 7,
+   "drives_left_ppp": 0.857,
+   "drives_right_poss": 2,
+   "drives_right_ppp": 1.5,
+   "drives_straight_poss": 1
+  },
+  "spot_up": {
+   "drive_pct": 24.1
+  },
+  "breakdowns": [
+   [
+    "Spot Up",
+    29,
+    1.103,
+    "no-dribble jumpers 22: 9 for 22, all threes (1.227 PPP); drove left 4 (1 for 4), right 2, straight 1"
+   ],
+   [
+    "Transition",
+    22,
+    0.818,
+    "7 for 18 (4 for 10 from three), 18.2% turnovers"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types, drive direction), screenshots sent 12/10/2026, 10 games"
  }
 ]
