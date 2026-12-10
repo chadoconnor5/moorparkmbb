@@ -545,5 +545,74 @@
     "pps_rating": "Very Good"
    }
   }
+ },
+ {
+  "name": "Issiakou Aminou",
+  "scoring_summary": "Post-Up 27% (Average, 0.783 PPP, 38th) \u00b7 Transition 24% (Very Good, 1.200 PPP, 80th) \u00b7 Cut 20% (Good, 1.176 PPP, 56th) \u00b7 Put Backs 11% (1.111 PPP) \u00b7 P&R Roll 8% (1.143 PPP) \u00b7 Miscellaneous 7% (0.500 PPP) \u00b7 Spot Up 4% (1.333 PPP)",
+  "overall": {
+   "poss": 85,
+   "pts": 87,
+   "ppp": 1.024,
+   "ppp_rank": 83,
+   "ppp_rating": "Very Good",
+   "games": 10,
+   "transition": {
+    "poss": 20,
+    "ppp": 1.2,
+    "ppp_rank": 80,
+    "ppp_rating": "Very Good"
+   },
+   "half_court": {
+    "poss": 65,
+    "ppp": 0.969,
+    "ppp_rank": 79,
+    "ppp_rating": "Very Good"
+   },
+   "vs_man": {
+    "poss": 59,
+    "ppp": 1.0,
+    "ppp_rank": 83,
+    "ppp_rating": "Excellent"
+   },
+   "vs_press": {
+    "poss": 6,
+    "ppp": 1.833
+   },
+   "vs_zone": {
+    "poss": 6,
+    "ppp": 0.667
+   },
+   "after_timeouts": {
+    "poss": 12,
+    "ppp": 1.167,
+    "ppp_rank": 86,
+    "ppp_rating": "Excellent"
+   },
+   "fga": 66,
+   "two_fg": "40-66",
+   "three_fg": "0-0",
+   "to_pct": 15.3
+  },
+  "breakdowns": [
+   [
+    "Post-Up",
+    23,
+    0.783,
+    "9 for 18, 17.4% turnovers; left shoulder 12 (0.833 PPP), right shoulder 7 (0.571), post pin 3, face-up 1; left block 10 (1.000), right block 10 (0.600), flash middle 3"
+   ],
+   [
+    "Transition",
+    20,
+    1.2,
+    "12 for 18, 10.0% turnovers"
+   ],
+   [
+    "Cut",
+    17,
+    1.176,
+    "9 for 14"
+   ]
+  ],
+  "source": "Synergy Sports player page (offense: overall, play types), screenshots sent 12/10/2026, 10 games"
  }
 ]
