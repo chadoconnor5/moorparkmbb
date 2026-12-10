@@ -74,6 +74,61 @@
     "1 for 9"
    ]
   ],
-  "source": "Synergy Sports player page (offense: play types, drive direction), screenshots sent 12/10/2026, 10 games"
+  "source": "Synergy Sports player page (offense: play types, drive direction, shot types), screenshots sent 12/10/2026, 10 games",
+  "shot_types": {
+   "all_fga": 128,
+   "all_fga_pps": 0.91,
+   "all_fga_pps_rank": 41,
+   "all_fga_pps_rating": "Average",
+   "jump_shot_pct_fga": 58.6,
+   "three_pt_att": 39,
+   "three_pt_fg_pct": 25.6,
+   "catch_shoot_pct_of_js": 38.7,
+   "catch_shoot_att": 29,
+   "catch_shoot_fg_pct": 17.2,
+   "catch_shoot_pps_rank": 9,
+   "catch_shoot_pps_rating": "Poor",
+   "catch_shoot_three": "5-27",
+   "catch_shoot_guarded_att": 19,
+   "catch_shoot_guarded_fg_pct": 15.8,
+   "catch_shoot_unguarded_att": 10,
+   "catch_shoot_unguarded_fg_pct": 20.0,
+   "dribble_jumper_att": 43,
+   "dribble_jumper_fg_pct": 46.5,
+   "dribble_jumper_pps_rank": 83,
+   "dribble_jumper_pps_rating": "Excellent",
+   "dribble_jumper_three": "5-12",
+   "runner_att": 8,
+   "runner_fg_pct": 62.5,
+   "at_rim_pct_fga": 35.2,
+   "at_rim_att": 45,
+   "at_rim_fg_pct": 48.9,
+   "at_rim_pps_rank": 28,
+   "at_rim_pps_rating": "Below Average",
+   "layup_att": 45,
+   "layup_fg_pct": 48.9,
+   "layup_pps_rank": 32,
+   "layup_pps_rating": "Average",
+   "dunk_att": 0,
+   "long_3_pct_of_jumpers": 52.0,
+   "short_17": {
+    "att": 19,
+    "fg_pct": 42.1,
+    "pps_rank": 62,
+    "pps_rating": "Good"
+   },
+   "mid_17_to_3": {
+    "att": 17,
+    "fg_pct": 47.1,
+    "pps_rank": 78,
+    "pps_rating": "Very Good"
+   },
+   "long_3": {
+    "att": 39,
+    "fg_pct": 25.6,
+    "pps_rank": 29,
+    "pps_rating": "Below Average"
+   }
+  }
  }
 ]
