@@ -841,3 +841,10 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   records count every game (the Adjusted file's playerSeason "all" line). Eric Kubel read 7-13 FT in 4 quality games
   and was flagged Bad FT while 20-28 on the season. Opponents use their all-games line. The Runs page keeps its
   optional "Season · quality opp" button.
+- Scouting report Team Profile (12/11/2026, generate_opponent_report.page_profile, its own page right after the cover):
+  the leaderboard's Rate tab for the team (generate_leaderboard writes the current season's rows to
+  internal_data/rate_rows_2026_27.json, gitignored, every build): rank / offense / defense / record + resume / last 30
+  days / home court boxes; True Tempo, Opponent Tilt, Kill Shots Margin, Pace Tilt, Momentum (last third of games vs the
+  rest, against expectation) and Consistency (game-to-game swing) sliders, rank 1 at the right; What Stands Out (badges
+  and any measure in the state's top / bottom fifth, descriptive only); top 8 players by BPR with BPM position / role,
+  40+ possessions in play-by-play games (PROFILE_BPR_POSS). Skill grades stay off the report (the user's call).

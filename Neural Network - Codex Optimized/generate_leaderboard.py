@@ -6187,6 +6187,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         return build_rate_rows(team_list, skey, runs=runs_cur if skey == "2627" else None)
 
     rel_ratings_2627 = _compute_relative_ratings(teams, "2627")
+    try:   # the scouting reports' Team Profile reads the current season's rows (generate_opponent_report.page_profile)
+        with open(Path(__file__).resolve().parent / "internal_data" / "rate_rows_2026_27.json", "w") as _f:
+            json.dump(rel_ratings_2627, _f)
+    except Exception as _e:
+        print(f"  rate rows not written: {_e}")
     rel_ratings_2526 = _compute_relative_ratings(teams_2025 or [], "2526")
     rel_ratings_2425 = _compute_relative_ratings(teams_2024 or [], "2425")
     rel_ratings_2324 = _compute_relative_ratings(teams_2023 or [], "2324")

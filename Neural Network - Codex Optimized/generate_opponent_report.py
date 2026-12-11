@@ -693,6 +693,133 @@ def page_cover(c):
     e += [wr, Spacer(1, 6), PageBreak()]
     return e
 
+# ═══════════════════════════════════════════════════════════════════════════════════════
+# TEAM PROFILE (EvanMiya's team page, scaled down: the leaderboard's Misc -> Rate rows)
+# ═══════════════════════════════════════════════════════════════════════════════════════
+PROFILE_BPR_POSS = 40   # top players by BPR: possessions on the floor in play-by-play games to be listed
+PROFILE_BADGES = {'volatile': 'Volatile', 'consistent': 'Consistent', 'hot': 'Hot Streak', 'cold': 'Bad Recently',
+                  'up': 'Better recently', 'down': 'Worse recently', 'cinderella': 'Cinderella Candidate'}
+
+def _profile_slider(title, rk, n, left, right, value_txt, w=3.55 * inch):
+    """Rank 1 sits at the right end; a colored run from the middle to the team's marker."""
+    from reportlab.graphics.shapes import Drawing, Line, Circle, String, Rect
+    d = Drawing(w, 0.62 * inch)
+    d.add(Rect(0, 0, w, 0.62 * inch, strokeColor=colors.HexColor('#dde0ea'), fillColor=colors.white, strokeWidth=0.6))
+    d.add(String(6, 0.46 * inch, title, fontName='Helvetica-Bold', fontSize=8, fillColor=DARK))
+    d.add(String(w - 6, 0.46 * inch, f'{ordn(rk)} of {n}' if rk else '—', fontName='Helvetica-Bold', fontSize=8.5, fillColor=DARK, textAnchor='end'))
+    x0, x1, y = 8, w - 8, 0.3 * inch
+    d.add(Line(x0, y, x1, y, strokeColor=colors.HexColor('#e3e6ee'), strokeWidth=3))
+    if rk:
+        p = 1 - (rk - 1) / max(1, n - 1); mx, cx = x0 + p * (x1 - x0), (x0 + x1) / 2
+        col = colors.HexColor('#c0564a') if p >= 0.5 else colors.HexColor('#4a7fb5')
+        d.add(Line(min(mx, cx), y, max(mx, cx), y, strokeColor=col, strokeWidth=3))
+        d.add(Circle(mx, y, 3.6, fillColor=colors.HexColor('#1a1f2e'), strokeColor=colors.white, strokeWidth=1))
+    d.add(String(x0, 0.1 * inch, left, fontName='Helvetica', fontSize=6.5, fillColor=MID))
+    d.add(String(x1, 0.1 * inch, right, fontName='Helvetica', fontSize=6.5, fillColor=MID, textAnchor='end'))
+    d.add(String(w / 2, 0.1 * inch, value_txt, fontName='Helvetica', fontSize=6.5, fillColor=MID, textAnchor='middle'))
+    return d
+
+def page_profile(c):
+    T = c.team
+    path = os.path.join(HERE, 'internal_data', f'rate_rows_{c.season.replace("-", "_")}.json')
+    rows = json.load(open(path)) if os.path.exists(path) else []
+    me = next((r for r in rows if r.get('team') == T), None)
+    N = len(rows)
+    e = section('Team Profile', f'How {T} plays against what its ratings expect, ranked among the state’s {N} teams (the leaderboard’s '
+                'Rate tab: each team measured against similarly ranked teams). 1st = the right end of each bar.' if me else None)
+    if not me:
+        e += [P(f'No relative ratings for {T} in {c.season} yet (the leaderboard’s Rate tab).', S(9, color=MID), 'note'), PageBreak()]
+        return e
+    def rank_of(key, high_is_1=True):
+        vals = sorted((r for r in rows if r.get(key) is not None), key=lambda r: -r[key] if high_is_1 else r[key])
+        return next((i + 1 for i, r in enumerate(vals) if r['team'] == T), None), len(vals)
+    def box(label, big, sub):
+        return Table([[Paragraph(label, S(7, True, MID, TA_CENTER))], [Paragraph(big, S(15, True, BLUE, TA_CENTER, leading=18))],
+                      [Paragraph(sub, S(7, False, MID, TA_CENTER))]], colWidths=[1.18 * inch])
+    o = lambda k: ordn(me[k]) if me.get(k) else '—'
+    w = sum(g['result'] == 'W' for g in c.games); l = len(c.games) - w
+    chg = me.get('change')
+    bt = Table([[box('TEAM RANK', o('rank_rel'), f"Net {me['rel_rating']:+.1f} per 100"),
+                 box('OFFENSE', o('rank_off'), f"O-Rate {me['o_rate']:+.1f}"),
+                 box('DEFENSE', o('rank_def'), f"D-Rate {me['d_rate']:+.1f}"),
+                 box('RECORD', f'{w}-{l}', f"Resume {o('rank_resume')} (WAB)" if me.get('rank_resume') else ''),
+                 box('LAST 30 DAYS', '—' if chg is None else f'{chg:+.1f}', 'net rating change'),
+                 box('HOME COURT', o('rank_home'), f"{me['home_adv']:+.1f} at home vs away" if me.get('home_adv') is not None else '')]],
+               colWidths=[1.25 * inch] * 6)
+    bt.setStyle(TableStyle([('BOX', (0, 0), (-1, -1), 0.6, MGRAY), ('INNERGRID', (0, 0), (-1, -1), 0.6, MGRAY),
+                            ('BACKGROUND', (0, 0), (-1, -1), LGRAY), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                            ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 4)]))
+    e += [bt, Spacer(1, 8)]
+    v = lambda k, f: f.format(me[k]) if me.get(k) is not None else '—'
+    sl = [_profile_slider('True Tempo', *rank_of('tempo'), 'Slow', 'Fast', v('tempo', '{:.1f} possessions')),
+          _profile_slider('Opponent Tilt', *rank_of('opp_adjust'), 'Better vs weak', 'Better vs strong', v('opp_adjust', '{:+.2f}')),
+          _profile_slider('Kill Shots Margin', *rank_of('ksm_pg'), 'Allows more 10-0 runs', 'Makes more',
+                          f"{me['ks_pg']:.1f} a game, {me['ksa_pg']:.1f} against" if me.get('ksm_pg') is not None else 'no play-by-play'),
+          _profile_slider('Pace Tilt', *rank_of('pace_adjust'), 'Better slow', 'Better fast', v('pace_adjust', '{:+.2f}')),
+          _profile_slider('Momentum', *rank_of('momentum'), 'Trending down', 'Trending up', v('momentum', '{:+.1f} per 100 vs expectation, last third')),
+          _profile_slider('Consistency', *rank_of('volatility', False), 'Volatile', 'Steady', v('volatility', '±{:.1f} per 100 game to game'))]
+    st = Table([[sl[0], sl[1]], [sl[2], sl[3]], [sl[4], sl[5]]], colWidths=[3.75 * inch, 3.75 * inch])
+    st.setStyle(TableStyle([('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
+                            ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 0)]))
+    e += [st, Spacer(1, 6)]
+    # What stands out: only the top / bottom fifth of the state on each measure.
+    def share(key, hi=True):
+        rk, n = rank_of(key, hi); return rk / n if rk and n else None
+    notes = []
+    for key, hi, top, bottom in (
+            ('opp_adjust', True, 'Plays up to good teams: beats its expectation against strong opponents and falls short of it against weak ones.',
+             'Better against weaker teams than the best: beats its expectation below it and falls short of it against strong opponents.'),
+            ('pace_adjust', True, 'Better in fast games: its results beat expectation as the pace rises.',
+             'Better in slow games: its results fall short of expectation as the pace rises.'),
+            ('volatility', False, 'Consistent: plays close to its rating night to night.',
+             'Volatile: its results swing widely from game to game; the rating is a middle.'),
+            ('momentum', True, 'Trending up: its recent games beat its earlier ones against expectation.',
+             'Trending down: its recent games fall short of its earlier ones against expectation.'),
+            ('ksm_pg', True, 'Run team: among the state’s best margins in 10-0 runs.',
+             'Gives up runs: among the state’s worst margins in 10-0 runs.')):
+        p = share(key, hi)
+        if p is not None and p <= 0.2: notes.append(top)
+        elif p is not None and p >= 0.8: notes.append(bottom)
+    if me.get('rank_home') and me.get('home_adv') is not None:
+        if me['rank_home'] <= N // 5: notes.append(f"Much better at home ({me['home_adv']:+.1f} per 100 against expectation, home vs away).")
+        elif me['rank_home'] >= N - N // 5: notes.append(f"Better away than at home ({me['home_adv']:+.1f} per 100 against expectation, home vs away).")
+    if me.get('badges'): notes.insert(0, 'Badges: ' + ', '.join(PROFILE_BADGES.get(b, b) for b in me['badges']) + '.')
+    if not notes: notes = ['Nothing stands out: every measure sits in the middle fifth of the state or closer.']
+    e += [Paragraph('WHAT STANDS OUT', S(8, True, BLUE))] + [P('• ' + x_(n), S(8, False, DARK), 'profile') for n in notes] + [Spacer(1, 8)]
+    # Top players by BPR (play-by-play stints + box score), with BPM 2.0's position and role.
+    sk = c.season.replace('-', '_')
+    bp = os.path.join(HERE, 'internal_data', f'ccc_bpr_{sk}.json'); bm = os.path.join(HERE, 'internal_data', f'ccc_bpm_{sk}.json')
+    lst = lambda f: (lambda d: d if isinstance(d, list) else d.get('players', []))(json.load(open(f))) if os.path.exists(f) else []
+    allb = lst(bp); role = {r.get('player'): r for r in lst(bm) if r.get('team') == T}
+    mine = sorted([r for r in allb if r.get('team') == T and (r.get('off_poss') or 0) >= PROFILE_BPR_POSS], key=lambda r: -r['bpr'])[:8]
+    if mine:
+        data = [['#', 'Player', 'Pos', 'Role', 'OBPR', 'DBPR', 'BPR', 'Poss']]
+        for i, r in enumerate(mine):
+            b = role.get(r['player'], {})
+            data.append([str(i + 1), r['player'], f"{b['position_scale']:.1f}" if b.get('position_scale') is not None else '—',
+                         f"{b['creation_role']:.1f}" if b.get('creation_role') is not None else '—',
+                         f"{r['obpr']:+.2f}", f"{r['dbpr']:+.2f}", f"{r['bpr']:+.2f}", str(r.get('off_poss') or 0)])
+        def shade(key, val):
+            vs = sorted(x[key] for x in allb if x.get(key) is not None); lo, hi = vs[int(.05 * len(vs))], vs[int(.95 * len(vs)) - 1]
+            t = max(0.0, min(1.0, (val - lo) / (hi - lo))) if hi > lo else 0.5
+            return colors.HexColor(mix('#ffffff', '#e8913a', t))
+        cmds = [('BACKGROUND', (0, 0), (-1, 0), TH_BG), ('TEXTCOLOR', (0, 0), (-1, 0), colors.white), ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+                ('FONTSIZE', (0, 0), (-1, -1), 8), ('ALIGN', (0, 0), (-1, -1), 'CENTER'), ('ALIGN', (1, 0), (1, -1), 'LEFT'),
+                ('INNERGRID', (0, 0), (-1, -1), 0.3, MGRAY), ('BOX', (0, 0), (-1, -1), 0.5, TH_BG),
+                ('TOPPADDING', (0, 0), (-1, -1), 2.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5), ('FONTNAME', (6, 1), (6, -1), 'Helvetica-Bold')]
+        for i, r in enumerate(mine):
+            for j, k in ((4, 'obpr'), (5, 'dbpr'), (6, 'bpr')): cmds.append(('BACKGROUND', (j, i + 1), (j, i + 1), shade(k, r[k])))
+        pt = Table(data, colWidths=[0.3 * inch, 2.1 * inch, 0.55 * inch, 0.55 * inch, 1.0 * inch, 1.0 * inch, 1.0 * inch, 1.0 * inch])
+        pt.setStyle(TableStyle(cmds))
+        e += [Paragraph('TOP PLAYERS BY BPR', S(8, True, BLUE)),
+              Paragraph(f'BPR = points per 100 possessions above a CCC-average player (OBPR offense + DBPR defense), from the play-by-play '
+                        f'stints and box score. Pos 1 = point guard to 5 = center; Role 1 = creator to 5 = receiver. Poss = possessions on '
+                        f'the floor in play-by-play games ({PROFILE_BPR_POSS}+ to be listed).', S(7, False, MID)), pt]
+    else:
+        e.append(Paragraph(f'Top players by BPR: no {T} player has {PROFILE_BPR_POSS}+ possessions in play-by-play games yet.', S(8, color=MID)))
+    e.append(PageBreak())
+    return e
+
 def matchup_rows(c):
     """The four factors at both ends of this matchup. Each row puts an offense against the defense it faces: the
     expected value is the offense's number plus what the defense allows, minus the state average (an average offense
@@ -1836,7 +1963,7 @@ def build(team, season, out=None, out_dir=None, replace=False):
     TEXT.clear(); SECTIONS.clear()
     if team == 'Moorpark': sys.exit('Moorpark is the home team: scout an opponent.')
     c = load(team, season)
-    story = page_cover(c) + page_analytics(c) + page_synergy(c) + page_players(c) + page_situations(c) + page_scouting_guide(c)
+    story = page_cover(c) + page_profile(c) + page_analytics(c) + page_synergy(c) + page_players(c) + page_situations(c) + page_scouting_guide(c)
     # page_matchups(c) (Matchup Suggestions, before page_players): on hold until more defensive data (11/12)
     probs = check_report(c)
     if probs:

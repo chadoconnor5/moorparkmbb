@@ -377,3 +377,7 @@ player rows}})`, each list columnar-packed with _embed. Loaded only when a split
 small: no team totals, only qualified players, players' region / conference restored on the page from their team's row,
 whole numbers written as ints. Past seasons ride the dataset cache (`<key>_splits`).
 
+
+## Rate rows for the scouting reports (12/11/2026)
+Every build writes the current season's Misc -> Rate rows (build_rate_rows, incl. momentum / volatility) to
+internal_data/rate_rows_2026_27.json (gitignored) for generate_opponent_report.page_profile. Not in the page.
