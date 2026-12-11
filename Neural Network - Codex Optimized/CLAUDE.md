@@ -836,3 +836,8 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   wins), better / worse recently (last 5 vs the rest, top / bottom 15% and 5+ per 100, 10+ games), Cinderella
   Candidate (Opp Tilt top 15%, outside the top quarter).
 
+- Possession tracker: no quality-game cut (12/11/2026, the user's call). Players' season lines (shooting, per-40,
+  FT%: floor flags, Closing FTs, Best 5), the lineup rankings' season side, assists / blocks and the situation
+  records count every game (the Adjusted file's playerSeason "all" line). Eric Kubel read 7-13 FT in 4 quality games
+  and was flagged Bad FT while 20-28 on the season. Opponents use their all-games line. The Runs page keeps its
+  optional "Season · quality opp" button.
