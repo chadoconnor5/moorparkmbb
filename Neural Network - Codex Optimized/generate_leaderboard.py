@@ -2829,11 +2829,66 @@ _BOX_KEYS = ["FGM", "FGA", "3PM", "3PA", "FTM", "FTA", "OREB", "DREB", "REB",
              "AST", "STL", "BLK", "TO", "PF", "PTS"]
 
 
+# Game splits for the chart Stats Scope (each season's splits_<key>.js, lazy): the team page's GAME_SPLITS minus the
+# ones the charts already have (Full Season, Conference Only, Last 5 / 10). Quads by the Misc -> Quads rule on the
+# opponent's net rank in that season's ratings (set_split_ctx).
+SPLIT_KEYS = ["wins", "losses", "home", "away", "neutral", "away_neutral", "conf_wins", "conf_losses", "conf_home",
+              "conf_away", "nonconf", "nonconf_wins", "nonconf_losses", "q1a", "q1", "q2", "q12", "q3", "q4"]
+_SPLIT_CTX = {"ranks": {}, "n": 0}
+
+
+def set_split_ctx(teams):
+    pool = sorted((t for t in teams or [] if (t.get("ortg") or 0) > 0), key=lambda t: -(t.get("net_rtg") or 0))
+    _SPLIT_CTX["ranks"] = {_box_norm(t["team"]): i + 1 for i, t in enumerate(pool)}
+    _SPLIT_CTX["n"] = len(pool)
+
+
+def _game_quad(g):
+    r = _SPLIT_CTX["ranks"].get(_box_norm(g.get("canonical_opponent") or g.get("opponent") or ""))
+    if not r:
+        return None
+    loc = g.get("location")
+    loc = loc if loc in ("Home", "Away") else "Neutral"
+    t = lambda h, n, a: (h if loc == "Home" else a if loc == "Away" else n) * _SPLIT_CTX["n"] / 353
+    return ("1A" if r <= t(15, 25, 40) else "1" if r <= t(30, 50, 75) else "2" if r <= t(75, 100, 135)
+            else "3" if r <= t(160, 200, 240) else "4")
+
+
+def _in_split(k, g):
+    W, L, C = g.get("result") == "W", g.get("result") == "L", bool(g.get("is_conference"))
+    H, A = g.get("location") == "Home", g.get("location") == "Away"
+    N = not H and not A
+    if k.startswith("q"):
+        q = _game_quad(g)
+        return {"q1a": q == "1A", "q1": q in ("1A", "1"), "q2": q == "2", "q12": q in ("1A", "1", "2"),
+                "q3": q == "3", "q4": q == "4"}[k]
+    return {"wins": W, "losses": L, "home": H, "away": A, "neutral": N, "away_neutral": A or N,
+            "conf_wins": C and W, "conf_losses": C and L, "conf_home": C and H, "conf_away": C and A,
+            "nonconf": not C, "nonconf_wins": not C and W, "nonconf_losses": not C and L}[k]
+
+
+def build_splits(stats_dir, teams):
+    """{split: {"t": team rows, "p": player rows}} for the chart Stats Scope (the Last 5 / 10 builders' rows)."""
+    set_split_ctx(teams)
+    out = {}
+    for k in SPLIT_KEYS:
+        # the charts plot only qualified players (q) and no raw season totals: kept out of the file
+        t = [{f: v for f, v in r.items() if f not in ("totals", "opp_totals")} for r in load_subset_teams(stats_dir, k)]
+        # players' region / conference come back from their team on the page (__installSplits); whole numbers as ints
+        p = [{f: (int(v) if isinstance(v, float) and v.is_integer() else v) for f, v in r.items()
+              if f not in ("q", "fm", "pts", "reb", "ast", "region", "conference")}
+             for r in load_subset_players(stats_dir, k) if r.get("q")]
+        out[k] = {"t": t, "p": p}
+    return out
+
+
 def _subset_games(games, subset):
     """Pick a subset of ordered game_log entries. Playoffs = games after the last
-    conference game; last5/last10 = the most recent N games."""
+    conference game; last5/last10 = the most recent N games; SPLIT_KEYS by result / site / conference / quad."""
     if not games:
         return []
+    if subset in SPLIT_KEYS:
+        return [g for g in games if g.get("result") in ("W", "L") and _in_split(subset, g)]
     # Last 5 / Last 10 stay empty until a team has played that many games this season (never padded with fewer
     # games, never last season's)
     if subset == "last5":
@@ -2936,6 +2991,24 @@ def _parse_ma(s):
         return 0.0, 0.0
 
 
+_TEAM_BOX_CACHE = {}
+
+
+def _team_boxes(season, team):
+    """[(YYYYMMDD, box)] of a team's saved box scores (read once a build: the splits read them ~20 times)."""
+    k = (season, team)
+    if k not in _TEAM_BOX_CACHE:
+        import glob as _glob, os as _os
+        out = []
+        for f in _glob.glob(f"{season} Teams Schedules/**/{team}/*/[0-9]*.json", recursive=True):
+            try:
+                out.append((_os.path.basename(_os.path.dirname(f))[:8], json.load(open(f))))
+            except Exception:
+                continue
+        _TEAM_BOX_CACHE[k] = out
+    return _TEAM_BOX_CACHE[k]
+
+
 def load_subset_players(stats_dir=None, subset="last10"):
     """Box-derived player dataset over a game subset. Recomputes the
     minutes-independent box stats (per-game counting, shooting %s, eFG/TS/FT-rate,
@@ -2973,14 +3046,8 @@ def load_subset_players(stats_dir=None, subset="last10"):
                 continue
             # aggregate player box stats over the subset's box scores
             agg = {}
-            for f in _glob.glob(f"{season} Teams Schedules/**/{team}/*/[0-9]*.json", recursive=True):
-                import os as _os
-                d8 = _os.path.basename(_os.path.dirname(f))[:8]
+            for d8, box in _team_boxes(season, team):
                 if d8 not in want:
-                    continue
-                try:
-                    box = json.load(open(f))
-                except Exception:
                     continue
                 roster = (box.get("teams") or {}).get(team)
                 if not isinstance(roster, list):
@@ -6045,6 +6112,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     # the current one — box data never rides in the initial HTML payload).
     for key, boxes in (game_boxes or {}).items():
         season_files[f"boxes_{key}.js"] = f"__installBoxes('{key}', {_embed(boxes)});\n"
+    # Chart Stats Scope game splits, one lazy file per season (season_data/splits_<key>.js, ensureSplits).
+    for key, _sub in (subset_by_season or {}).items():
+        if _sub.get("splits"):
+            packed = "{" + ",".join(f'"{k}":{{"t":{_embed(v["t"])},"p":{_embed(v["p"])}}}'
+                                    for k, v in _sub["splits"].items()) + "}"
+            season_files[f"splits_{key}.js"] = f"__installSplits('{key}', {packed});\n"
     # Full team rosters (no minutes qualification) for the Team Stats panel.
     for key, rosters in (team_rosters or {}).items():
         season_files[f"rosters_{key}.js"] = f"__installRosters('{key}', {_embed(rosters)});\n"
@@ -7800,6 +7873,25 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
             <option value="last5">Last 5 Games</option>
             <option value="last10">Last 10 Games</option>
             <option value="playoffs">Playoffs</option>
+            <option value="wins">Wins</option>
+            <option value="losses">Losses</option>
+            <option value="home">Home</option>
+            <option value="away">Away</option>
+            <option value="neutral">Neutral</option>
+            <option value="away_neutral">Away + Neutral</option>
+            <option value="conf_wins">Conference Wins</option>
+            <option value="conf_losses">Conference Losses</option>
+            <option value="conf_home">Conference Home</option>
+            <option value="conf_away">Conference Away</option>
+            <option value="nonconf">Non-Conference</option>
+            <option value="nonconf_wins">Non-Conference Wins</option>
+            <option value="nonconf_losses">Non-Conference Losses</option>
+            <option value="q1a">Quad 1A</option>
+            <option value="q1">Quad 1</option>
+            <option value="q2">Quad 2</option>
+            <option value="q12">Quad 1 + 2</option>
+            <option value="q3">Quad 3</option>
+            <option value="q4">Quad 4</option>
           </select>
         </div>
         <div class="charts-control-group">
@@ -9538,12 +9630,42 @@ function activeConferenceTeamData() {{
 }}
 
 // Box-derived subset scopes are computed for the current season only.
-const CHART_SUBSET_SCOPES = {{ last5: 1, last10: 1, playoffs: 1 }};
+const CHART_SPLIT_SCOPES = {{ wins: 1,losses: 1,home: 1,away: 1,neutral: 1,away_neutral: 1,conf_wins: 1,conf_losses: 1,conf_home: 1,conf_away: 1,nonconf: 1,nonconf_wins: 1,nonconf_losses: 1,q1a: 1,q1: 1,q2: 1,q12: 1,q3: 1,q4: 1 }};
+const CHART_SUBSET_SCOPES = Object.assign({{ last5: 1, last10: 1, playoffs: 1 }}, CHART_SPLIT_SCOPES);
+// Chart game splits, lazy per season: season_data/splits_<key>.js (__installSplits) = {{split: {{t: teams, p: players}}}}
+var SPLIT_DATA = {{}};
+const __splitWaiters = {{}};
+function __installSplits(key, d) {{
+  const out = {{}};
+  Object.keys(d).forEach(k => {{
+    const t = __unpack(d[k].t), p = __unpack(d[k].p), by = {{}};
+    t.forEach(r => {{ by[r.team] = r; }});
+    p.forEach(r => {{ const tr = by[r.school]; if (tr) {{ r.region = tr.region; r.conference = tr.conference; }} }});
+    out[k] = {{ t, p }};
+  }});
+  SPLIT_DATA[key] = out;
+}}
+function ensureSplits(key, cb) {{
+  if (SPLIT_DATA[key]) {{ cb(); return; }}
+  if (__splitWaiters[key]) {{ __splitWaiters[key].push(cb); return; }}
+  __splitWaiters[key] = [cb];
+  const f = 'season_data/splits_' + key + '.js', sc = document.createElement('script');
+  sc.src = f + __sdv(f);
+  const done = () => {{ if (!SPLIT_DATA[key]) SPLIT_DATA[key] = {{}}; const w = __splitWaiters[key] || []; delete __splitWaiters[key]; w.forEach(g => g()); }};
+  sc.onload = done;
+  sc.onerror = () => {{ console.error('Split data file missing: ' + f); done(); }};
+  document.head.appendChild(sc);
+}}
+function chartSplitRows(which) {{
+  const d = (SPLIT_DATA[activeSeason] || {{}})[chartStatsScope];
+  return d ? d[which] : [];
+}}
 function chartScopeLabel() {{
   return chartStatsScope === 'conference' ? 'Conference Only'
     : chartStatsScope === 'last5' ? 'Last 5 Games'
     : chartStatsScope === 'last10' ? 'Last 10 Games'
-    : chartStatsScope === 'playoffs' ? 'Playoffs' : 'Full Season';
+    : chartStatsScope === 'playoffs' ? 'Playoffs'
+    : CHART_SPLIT_SCOPES[chartStatsScope] ? __splitLabel(chartStatsScope) : 'Full Season';
 }}
 // Subset data: current season is in-scope consts (inline); historical seasons are
 // window globals suffixed _<key> (lazy-loaded with the season file).
@@ -9555,12 +9677,14 @@ function _subsetVar(prefix) {{
   return window[prefix + '_' + activeSeason] || null;
 }}
 function chartSubsetTeamData() {{
+  if (CHART_SPLIT_SCOPES[chartStatsScope]) return chartSplitRows('t');
   const p = chartStatsScope === 'last5' ? 'LAST5_TEAM_DATA'
     : chartStatsScope === 'last10' ? 'LAST10_TEAM_DATA'
     : chartStatsScope === 'playoffs' ? 'PLAYOFF_TEAM_DATA' : null;
   return p ? _subsetVar(p) : null;
 }}
 function chartSubsetPlayerData() {{
+  if (CHART_SPLIT_SCOPES[chartStatsScope]) return chartSplitRows('p');
   const p = chartStatsScope === 'last5' ? 'LAST5_DATA'
     : chartStatsScope === 'last10' ? 'LAST10_DATA'
     : chartStatsScope === 'playoffs' ? 'PLAYOFF_DATA' : null;
@@ -9827,6 +9951,9 @@ function chartQualifierLabel() {{
   if (chartStatsScope === 'conference') {{
     return 'Minimum: 75% of team conference games' + (parts.length ? ' and ' + parts.join(', ') : '');
   }}
+  if (CHART_SUBSET_SCOPES[chartStatsScope]) {{
+    return 'Minimum: 75% of the team\u2019s games in this scope' + (parts.length ? ' and ' + parts.join(', ') : '');
+  }}
   return (activeSeason === '2627' ? 'Minimum: 20 of 28 team games, pro-rated' : 'Minimum: 20 GP') + (parts.length ? ' and ' + parts.join(', ') : '');
 }}
 
@@ -9854,8 +9981,9 @@ function chartQualifies(p) {{
     const teamConfGames = team ? Number(team.gp || 0) : 0;
     return teamConfGames > 0 ? Number(p.gp || 0) >= Math.ceil(teamConfGames * 0.75) : Number(p.gp || 0) > 0;
   }}
-  if (chartStatsScope === 'conference') {{
-    const team = activeConferenceTeamData().find(t => t.team === p.school);
+  if (chartStatsScope === 'conference' || CHART_SUBSET_SCOPES[chartStatsScope]) {{
+    // Conference Only and the game subsets (Last 5 / 10, Playoffs, splits): 75% of the team's games in that scope
+    const team = (chartStatsScope === 'conference' ? activeConferenceTeamData() : chartTeamDataSource()).find(t => t.team === p.school);
     const teamConfGames = team ? Number(team.gp || 0) : 0;
     const playerGames = Number(p.gp || 0);
     if (teamConfGames > 0 && playerGames < Math.ceil(teamConfGames * 0.75)) return false;
@@ -10154,6 +10282,7 @@ function setChartBubblePosition(g, x, y, animate) {{
 function renderCharts() {{
   const svg = document.getElementById('charts-scatter');
   if (!svg) return;
+  if (CHART_SPLIT_SCOPES[chartStatsScope] && !SPLIT_DATA[activeSeason]) {{ ensureSplits(activeSeason, renderCharts); return; }}
   const tooltip = document.getElementById('chart-tooltip');
   syncChartControls();
   const points = chartsPointData();
@@ -17385,6 +17514,7 @@ def main():
         for key, label, stats_dir in season_specs:
             print(f"Loading {label} datasets...")
             loaded[key] = {
+                "stats_dir": stats_dir,
                 "teams": dataset(f"{key}_teams", lambda d=stats_dir: load_teams(d)),
                 "conf_teams": dataset(f"{key}_conf_teams", lambda d=stats_dir: load_conf_teams(d)),
                 "players": dataset(f"{key}_players", lambda d=stats_dir: load_players(d)),
@@ -17475,10 +17605,13 @@ def main():
     subset_by_season = {"2627": {
         "last5_teams": last5_teams, "last10_teams": last10_teams, "playoff_teams": playoff_teams,
         "last5_players": last5_players, "last10_players": last10_players, "playoff_players": playoff_players,
+        "splits": dataset("2627_splits", lambda: build_splits(None, teams)),
     }}
     if not args.fast:
         for skey in loaded:
             subset_by_season[skey] = loaded[skey]["subsets"]
+            subset_by_season[skey]["splits"] = dataset(
+                f"{skey}_splits", lambda k=skey: build_splits(loaded[k]["stats_dir"], loaded[k]["teams"]))
 
     # Double-doubles / triple-doubles per player-season (Individual Stats DD / TD columns)
     attach_doubles(players, game_boxes.get("2627"))

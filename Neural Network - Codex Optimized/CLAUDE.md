@@ -816,3 +816,10 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   play-by-play lineups (compute_pbp_lineups._zero_jerseys), the typed-in rosters (season_rosters, which also drops
   padding: Santa Ana's "03" is 3) and the scouting reports' numbers.
 - Charts: a grey double-arrow crosshair at the plotted points' average on each axis, behind the bubbles (.chart-avg).
+- Charts Stats Scope game splits (12/11/2026, every season): Wins, Losses, Home, Away, Neutral, Away + Neutral,
+  Conference W / L / Home / Away, Non-Conference (W / L), Quad 1A / 1 / 2 / 1+2 / 3 / 4, beside Full Season / Conference
+  Only / Last 5 / 10 / Playoffs. Built like Last 5 / 10 (load_subset_teams / load_subset_players over the split's games,
+  build_splits; quads on the opponent's net rank in that season's ratings) into season_data/splits_<key>.js (lazy,
+  ensureSplits; qualified players only, ~2-5 MB a season). Players qualify in every game-subset scope with 75% of
+  their team's games in it (Conference Only's rule; the 20-game minimum emptied past seasons' Last 5 / 10).
+
