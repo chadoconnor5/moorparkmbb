@@ -6728,14 +6728,13 @@ function abVals(v, ab, N) {
   return v;
 }
 const abOf = u => ({ tr: 1, ast: u.o.ast || 0, fgm: u.o.fgm || 0, tov: u.o.tov || 0, blk: u.d.blkd || 0, o2a: (u.d.fga || 0) - (u.d.fg3a || 0), fouls: u.fouls || 0 });
-// Every five's assists and blocks over the season at a leverage scope: logged games, quality opponents (as the season side).
+// Every five's assists and blocks over the season at a leverage scope: every logged game.
 let AB_MEMO = null;
 function abSeason(sc) {
   const A = luAdj(), stamp = sc + '|' + (A ? A.generatedAt : '') + '|' + games.map(g => g.id + ':' + g.ev.length + (g.final ? 'f' : '') + (g.astBlk ? 'a' : '')).join(',');
   if (AB_MEMO && AB_MEMO.stamp === stamp) return AB_MEMO.v;
-  const Q = {}; ((A && A.games) || []).forEach(x => { if (x.oppOrtg != null) Q[x.id] = x.oppOrtg - x.oppDrtg > 0; });
   const m = new Map();
-  games.forEach(g => { if (!g.final || !g.astBlk || !g.ev || !g.ev.length || Q[g.id] === false) return; if (!seasonPool().includes(g)) return;   // scrimmages until the first regular-season game is final
+  games.forEach(g => { if (!g.final || !g.astBlk || !g.ev || !g.ev.length) return; if (!seasonPool().includes(g)) return;   // scrimmages until the first regular-season game is final
     lineupUnits(g, derive(g), 'a', 'game', sc === 'all' ? 'nogt' : sc).units.forEach(u => { const k = fiveKey(u.five), a = abOf(u), x = m.get(k);
       if (!x) m.set(k, a); else Object.keys(a).forEach(f => { if (f !== 'tr') x[f] += a[f]; }); }); });
   AB_MEMO = { stamp, v: m };
@@ -6766,16 +6765,15 @@ function sitNorm(g) {
     if (w) { v[k] = k === 'drb' ? 100 - s / w : s / w; adj = true; } });
   return { v, src: `our ${prev.length}-game norm${adj ? ', four factors opp-adjusted' : ''}` };
 }
-/* Our players' season stats so far, from QUALITY GAMES ONLY: against an opponent with a positive adjusted
-   net rating (from the ⬆ Adjusted file), decided by 15 or fewer. Blowouts and weak opponents don't count, so
-   a player's numbers aren't built on garbage time. Two sources: the final stat sheets photographed in this
-   tracker (plus tonight's latest sheet, while tonight is close against a good team), and the leaderboard's
-   box scores in the ⬆ Adjusted file; for each player, whichever has more of his quality games.
+/* Our players' season stats so far, from EVERY game (12/11/2026: the quality-game cut is gone; Kubel read 7-13 FT
+   in 4 quality games against 20-28 on the season). Two sources: the final stat sheets photographed in this
+   tracker (plus tonight's latest sheet), and the leaderboard's
+   box scores in the ⬆ Adjusted file; for each player, whichever has more of his games.
    Keys as the leaderboard's: games MIN FGM FGA FTM FTA 3PM 3PA OREB DREB AST STL BLK TO PF PTS. */
 const PL_KEYS = { MIN: 'min', FGM: 'fgm', FGA: 'fga', FTM: 'ftm', FTA: 'fta', '3PM': 'fg3m', '3PA': 'fg3a', OREB: 'oreb', DREB: 'dreb', AST: 'ast', STL: 'stl', BLK: 'blk', TO: 'tov', PF: 'pf', PTS: 'pts' };
 const Q_MARGIN = 15;
 // Small samples are pulled toward the team's number: a prior of this many attempts (or minutes) at the team rate,
-// and a player needs at least MIN of them in quality games to be suggested on that stat.
+// and a player needs at least MIN of them in his games to be suggested on that stat.
 const PL_PRIOR = { FTA: 20, '3PA': 40, MIN: 60 }, PL_MIN = { FTA: 10, '3PA': 20, MIN: 60 };
 let PL_MEMO = null;
 function plSeason() {
@@ -6788,40 +6786,34 @@ function plSeason() {
     const S = sc && sc.a; if (!S || !S.rows) return;
     if (!seasonPool().includes(g)) return;   // scrimmages until the first regular-season game is final
     const net = oppNet[g.date + '|' + String(g.opp).toLowerCase()], D = derive(g);
-    if (!(net > 0) || Math.abs(D.score.a - D.score.b) > Q_MARGIN) return;      // quality games only
     S.rows.forEach(r => { const id = byNum[String(r.num)] || (roster().find(x => r.name && lastName(x.name).toLowerCase() === lastName(String(r.name).replace(/,.*/, '')).toLowerCase()) || {}).name; if (!id) return;
       const x = sheets[id] = sheets[id] || { games: 0 }; x.games++; Object.entries(PL_KEYS).forEach(([K, k]) => { x[K] = (x[K] || 0) + (+r[k] || 0); }); }); });
-  const lb = {}; Object.entries((A && A.playerSeason) || {}).forEach(([n, x]) => { if (x && x.quality) lb[n] = x.quality; });   // older files had no quality split: not used
+  const lb = {}; Object.entries((A && A.playerSeason) || {}).forEach(([n, x]) => { if (x && (x.all || x.quality)) lb[n] = x.all || x.quality; });   // every game (older files: quality only)
   const out = {};
   new Set([...Object.keys(sheets), ...Object.keys(lb)]).forEach(id => { const a = sheets[id], b = lb[id];
     out[id] = a && (!b || (a.games || 0) >= (b.games || 0)) ? Object.assign({ src: 'sheets' }, a) : Object.assign({ src: 'leaderboard' }, b); });
-  // The team's quality-game rates, for pulling small samples toward.
+  // The team's rates, for pulling small samples toward.
   const T = {}; Object.values(out).forEach(x => Object.keys(PL_KEYS).forEach(k => { T[k] = (T[k] || 0) + (x[k] || 0); }));
   const n = s => Object.values(out).filter(x => x.src === s).length;
-  PL_MEMO = { stamp, v: { P: out, T, src: n('sheets') && n('leaderboard') ? 'stat sheets + leaderboard, quality games' : n('sheets') ? 'stat sheets, quality games' : n('leaderboard') ? 'leaderboard, quality games' : '' } };
+  PL_MEMO = { stamp, v: { P: out, T, src: n('sheets') && n('leaderboard') ? 'stat sheets + leaderboard' : n('sheets') ? 'stat sheets' : n('leaderboard') ? 'leaderboard' : '' } };
   return PL_MEMO.v;
 }
-// Players' quality-game lines combined over a five: made and attempts added up, pulled toward the team's rate.
+// Players' season lines combined over a five: made and attempts added up, pulled toward the team's rate.
 function fiveShoot(A, f, made, att) {
   const { P, T } = plSeason(); let m = 0, a = 0, n = 0;
-  f.forEach(id => { const x = att === 'FTA' ? plFtLine(id) : P[id]; if (x && x[att]) { m += x[made] || 0; a += x[att]; n++; } });
+  f.forEach(id => { const x = P[id]; if (x && x[att]) { m += x[made] || 0; a += x[att]; n++; } });
   const rate = T[att] ? (T[made] || 0) / T[att] : 0, pr = PL_PRIOR[att] || 20;
   return a >= 10 && n >= 4 ? 100 * (m + pr * rate) / (a + pr) : null;
 }
-// One player's shooting %, quality games, regressed; null under the minimum sample.
-const plPct = (A, id, made, att) => { if (att === 'FTA') return plFtPct(id); const { P, T } = plSeason(), x = P[id]; if (!x || (x[att] || 0) < (PL_MIN[att] || 10)) return null;
+// One player's shooting %, regressed; null under the minimum sample.
+const plPct = (A, id, made, att) => { const { P, T } = plSeason(), x = P[id]; if (!x || (x[att] || 0) < (PL_MIN[att] || 10)) return null;
   const rate = T[att] ? (T[made] || 0) / T[att] : 0, pr = PL_PRIOR[att] || 20; return 100 * ((x[made] || 0) + pr * rate) / (x[att] + pr); };
-// One player's per-40 rate, quality games, regressed toward the team's rate; null under the minimum minutes.
+// One player's per-40 rate, regressed toward the team's rate; null under the minimum minutes.
 const plPer40 = (id, ...ks) => { const { P, T } = plSeason(), x = P[id]; if (!x || (x.MIN || 0) < PL_MIN.MIN) return null;
   const c = ks.reduce((t, k) => t + (x[k] || 0), 0), tc = ks.reduce((t, k) => t + (T[k] || 0), 0), tr = T.MIN ? tc / T.MIN : 0;
   return 40 * (c + PL_PRIOR.MIN * tr) / (x.MIN + PL_PRIOR.MIN); };
-// The sample behind a player's number, to show next to it: "24/28 FT, 11 quality games".
-// Free throws aren't a garbage-time stat: every game counts (the Adjusted file's all-games line; else the quality games).
-// 12/11: Kubel read 54% (7-13, 4 quality games) and was flagged Bad FT while 20-28 (71%) on the season.
-const plFtLine = id => { const A = luAdj(), a = A && A.playerSeason && A.playerSeason[id] && A.playerSeason[id].all; return a && a.FTA != null ? a : plSeason().P[id]; };
-const plFtPct = id => { const { P, T } = plSeason(), x = plFtLine(id); if (!x || (x.FTA || 0) < PL_MIN.FTA) return null;
-  const rate = T.FTA ? (T.FTM || 0) / T.FTA : 0; return 100 * ((x.FTM || 0) + PL_PRIOR.FTA * rate) / (x.FTA + PL_PRIOR.FTA); };
-const plSample = (id, made, att) => { const x = att === 'FTA' ? plFtLine(id) : plSeason().P[id]; if (!x) return ''; return att ? `${x[made] || 0}/${x[att] || 0} ${att === 'FTA' ? 'FT' : '3PT'}, ${x.games} ${att === 'FTA' && x !== plSeason().P[id] ? '' : 'quality '}g` : `${x.MIN || 0} min, ${x.games} quality g`; };
+// The sample behind a player's number, to show next to it: "24/28 FT, 11 games".
+const plSample = (id, made, att) => { const x = plSeason().P[id]; if (!x) return ''; return att ? `${x[made] || 0}/${x[att] || 0} ${att === 'FTA' ? 'FT' : '3PT'}, ${x.games} g` : `${x.MIN || 0} min, ${x.games} g`; };
 /* CLUTCH FREE THROWS: our FTs tagged to a shooter in clutch possessions (last 5:00 of the 2nd half or OT,
    within 5) of every game, counted only where a clock you set stands behind the possession, never an
    estimate. Scrimmages are out. { id: { m, a } } */
@@ -6837,12 +6829,12 @@ function clutchFT() {
   CFT_MEMO = { stamp, v: out };
   return out;
 }
-/* CLOSING FT%: a player's season FT% (quality games, pulled toward the team rate, 10+ FTA to count) moved
+/* CLOSING FT%: a player's season FT% (pulled toward the team rate, 10+ FTA to count) moved
    toward their clutch FTs as they add up: clutch attempts weigh in against 20 attempts at the season rate,
    so one 0/2 night can't sink anyone and one 2/2 can't make anyone. null = not enough season FTs. */
 const CFT_PRIOR = 20;
 function closingFt(id) {
-  const base = plFtPct(id); if (base == null) return null;
+  const base = plPct(luAdj(), id, 'FTM', 'FTA'); if (base == null) return null;
   const c = clutchFT()[id] || { m: 0, a: 0 };
   return 100 * (c.m + CFT_PRIOR * base / 100) / (c.a + CFT_PRIOR);
 }
@@ -6855,7 +6847,7 @@ function closingFtCard(g, D) {
   const ranked = all.filter(x => x.v != null).sort((a, b) => b.v - a.v), top = ranked.slice(0, 5), topK = new Set(top.map(x => x.id));
   // Below the five: who comes out, then the next three best on the bench.
   const rest = [...all.filter(x => cur.includes(x.id) && !topK.has(x.id)), ...ranked.slice(5).filter(x => !cur.includes(x.id)).slice(0, 3)];
-  const ft = id => { const x = plFtLine(id); return x && x.FTA ? `${x.FTM || 0}/${x.FTA}` : '—'; };
+  const ft = id => { const x = P[id]; return x && x.FTA ? `${x.FTM || 0}/${x.FTA}` : '—'; };
   const cl = id => { const x = C[id]; return x && x.a ? `${x.m}/${x.a}` : '—'; };
   const tag = (id, inTop) => inTop && cur.length && !cur.includes(id) ? '<span class="cf-in">IN</span>' : !inTop && cur.includes(id) ? '<span class="cf-out">OUT</span>' : cur.includes(id) ? '<span class="cf-on">ON</span>' : '';
   const row = (x, inTop) => `<tr class="${inTop ? '' : 'cf-bench'}"><td><b>${esc(nn(x.id))}</b>${tag(x.id, inTop)}</td><td class="${inTop ? 'cf-sc' : x.v != null && x.v < 65 ? 'cf-bad' : ''}">${x.v == null ? '—' : x.v.toFixed(0) + '%'}</td><td>${ft(x.id)}</td><td>${cl(x.id)}</td></tr>`;
@@ -6984,11 +6976,10 @@ function sitStatCard(g, D, S, c, sk) {
   const seasonRun = sc => seasonUnits('a', sc === 'all' ? 'nogt' : sc, 5).units.filter(u => u.five.every(ok)).map(u => {
     const R = runStop(u.oPoss, u.dPoss, u.pf, u.pa, (RA_S || (RA_S = runsAgainst(seasonPool())))[fiveKey(u.five)] || 0);
     return { five: u.five, oP: u.oPoss, dP: u.dPoss, v: { runstop: R && R.score }, rs: R, x: R && R.score }; });
-  // Four factors: opponent-adjusted. Everything else: raw counts from games against quality opponents only
-  // (positive adjusted net), so nothing rests on possessions against bad teams.
-  const FOURF = ['efg', 'oefg', 'tov', 'otov', 'orb', 'drb', 'ftr', 'oftr'], useQ = !FOURF.includes(S.stat) && !S.player;
+  // Four factors: opponent-adjusted. Everything else: raw counts from every game (12/11/2026: no quality-opponent cut).
+  const FOURF = ['efg', 'oefg', 'tov', 'otov', 'orb', 'drb', 'ftr', 'oftr'];
   const season = sc => !haveA || (!A.leverage && sc !== 'all') ? [] : adjUnits(A, sc).filter(u => u.players.every(p => ok(p.name))).map(u => {
-    const R = useQ && u.q ? u.q : u;
+    const R = u;
     const f = u.players.map(p => p.name), v = sitVals(R.o, R.d, R.oT, R.dT, R.stops, R.fouls, R.pf, R.pa), F = u.F || {};
     // The four factors come opponent-adjusted from the file; the rest are the season's raw counts.
     Object.assign(v, { efg: F.efg, oefg: F.oefg, tov: F.tov, otov: F.otov, orb: F.orb, drb: F.oorb == null ? null : 100 - F.oorb, ftr: F.ftr, oftr: F.oftr });
@@ -7024,7 +7015,7 @@ function sitStatCard(g, D, S, c, sk) {
     ${topPl}
     <div class="fx-cols">
       <div class="fx-col"><div class="fx-lbl today">TODAY <span>this game · ${lbl(T)}</span></div>${T.l.map(u => row(u, sK.has(fiveKey(u.five)))).join('') || `<div class="small muted fx-none">${S.player ? (plSeason().src ? 'No five today with enough possessions.' : 'Needs players\' season stats: final stat sheets here, or the ⬆ Adjusted file.') : `No five has been better than ${P(n)} today.`}</div>`}</div>
-      <div class="fx-col"><div class="fx-lbl season">SEASON <span>${S.id === 'run' ? 'every game' : FOURF.includes(S.stat) ? 'opp-adjusted' : S.player ? 'players: quality games' : 'vs quality opponents'} · ${lbl(Sn)}</span></div>${!haveA && S.id !== 'run' ? '<div class="small muted fx-none">Load the adjusted season lineups (Lineups → Season → ⬆ Adjusted).</div>' : Sn.l.map(u => row(u, tK.has(fiveKey(u.five)))).join('') || `<div class="small muted fx-none">${S.id === 'run' ? `No available five has ${Sn.min}+ defensive possessions at this leverage yet.` : `No available five has been better than ${P(n)}.`}</div>`}</div></div>
+      <div class="fx-col"><div class="fx-lbl season">SEASON <span>${S.id === 'run' ? 'every game' : FOURF.includes(S.stat) ? 'opp-adjusted' : S.player ? 'players: every game' : 'every game'} · ${lbl(Sn)}</span></div>${!haveA && S.id !== 'run' ? '<div class="small muted fx-none">Load the adjusted season lineups (Lineups → Season → ⬆ Adjusted).</div>' : Sn.l.map(u => row(u, tK.has(fiveKey(u.five)))).join('') || `<div class="small muted fx-none">${S.id === 'run' ? `No available five has ${Sn.min}+ defensive possessions at this leverage yet.` : `No available five has been better than ${P(n)}.`}</div>`}</div></div>
     <div class="tiny muted" style="margin-top:6px">Ranked by ${S.id === 'run' ? 'the stop-the-run score: net rating minus 10 for each run allowed per 20 defensive possessions (runs charged to the five on when they started), × poss / (poss + 20) so small samples count less' : esc(sitLabel(S))}${S.id === 'run' ? '' : S.player ? ' (the five players\' season numbers, weighted by attempts)' : `, only fives better than ${esc(c.nsrc)}`}. Garbage time out; nobody fouled out or not dressed${SIT && SIT.protect ? '; Protect fouls: nobody with 3+ fouls in the 1st half or 4+ after' : ''}. ★ BOTH = top two today and for the season.${SL && !S.player ? ` In this spot = the five's record in this exact situation this season (${RC.quality ? 'quality opponents' : 'all games'}), from every game's situation log; it moves the ranking as the trips add up (3 trips → 20%, 12 → 50%). PROVEN = ${SITREC_PROVEN}+ trips and better than our norm.` : ''}${AB ? ` Assists and blocks come only from games logged with the Assist / Block buttons${anyAB ? '' : ' (none yet: until then Stop the 2s ranks on opp 2P% and fouls)'}; a small sample is pulled toward our norm.${S.stat === 'rim' ? ' Rim D = opp 2P% − half of BLK% above our norm + a quarter of fouls / 100 above our norm (lower is better).' : ''}` : ''}</div></div>`;
 }
 const AB_STATS = ['asp', 'rim'];
@@ -7099,18 +7090,18 @@ function plugCard(g, D, outId) {
   const sg = v => v == null ? '—' : sg1(Math.round(10 * v) / 10);
   return `<div class="plug-card"><div class="plug-h">Plug in for <b>${esc(pShort(g, 'a', outId))}</b>${outPos ? ` <span class="muted">(${esc(outPos)})</span>` : ''} <span class="muted small">· ${mode ? esc(mode.why(c)) : 'ranked by how the five with him has done'}${mode && plSeason().src ? ` (season stats: ${esc(plSeason().src)})` : ''}</span></div>
     ${top.map((r, i) => `<div class="plug-row"><span class="fix-rk">${i + 1}</span><div class="plug-who"><b>${esc(pShort(g, 'a', r.p.id))}</b>${r.p.pos ? ` <span class="muted small">${esc(r.p.pos)}</span>` : ''}${r.same ? '<span class="fx-both">SAME POS</span>' : ''}
-        <div class="tiny muted">${mode && r.skill != null ? `<b>${mode.pct ? r.skill.toFixed(0) + '%' : r.skill.toFixed(1)} ${mode.pct ? mode.lbl.replace('%', '') : mode.lbl}</b> (${esc(plSample(r.p.id, mode.made, mode.att))}) · ` : mode ? 'not enough quality-game sample · ' : ''}five with him: season ${sg(r.sNet)}${r.sP ? ` (${r.sP} poss)` : ''} · tonight ${sg(r.tNet)}${r.tP ? ` (${r.tP})` : ''} · his +/- ${sgn(r.pm)}${r.pf ? ` · ${r.pf} PF` : ''}</div></div>
+        <div class="tiny muted">${mode && r.skill != null ? `<b>${mode.pct ? r.skill.toFixed(0) + '%' : r.skill.toFixed(1)} ${mode.pct ? mode.lbl.replace('%', '') : mode.lbl}</b> (${esc(plSample(r.p.id, mode.made, mode.att))}) · ` : mode ? 'not enough sample · ' : ''}five with him: season ${sg(r.sNet)}${r.sP ? ` (${r.sP} poss)` : ''} · tonight ${sg(r.tNet)}${r.tP ? ` (${r.tP})` : ''} · his +/- ${sgn(r.pm)}${r.pf ? ` · ${r.pf} PF` : ''}</div></div>
       <button class="btn btn-good" data-act="plug" data-out="${esc(outId)}" data-p="${esc(r.p.id)}">Plug in</button></div>`).join('')}</div>`;
 }
 
 /* ---------- THIS FIVE: what the five on the floor does well (and badly), in the old Team / bench row ----------
    One line: the five's best strength (green) and its worst weakness (red ✕).
-   From each player's season line (quality games; ours from the stat sheets / leaderboard; at halftime the 1st-half
+   From each player's season line (every game; ours from the stat sheets / leaderboard; at halftime the 1st-half
    sheet joins it when the game is close against a good team, so the 2nd half adapts) and, where a player has no
    line yet (every opponent for now), from his position and the labels on his card (Shooter, Big, Ball hawk...).
    Tap a label: who earned it, with their numbers. */
 /* SHOOTING: everything we have, combined into two numbers.
-   Estimated 3P% = his quality-game makes and attempts, pulled toward a starting guess until they add up (the
+   Estimated 3P% = his makes and attempts, pulled toward a starting guess until they add up (the
    guess counts as 50 attempts). The guess is HIS OWN 3P% over all his games (the leaderboard's box scores, which
    the tracker downloads with the ratings); only a player with almost no threes anywhere (under 10) starts from
    the team's 3P% moved by your card label (Shooter +3, Can't shoot -4). By February his own threes decide.
@@ -7137,11 +7128,10 @@ function oppFileLine(g, p) {
 }
 function flPlayer(g, t, id) {
   const p0 = pInfo(g, t, id), of = t === 'b' ? oppFileLine(g, p0) : null, p = p0;
-  const x = t === 'a' ? plSeason().P[id] : of ? ((of.quality && (of.quality.games || 0) >= 3) ? of.quality : of.all) : null, pos = String(p.pos || '').toUpperCase(), min = x && (x.MIN || 0) >= 60 ? x.MIN : 0;
+  const x = t === 'a' ? plSeason().P[id] : of ? (of.all || of.quality) : null, pos = String(p.pos || '').toUpperCase(), min = x && (x.MIN || 0) >= 60 ? x.MIN : 0;
   const per40 = k => min ? 40 * (x[k] || 0) / min : null, gp = x ? x.games || 0 : 0;
   const a3 = x ? x['3PA'] || 0 : 0, m3 = x ? x['3PM'] || 0 : 0, fga = x ? x.FGA || 0 : 0, pg3 = gp ? a3 / gp : null, p3 = a3 ? 100 * m3 / a3 : null;
-  const xf = t === 'a' ? plFtLine(id) : of ? of.all || x : null;   // FT%: every game (not only quality games)
-  const ft = xf && (xf.FTA || 0) >= FL.FT_MIN ? 100 * (xf.FTM || 0) / xf.FTA : null, rate = fga >= 10 ? 100 * a3 / fga : null, ftr = fga >= FL.FTR_FGA ? 100 * (x.FTA || 0) / fga : null;
+  const ft = x && (x.FTA || 0) >= FL.FT_MIN ? 100 * (x.FTM || 0) / x.FTA : null, rate = fga >= 10 ? 100 * a3 / fga : null, ftr = fga >= FL.FTR_FGA ? 100 * (x.FTA || 0) / fga : null;
   const T = t === 'a' ? plSeason().T || {} : (() => { const z = {}; Object.values((teamFile(g.opp) || {}).players || {}).forEach(v => { const l = v.all || {}; z['3PA'] = (z['3PA'] || 0) + (l['3PA'] || 0); z['3PM'] = (z['3PM'] || 0) + (l['3PM'] || 0); }); return z; })();
   const base = T['3PA'] ? 100 * (T['3PM'] || 0) / T['3PA'] : 32;
   const tagS = flTag(p, /^shooter$|^sniper$|^3pt|^knockdown/i), tagN = flTag(p, /can'?t shoot|non-?shooter|no 3|bad 3/i);
@@ -7153,7 +7143,7 @@ function flPlayer(g, t, id) {
   const sh = x ? (vol >= 1 && est >= FL.SH_EST) || (vol >= FL.SH_VOL_HI && est >= FL.SH_EST_HI) : null;
   const ns = x ? est < FL.NS_EST || (fga >= FL.NS_FGA && rate < FL.NS_RATE) || (gp >= FL.NS_GAMES && pg3 < FL.NS_PG) : null;
   const inch = (() => { const m = String(p.ht || '').match(/(\d)\D+(\d{1,2})/); return m ? 12 * +m[1] + +m[2] : null; })();
-  return { id, num: p.num, name: p.name, gp, p3, m3, ft, a3, pg3, rate, est, ftr, fta: xf ? xf.FTA || 0 : 0,
+  return { id, num: p.num, name: p.name, gp, p3, m3, ft, a3, pg3, rate, est, ftr, fta: x ? x.FTA || 0 : 0,
     attacker: ftr != null ? ftr >= FL.FTR_HI : flTag(p, /attack|driver|downhill|slasher/i),   // slasher = this + non-shooter (fiveLabels)
     stl: per40('STL'), blk: per40('BLK'), reb: min ? 40 * ((x.OREB || 0) + (x.DREB || 0)) / min : null, ast: per40('AST'), to: per40('TO'), pf: per40('PF'),
     shooter: sh != null ? sh : tagS, nonShooter: ns != null ? ns : tagN,
@@ -8000,13 +7990,10 @@ function backfillSits() {
   if (n) lsSet(LS_GAMES, games);
 }
 /* A five's season record in one situation, from every game's saved log: trips, and the result.
-   Quality opponents only once ratings are on this iPad (an in-system opponent with a positive net), all games
-   until then. Scrimmages count until the first regular-season game is final (seasonPool), never in the quality cut. */
+   Every game (12/11/2026: no quality-opponent cut). Scrimmages count until the first regular-season game is final (seasonPool). */
 function sitRecords(sitId) {
-  const A = luAdj(), Q = {}; ((A && A.games) || []).forEach(x => { if (x.oppOrtg != null) Q[x.id] = x.oppOrtg - x.oppDrtg > 0; });
-  const useQ = !!(A && A.live), recs = {};
+  const useQ = false, recs = {};
   games.forEach(g => { if (!g.sitLog) try { stampSits(g); } catch (e) {} if (!g.sitLog || !g.sitLog.poss) return; if (!seasonPool().includes(g)) return;
-    if (useQ && g.final && !Q[g.id] && !gSched(g).scrim) return;
     Object.values(g.sitLog.poss).forEach(r => { if (!r.t.includes(sitId)) return; const k = r.five.join('|'), x = recs[k] = recs[k] || { n: 0, pts: 0, stops: 0, to: 0, stl: 0, ftm: 0, fta: 0, fouls: 0, nofoul: 0, on: 0, opts: 0, ended: 0, games: new Set() };
       if (r.end !== SITLOG[sitId].end) { x.on++; x.opts += r.pts || 0; x.ended += r.ended || 0; x.games.add(g.id); return; }   // Stop the run: our trips during it
       x.n++; x.pts += r.pts || 0; x.stops += r.stop ? 1 : 0; x.to += r.to || 0; x.stl += r.stl || 0; x.ftm += r.ftm || 0; x.fta += r.fta || 0; x.fouls += r.fouls || 0; x.nofoul += r.fouls ? 0 : 1; x.games.add(g.id); }); });
@@ -8560,7 +8547,7 @@ function projectFive(M, five) {
    2. Each player, four parts, every number ranked against the others in the list (0 = worst, 1 = best):
       FIT 50%: for each need, the numbers that answer it, ranked and averaged: his season analytics from the
         leaderboard (DR%, OR%, STL%, BLK%, TO%, ARate, TS%, eFG%, FT rate, fouls / drawn per 40), his season
-        per-40 / % from quality games, how WE do on that factor with him on the floor TONIGHT and THIS SEASON (our
+        per-40 / % from how WE do on that factor with him on the floor TONIGHT and THIS SEASON (our
         lineup data), and, in the STAT SHEET version (once a 1st-half or final sheet is read), his own line on it.
         Without a sheet, tonight is the on-court numbers. The needs blended by their urgency.
       WITH THE OTHERS 20%: our net per 100 with him on alongside each player staying in, every possession they've
