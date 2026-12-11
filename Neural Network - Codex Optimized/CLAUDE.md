@@ -834,10 +834,26 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   eligibility / roster grade (no data). Team badges after the name (RATE_BADGES): Volatile / Consistent (top / bottom
   15% game-to-game swing, 8+ games), Hot Streak / Bad Recently (last 5 vs expectation top / bottom 15% and 4+ / 1-
   wins), better / worse recently (last 5 vs the rest, top / bottom 15% and 5+ per 100, 10+ games), Cinderella
-  Candidate (Opp Tilt top 15%, outside the top quarter).
+  Candidate (Opp Tilt top 15%, outside the top quarter). Volatile shows 💥 (12/11: was a roller coaster).
 
 - Possession tracker: no quality-game cut (12/11/2026, the user's call). Players' season lines (shooting, per-40,
   FT%: floor flags, Closing FTs, Best 5), the lineup rankings' season side, assists / blocks and the situation
   records count every game (the Adjusted file's playerSeason "all" line). Eric Kubel read 7-13 FT in 4 quality games
   and was flagged Bad FT while 20-28 on the season. Opponents use their all-games line. The Runs page keeps its
   optional "Season · quality opp" button.
+- Scouting report Team Profile (12/11/2026, generate_opponent_report.page_profile, its own page right after the cover):
+  the leaderboard's Rate tab for the team (generate_leaderboard writes the current season's rows to
+  internal_data/rate_rows_2026_27.json, gitignored, every build): rank / offense / defense / record + resume / last 30
+  days / home court boxes; True Tempo, Opponent Tilt, Kill Shots Margin, Pace Tilt, Momentum (last third of games vs the
+  rest, against expectation) and Consistency (game-to-game swing) sliders, rank 1 at the right; What Stands Out (badges
+  and any measure in the state's top / bottom fifth, descriptive only); top 8 players by BPR with BPM position / role,
+  40+ possessions in play-by-play games (PROFILE_BPR_POSS). Skill grades stay off the report (the user's call).
+- Player page Skill Grades (12/11/2026, __ppSkillGrades, after Shooting & Defense Rates, every season): 13 tiles, each
+  skill's percentile among the season's qualified players (q, 5+ games, 10+ MPG) as a letter (A+ 98, A 96, A- 93, B+ 87,
+  B 78, B- 68, C+ 55, C 40, C- 30, D+ 17, D 5, else F). Per game for scoring, rebounds, assists, steals, blocks (the rate
+  under it); turnovers and fouls as rates (TO%, per 40; per game under it); 3PT / 2PT / FT projected (made + 300 threes
+  at the season's 3P% moved 0.3 per point of FT%, 100 twos, 30 FTs); OBPR / DBPR (2026-27). Not in the scouting report.
+- Diaper Dandy player badge (👶, 12/11/2026, attach_badges "dandy", Gold): each region's (North / South) best freshman
+  by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
+  Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
+  school). 2016-17 (no season before it) has none.

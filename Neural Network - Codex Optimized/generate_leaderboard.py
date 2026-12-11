@@ -3906,7 +3906,7 @@ def _conf_places(teams):
     return out
 
 
-def attach_badges(players, history=(), teams=None, conf_players=None, conf_teams=None):
+def attach_badges(players, history=(), teams=None, conf_players=None, conf_teams=None, prev=None):
     """history: the earlier seasons' player lists (the Hall of Fame pool, with this one); teams: the season's team rows
     (records and nets, for the All-Conference standings); conf_players / conf_teams: the conference-only lines, for
     the All-Conference teams and the conference awards."""
@@ -4075,10 +4075,19 @@ def attach_badges(players, history=(), teams=None, conf_players=None, conf_teams
         for p in [p for p in cand if id(p) not in ids][:ALL_STATE_SILVER]:
             give(p, "allstate", 2, p.get("fm"))
         allstate.update(ids)
+    _nm = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
+    _has_cls = any(p.get("cls") for p in players)
+    _prev_names = {_nm(p.get("name")) for p in (prev or [])}
+    is_fr = lambda p: p.get("cls") == "Fr" if _has_cls else bool(_prev_names) and _nm(p.get("name")) not in _prev_names
     for region in ("North", "South"):
         best = next((p for p in cand if p.get("region") == region), None)
         if best:
             give(best, "poy", 3, best.get("fm"))
+        # Diaper Dandy: the region's best freshman by the same rating (the POY can be him too). Class from the rosters;
+        # a season without them (before 2026-27): a player not in the season before (prev), any school, as the Hall infers.
+        fr = next((p for p in cand if p.get("region") == region and is_fr(p)), None)
+        if fr:
+            give(fr, "dandy", 3, fr.get("fm"))
     # Conference honors from CONFERENCE-ONLY stats (conf_players): none for a conference until it has played
     # conference games. Rating: conference PRPG! as a z-score among the real-minutes players (a fake-minutes player: the
     # PRPG! at his Game Score percentile among the fake-minutes players) and his team's conference net, half each.
@@ -5465,9 +5474,10 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
                 (players_2019, teams_2019, conf_players_2019, conf_teams_2019), (players_1819, teams_1819, conf_players_1819, conf_teams_1819),
                 (players_1718, teams_1718, conf_players_1718, conf_teams_1718),
                 (players_1617, teams_1617, conf_players_1617, conf_teams_1617)]
-    for _pl, _tm, _cp, _ct in _seasons:
+    for _i, (_pl, _tm, _cp, _ct) in enumerate(_seasons):
         if _pl:
-            attach_badges(_pl, [x[0] for x in _seasons if x[0] is not _pl and x[0]], _tm, _cp, _ct)
+            attach_badges(_pl, [x[0] for x in _seasons if x[0] is not _pl and x[0]], _tm, _cp, _ct,
+                          prev=_seasons[_i + 1][0] if _i + 1 < len(_seasons) else None)
     attach_similar_players(
         {"2627": players, "2526": players_2025, "2425": players_2024, "2324": players_2023,
          "2223": players_2022, "2122": players_2021, "1920": players_2019,
@@ -6187,6 +6197,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         return build_rate_rows(team_list, skey, runs=runs_cur if skey == "2627" else None)
 
     rel_ratings_2627 = _compute_relative_ratings(teams, "2627")
+    try:   # the scouting reports' Team Profile reads the current season's rows (generate_opponent_report.page_profile)
+        with open(Path(__file__).resolve().parent / "internal_data" / "rate_rows_2026_27.json", "w") as _f:
+            json.dump(rel_ratings_2627, _f)
+    except Exception as _e:
+        print(f"  rate rows not written: {_e}")
     rel_ratings_2526 = _compute_relative_ratings(teams_2025 or [], "2526")
     rel_ratings_2425 = _compute_relative_ratings(teams_2024 or [], "2425")
     rel_ratings_2324 = _compute_relative_ratings(teams_2023 or [], "2324")
@@ -9553,6 +9568,7 @@ var BADGES = {{
   cdpoy: ['🛡️', 'Defensive Player of the Year', 'His conference\u2019s best defender in conference games: steals, blocks and defensive rebounds a game, his defensive rating and his team\u2019s defense (the Player of the Year aside)', 'conf'],
   c6moy: ['6️⃣', 'Sixth Man of the Year', 'His conference\u2019s best player off the bench (35% or fewer of his games started), by the Player of the Year rating in conference games', 'conf'],
   poy: ['🏆', 'Player of the Year', 'The best player in his region (North / South) by PRPG! and BPM blended', 'rating', 'PRPG! and BPM'],
+  dandy: ['👶', 'Diaper Dandy', 'The best freshman in his region (North / South) by PRPG! and BPM blended', 'rating', 'PRPG! and BPM'],
   allstate: ['👑', 'All-State', 'The CCCMBCA\u2019s shape: 24 first team (each conference\u2019s Player of the Year, then the best of the rest) and 14 honorable mention, by PRPG! and BPM blended', 'rating', 'PRPG! and BPM blended'],
   allconf: ['⭐', 'All-Conference', 'By the conference standings, like the real conference teams, from conference games only: first team 4 / 3 / 3 / 2 / 2 / 1 from 1st place down, second team (honorable mentions rolled in) 3 / 2 / 2 / 1 / 1 / 1 (each team\u2019s best by conference PRPG!; overall record until every team has 3 conference games)', 'rating', 'conference PRPG!'],
   engine: ['🚀', 'Offensive Engine', 'The state\u2019s best by offensive BPM (not a Gold All-State)', 'rating', 'offensive BPM'],
@@ -9582,6 +9598,7 @@ function __bdgText(code, tier, est, abbr) {{
   if (tier === 4) return lv + 'all-time top 3% in ' + b[4] + ' (every season since 2016-17 pooled, ' + BDG_HOF_GP + '+ games)' + e;
   if (b[3] === 'skill') return lv + 'top ' + BDG_SHARE[tier] + ' in the state in ' + b[2] + e;
   if (code === 'poy') return b[1] + ': the best player in his region by PRPG! and BPM blended' + e;
+  if (code === 'dandy') return b[1] + ': the best freshman in his region by PRPG! and BPM blended' + e;
   if (code === 'allstate') return (tier === 3 ? 'All-State first team' : 'All-State honorable mention') + ' (24 first team, 14 honorable mention; PRPG! and BPM blended)' + e;
   if (code === 'allconf') return (tier === 3 ? 'All-Conference first team' : 'All-Conference second team') + ' (conference games; picks by his team\u2019s place in the conference standings)' + e;
   if (code === 'glue') return lv + b[2] + ' \u2014 ' + (tier === 3 ? 'all five' : tier === 2 ? 'four of the five' : 'three of the five') + e;
@@ -9607,7 +9624,7 @@ function __bdgHex(code, tier, big, est, abbr) {{
 function __ppBadges(dRow) {{
   const bs = dRow ? dRow.bdg : null;
   if (!bs || !bs.length) return '';
-  return '<div class="bdg-pp">' + bs.slice().sort((a, b) => (BADGES[b[0]][3] === 'conf') - (BADGES[a[0]][3] === 'conf') || b[1] - a[1]).map(([c, t, e, a]) => '<span class="bdg-item">' + __bdgHex(c, t, false, e, a) + '<span>' + (BADGES[c][3] === 'conf' ? (a ? a + ' ' : '') : c === 'poy' ? '' : c === 'allconf' ? (t === 3 ? '1st Team ' : '2nd Team ') : t === 4 ? 'HoF ' : BDG_TIER[t] + ' ') + BADGES[c][1] + (e ? '<sup title="estimated from per-game numbers (no real minutes)">est.</sup>' : '') + '</span></span>').join('')
+  return '<div class="bdg-pp">' + bs.slice().sort((a, b) => (BADGES[b[0]][3] === 'conf') - (BADGES[a[0]][3] === 'conf') || b[1] - a[1]).map(([c, t, e, a]) => '<span class="bdg-item">' + __bdgHex(c, t, false, e, a) + '<span>' + (BADGES[c][3] === 'conf' ? (a ? a + ' ' : '') : c === 'poy' || c === 'dandy' ? '' : c === 'allconf' ? (t === 3 ? '1st Team ' : '2nd Team ') : t === 4 ? 'HoF ' : BDG_TIER[t] + ' ') + BADGES[c][1] + (e ? '<sup title="estimated from per-game numbers (no real minutes)">est.</sup>' : '') + '</span></span>').join('')
     + '<a href="#" onclick="ppBadgeGuide();return false" class="bdg-help">What badges mean</a></div>';
 }}
 function ppBadgeGuideClose() {{ const el = document.getElementById('bdg-guide'); if (el) el.remove(); }}
@@ -9618,12 +9635,12 @@ function ppBadgeGuide() {{
   const lv = (k, txt) => '<span class="' + k + '">' + txt + '</span>';
   const sect = (title, kind, note) => '<h3>' + title + '</h3>' + (note ? '<p class="bdg-note">' + note + '</p>' : '')
     + Object.entries(BADGES).filter(([c, b]) => b[3] === kind).map(([c, b]) => '<div class="bdg-g-row"><span class="bdg-g-icons">'
-      + (c === 'allconf' ? [3, 2].map(t => __bdgHex(c, t, true)).join('') : kind === 'conf' ? __bdgHex(c, 3, true) : c === 'allstate' ? [4, 3, 2].map(t => __bdgHex(c, t, true)).join('') : c === 'poy' ? __bdgHex(c, 3, true) : hexes(c)) + '<span class="bdg-g-e">' + b[0] + '</span></span><div><b>' + b[1] + '</b><div>'
+      + (c === 'allconf' ? [3, 2].map(t => __bdgHex(c, t, true)).join('') : kind === 'conf' ? __bdgHex(c, 3, true) : c === 'allstate' ? [4, 3, 2].map(t => __bdgHex(c, t, true)).join('') : c === 'poy' || c === 'dandy' ? __bdgHex(c, 3, true) : hexes(c)) + '<span class="bdg-g-e">' + b[0] + '</span></span><div><b>' + b[1] + '</b><div>'
       + (kind === 'skill' ? 'The state\u2019s best in ' + b[2] : b[2]) + '</div><div class="bdg-tiers">'
       + (kind === 'conf' ? lv('g', 'Gold') + ' one in each conference, named for it (WSC North Player of the Year)'
         : c === 'allconf' ? lv('g', 'Gold') + ' first team · ' + lv('s', 'Silver') + ' second team'
         : c === 'allstate' ? lv('h', 'HoF') + ' all-time top 3% · ' + lv('g', 'Gold') + ' first team (24) · ' + lv('s', 'Silver') + ' honorable mention (14)'
-        : c === 'poy' ? lv('g', 'Gold') + ' one in the North, one in the South'
+        : c === 'poy' || c === 'dandy' ? lv('g', 'Gold') + ' one in the North, one in the South'
         : c === 'glue' ? lv('h', 'HoF') + ' all-time top 3% of glue seasons · ' + lv('g', 'Gold') + ' all five · ' + lv('s', 'Silver') + ' four · ' + lv('b', 'Bronze') + ' three'
         : lv('h', 'HoF') + ' all-time top 3% · ' + lv('g', 'Gold') + (kind === 'skill' ? ' top 3% · ' : ' top 10 · ')
           + lv('s', 'Silver') + (kind === 'skill' ? ' top 7% · ' : ' top 25 · ') + lv('b', 'Bronze') + (kind === 'skill' ? ' top 15%' : ' top 50'))
@@ -14262,6 +14279,66 @@ function ppFilterLog(value) {{
 
 // The player page's box-score rate stats (boxRate): each with his statewide rank among the players who qualify for
 // it on Individual Stats -> Advanced (the same minimums).
+// Skill grades (12/11/2026): each skill's percentile among the season's qualified players (5+ games, 10+ MPG), as a
+// letter grade. Shooting is projected (made + a prior at the league rate: 300 threes, moved 0.3 per point of FT%;
+// 100 twos; 30 free throws). Turnovers and fouls are graded as rates (TO%, per 40) so heavy minutes are not punished;
+// every other skill per game, the other form shown under it. OBPR / DBPR seasons only (2026-27).
+const __SG_CUTS = [[98, 'A+'], [96, 'A'], [93, 'A-'], [87, 'B+'], [78, 'B'], [68, 'B-'], [55, 'C+'], [40, 'C'], [30, 'C-'], [17, 'D+'], [5, 'D']];
+const __sgGrade = pc => pc == null ? null : (__SG_CUTS.find(c => pc >= c[0]) || [0, 'F'])[1];
+const __sgCol = g => !g ? '#888' : g[0] === 'A' ? '#15803d' : g[0] === 'B' ? '#65a30d' : g[0] === 'C' ? '#a16207' : g[0] === 'D' ? '#c2410c' : '#b91c1c';
+const __sgOrd = n => n + ((n % 100 >= 10 && n % 100 <= 20) ? 'th' : ({{1: 'st', 2: 'nd', 3: 'rd'}}[n % 10] || 'th'));
+let __SG_MEMO = null;
+function __sgCtx() {{
+  const all = activeFullPlayerData();
+  if (__SG_MEMO && __SG_MEMO.all === all) return __SG_MEMO;
+  const pool = all.filter(p => p.q !== 0 && (p.gp || 0) >= 5 && (p.mpg || 0) >= 10);
+  const sum = k => pool.reduce((t, p) => t + (p[k] || 0), 0);
+  const L = {{ p3: sum('tpa') ? sum('tpm') / sum('tpa') : 0.324, p2: sum('twoa') ? sum('twom') / sum('twoa') : 0.51, ft: sum('fta') ? sum('ftm') / sum('fta') : 0.688 }};
+  const ftp = p => ((p.ftm || 0) + L.ft * 30) / ((p.fta || 0) + 30);
+  const fpg = p => p.fc_per_40 != null && p.mpg ? p.fc_per_40 * p.mpg / 40 : null;
+  const S = [
+    ['Scoring Volume', p => p.ppg, v => v.toFixed(1) + ' ppg', p => p.usage_pct, v => v.toFixed(1) + '% usage'],
+    ['3PT Shooting', p => ((p.tpm || 0) + (L.p3 + 0.3 * (ftp(p) - L.ft)) * 300) / ((p.tpa || 0) + 300), v => (100 * v).toFixed(1) + '% proj', null, null],
+    ['2PT Shooting', p => ((p.twom || 0) + L.p2 * 100) / ((p.twoa || 0) + 100), v => (100 * v).toFixed(1) + '% proj', null, null],
+    ['Free Throws', ftp, v => (100 * v).toFixed(1) + '% proj', null, null],
+    ['Off Rebounds', p => p.orpg, v => v.toFixed(1) + ' /g', p => p.oreb_pct, v => v.toFixed(1) + '% OR%'],
+    ['Def Rebounds', p => p.drpg, v => v.toFixed(1) + ' /g', p => p.dreb_pct, v => v.toFixed(1) + '% DR%'],
+    ['Assists', p => p.apg, v => v.toFixed(1) + ' /g', p => p.ast_rate, v => v.toFixed(1) + '% AST%'],
+    ['Turnovers', p => p.tov_pct, v => v.toFixed(1) + '% TO%', p => p.topg, v => v.toFixed(1) + ' /g', true],
+    ['Steals', p => p.spg, v => v.toFixed(1) + ' /g', p => p.stl_pct, v => v.toFixed(1) + '% STL%'],
+    ['Blocks', p => p.bpg, v => v.toFixed(1) + ' /g', p => p.blk_pct, v => v.toFixed(1) + '% BLK%'],
+    ['Fouls', p => p.fc_per_40, v => v.toFixed(1) + ' per 40', fpg, v => v.toFixed(1) + ' /g', true],
+    ['Offensive Impact', p => p.obpr, v => (v > 0 ? '+' : '') + v.toFixed(2) + ' OBPR', null, null],
+    ['Defensive Impact', p => p.dbpr, v => (v > 0 ? '+' : '') + v.toFixed(2) + ' DBPR', null, null]];
+  const vals = f => pool.map(f).filter(v => v != null && isFinite(v)).sort((a, b) => a - b);
+  __SG_MEMO = {{ all, n: pool.length, S: S.map(s => ({{ s, a: vals(s[1]), b: s[3] ? vals(s[3]) : null }})) }};
+  return __SG_MEMO;
+}}
+function __sgPct(sorted, v, low) {{
+  if (v == null || !isFinite(v) || !sorted || !sorted.length) return null;
+  let lt = 0, eq = 0; sorted.forEach(x => {{ if (x < v) lt++; else if (x === v) eq++; }});
+  const below = low ? sorted.length - lt - eq : lt;
+  return Math.round(100 * (below + 0.5 * eq) / sorted.length);
+}}
+function __ppSkillGrades(p) {{
+  if (!p || (p.gp || 0) < 5) return '';
+  const C = __sgCtx(); if (C.n < 50) return '';
+  const tiles = C.S.map(({{ s, a, b }}) => {{
+    const [lab, f, ff, rf, rff, low] = s;
+    let v = f(p), pc = __sgPct(a, v, low), alt = rf ? rf(p) : null, apc = rf ? __sgPct(b, alt, low) : null, fmt = ff, afmt = rff;
+    if (pc == null && apc != null) {{ v = alt; pc = apc; fmt = rff; alt = null; apc = null; }}   // no rate (minutes not kept): the per-game form
+    if (pc == null) return '';
+    const g = __sgGrade(pc);
+    return '<div style="border:1px solid #e3e6ee;border-radius:6px;padding:6px 9px;text-align:left"><div style="font-size:0.75rem;font-weight:700">' + lab + '</div>'
+      + '<div style="font-size:1.5rem;font-weight:800;line-height:1.15;color:' + __sgCol(g) + '">' + g + '</div>'
+      + '<div style="font-size:0.7rem;color:#444">' + fmt(v) + ' · ' + __sgOrd(pc) + ' pct</div>'
+      + (alt != null && apc != null ? '<div style="font-size:0.66rem;color:#889;font-style:italic">' + afmt(alt) + ' · ' + __sgOrd(apc) + ' pct</div>' : '') + '</div>';
+  }}).filter(Boolean).join('');
+  if (!tiles) return '';
+  return '<div class="pp-card" style="width:900px;max-width:100%"><div class="pp-sub">Skill Grades <small>(percentile among ' + C.n + ' qualified players: 5+ games, 10+ MPG · shooting projected · turnovers and fouls as rates)</small></div>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">' + tiles + '</div></div>';
+}}
+
 function __ppBoxRates(p) {{
   if (!p) return '';
   const pool = activeFullPlayerData();
@@ -14515,6 +14592,7 @@ function renderPlayerProfile() {{
   </div>
   ${{trendHtml}}
   ${{__ppBoxRates(dRow)}}
+  ${{__ppSkillGrades(dRow)}}
   <div class="pp-card" style="width:900px">
     <div class="pp-sub">Game-by-Game <small>(dots = games · solid = season moving avg · dashed = 5-game avg)</small></div>
     <div style="text-align:center;margin-bottom:8px"><select id="pp-cstat" onchange="ppDrawChart()">${{chartOpts}}</select></div>
@@ -16526,7 +16604,7 @@ function slSortRate(col) {{
 }}
 
 const RATE_BADGES = {{
-  volatile: ['🎢', 'Volatile: results swing the most against expectation from game to game (top 15%)'],
+  volatile: ['💥', 'Volatile: results swing the most against expectation from game to game (top 15%)'],
   consistent: ['🎯', 'Consistent: plays closest to expectation game to game (bottom 15% in swings)'],
   hot: ['🔥', 'Hot Streak: last 5 games well above expectation (top 15%), 4+ wins'],
   cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 15%), 1 win or none'],
