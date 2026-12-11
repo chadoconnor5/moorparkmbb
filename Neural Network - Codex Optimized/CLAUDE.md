@@ -836,3 +836,7 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   wins), better / worse recently (last 5 vs the rest, top / bottom 15% and 5+ per 100, 10+ games), Cinderella
   Candidate (Opp Tilt top 15%, outside the top quarter).
 
+- Possession tracker free throws (12/11/2026): Moorpark players' FT% (floor flags' Bad FT, Closing FTs, Best 5 by FT)
+  counts every game (the Adjusted file's playerSeason "all" line; plFtLine / plFtPct), not only quality games: Eric
+  Kubel read 54% (7-13 in 4 quality games) and was flagged Bad FT while 20-28 on the season. Opponents' FT% uses their
+  all-games line too. Threes and the other stats stay on quality games.

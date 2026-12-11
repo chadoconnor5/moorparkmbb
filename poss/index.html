@@ -1387,7 +1387,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.10.1';
+const VERSION = 'v2026.12.11.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -6804,19 +6804,24 @@ function plSeason() {
 // Players' quality-game lines combined over a five: made and attempts added up, pulled toward the team's rate.
 function fiveShoot(A, f, made, att) {
   const { P, T } = plSeason(); let m = 0, a = 0, n = 0;
-  f.forEach(id => { const x = P[id]; if (x && x[att]) { m += x[made] || 0; a += x[att]; n++; } });
+  f.forEach(id => { const x = att === 'FTA' ? plFtLine(id) : P[id]; if (x && x[att]) { m += x[made] || 0; a += x[att]; n++; } });
   const rate = T[att] ? (T[made] || 0) / T[att] : 0, pr = PL_PRIOR[att] || 20;
   return a >= 10 && n >= 4 ? 100 * (m + pr * rate) / (a + pr) : null;
 }
 // One player's shooting %, quality games, regressed; null under the minimum sample.
-const plPct = (A, id, made, att) => { const { P, T } = plSeason(), x = P[id]; if (!x || (x[att] || 0) < (PL_MIN[att] || 10)) return null;
+const plPct = (A, id, made, att) => { if (att === 'FTA') return plFtPct(id); const { P, T } = plSeason(), x = P[id]; if (!x || (x[att] || 0) < (PL_MIN[att] || 10)) return null;
   const rate = T[att] ? (T[made] || 0) / T[att] : 0, pr = PL_PRIOR[att] || 20; return 100 * ((x[made] || 0) + pr * rate) / (x[att] + pr); };
 // One player's per-40 rate, quality games, regressed toward the team's rate; null under the minimum minutes.
 const plPer40 = (id, ...ks) => { const { P, T } = plSeason(), x = P[id]; if (!x || (x.MIN || 0) < PL_MIN.MIN) return null;
   const c = ks.reduce((t, k) => t + (x[k] || 0), 0), tc = ks.reduce((t, k) => t + (T[k] || 0), 0), tr = T.MIN ? tc / T.MIN : 0;
   return 40 * (c + PL_PRIOR.MIN * tr) / (x.MIN + PL_PRIOR.MIN); };
 // The sample behind a player's number, to show next to it: "24/28 FT, 11 quality games".
-const plSample = (id, made, att) => { const x = plSeason().P[id]; if (!x) return ''; return att ? `${x[made] || 0}/${x[att] || 0} ${att === 'FTA' ? 'FT' : '3PT'}, ${x.games} quality g` : `${x.MIN || 0} min, ${x.games} quality g`; };
+// Free throws aren't a garbage-time stat: every game counts (the Adjusted file's all-games line; else the quality games).
+// 12/11: Kubel read 54% (7-13, 4 quality games) and was flagged Bad FT while 20-28 (71%) on the season.
+const plFtLine = id => { const A = luAdj(), a = A && A.playerSeason && A.playerSeason[id] && A.playerSeason[id].all; return a && a.FTA != null ? a : plSeason().P[id]; };
+const plFtPct = id => { const { P, T } = plSeason(), x = plFtLine(id); if (!x || (x.FTA || 0) < PL_MIN.FTA) return null;
+  const rate = T.FTA ? (T.FTM || 0) / T.FTA : 0; return 100 * ((x.FTM || 0) + PL_PRIOR.FTA * rate) / (x.FTA + PL_PRIOR.FTA); };
+const plSample = (id, made, att) => { const x = att === 'FTA' ? plFtLine(id) : plSeason().P[id]; if (!x) return ''; return att ? `${x[made] || 0}/${x[att] || 0} ${att === 'FTA' ? 'FT' : '3PT'}, ${x.games} ${att === 'FTA' && x !== plSeason().P[id] ? '' : 'quality '}g` : `${x.MIN || 0} min, ${x.games} quality g`; };
 /* CLUTCH FREE THROWS: our FTs tagged to a shooter in clutch possessions (last 5:00 of the 2nd half or OT,
    within 5) of every game, counted only where a clock you set stands behind the possession, never an
    estimate. Scrimmages are out. { id: { m, a } } */
@@ -6837,7 +6842,7 @@ function clutchFT() {
    so one 0/2 night can't sink anyone and one 2/2 can't make anyone. null = not enough season FTs. */
 const CFT_PRIOR = 20;
 function closingFt(id) {
-  const base = plPct(luAdj(), id, 'FTM', 'FTA'); if (base == null) return null;
+  const base = plFtPct(id); if (base == null) return null;
   const c = clutchFT()[id] || { m: 0, a: 0 };
   return 100 * (c.m + CFT_PRIOR * base / 100) / (c.a + CFT_PRIOR);
 }
@@ -6850,7 +6855,7 @@ function closingFtCard(g, D) {
   const ranked = all.filter(x => x.v != null).sort((a, b) => b.v - a.v), top = ranked.slice(0, 5), topK = new Set(top.map(x => x.id));
   // Below the five: who comes out, then the next three best on the bench.
   const rest = [...all.filter(x => cur.includes(x.id) && !topK.has(x.id)), ...ranked.slice(5).filter(x => !cur.includes(x.id)).slice(0, 3)];
-  const ft = id => { const x = P[id]; return x && x.FTA ? `${x.FTM || 0}/${x.FTA}` : '—'; };
+  const ft = id => { const x = plFtLine(id); return x && x.FTA ? `${x.FTM || 0}/${x.FTA}` : '—'; };
   const cl = id => { const x = C[id]; return x && x.a ? `${x.m}/${x.a}` : '—'; };
   const tag = (id, inTop) => inTop && cur.length && !cur.includes(id) ? '<span class="cf-in">IN</span>' : !inTop && cur.includes(id) ? '<span class="cf-out">OUT</span>' : cur.includes(id) ? '<span class="cf-on">ON</span>' : '';
   const row = (x, inTop) => `<tr class="${inTop ? '' : 'cf-bench'}"><td><b>${esc(nn(x.id))}</b>${tag(x.id, inTop)}</td><td class="${inTop ? 'cf-sc' : x.v != null && x.v < 65 ? 'cf-bad' : ''}">${x.v == null ? '—' : x.v.toFixed(0) + '%'}</td><td>${ft(x.id)}</td><td>${cl(x.id)}</td></tr>`;
@@ -7135,7 +7140,8 @@ function flPlayer(g, t, id) {
   const x = t === 'a' ? plSeason().P[id] : of ? ((of.quality && (of.quality.games || 0) >= 3) ? of.quality : of.all) : null, pos = String(p.pos || '').toUpperCase(), min = x && (x.MIN || 0) >= 60 ? x.MIN : 0;
   const per40 = k => min ? 40 * (x[k] || 0) / min : null, gp = x ? x.games || 0 : 0;
   const a3 = x ? x['3PA'] || 0 : 0, m3 = x ? x['3PM'] || 0 : 0, fga = x ? x.FGA || 0 : 0, pg3 = gp ? a3 / gp : null, p3 = a3 ? 100 * m3 / a3 : null;
-  const ft = x && (x.FTA || 0) >= FL.FT_MIN ? 100 * (x.FTM || 0) / x.FTA : null, rate = fga >= 10 ? 100 * a3 / fga : null, ftr = fga >= FL.FTR_FGA ? 100 * (x.FTA || 0) / fga : null;
+  const xf = t === 'a' ? plFtLine(id) : of ? of.all || x : null;   // FT%: every game (not only quality games)
+  const ft = xf && (xf.FTA || 0) >= FL.FT_MIN ? 100 * (xf.FTM || 0) / xf.FTA : null, rate = fga >= 10 ? 100 * a3 / fga : null, ftr = fga >= FL.FTR_FGA ? 100 * (x.FTA || 0) / fga : null;
   const T = t === 'a' ? plSeason().T || {} : (() => { const z = {}; Object.values((teamFile(g.opp) || {}).players || {}).forEach(v => { const l = v.all || {}; z['3PA'] = (z['3PA'] || 0) + (l['3PA'] || 0); z['3PM'] = (z['3PM'] || 0) + (l['3PM'] || 0); }); return z; })();
   const base = T['3PA'] ? 100 * (T['3PM'] || 0) / T['3PA'] : 32;
   const tagS = flTag(p, /^shooter$|^sniper$|^3pt|^knockdown/i), tagN = flTag(p, /can'?t shoot|non-?shooter|no 3|bad 3/i);
@@ -7147,7 +7153,7 @@ function flPlayer(g, t, id) {
   const sh = x ? (vol >= 1 && est >= FL.SH_EST) || (vol >= FL.SH_VOL_HI && est >= FL.SH_EST_HI) : null;
   const ns = x ? est < FL.NS_EST || (fga >= FL.NS_FGA && rate < FL.NS_RATE) || (gp >= FL.NS_GAMES && pg3 < FL.NS_PG) : null;
   const inch = (() => { const m = String(p.ht || '').match(/(\d)\D+(\d{1,2})/); return m ? 12 * +m[1] + +m[2] : null; })();
-  return { id, num: p.num, name: p.name, gp, p3, m3, ft, a3, pg3, rate, est, ftr, fta: x ? x.FTA || 0 : 0,
+  return { id, num: p.num, name: p.name, gp, p3, m3, ft, a3, pg3, rate, est, ftr, fta: xf ? xf.FTA || 0 : 0,
     attacker: ftr != null ? ftr >= FL.FTR_HI : flTag(p, /attack|driver|downhill|slasher/i),   // slasher = this + non-shooter (fiveLabels)
     stl: per40('STL'), blk: per40('BLK'), reb: min ? 40 * ((x.OREB || 0) + (x.DREB || 0)) / min : null, ast: per40('AST'), to: per40('TO'), pf: per40('PF'),
     shooter: sh != null ? sh : tagS, nonShooter: ns != null ? ns : tagN,
