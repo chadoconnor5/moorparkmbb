@@ -5222,7 +5222,7 @@ def build_rate_rows(team_list, skey=None, runs=None):
     sds = [f["sd"] for f in form.values() if f["n"] >= 8]
     hi_sd, lo_sd = _pct(sds, 0.85), _pct(sds, 0.15)
     lasts = [f["last"] for f in form.values()]
-    hi_l, lo_l = _pct(lasts, 0.85), _pct(lasts, 0.15)
+    hi_l, lo_l = _pct(lasts, 0.80), _pct(lasts, 0.20)   # hot / cold: top / bottom 20% (12/11: 15% and 4+ / 1- wins gave 7 / 10)
     trs = [f["trend"] for f in form.values() if f["trend"] is not None]
     hi_t, lo_t = _pct(trs, 0.85), _pct(trs, 0.15)
     tilts = sorted(tilt[tm][0] + tilt[tm][1] for tm in tilt)
@@ -5235,9 +5235,9 @@ def build_rate_rows(team_list, skey=None, runs=None):
                 b.append("volatile")
             elif f["n"] >= 8 and lo_sd is not None and f["sd"] <= lo_sd:
                 b.append("consistent")
-            if f["last"] >= hi_l and f["last"] > 0 and f["w5"] >= 4:
+            if f["last"] >= hi_l and f["last"] > 0 and f["w5"] >= 3:
                 b.append("hot")
-            elif f["last"] <= lo_l and f["last"] < 0 and f["w5"] <= 1:
+            elif f["last"] <= lo_l and f["last"] < 0 and f["w5"] <= 2:
                 b.append("cold")
             if f["trend"] is not None and f["trend"] >= hi_t and f["trend"] >= 5:
                 b.append("up")
@@ -7750,6 +7750,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   #mob-bar, #mob-backdrop {{ display: none; }}
   .sl-table-wrap {{ max-width: 100%; }}   /* a wide table scrolls inside the page instead of widening it */
   #sl-tab-rate .sl-table-wrap {{ display: block; overflow-x: auto; }}   /* 21 columns: scroll sideways */
+  #rate-table {{ width: 100%; }}   /* fill the box on wide screens (12/11: the table stopped short, white space on the right) */
   #rate-table th, #rate-table td {{ padding: 6px 7px; font-size: 12px; white-space: nowrap; }}
   @media (max-width: 1024px) {{
     body {{ margin-left: 0; padding: 54px 10px 32px; }}
@@ -8488,7 +8489,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
       </tr></thead><tbody id="sl-body-wab"></tbody></table></div></div>
     </div>
     <div id="sl-tab-rate" class="sl-tab-content" style="display:none">
-      <div class="sl-wab-filter" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0 14px">
+      <div class="sl-wab-filter" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 0 14px">
         <span style="font-size:13px;color:#555;font-weight:600">Season:</span>
         <button class="sl-wab-btn" id="sl-rate-btn-17" onclick="slRateSeasonFilter('1617')">2016-17</button>
         <button class="sl-wab-btn" id="sl-rate-btn-18" onclick="slRateSeasonFilter('1718')">2017-18</button>
@@ -16605,9 +16606,9 @@ function slSortRate(col) {{
 
 const RATE_BADGES = {{
   volatile: ['💥', 'Volatile: results swing the most against expectation from game to game (top 15%)'],
-  consistent: ['🎯', 'Consistent: plays closest to expectation game to game (bottom 15% in swings)'],
-  hot: ['🔥', 'Hot Streak: last 5 games well above expectation (top 15%), 4+ wins'],
-  cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 15%), 1 win or none'],
+  consistent: ['🔒', 'Consistent: plays closest to expectation game to game (bottom 15% in swings)'],
+  hot: ['🔥', 'Hot Streak: last 5 games well above expectation (top 20%), 3+ wins'],
+  cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 20%), 2 wins or fewer'],
   up: ['📈', 'Better in recent games than earlier in the season (last 5 vs the rest, top 15%)'],
   down: ['📉', 'Worse in recent games than earlier in the season (last 5 vs the rest, bottom 15%)'],
   cinderella: ['👠', 'Cinderella Candidate: plays up to strong opponents (Opp Tilt top 15%) from outside the top quarter'],

@@ -832,9 +832,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   shots (KS/G, KSA/G, margin, totals; current season's play-by-play), True Tempo, Off / Def / Tempo / Resume (WAB) /
   Home ranks (home minus away vs expectation, 2+ of each). No preseason columns (the user's call); no injury /
   eligibility / roster grade (no data). Team badges after the name (RATE_BADGES): Volatile / Consistent (top / bottom
-  15% game-to-game swing, 8+ games), Hot Streak / Bad Recently (last 5 vs expectation top / bottom 15% and 4+ / 1-
-  wins), better / worse recently (last 5 vs the rest, top / bottom 15% and 5+ per 100, 10+ games), Cinderella
-  Candidate (Opp Tilt top 15%, outside the top quarter). Volatile shows 💥 (12/11: was a roller coaster).
+  15% game-to-game swing, 8+ games), Hot Streak / Bad Recently (last 5 vs expectation top / bottom 20% and 3+ / 2-
+  wins; 12/11: 15% and 4+ / 1- gave 7 / 10 teams), better / worse recently (last 5 vs the rest, top / bottom 15% and 5+ per 100, 10+ games), Cinderella
+  Candidate (Opp Tilt top 15%, outside the top quarter). Volatile shows 💥 (12/11: was a roller coaster), Consistent 🔒 (was a target). The Rate table fills the page width.
 
 - Possession tracker: no quality-game cut (12/11/2026, the user's call). Players' season lines (shooting, per-40,
   FT%: floor flags, Closing FTs, Best 5), the lineup rankings' season side, assists / blocks and the situation
