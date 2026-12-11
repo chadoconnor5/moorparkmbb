@@ -604,9 +604,10 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   stats rebuilt without them): the fitted box weights beat BPM at any scale (BPM, measured fairly, is ~2-4x too wide
   as a predictor) and the stints on top helped again (4 of 5 folds, the 5th even). Leaderboard: Individual Stats ->
   Advanced -> BPR (renderBpr; BPM's qualified players), player rows obpr / dbpr / bpr / box_bpr / bpr_poss / bpr_aem /
-  bpr_pm, plus Role (bpm_role: BPM 2.0's offensive role, 1 creator - 5 receiver, from ccc_bpm creation_role). Letting
+  bpr_pm, plus Pos and Role (bpm_pos / bpm_role: BPM 2.0's position, 1 PG - 5 C, and offensive role, 1 creator - 5 receiver, from
+  ccc_bpm position_scale / creation_role). Letting
   the box weights slide by BPM position / role (BPM 2.0's PG-C and creator-receiver interpolation) was tested 12/11 and
-  didn't help (5229.3 vs 5230.8 held-out error): not in the rating. Scouting reports' Synergy box shows "BPM Role" under
+  didn't help (5229.3 vs 5230.8 held-out error): not in the rating. Scouting reports' Synergy box shows "BPM Position" then "BPM Role" under
   the Synergy Archetype (generate_opponent_report._bpm_role); a player without a Synergy page gets it in its own strip under
   his card header (every edition). Seasons without stints (before 2026-27) have none.
 - Box scores typed in from screenshots: saved where scrape.py saves them (`2026-27 Teams Schedules/<Conf>/<Team>/

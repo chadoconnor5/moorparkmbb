@@ -1145,7 +1145,7 @@ def _bpm_role(c, name):
     return c._bpmrole.get(c._bpmkey(name))
 
 def bpm_role_text(role):
-    """BPM 2.0's offensive role on its 1 (creator) - 5 (receiver) scale, one decimal."""
+    """BPM 2.0's offensive role (1 creator - 5 receiver) or position (1 PG - 5 C), one decimal."""
     return f'{float(role):.1f}'
 
 def syn_rows(c, p):
@@ -1160,7 +1160,9 @@ def syn_rows(c, p):
     out = []
     cells = [Paragraph(f'<b>Synergy Archetype:</b>  {synergy_archetype(pos, sa, tot, avg.get("AST", 0), adv, _roster_pos(c).get(p['name']), cre) or '—'}', S(8.5, False, GOLD))]
     br = _bpm_role(c, p['name'])
-    if br: cells.append(Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD)))
+    if br:
+        if br[1] is not None: cells.append(Paragraph(f'<b>BPM Position:</b>  {bpm_role_text(br[1])}  <font size="7" color="#8b95a3">1 = point guard, 5 = center</font>', S(8.5, False, GOLD)))
+        cells.append(Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD)))
     bi = bball_index_archetype(pos, adv, tot, sa)
     if bi: cells.append(Paragraph(f'<b>bball-index Archetype:</b>  {bi}', S(8.5, False, colors.HexColor('#6fa8ff'))))
     if sa.get('scoring_summary'): cells.append(P(x_(sa['scoring_summary']), S(7.5, False, colors.HexColor('#aab8d0')), 'note'))
@@ -1523,7 +1525,7 @@ def player_card(c, p):
     if not sr:   # no Synergy page: BPM Role still shows (it comes from the box score), in the same strip
         br = _bpm_role(c, name)
         if br:
-            t = Table([[Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD))]],
+            t = Table(([[Paragraph(f'<b>BPM Position:</b>  {bpm_role_text(br[1])}  <font size="7" color="#8b95a3">1 = point guard, 5 = center</font>', S(8.5, False, GOLD))]] if br[1] is not None else []) + [[Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD))]],
                       colWidths=[7.5 * inch])
             t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#0d1a2e')), ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
                                    ('LEFTPADDING', (0, 0), (-1, -1), 10), ('RIGHTPADDING', (0, 0), (-1, -1), 10), ('BOX', (0, 0), (-1, -1), 0.5, BLUE)]))
