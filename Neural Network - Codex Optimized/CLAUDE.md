@@ -848,3 +848,8 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   rest, against expectation) and Consistency (game-to-game swing) sliders, rank 1 at the right; What Stands Out (badges
   and any measure in the state's top / bottom fifth, descriptive only); top 8 players by BPR with BPM position / role,
   40+ possessions in play-by-play games (PROFILE_BPR_POSS). Skill grades stay off the report (the user's call).
+- Player page Skill Grades (12/11/2026, __ppSkillGrades, after Shooting & Defense Rates, every season): 13 tiles, each
+  skill's percentile among the season's qualified players (q, 5+ games, 10+ MPG) as a letter (A+ 98, A 96, A- 93, B+ 87,
+  B 78, B- 68, C+ 55, C 40, C- 30, D+ 17, D 5, else F). Per game for scoring, rebounds, assists, steals, blocks (the rate
+  under it); turnovers and fouls as rates (TO%, per 40; per game under it); 3PT / 2PT / FT projected (made + 300 threes
+  at the season's 3P% moved 0.3 per point of FT%, 100 twos, 30 FTs); OBPR / DBPR (2026-27). Not in the scouting report.
