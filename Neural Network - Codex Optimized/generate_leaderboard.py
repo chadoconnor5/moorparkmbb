@@ -5201,8 +5201,10 @@ def build_rate_rows(team_list, skey=None, runs=None):
         mu = sum(res) / len(res)
         sd = (sum((v - mu) ** 2 for v in res) / len(res)) ** 0.5
         last = res[-5:]
+        kk = max(3, len(res) // 3)   # momentum: the last third of the games against the rest
         form[tm] = {"sd": sd, "n": len(res), "last": sum(last) / 5, "w5": sum(1 for x in seq[-5:] if x[2] == "W"),
-                    "trend": (sum(last) / 5 - sum(res[:-5]) / len(res[:-5])) if len(res) >= 10 else None}
+                    "trend": (sum(last) / 5 - sum(res[:-5]) / len(res[:-5])) if len(res) >= 10 else None,
+                    "mom": sum(res[-kk:]) / kk - sum(res[:-kk]) / len(res[:-kk])}
 
     def _pct(vals, q):
         v = sorted(vals)
@@ -5261,6 +5263,8 @@ def build_rate_rows(team_list, skey=None, runs=None):
             "rank_resume": resume.get(tm), "rank_home": home_rk.get(tm),
             "home_adv": round(home[tm], 1) if tm in home else None,
             "badges": badges.get(tm, []),
+            "momentum": round(form[tm]["mom"], 1) if tm in form else None,
+            "volatility": round(form[tm]["sd"], 1) if tm in form else None,
         })
     return out
 
