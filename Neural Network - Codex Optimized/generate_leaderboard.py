@@ -1010,6 +1010,7 @@ def _load_bpm_rows(season="2025-26"):
                     "bpm": float(row.get("bpm") or 0),
                     "vorp": float(row.get("vorp_style") or 0),
                     "bpm_role": round(float(row["creation_role"]), 1) if row.get("creation_role") not in (None, "") else None,
+                    "bpm_pos": round(float(row["position_scale"]), 1) if row.get("position_scale") not in (None, "") else None,
                 }
             except ValueError:
                 continue
@@ -1818,6 +1819,7 @@ def load_players(stats_dir=None):
                     "bpm": bpm_row.get("bpm"),
                     "vorp": bpm_row.get("vorp"),
                     **{k: bpr_row.get(k) for k in ("obpr", "dbpr", "bpr", "box_bpr", "bpr_poss", "bpr_aem", "bpr_pm")},
+                    "bpm_pos": bpm_row.get("bpm_pos"),
                     "bpm_role": bpm_row.get("bpm_role"),
                     "pprod": _adv.get("pprod"), "scposs": _adv.get("scposs"),
                     "_wsb": t,  # raw totals for Win Shares / PER; removed after attach_win_shares_per
@@ -7720,6 +7722,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('dbpr')" title="Defensive BPR: points per 100 possessions fewer allowed than CCC average, with nine average players">DBPR</th>
   <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr')" title="BPR = OBPR + DBPR: points per 100 possessions better than the opponent with nine average players">BPR</th>
   <th class="bpr-th" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('box_bpr')" title="Box BPR: his box stats alone, weighted by what each stat says about on-court results (the starting point for BPR)">Box BPR</th>
+  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpm_pos')" title="Position (BPM 2.0): 1 = point guard, 5 = center">Pos</th>
   <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpm_role')" title="Offensive role (BPM 2.0): 1 = creator, 5 = receiver">Role</th>
   <th class="bpr-th" style="display:none;min-width:58px;cursor:pointer" onclick="sortBpr('bpr_poss')" title="Offensive possessions in clean play-by-play stretches (garbage time out)">Poss</th>
   <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr_aem')" title="Adj. team efficiency margin with him on the floor (opponents on the floor adjusted for)">Adj EM</th>
@@ -10953,7 +10956,7 @@ function renderBpr(data) {{
   pool.forEach((p, i) => {{
     const tr = tb.insertRow();
     const schoolDisplay = p.school === 'La Pierce' ? 'LA Pierce' : p.school;
-    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{f(p.obpr, 2)}}</td><td>${{f(p.dbpr, 2)}}</td><td><b>${{f(p.bpr, 2)}}</b></td><td>${{f(p.box_bpr, 2)}}</td><td>${{f(p.bpm_role, 1)}}</td><td>${{p.bpr_poss || '—'}}</td><td>${{p.bpr_poss ? sg(p.bpr_aem) : '—'}}</td><td>${{p.bpr_poss ? (p.bpr_pm > 0 ? '+' : '') + p.bpr_pm : '—'}}</td>`;
+    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{f(p.obpr, 2)}}</td><td>${{f(p.dbpr, 2)}}</td><td><b>${{f(p.bpr, 2)}}</b></td><td>${{f(p.box_bpr, 2)}}</td><td>${{f(p.bpm_pos, 1)}}</td><td>${{f(p.bpm_role, 1)}}</td><td>${{p.bpr_poss || '—'}}</td><td>${{p.bpr_poss ? sg(p.bpr_aem) : '—'}}</td><td>${{p.bpr_poss ? (p.bpr_pm > 0 ? '+' : '') + p.bpr_pm : '—'}}</td>`;
     if (p.school === 'Moorpark') tr.querySelectorAll('td').forEach(td => td.style.background = '#ffe599');
   }});
 }}
