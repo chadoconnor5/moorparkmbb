@@ -592,10 +592,23 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   build_game_boxes stores "wp" [visitor, periods, plays string, visitor players, home players] (_wp_events); the
   page rebuilds the curve (__bxWpChart). The Min WP / Excitement / Tension tabs stay KenPom's (teams equal). The box
   score's tables are unchanged. Past seasons: no chart.
-- Stints (internal, for a possible BPR later): compute_pbp_lineups.py also writes internal_data/pbp_stints/<season>.json,
-  every usable game's stretches with the same ten on the floor (both fives, seconds, each side's possessions and
-  points, garbage-time flag, leverage). Not used on the site; BPR only if play-by-play coverage per team turns out
-  high enough to mean something.
+- Stints: compute_pbp_lineups.py also writes internal_data/pbp_stints/<season>.json, every usable game's stretches
+  with the same ten on the floor (both fives, seconds, each side's possessions and points, garbage-time flag,
+  leverage). compute_bpr.py reads them (the rebuild runs it after compute_ccc_bpm.py).
+- BPR (compute_bpr.py -> internal_data/ccc_bpr_<season>.json / .csv; EvanMiya's Bayesian Performance Rating fitted to
+  CCC data): Box BPR = each player's box stats per 100 possessions (strict box games, shrunk toward the league by 150
+  possessions) weighted by box weights fitted to the stints (offense five's and defense five's stats + home court ->
+  points per 100); OBPR / DBPR = a ridge regression on the stints (garbage time and repaired stretches out) shrunk
+  toward Box BPR (PBP_RIDGE 2000); BPR = OBPR + DBPR, CCC average 0, DBPR + = fewer allowed. Also on-court
+  possessions, adjusted team efficiency margin and +/-. Tested 12/11/2026 on 2026-27 (5 folds of held-out games, box
+  stats rebuilt without them): the fitted box weights beat BPM at any scale (BPM, measured fairly, is ~2-4x too wide
+  as a predictor) and the stints on top helped again (4 of 5 folds, the 5th even). Leaderboard: Individual Stats ->
+  Advanced -> BPR (renderBpr; BPM's qualified players), player rows obpr / dbpr / bpr / box_bpr / bpr_poss / bpr_aem /
+  bpr_pm, plus Role (bpm_role: BPM 2.0's offensive role, 1 creator - 5 receiver, from ccc_bpm creation_role). Letting
+  the box weights slide by BPM position / role (BPM 2.0's PG-C and creator-receiver interpolation) was tested 12/11 and
+  didn't help (5229.3 vs 5230.8 held-out error): not in the rating. Scouting reports' Synergy box shows "BPM Role" under
+  the Synergy Archetype (generate_opponent_report._bpm_role); a player without a Synergy page gets it in its own strip under
+  his card header (every edition). Seasons without stints (before 2026-27) have none.
 - Box scores typed in from screenshots: saved where scrape.py saves them (`2026-27 Teams Schedules/<Conf>/<Team>/
   YYYYMMDD_<opponent slug>/<same>.json`, scrape_team.parse_boxscore's format, one copy per member team). The nightly
   takes a box score on disk first: the game is COMPLETE with no request, its teams rebuild, and a night with every game
@@ -786,3 +799,10 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   as TF_MEM once TF_READY resolves; an old localStorage copy moves over on first open. Safari gives the whole site
   ~5 MB of localStorage (game, practice and possession trackers share it): 12/5/2026 "Could not save — storage is
   full" came from that cache. Keep anything big out of localStorage.
+- Team Stats modes (12/11/2026; the Offense / Defense toggle is gone, the Mode dropdown picks the table, showTeamSub):
+  Advanced (ratings, Opp / Pace Adjust, SOS, NCSOS, Luck; no four factors), Basic (per game, Opp PPG), Four Factors
+  (Record, Conf, Tempo, ORtg, DRtg, Net, then Offense eFG% / TOV% / OREB% / FTR and Defense Opp eFG% / DREB% / Opp TOV% /
+  Opp FTR: the old Defense table, team-defense-leaderboard), Adv. Offense (13) and Adv. Defense (13 rates mirroring it:
+  Opp TS% / 2P% / 3P% / FT%, Opp AST% (opp_ast_pct, same measure as each builder's ast_pct), Opp TOV%, STL%, BLK%, HKM%,
+  DRB%, Opp FTA Rate, Opp 3PAr, PF Eff; no raw counts). The opponent per-game table (team-basic-defense-view) is no
+  longer shown.

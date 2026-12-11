@@ -1458,7 +1458,8 @@ def rebuild(season: str, teams: set):
     print("\nRebuilding every team's lineups from the play-by-play")
     subprocess.run([sys.executable, "compute_pbp_lineups.py", "--season", season], check=False)
     print("\nRebuilding WAB and BPM for the season")
-    for script in ("calculate_wab.py", "compute_wab_sim.py", "compute_ccc_bpm.py"):   # league-wide: WAB, WAB split sim, BPM
+    # league-wide: WAB, WAB split sim, BPM, then BPR (box weights + play-by-play stints, needs this season's BPM pool)
+    for script in ("calculate_wab.py", "compute_wab_sim.py", "compute_ccc_bpm.py", "compute_bpr.py"):
         subprocess.run([sys.executable, script, "--season", season], check=False)
     # Positions from the box scores (a player gets his once he has 5 games and 5 shots), before the leaderboard reads them
     print("\nUpdating positions from the box scores")

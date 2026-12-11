@@ -939,7 +939,7 @@ _CACHE_DIR = Path("internal_data/cache/leaderboard")
 # the build reads, so every PC rebuilds its cache once instead of reusing files without it. v2: past-season player
 # files cached before the qualified flag ("q") and positions ("pos") existed kept every past season out of Similar
 # Players (only 2026-27 players matched, even on the 2024-25 pages).
-_CACHE_V = 3   # v3 (12/2/2026): 2016-17 added, 2017-18 re-rated with it as its prior
+_CACHE_V = 4   # v4 (12/11/2026): BPR fields on player rows; v3 v3 (12/2/2026): 2016-17 added, 2017-18 re-rated with it as its prior
 STATS_DIR = Path("2026-27 Team Statistics")
 STATS_DIR_2025 = Path("2025-26 Team Statistics")
 STATS_DIR_2024 = Path("2024-25 Team Statistics")
@@ -1009,10 +1009,32 @@ def _load_bpm_rows(season="2025-26"):
                     "dbpm": float(row.get("dbpm") or 0),
                     "bpm": float(row.get("bpm") or 0),
                     "vorp": float(row.get("vorp_style") or 0),
+                    "bpm_role": round(float(row["creation_role"]), 1) if row.get("creation_role") not in (None, "") else None,
                 }
             except ValueError:
                 continue
     return bpm_map
+
+
+def _load_bpr_rows(season="2025-26"):
+    """CCC BPR rows (compute_bpr.py -> internal_data/ccc_bpr_<season>.csv) by (team, player key); {} without the
+    file (seasons with no play-by-play stints)."""
+    out = {}
+    path = Path(f"internal_data/ccc_bpr_{season.replace('-', '_')}.csv")
+    if not path.exists():
+        return out
+    num = lambda v, f=float: f(float(v)) if v not in (None, "") else None
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            try:
+                out[((row.get("team") or "").strip(), _bpm_player_key(row.get("player") or ""))] = {
+                    "obpr": num(row.get("obpr")), "dbpr": num(row.get("dbpr")), "bpr": num(row.get("bpr")),
+                    "box_bpr": num(row.get("box_bpr")), "bpr_poss": num(row.get("off_poss"), int),
+                    "bpr_aem": num(row.get("adj_eff_margin")), "bpr_pm": num(row.get("plus_minus"), int),
+                }
+            except ValueError:
+                continue
+    return out
 
 
 def _parse_height_to_inches(raw: str) -> int | None:
@@ -1639,6 +1661,7 @@ def load_players(stats_dir=None):
         stats_dir = STATS_DIR
     pos_map = _load_player_positions(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     bpm_map = _load_bpm_rows(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
+    bpr_map = _load_bpr_rows(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     # Roster class (Fr/So) is current-season only (scraped 2025-26 rosters).
     class_map = _load_player_class() if Path(stats_dir) == Path(STATS_DIR) else {}
     players = []
@@ -1731,6 +1754,8 @@ def load_players(stats_dir=None):
                 if _ftr is None:
                     _ftr = round(_fta / _fga * 100, 1) if _fga > 0 else 0.0
                 bpm_row = bpm_map.get((team, _bpm_player_key(clean_name)), {})
+                # BPR for the players BPM qualifies (the same pool)
+                bpr_row = bpr_map.get((team, _bpm_player_key(clean_name)), {}) if bpm_row else {}
                 players.append({
                     "name": _display_name(clean_name),
                     "school": team,
@@ -1792,6 +1817,8 @@ def load_players(stats_dir=None):
                     "dbpm": bpm_row.get("dbpm"),
                     "bpm": bpm_row.get("bpm"),
                     "vorp": bpm_row.get("vorp"),
+                    **{k: bpr_row.get(k) for k in ("obpr", "dbpr", "bpr", "box_bpr", "bpr_poss", "bpr_aem", "bpr_pm")},
+                    "bpm_role": bpm_row.get("bpm_role"),
                     "pprod": _adv.get("pprod"), "scposs": _adv.get("scposs"),
                     "_wsb": t,  # raw totals for Win Shares / PER; removed after attach_win_shares_per
                     "gs": gs_map.get(clean_name, 0),
@@ -2252,6 +2279,8 @@ def load_teams(stats_dir=None):
                 "opp_ftp": round(opp_avgs.get("FTM", 0) / opp_avgs.get("FTA", 1) * 100, 1) if opp_avgs.get("FTA", 0) > 0 else 0.0,
                 "opp_tpa_pct": round(opp_avgs.get("3PA", 0) / opp_avgs.get("FGA", 1) * 100, 1) if opp_avgs.get("FGA", 0) > 0 else 0.0,
                 "opp_ts_pct": ta.get("opp_ts_pct", 0),
+                # the opponents' assists per made shot (the same measure as this builder's ast_pct)
+                "opp_ast_pct": round(opp_avgs.get("AST", 0) / opp_avgs.get("FGM", 0) * 100, 1) if opp_avgs.get("FGM", 0) > 0 else 0.0,
                 # Season-level rate stats for Trends tab
                 "ast_pct": round(totals.get("AST", 0) / max(totals.get("FGM", 1), 1) * 100, 1),
                 "blk_pct": round(totals.get("BLK", 0) / max(opp_totals.get("FGA", 1), 1) * 100, 1),
@@ -2290,7 +2319,7 @@ def load_teams(stats_dir=None):
             if Path(stats_dir) == Path(STATS_DIR) and not (summary.get("opponent_totals") or {}).get("games"):
                 # the opponents' box-only numbers, when no opponent has posted a box score against this team yet
                 for _k in ("opp_fgp", "opp_twop", "opp_tpp", "opp_ftp", "opp_orebpg", "opp_drebpg", "opp_rpg", "opp_apg",
-                           "opp_spg", "opp_bpg", "opp_topg", "opp_pfpg", "stl_to"):
+                           "opp_spg", "opp_bpg", "opp_topg", "opp_pfpg", "stl_to", "opp_ast_pct"):
                     if _k in teams[-1]:
                         teams[-1][_k] = None
 
@@ -2765,6 +2794,7 @@ def load_conf_teams(stats_dir=None):
                 "opp_ftp": round(opp_avgs.get("FTM", 0) / opp_avgs.get("FTA", 1) * 100, 1) if opp_avgs.get("FTA", 0) > 0 else 0.0,
                 "opp_tpa_pct": round(opp_avgs.get("3PA", 0) / opp_avgs.get("FGA", 1) * 100, 1) if opp_avgs.get("FGA", 0) > 0 else 0.0,
                 "opp_ts_pct": opp_ts_pct,
+                "opp_ast_pct": round(opp_avgs.get("AST", 0) / max(poss, 1) * 100, 1) if poss > 0 else 0.0,
                 "stl_pct": round(totals.get("STL", 0) / max((opp_totals.get("FGA", 0) - opp_totals.get("OREB", 0)) + opp_totals.get("TO", 0) + 0.475 * opp_totals.get("FTA", 0), 0.1) * 100, 1),
                 "blk_pct": round(totals.get("BLK", 0) / max(opp_totals.get("FGA", 1), 1) * 100, 1),
                 "hkm_pct": round(
@@ -2889,6 +2919,7 @@ def load_subset_teams(stats_dir=None, subset="last10"):
                 "opp_ts_pct": osh["ts"], "opp_efg_pct": osh["efg"], "opp_twop": osh["twop"], "opp_tpp": osh["tpp"], "opp_ftp": osh["ftp"],
                 "opp_ft_rate": osh["ftr"], "opp_tpa_pct": osh["tpar"],
                 "opp_tov_pct": round(ot["TO"] / opp_poss * 100, 1),
+                "opp_ast_pct": round(ot["AST"] / opp_poss * 100, 1),
             })
     teams.sort(key=lambda x: -x["net_rtg"])
     return teams
@@ -6308,6 +6339,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     cursor: pointer;
     transition: all 0.15s;
   }}
+  /* Four Factors mode (team-defense-leaderboard): Offense / Defense column groups */
+  #team-defense-leaderboard th.ff-off {{ background: #1e3a5f !important; color: #fff; }}
+  #team-defense-leaderboard th.ff-def {{ background: #7a2626 !important; color: #fff; }}
+  #team-defense-leaderboard th.ff-grp {{ text-align: center !important; }}
+  #team-defense-leaderboard th.ff-grp, #team-defense-leaderboard .ff-first {{ border-left: 2px solid #9aa5b1; }}
   #btn-offense {{ border-radius: 3px 0 0 3px; }}
   #btn-defense {{ border-radius: 0 3px 3px 0; margin-left: -1px; }}
   #btn-offense:hover, #btn-defense:hover {{
@@ -7547,13 +7583,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   </div>
 </div>
 <div class="sub-toggle-wrap" id="sub-toggle">
-  <button id="btn-offense" class="active" onclick="showTeamSub('offense')">Offense</button>
-  <button id="btn-defense" onclick="showTeamSub('defense')">Defense</button>
   <div class="team-mode-wrap" id="team-mode-wrap">
     <label for="team-mode-select">Mode:</label>
     <select id="team-mode-select" onchange="onTeamModeChange(this.value)">
       <option value="advanced" selected>Advanced</option>
       <option value="basic">Basic</option>
+      <option value="four_factors">Four Factors</option>
       <option value="adv_offense">Adv. Offense</option>
       <option value="adv_defense">Adv. Defense</option>
     </select>
@@ -7627,6 +7662,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <button class="adv-cat-btn" data-cat="tpr" onclick="switchIndCat('tpr')">3PR</button>
   <button class="adv-cat-btn" data-cat="ftp" onclick="switchIndCat('ftp')">FT%</button>
   <button class="adv-cat-btn" data-cat="bpm2" onclick="switchIndCat('bpm2')">BPM 2.0</button>
+  <button class="adv-cat-btn" data-cat="bpr" onclick="switchIndCat('bpr')">BPR</button>
   <button class="adv-cat-btn" data-cat="porp" onclick="switchIndCat('porp')">PRPG!</button>
   <button class="adv-cat-btn" data-cat="pir" onclick="switchIndCat('pir')">PIR</button>
   <button class="adv-cat-btn" data-cat="per" onclick="switchIndCat('per')">PER</button>
@@ -7681,6 +7717,13 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('dbpm')">DBPM</th>
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('bpm')">BPM</th>
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('vorp')">VORP</th>
+  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('dbpr')" title="Defensive BPR: points per 100 possessions fewer allowed than CCC average, with nine average players">DBPR</th>
+  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr')" title="BPR = OBPR + DBPR: points per 100 possessions better than the opponent with nine average players">BPR</th>
+  <th class="bpr-th" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('box_bpr')" title="Box BPR: his box stats alone, weighted by what each stat says about on-court results (the starting point for BPR)">Box BPR</th>
+  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpm_role')" title="Offensive role (BPM 2.0): 1 = creator, 5 = receiver">Role</th>
+  <th class="bpr-th" style="display:none;min-width:58px;cursor:pointer" onclick="sortBpr('bpr_poss')" title="Offensive possessions in clean play-by-play stretches (garbage time out)">Poss</th>
+  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr_aem')" title="Adj. team efficiency margin with him on the floor (opponents on the floor adjusted for)">Adj EM</th>
+  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpr_pm')" title="Points for minus points against with him on the floor (clean play-by-play stretches)">+/-</th>
   <th class="ws-th" style="display:none;min-width:60px;cursor:pointer" onclick="sortWs('dws')">DWS</th>
   <th class="ws-th" style="display:none;min-width:60px;cursor:pointer" onclick="sortWs('ws')">WS</th>
   <th class="ws-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortWs('ws40')">WS/40</th>
@@ -7799,10 +7842,6 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th data-col="sos" data-type="num" data-table="team">SOS</th>
   <th data-col="ncsos" data-type="num" data-table="team">NCSOS</th>
   <th data-col="luck" data-type="num" data-table="team" title="Luck: Actual W% minus Pythagorean expected W% — positive means won more games than expected, negative means fewer">Luck</th>
-  <th data-col="efg_pct" data-type="num" data-table="team">eFG%</th>
-  <th data-col="oreb_pct" data-type="num" data-table="team">OREB%</th>
-  <th data-col="tov_pct" data-type="num" data-table="team">TOV%</th>
-  <th data-col="ft_rate" data-type="num" data-table="team">FTR</th>
 </tr>
 </thead>
 <tbody id="team-tbody"></tbody>
@@ -7815,25 +7854,27 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
 <table id="team-defense-leaderboard">
 <thead>
 <tr>
-  <th data-col="rank" data-type="num" data-table="def">#</th>
-  <th data-col="team" data-type="str" data-table="def">Team</th>
-  <th data-col="gp" data-type="num" data-table="def">GP</th>
-  <th data-col="record" data-type="rec" data-table="def">Record</th>
-  <th data-col="conf" data-type="rec" data-table="def">Conf</th>
-  <th data-col="tempo" data-type="num" data-table="def">TEMPO</th>
-  <th data-col="ortg" data-type="num" data-table="def">ORTG</th>
-  <th data-col="drtg" data-type="num" data-table="def">DRTG</th>
-  <th data-col="net_rtg" data-type="num" data-table="def" class="active desc">NET RTG</th>
-  <th data-col="opp_adjust" data-type="num" data-table="def" title="Opponent Adjust: Red bar = plays UP to competition. Blue bar = crushes weak opponents but disappoints vs strong. Near zero = consistent.">OPP ADJ</th>
-  <th data-col="pace_adjust" data-type="num" data-table="def" title="Pace Adjust: Orange bar = better in up-tempo games. Blue bar = better in slow-paced games. Near zero = consistent regardless of pace.">PACE ADJ</th>
-  <th data-col="opp_ortg" data-type="num" data-table="def">Opp ORTG</th>
-  <th data-col="opp_drtg_sos" data-type="num" data-table="def">Opp DRTG</th>
-  <th data-col="sos" data-type="num" data-table="def">SOS</th>
-  <th data-col="ncsos" data-type="num" data-table="def">NCSOS</th>
-  <th data-col="opp_efg_pct" data-type="num" data-table="def">Opp eFG%</th>
-  <th data-col="dreb_pct" data-type="num" data-table="def">DREB%</th>
-  <th data-col="opp_tov_pct" data-type="num" data-table="def">Opp TOV%</th>
-  <th data-col="opp_ft_rate" data-type="num" data-table="def">Opp FTR</th>
+  <th rowspan="2" data-col="rank" data-type="num" data-table="def" style="vertical-align:bottom">#</th>
+  <th rowspan="2" data-col="team" data-type="str" data-table="def" style="vertical-align:bottom">Team</th>
+  <th rowspan="2" data-col="gp" data-type="num" data-table="def" style="vertical-align:bottom">GP</th>
+  <th rowspan="2" data-col="record" data-type="rec" data-table="def" style="vertical-align:bottom">Record</th>
+  <th rowspan="2" data-col="conf" data-type="rec" data-table="def" style="vertical-align:bottom">Conf</th>
+  <th rowspan="2" data-col="tempo" data-type="num" data-table="def" style="vertical-align:bottom">TEMPO</th>
+  <th rowspan="2" data-col="ortg" data-type="num" data-table="def" style="vertical-align:bottom">ORTG</th>
+  <th rowspan="2" data-col="drtg" data-type="num" data-table="def" style="vertical-align:bottom">DRTG</th>
+  <th rowspan="2" data-col="net_rtg" data-type="num" data-table="def" class="active desc" style="vertical-align:bottom">NET RTG</th>
+  <th colspan="4" class="ff-grp ff-off">Offense</th>
+  <th colspan="4" class="ff-grp ff-def">Defense</th>
+</tr>
+<tr>
+  <th data-col="efg_pct" data-type="num" data-table="def" class="ff-off ff-first">eFG%</th>
+  <th data-col="tov_pct" data-type="num" data-table="def" class="ff-off">TOV%</th>
+  <th data-col="oreb_pct" data-type="num" data-table="def" class="ff-off">OREB%</th>
+  <th data-col="ft_rate" data-type="num" data-table="def" class="ff-off">FTR</th>
+  <th data-col="opp_efg_pct" data-type="num" data-table="def" class="ff-def ff-first">Opp eFG%</th>
+  <th data-col="dreb_pct" data-type="num" data-table="def" class="ff-def">DREB%</th>
+  <th data-col="opp_tov_pct" data-type="num" data-table="def" class="ff-def">Opp TOV%</th>
+  <th data-col="opp_ft_rate" data-type="num" data-table="def" class="ff-def">Opp FTR</th>
 </tr>
 </thead>
 <tbody id="team-defense-tbody"></tbody>
@@ -7945,23 +7986,24 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th rowspan="2" data-col="team" data-type="str" data-table="advd" style="cursor:pointer;vertical-align:bottom;text-align:left" onclick="doAdvDefSort('team','str')">Team</th>
   <th rowspan="2" data-col="gp" data-type="num" data-table="advd" style="cursor:pointer;vertical-align:bottom" onclick="doAdvDefSort('gp','num')">GP</th>
   <th rowspan="2" data-col="drtg" data-type="num" data-table="advd" style="cursor:pointer;vertical-align:bottom" onclick="doAdvDefSort('drtg','num')">DRTg</th>
-  <th colspan="8" style="text-align:center;border-bottom:1px solid #c9d1db;border-left:1px solid #c9d1db;font-size:0.68rem;color:#6b7684;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">Defense Overall</th>
-  <th colspan="5" style="text-align:center;border-bottom:1px solid #c9d1db;border-left:1px solid #c9d1db;font-size:0.68rem;color:#6b7684;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">Foul Tendencies</th>
+  <th colspan="4" style="text-align:center;border-bottom:1px solid #c9d1db;border-left:1px solid #c9d1db;font-size:0.68rem;color:#6b7684;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">Shooting Allowed</th>
+  <th colspan="5" style="text-align:center;border-bottom:1px solid #c9d1db;border-left:1px solid #c9d1db;font-size:0.68rem;color:#6b7684;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">Disruption</th>
+  <th colspan="4" style="text-align:center;border-bottom:1px solid #c9d1db;border-left:1px solid #c9d1db;font-size:0.68rem;color:#6b7684;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">Play Style</th>
 </tr>
 <tr>
-  <th data-col="drebpg" data-type="num" data-table="advd" style="cursor:pointer;border-left:1px solid #c9d1db" onclick="doAdvDefSort('drebpg','num')">DRB</th>
-  <th data-col="dreb_pct" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('dreb_pct','num')">DRB%</th>
-  <th data-col="spg" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('spg','num')">STL</th>
+  <th data-col="opp_ts_pct" data-type="num" data-table="advd" style="cursor:pointer;border-left:1px solid #c9d1db" onclick="doAdvDefSort('opp_ts_pct','num')">Opp TS%</th>
+  <th data-col="opp_twop" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('opp_twop','num')">Opp 2P%</th>
+  <th data-col="opp_tpp" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('opp_tpp','num')">Opp 3P%</th>
+  <th data-col="opp_ftp" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('opp_ftp','num')">Opp FT%</th>
+  <th data-col="opp_ast_pct" data-type="num" data-table="advd" style="cursor:pointer;border-left:1px solid #c9d1db" onclick="doAdvDefSort('opp_ast_pct','num')">Opp AST%</th>
+  <th data-col="opp_tov_pct" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('opp_tov_pct','num')">Opp TOV%</th>
   <th data-col="stl_pct" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('stl_pct','num')">STL%</th>
-  <th data-col="stl_to" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('stl_to','num')">STL/TOV</th>
-  <th data-col="bpg" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('bpg','num')">BLK</th>
   <th data-col="blk_pct" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('blk_pct','num')">BLK%</th>
   <th data-col="hkm_pct" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('hkm_pct','num')">HKM%</th>
-  <th data-col="pf_total" data-type="num" data-table="advd" style="cursor:pointer;border-left:1px solid #c9d1db" onclick="doAdvDefSort('pf_total','num')">PF</th>
-  <th data-col="pfpg" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('pfpg','num')">PF/G</th>
+  <th data-col="dreb_pct" data-type="num" data-table="advd" style="cursor:pointer;border-left:1px solid #c9d1db" onclick="doAdvDefSort('dreb_pct','num')">DRB%</th>
+  <th data-col="opp_ft_rate" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('opp_ft_rate','num')">Opp FTA Rate</th>
+  <th data-col="opp_tpa_pct" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('opp_tpa_pct','num')">Opp 3PAr</th>
   <th data-col="pf_eff" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('pf_eff','num')">PF Eff</th>
-  <th data-col="stl_pf" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('stl_pf','num')">STL/PF</th>
-  <th data-col="blk_pf" data-type="num" data-table="advd" style="cursor:pointer" onclick="doAdvDefSort('blk_pf','num')">BLK/PF</th>
 </tr>
 </thead>
 <tbody id="team-adv-defense-tbody"></tbody>
@@ -10292,10 +10334,7 @@ function __switchSeasonNow(season) {{
   buildTeamPanel();
   const modeSel = document.getElementById('team-mode-select');
   const mode = modeSel ? modeSel.value : 'advanced';
-  const isDefense = document.getElementById('btn-defense') && document.getElementById('btn-defense').classList.contains('active');
-  const subLabel = isDefense
-    ? 'Opponent Per-Game Averages & Defensive Analytics'
-    : (mode === 'basic' ? 'Per-Game Averages' : 'Per-Game Averages & Advanced Analytics');
+  const subLabel = teamModeSubtitle(mode);
   document.getElementById('btn-season-17').classList.remove('active');
   document.getElementById('btn-season-18').classList.remove('active');
   document.getElementById('btn-season-19').classList.remove('active');
@@ -10518,7 +10557,7 @@ function mpGoldGame(g) {{ return (g.winner === 'Moorpark' || g.loser === 'Moorpa
 
 function highlightCol(tbody, col) {{
   const table = tbody.closest('table');
-  const ths = Array.from(table.querySelectorAll('thead th'));
+  const ths = Array.from(table.querySelectorAll('thead th')).filter(th => th.dataset.col);
   const idx = ths.findIndex(th => th.dataset.col === col);
   if (idx < 0) return;
   tbody.querySelectorAll('tr').forEach(tr => {{
@@ -10626,12 +10665,15 @@ const ADV_CATS = [
   {{key:'tpr',       label:'3PR',    desc:'Three-point rate — 3PA / FGA, the share of his shots that are threes', asc:false}},
   {{key:'ftp',       label:'FT%',    desc:'Free throw percentage',                                 asc:false}},
   {{key:'bpm2',      label:'OBPM',   desc:'In-house strict box-score BPM 2.0',                      asc:false}},
+  {{key:'bpr',       label:'OBPR',   desc:'Bayesian Performance Rating (EvanMiya method, fitted to CCC play-by-play)', asc:false}},
   {{key:'per',       label:'PER',    desc:'Player Efficiency Rating (Hollinger; league average = 15)', asc:false}},
   {{key:'ws',        label:'OWS',    desc:'Win Shares — OWS, DWS, WS and WS/40 (Dean Oliver box-score method, normalized so league total = total wins)', asc:false}},
 ];
 let bpm2SortCol = 'bpm';
 let bpm2SortDir = 'desc';
 let wsSortCol = 'ws';
+let bprSortCol = 'bpr';
+let bprSortDir = 'desc';
 let wsSortDir = 'desc';
 let ortgView = 'kenpom';   // the ORtg leaderboard: 'kenpom' (six %Poss bands) or 'tiers' (three, every team, est marked)
 let porpView = 'real';     // the PRPG! leaderboard: 'real' (real minutes only) or 'all' (PRPG! (est) for the other teams too)
@@ -10874,6 +10916,48 @@ function renderWs(data) {{
   }});
 }}
 
+function sortBpr(col) {{
+  if (bprSortCol === col) {{
+    bprSortDir = bprSortDir === 'desc' ? 'asc' : 'desc';
+  }} else {{
+    bprSortCol = col;
+    bprSortDir = 'desc';
+  }}
+  if (indCat === 'bpr') renderAdv(getFilteredPlayers(), 'bpr');
+}}
+
+// BPR (compute_bpr.py): box stats weighted by what they say about on-court results, then the play-by-play stints
+// (teammates and opponents on the floor adjusted for), shrunk toward that box prior. CCC average = 0.
+function renderBpr(data) {{
+  const tb = document.getElementById('adv-tbody');
+  if (!tb) return;
+  tb.innerHTML = '';
+  document.querySelectorAll('.bpr-th').forEach(th => th.style.display = '');
+  const volumeTh = document.getElementById('adv-volume-th');
+  if (volumeTh) volumeTh.style.display = 'none';
+  const statTh = document.getElementById('adv-stat-th');
+  if (statTh) {{
+    statTh.textContent = 'OBPR';
+    statTh.title = 'Offensive BPR: points per 100 possessions above CCC average, with nine average players';
+    statTh.style.cursor = 'pointer';
+    statTh.onclick = () => sortBpr('obpr');
+  }}
+  const f = (v, d) => v == null ? '—' : Number(v).toFixed(d);
+  const sg = v => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(1);
+  const pool = data
+    .filter(p => p.bpr != null)
+    .sort((a, b) => {{
+      const va = Number(a[bprSortCol] ?? -Infinity), vb = Number(b[bprSortCol] ?? -Infinity);
+      return bprSortDir === 'asc' ? va - vb : vb - va;
+    }});
+  pool.forEach((p, i) => {{
+    const tr = tb.insertRow();
+    const schoolDisplay = p.school === 'La Pierce' ? 'LA Pierce' : p.school;
+    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{f(p.obpr, 2)}}</td><td>${{f(p.dbpr, 2)}}</td><td><b>${{f(p.bpr, 2)}}</b></td><td>${{f(p.box_bpr, 2)}}</td><td>${{f(p.bpm_role, 1)}}</td><td>${{p.bpr_poss || '—'}}</td><td>${{p.bpr_poss ? sg(p.bpr_aem) : '—'}}</td><td>${{p.bpr_poss ? (p.bpr_pm > 0 ? '+' : '') + p.bpr_pm : '—'}}</td>`;
+    if (p.school === 'Moorpark') tr.querySelectorAll('td').forEach(td => td.style.background = '#ffe599');
+  }});
+}}
+
 function renderBpm2(data) {{
   const tb = document.getElementById('adv-tbody');
   if (!tb) return;
@@ -10920,6 +11004,7 @@ function renderAdv(data, catKey) {{
   tb.innerHTML = '';
   document.querySelectorAll('.bpm2-th').forEach(th => th.style.display = 'none');
   document.querySelectorAll('.ws-th').forEach(th => th.style.display = 'none');
+  document.querySelectorAll('.bpr-th').forEach(th => th.style.display = 'none');
   const statTh = document.getElementById('adv-stat-th');
   const volumeTh = document.getElementById('adv-volume-th');
   const showMakeAttempt = ADV_MAKE_ATTEMPT_CAT_KEYS.has(catKey);
@@ -10934,6 +11019,10 @@ function renderAdv(data, catKey) {{
   }}
   if (catKey === 'ws') {{
     renderWs(data);
+    return;
+  }}
+  if (catKey === 'bpr') {{
+    renderBpr(data);
     return;
   }}
   const qualified = data.filter(p => advCatQualifies(p, catKey));
@@ -11217,7 +11306,12 @@ function buildColRanks() {{
     drebpg:    rankCol(valid, 'drebpg',    false),
     spg:       rankCol(valid, 'spg',       false),
     bpg:       rankCol(valid, 'bpg',       false),
-    opp_tpa_pct: rankCol(valid, 'opp_tpa_pct', false),
+    opp_tpa_pct: rankCol(valid, 'opp_tpa_pct', true),
+    opp_ts_pct:  rankCol(valid, 'opp_ts_pct',  true),
+    opp_twop:    rankCol(valid, 'opp_twop',    true),
+    opp_tpp:     rankCol(valid, 'opp_tpp',     true),
+    opp_ftp:     rankCol(valid, 'opp_ftp',     true),
+    opp_ast_pct: rankCol(valid, 'opp_ast_pct', true),
     pfpg:      rankCol(valid.filter(d => !d.pf_unreliable), 'pfpg',   true),
     pf_eff:    rankCol(valid.filter(d => !d.pf_unreliable), 'pf_eff', false),
     stl_pf:    rankCol(valid.filter(d => !d.pf_unreliable), 'stl_pf', false),
@@ -11254,10 +11348,6 @@ function renderTeams(data) {{
       <td>${{Number(fs.sos).toFixed(1)}}${{rk('sos',t.team)}}</td>
       <td>${{Number(fs.ncsos).toFixed(1)}}${{rk('ncsos',t.team)}}</td>
       <td>${{t.luck != null ? (t.luck >= 0 ? '+' : '') + t.luck.toFixed(2) : '—'}}${{rk('luck',t.team)}}</td>
-      <td>${{Number(t.efg_pct).toFixed(1)}}${{rk('efg_pct',t.team)}}</td>
-      <td>${{Number(t.oreb_pct).toFixed(1)}}${{rk('oreb_pct',t.team)}}</td>
-      <td>${{Number(t.tov_pct).toFixed(1)}}${{rk('tov_pct',t.team)}}</td>
-      <td>${{Number(t.ft_rate).toFixed(1)}}${{rk('ft_rate',t.team)}}</td>
     `;
     applyTeamStatsRowColor(tr, t.team);
     tb.appendChild(tr);
@@ -11434,16 +11524,14 @@ function renderDefense(data) {{
       <td>${{Number(t.ortg).toFixed(1)}}${{rk('ortg',t.team)}}</td>
       <td>${{Number(t.drtg).toFixed(1)}}${{rk('drtg',t.team)}}</td>
       <td>${{Number(t.net_rtg).toFixed(1)}}${{rk('net_rtg',t.team)}}</td>
-      <td style="padding:0 4px"><div class="opp-bar-wrap" data-opptip="${{getOppAdjMsg(t.team, t.opp_adjust)}}"><div style="position:relative;width:50px;height:14px;background:transparent;border-radius:2px"><div style="position:absolute;top:0;height:100%;border-radius:2px;${{t.opp_adjust >= 0 ? `left:50%;width:${{Math.min(Math.abs(t.opp_adjust)/0.35*50,50)}}%;background:#c0564a` : `right:50%;width:${{Math.min(Math.abs(t.opp_adjust)/0.35*50,50)}}%;background:#4a7fb5`}}"></div><div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:#aab3bf"></div></div></div></td>
-      <td style="padding:0 4px"><div class="pace-bar-wrap" data-pacetip="${{getPaceAdjMsg(t.team, t.pace_adjust)}}"><div style="position:relative;width:50px;height:14px;background:transparent;border-radius:2px"><div style="position:absolute;top:0;height:100%;border-radius:2px;${{t.pace_adjust >= 0 ? `left:50%;width:${{Math.min(Math.abs(t.pace_adjust)/0.35*50,50)}}%;background:#d08437` : `right:50%;width:${{Math.min(Math.abs(t.pace_adjust)/0.35*50,50)}}%;background:#4a7fb5`}}"></div><div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:#aab3bf"></div></div></div></td>
-      <td>${{Number(fs.opp_ortg).toFixed(1)}}${{rk('opp_ortg',t.team)}}</td>
-      <td>${{Number(fs.opp_drtg_sos).toFixed(1)}}${{rk('opp_drtg_sos',t.team)}}</td>
-      <td>${{Number(fs.sos).toFixed(1)}}${{rk('sos',t.team)}}</td>
-      <td>${{Number(fs.ncsos).toFixed(1)}}${{rk('ncsos',t.team)}}</td>
-      <td>${{Number(t.opp_efg_pct).toFixed(1)}}${{rk('opp_efg_pct',t.team)}}</td>
-      <td>${{Number(t.dreb_pct).toFixed(1)}}${{rk('dreb_pct',t.team)}}</td>
-      <td>${{Number(t.opp_tov_pct).toFixed(1)}}${{rk('opp_tov_pct',t.team)}}</td>
-      <td>${{Number(t.opp_ft_rate).toFixed(1)}}${{rk('opp_ft_rate',t.team)}}</td>
+      <td style="border-left:2px solid #9aa5b1">${{__n1(t.efg_pct)}}${{rk('efg_pct',t.team)}}</td>
+      <td>${{__n1(t.tov_pct)}}${{rk('tov_pct',t.team)}}</td>
+      <td>${{__n1(t.oreb_pct)}}${{rk('oreb_pct',t.team)}}</td>
+      <td>${{__n1(t.ft_rate)}}${{rk('ft_rate',t.team)}}</td>
+      <td style="border-left:2px solid #9aa5b1">${{__n1(t.opp_efg_pct)}}${{rk('opp_efg_pct',t.team)}}</td>
+      <td>${{__n1(t.dreb_pct)}}${{rk('dreb_pct',t.team)}}</td>
+      <td>${{__n1(t.opp_tov_pct)}}${{rk('opp_tov_pct',t.team)}}</td>
+      <td>${{__n1(t.opp_ft_rate)}}${{rk('opp_ft_rate',t.team)}}</td>
     `;
     applyTeamStatsRowColor(tr, t.team);
     tb.appendChild(tr);
@@ -14738,76 +14826,37 @@ function showView(view) {{
   }}
 }}
 
+// Team Stats: the Mode dropdown picks the table (the Offense / Defense toggle is gone, 12/11/2026). showTeamSub keeps
+// its name for old callers; its argument is ignored.
+function teamModeSubtitle(mode) {{   // a function (hoisted): the page calls showTeamSub while loading
+  return {{ advanced: 'Per-Game Averages & Advanced Analytics', basic: 'Per-Game Averages',
+            four_factors: 'Four Factors \u2014 Offense & Defense', adv_offense: 'Advanced Offensive Analytics',
+            adv_defense: 'Advanced Defensive Analytics' }}[mode] || 'Per-Game Averages & Advanced Analytics';
+}}
 function showTeamSub(sub) {{
-  const offDiv     = document.getElementById('team-view');
-  const defDiv     = document.getElementById('team-defense-view');
-  const basicOff   = document.getElementById('team-basic-view');
-  const basicDef   = document.getElementById('team-basic-defense-view');
-  const advOff     = document.getElementById('team-adv-offense-view');
-  const advDef     = document.getElementById('team-adv-defense-view');
-  const subtitle   = document.getElementById('page-subtitle');
-  const btnOff     = document.getElementById('btn-offense');
-  const btnDef     = document.getElementById('btn-defense');
   const yr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
-
-  // Hide all tables first
-  offDiv.style.display   = 'none';
-  defDiv.style.display   = 'none';
-  if (basicOff) basicOff.style.display = 'none';
-  if (basicDef) basicDef.style.display = 'none';
-  if (advOff)   advOff.style.display   = 'none';
-  if (advDef)   advDef.style.display   = 'none';
-
-  if (sub === 'defense') {{
-    if (btnOff) btnOff.classList.remove('active');
-    if (btnDef) btnDef.classList.add('active');
-    if (currentTeamMode === 'basic') {{
-      if (basicDef) {{ basicDef.style.display = 'block'; renderTeamsBasicDefense(getFilteredTeams()); }}
-      subtitle.textContent = yr + ' Season \u2014 Opponent Per-Game Averages';
-    }} else if (currentTeamMode === 'adv_defense') {{
-      if (advDef) {{ advDef.style.display = 'block'; renderTeamsAdvDefense(getFilteredTeams()); }}
-      subtitle.textContent = yr + ' Season \u2014 Advanced Defensive Analytics';
-    }} else {{
-      defDiv.style.display = 'block';
-      subtitle.textContent = yr + ' Season \u2014 Opponent Per-Game Averages & Defensive Analytics';
-    }}
-  }} else {{
-    if (btnOff) btnOff.classList.add('active');
-    if (btnDef) btnDef.classList.remove('active');
-    if (currentTeamMode === 'basic') {{
-      if (basicOff) {{ basicOff.style.display = 'block'; renderTeamsBasic(getFilteredTeams()); }}
-      subtitle.textContent = yr + ' Season \u2014 Per-Game Averages';
-    }} else if (currentTeamMode === 'adv_offense') {{
-      if (advOff) {{ advOff.style.display = 'block'; renderTeamsAdvOffense(getFilteredTeams()); }}
-      subtitle.textContent = yr + ' Season \u2014 Advanced Offensive Analytics';
-    }} else {{
-      offDiv.style.display = 'block';
-      subtitle.textContent = yr + ' Season \u2014 Per-Game Averages & Advanced Analytics';
-      applyTeamModeOffenseColumns();
-    }}
-  }}
+  const views = {{ advanced: 'team-view', basic: 'team-basic-view', four_factors: 'team-defense-view',
+                   adv_offense: 'team-adv-offense-view', adv_defense: 'team-adv-defense-view' }};
+  ['team-view','team-defense-view','team-basic-view','team-basic-defense-view','team-adv-offense-view','team-adv-defense-view'].forEach(id => {{
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  }});
+  const mode = views[currentTeamMode] ? currentTeamMode : 'advanced';
+  const el = document.getElementById(views[mode]);
+  if (el) el.style.display = 'block';
+  const data = getFilteredTeams();
+  if (mode === 'basic') renderTeamsBasic(data);
+  else if (mode === 'four_factors') renderDefense(data);
+  else if (mode === 'adv_offense') renderTeamsAdvOffense(data);
+  else if (mode === 'adv_defense') renderTeamsAdvDefense(data);
+  else applyTeamModeOffenseColumns();
+  document.getElementById('page-subtitle').textContent = yr + ' Season \u2014 ' + teamModeSubtitle(mode);
 }}
 
 function onTeamModeChange(mode) {{
   currentTeamMode = mode || 'advanced';
   const modeSel = document.getElementById('team-mode-select');
   if (modeSel && modeSel.value !== currentTeamMode) modeSel.value = currentTeamMode;
-  const btnOff = document.getElementById('btn-offense');
-  const btnDef = document.getElementById('btn-defense');
-  if (currentTeamMode === 'adv_offense') {{
-    if (btnOff) btnOff.style.display = 'none';
-    if (btnDef) btnDef.style.display = 'none';
-    showTeamSub('offense');
-  }} else if (currentTeamMode === 'adv_defense') {{
-    if (btnOff) btnOff.style.display = 'none';
-    if (btnDef) btnDef.style.display = 'none';
-    showTeamSub('defense');
-  }} else {{
-    if (btnOff) btnOff.style.display = '';
-    if (btnDef) btnDef.style.display = '';
-    const currentSub = (btnDef && btnDef.classList.contains('active')) ? 'defense' : 'offense';
-    showTeamSub(currentSub);
-  }}
+  showTeamSub();
 }}
 
 function _basicSortHelper(col, type, curSortCol, curSortDir) {{
@@ -14927,19 +14976,19 @@ function renderTeamsAdvDefense(data) {{
       <td style="text-align:left;font-weight:700">${{teamPageLink(t.team)}}</td>
       <td>${{fs.gp}}</td>
       <td>${{Number(t.drtg).toFixed(1)}}${{rk('drtg',t.team)}}</td>
-      <td>${{Number(t.drebpg).toFixed(1)}}${{rk('drebpg',t.team)}}</td>
-      <td>${{Number(t.dreb_pct).toFixed(1)}}${{rk('dreb_pct',t.team)}}</td>
-      <td>${{Number(t.spg).toFixed(1)}}${{rk('spg',t.team)}}</td>
-      <td>${{Number(t.stl_pct || 0).toFixed(1)}}${{rk('stl_pct',t.team)}}</td>
-      <td>${{Number(t.stl_to || 0).toFixed(2)}}${{rk('stl_to',t.team)}}</td>
-      <td>${{Number(t.bpg).toFixed(1)}}${{rk('bpg',t.team)}}</td>
-      <td>${{Number(t.blk_pct || 0).toFixed(1)}}${{rk('blk_pct',t.team)}}</td>
-      <td>${{Number(t.hkm_pct || 0).toFixed(1)}}${{rk('hkm_pct',t.team)}}</td>
-      <td>${{t.pf_unreliable ? '<span style="color:#666">--</span>' : Number(t.pf_total || 0)}}</td>
-      <td>${{t.pf_unreliable ? '<span style="color:#666">--</span>' : (Number(t.pfpg || 0).toFixed(1) + rk('pfpg',t.team))}}</td>
+      <td>${{__n1(t.opp_ts_pct)}}${{rk('opp_ts_pct',t.team)}}</td>
+      <td>${{__n1(t.opp_twop)}}${{rk('opp_twop',t.team)}}</td>
+      <td>${{__n1(t.opp_tpp)}}${{rk('opp_tpp',t.team)}}</td>
+      <td>${{__n1(t.opp_ftp)}}${{rk('opp_ftp',t.team)}}</td>
+      <td>${{__n1(t.opp_ast_pct)}}${{rk('opp_ast_pct',t.team)}}</td>
+      <td>${{__n1(t.opp_tov_pct)}}${{rk('opp_tov_pct',t.team)}}</td>
+      <td>${{__n1(t.stl_pct)}}${{rk('stl_pct',t.team)}}</td>
+      <td>${{__n1(t.blk_pct)}}${{rk('blk_pct',t.team)}}</td>
+      <td>${{__n1(t.hkm_pct)}}${{rk('hkm_pct',t.team)}}</td>
+      <td>${{__n1(t.dreb_pct)}}${{rk('dreb_pct',t.team)}}</td>
+      <td>${{__n1(t.opp_ft_rate)}}${{rk('opp_ft_rate',t.team)}}</td>
+      <td>${{__n1(t.opp_tpa_pct)}}${{rk('opp_tpa_pct',t.team)}}</td>
       <td>${{t.pf_unreliable ? '<span style="color:#666">--</span>' : (Number(t.pf_eff || 0).toFixed(2) + rk('pf_eff',t.team))}}</td>
-      <td>${{t.pf_unreliable ? '<span style="color:#666">--</span>' : (Number(t.stl_pf || 0).toFixed(2) + rk('stl_pf',t.team))}}</td>
-      <td>${{t.pf_unreliable ? '<span style="color:#666">--</span>' : (Number(t.blk_pf || 0).toFixed(2) + rk('blk_pf',t.team))}}</td>
     `;
     applyTeamStatsRowColor(tr, t.team);
     tb.appendChild(tr);
@@ -14947,7 +14996,7 @@ function renderTeamsAdvDefense(data) {{
 }}
 
 function doAdvDefSort(col, type) {{
-  const lowBetter = new Set(['drtg','pf_total','pfpg']);
+  const lowBetter = new Set(['drtg','pf_total','pfpg','opp_ts_pct','opp_twop','opp_tpp','opp_ftp','opp_ast_pct','opp_ft_rate','opp_tpa_pct']);
   let newDir;
   if (col === advDefSortCol) {{
     newDir = advDefSortDir === 'desc' ? 'asc' : 'desc';

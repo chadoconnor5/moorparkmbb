@@ -1130,6 +1130,24 @@ def _roster_pos(c):
         c._rpos = synergy_roles.roster_positions(c.team, c.season)
     return c._rpos
 
+def _bpm_role(c, name):
+    """BPM 2.0's offensive role (1 creator - 5 receiver) and position (1 PG - 5 C) for a player, from
+    internal_data/ccc_bpm_<season>.json (compute_ccc_bpm.py); None without one."""
+    if not hasattr(c, '_bpmrole'):
+        import re as _re
+        key = lambda n: _re.sub(r'[^a-z0-9]+', '', (n or '').lower())
+        c._bpmkey, c._bpmrole = key, {}
+        path = os.path.join(HERE, 'internal_data', f'ccc_bpm_{c.season.replace("-", "_")}.json')
+        if os.path.exists(path):
+            for r in json.load(open(path)).get('players', []):
+                if r.get('team') == c.team and r.get('creation_role') is not None:
+                    c._bpmrole[key(r.get('player'))] = (r['creation_role'], r.get('position_scale'))
+    return c._bpmrole.get(c._bpmkey(name))
+
+def bpm_role_text(role):
+    """BPM 2.0's offensive role on its 1 (creator) - 5 (receiver) scale, one decimal."""
+    return f'{float(role):.1f}'
+
 def syn_rows(c, p):
     """The Moorpark report's Synergy rows under a player's header: archetypes and play-type mix, the left-hand driver flag,
     the shot profile strip, and the written scouting notes from the export."""
@@ -1141,6 +1159,8 @@ def syn_rows(c, p):
     cre = pbp_creation.player(c.season, c.team, p['name'])   # who creates his shots (play-by-play, 2026-27 on)
     out = []
     cells = [Paragraph(f'<b>Synergy Archetype:</b>  {synergy_archetype(pos, sa, tot, avg.get("AST", 0), adv, _roster_pos(c).get(p['name']), cre) or '—'}', S(8.5, False, GOLD))]
+    br = _bpm_role(c, p['name'])
+    if br: cells.append(Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD)))
     bi = bball_index_archetype(pos, adv, tot, sa)
     if bi: cells.append(Paragraph(f'<b>bball-index Archetype:</b>  {bi}', S(8.5, False, colors.HexColor('#6fa8ff'))))
     if sa.get('scoring_summary'): cells.append(P(x_(sa['scoring_summary']), S(7.5, False, colors.HexColor('#aab8d0')), 'note'))
@@ -1499,7 +1519,16 @@ def player_card(c, p):
                             S(8, False, WHITE, TA_RIGHT))]], colWidths=[2.9 * inch, 2.5 * inch, 2.1 * inch])
     hdr.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), DARK), ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
         ('LEFTPADDING', (0, 0), (-1, -1), 8), ('RIGHTPADDING', (0, 0), (-1, -1), 8), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]))
-    items = [hdr] + syn_rows(c, p)
+    sr = syn_rows(c, p)
+    if not sr:   # no Synergy page: BPM Role still shows (it comes from the box score), in the same strip
+        br = _bpm_role(c, name)
+        if br:
+            t = Table([[Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD))]],
+                      colWidths=[7.5 * inch])
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#0d1a2e')), ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+                                   ('LEFTPADDING', (0, 0), (-1, -1), 10), ('RIGHTPADDING', (0, 0), (-1, -1), 10), ('BOX', (0, 0), (-1, -1), 0.5, BLUE)]))
+            sr = [t]
+    items = [hdr] + sr
     txt = narrative(c, p, 0)
     sb = syn_board_sentence(c, name)
     if sb: txt += ' ' + sb
