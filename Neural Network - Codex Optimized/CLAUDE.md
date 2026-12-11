@@ -807,3 +807,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   Opp TS% / 2P% / 3P% / FT%, Opp AST% (opp_ast_pct, same measure as each builder's ast_pct), Opp TOV%, STL%, BLK%, HKM%,
   DRB%, Opp FTA Rate, Opp 3PAr, PF Eff; no raw counts). The opponent per-game table (team-basic-defense-view) is no
   longer shown.
+- Team page Basic table game splits (12/11/2026): a dropdown beside Basic / Advanced (Full Season, Wins, Losses, Home,
+  Away, Neutral, Away + Neutral, Conference (W / L / Home / Away), Non-Conference (W / L), Last 5 / 10, Quad 1A / 1 / 2 /
+  1+2 / 3 / 4: GAME_SPLITS) rebuilds the per-game lines in the page from that season's box scores (GAME_BOXES, loaded
+  on demand; __splitTeamGames / __splitBasicRow); quads by the Misc -> Quads rule on the opponent's current net rank.
+- Jersey 00 (12/11/2026): box scores write some 0s as 00 (Derek Peterson, West LA, #0 in some, #00 in others), so 00
+  shows as 0 unless a different player on the team wears 0: leaderboard jerseys and box scores (_single_zero), the
+  play-by-play lineups (compute_pbp_lineups._zero_jerseys), the typed-in rosters (season_rosters, which also drops
+  padding: Santa Ana's "03" is 3) and the scouting reports' numbers.
+- Charts: a grey double-arrow crosshair at the plotted points' average on each axis, behind the bubbles (.chart-avg).

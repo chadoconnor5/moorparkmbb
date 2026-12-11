@@ -25,11 +25,17 @@ def load(season=DEFAULT_SEASON):
         rows = []
         for p in players:
             num = str(p.get("number") or "").strip()
+            num = num if num in ("0", "00") else (num.lstrip("0") or num)   # some pages pad: "03" is #3
             name = re.sub(r"\s+", " ", f"{p.get('first') or ''} {p.get('last') or ''}").strip()
             if not num or not name:
                 continue
             rows.append({"num": num, "name": name, "pos": p.get("site_position") or "",
                          "ht": p.get("height") or "", "yr": p.get("year") or ""})
+        nums = {r["num"] for r in rows}
+        if "00" in nums and "0" not in nums:   # 00 shows as 0 unless the team has both
+            for r in rows:
+                if r["num"] == "00":
+                    r["num"] = "0"
         if rows:
             out[f.parent.name] = sorted(rows, key=lambda r: _num_key(r["num"]))
     return out

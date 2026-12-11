@@ -216,6 +216,8 @@ def load(team, season):
             if r['name'] in names: c.num[r['name']] = r['num']
     except Exception:
         pass
+    if '00' in c.num.values() and '0' not in c.num.values():   # 00 only when another player wears 0
+        c.num = {k: ('0' if v == '00' else v) for k, v in c.num.items()}
     dates = sorted(md(g['date']) for g in c.game_log)
     cut = dates[-GONE_GAMES] if logs_ok and len(dates) >= GONE_GAMES else None
     # Minutes are reliable when the box scores add up to most of a game's 200 player-minutes; on teams whose stat crews don't
