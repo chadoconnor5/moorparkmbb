@@ -939,7 +939,7 @@ _CACHE_DIR = Path("internal_data/cache/leaderboard")
 # the build reads, so every PC rebuilds its cache once instead of reusing files without it. v2: past-season player
 # files cached before the qualified flag ("q") and positions ("pos") existed kept every past season out of Similar
 # Players (only 2026-27 players matched, even on the 2024-25 pages).
-_CACHE_V = 3   # v3 (12/2/2026): 2016-17 added, 2017-18 re-rated with it as its prior
+_CACHE_V = 4   # v4 (12/11/2026): BPR fields on player rows; v3 v3 (12/2/2026): 2016-17 added, 2017-18 re-rated with it as its prior
 STATS_DIR = Path("2026-27 Team Statistics")
 STATS_DIR_2025 = Path("2025-26 Team Statistics")
 STATS_DIR_2024 = Path("2024-25 Team Statistics")
@@ -1013,6 +1013,27 @@ def _load_bpm_rows(season="2025-26"):
             except ValueError:
                 continue
     return bpm_map
+
+
+def _load_bpr_rows(season="2025-26"):
+    """CCC BPR rows (compute_bpr.py -> internal_data/ccc_bpr_<season>.csv) by (team, player key); {} without the
+    file (seasons with no play-by-play stints)."""
+    out = {}
+    path = Path(f"internal_data/ccc_bpr_{season.replace('-', '_')}.csv")
+    if not path.exists():
+        return out
+    num = lambda v, f=float: f(float(v)) if v not in (None, "") else None
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            try:
+                out[((row.get("team") or "").strip(), _bpm_player_key(row.get("player") or ""))] = {
+                    "obpr": num(row.get("obpr")), "dbpr": num(row.get("dbpr")), "bpr": num(row.get("bpr")),
+                    "box_bpr": num(row.get("box_bpr")), "bpr_poss": num(row.get("off_poss"), int),
+                    "bpr_aem": num(row.get("adj_eff_margin")), "bpr_pm": num(row.get("plus_minus"), int),
+                }
+            except ValueError:
+                continue
+    return out
 
 
 def _parse_height_to_inches(raw: str) -> int | None:
@@ -1639,6 +1660,7 @@ def load_players(stats_dir=None):
         stats_dir = STATS_DIR
     pos_map = _load_player_positions(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     bpm_map = _load_bpm_rows(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
+    bpr_map = _load_bpr_rows(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     # Roster class (Fr/So) is current-season only (scraped 2025-26 rosters).
     class_map = _load_player_class() if Path(stats_dir) == Path(STATS_DIR) else {}
     players = []
@@ -1731,6 +1753,8 @@ def load_players(stats_dir=None):
                 if _ftr is None:
                     _ftr = round(_fta / _fga * 100, 1) if _fga > 0 else 0.0
                 bpm_row = bpm_map.get((team, _bpm_player_key(clean_name)), {})
+                # BPR for the players BPM qualifies (the same pool)
+                bpr_row = bpr_map.get((team, _bpm_player_key(clean_name)), {}) if bpm_row else {}
                 players.append({
                     "name": _display_name(clean_name),
                     "school": team,
@@ -1792,6 +1816,7 @@ def load_players(stats_dir=None):
                     "dbpm": bpm_row.get("dbpm"),
                     "bpm": bpm_row.get("bpm"),
                     "vorp": bpm_row.get("vorp"),
+                    **{k: bpr_row.get(k) for k in ("obpr", "dbpr", "bpr", "box_bpr", "bpr_poss", "bpr_aem", "bpr_pm")},
                     "pprod": _adv.get("pprod"), "scposs": _adv.get("scposs"),
                     "_wsb": t,  # raw totals for Win Shares / PER; removed after attach_win_shares_per
                     "gs": gs_map.get(clean_name, 0),
@@ -7627,6 +7652,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <button class="adv-cat-btn" data-cat="tpr" onclick="switchIndCat('tpr')">3PR</button>
   <button class="adv-cat-btn" data-cat="ftp" onclick="switchIndCat('ftp')">FT%</button>
   <button class="adv-cat-btn" data-cat="bpm2" onclick="switchIndCat('bpm2')">BPM 2.0</button>
+  <button class="adv-cat-btn" data-cat="bpr" onclick="switchIndCat('bpr')">BPR</button>
   <button class="adv-cat-btn" data-cat="porp" onclick="switchIndCat('porp')">PRPG!</button>
   <button class="adv-cat-btn" data-cat="pir" onclick="switchIndCat('pir')">PIR</button>
   <button class="adv-cat-btn" data-cat="per" onclick="switchIndCat('per')">PER</button>
@@ -7681,6 +7707,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('dbpm')">DBPM</th>
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('bpm')">BPM</th>
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('vorp')">VORP</th>
+  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('dbpr')" title="Defensive BPR: points per 100 possessions fewer allowed than CCC average, with nine average players">DBPR</th>
+  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr')" title="BPR = OBPR + DBPR: points per 100 possessions better than the opponent with nine average players">BPR</th>
+  <th class="bpr-th" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('box_bpr')" title="Box BPR: his box stats alone, weighted by what each stat says about on-court results (the starting point for BPR)">Box BPR</th>
+  <th class="bpr-th" style="display:none;min-width:58px;cursor:pointer" onclick="sortBpr('bpr_poss')" title="Offensive possessions in clean play-by-play stretches (garbage time out)">Poss</th>
+  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr_aem')" title="Adj. team efficiency margin with him on the floor (opponents on the floor adjusted for)">Adj EM</th>
+  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpr_pm')" title="Points for minus points against with him on the floor (clean play-by-play stretches)">+/-</th>
   <th class="ws-th" style="display:none;min-width:60px;cursor:pointer" onclick="sortWs('dws')">DWS</th>
   <th class="ws-th" style="display:none;min-width:60px;cursor:pointer" onclick="sortWs('ws')">WS</th>
   <th class="ws-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortWs('ws40')">WS/40</th>
@@ -10626,12 +10658,15 @@ const ADV_CATS = [
   {{key:'tpr',       label:'3PR',    desc:'Three-point rate — 3PA / FGA, the share of his shots that are threes', asc:false}},
   {{key:'ftp',       label:'FT%',    desc:'Free throw percentage',                                 asc:false}},
   {{key:'bpm2',      label:'OBPM',   desc:'In-house strict box-score BPM 2.0',                      asc:false}},
+  {{key:'bpr',       label:'OBPR',   desc:'Bayesian Performance Rating (EvanMiya method, fitted to CCC play-by-play)', asc:false}},
   {{key:'per',       label:'PER',    desc:'Player Efficiency Rating (Hollinger; league average = 15)', asc:false}},
   {{key:'ws',        label:'OWS',    desc:'Win Shares — OWS, DWS, WS and WS/40 (Dean Oliver box-score method, normalized so league total = total wins)', asc:false}},
 ];
 let bpm2SortCol = 'bpm';
 let bpm2SortDir = 'desc';
 let wsSortCol = 'ws';
+let bprSortCol = 'bpr';
+let bprSortDir = 'desc';
 let wsSortDir = 'desc';
 let ortgView = 'kenpom';   // the ORtg leaderboard: 'kenpom' (six %Poss bands) or 'tiers' (three, every team, est marked)
 let porpView = 'real';     // the PRPG! leaderboard: 'real' (real minutes only) or 'all' (PRPG! (est) for the other teams too)
@@ -10874,6 +10909,48 @@ function renderWs(data) {{
   }});
 }}
 
+function sortBpr(col) {{
+  if (bprSortCol === col) {{
+    bprSortDir = bprSortDir === 'desc' ? 'asc' : 'desc';
+  }} else {{
+    bprSortCol = col;
+    bprSortDir = 'desc';
+  }}
+  if (indCat === 'bpr') renderAdv(getFilteredPlayers(), 'bpr');
+}}
+
+// BPR (compute_bpr.py): box stats weighted by what they say about on-court results, then the play-by-play stints
+// (teammates and opponents on the floor adjusted for), shrunk toward that box prior. CCC average = 0.
+function renderBpr(data) {{
+  const tb = document.getElementById('adv-tbody');
+  if (!tb) return;
+  tb.innerHTML = '';
+  document.querySelectorAll('.bpr-th').forEach(th => th.style.display = '');
+  const volumeTh = document.getElementById('adv-volume-th');
+  if (volumeTh) volumeTh.style.display = 'none';
+  const statTh = document.getElementById('adv-stat-th');
+  if (statTh) {{
+    statTh.textContent = 'OBPR';
+    statTh.title = 'Offensive BPR: points per 100 possessions above CCC average, with nine average players';
+    statTh.style.cursor = 'pointer';
+    statTh.onclick = () => sortBpr('obpr');
+  }}
+  const f = (v, d) => v == null ? '—' : Number(v).toFixed(d);
+  const sg = v => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(1);
+  const pool = data
+    .filter(p => p.bpr != null)
+    .sort((a, b) => {{
+      const va = Number(a[bprSortCol] ?? -Infinity), vb = Number(b[bprSortCol] ?? -Infinity);
+      return bprSortDir === 'asc' ? va - vb : vb - va;
+    }});
+  pool.forEach((p, i) => {{
+    const tr = tb.insertRow();
+    const schoolDisplay = p.school === 'La Pierce' ? 'LA Pierce' : p.school;
+    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{f(p.obpr, 2)}}</td><td>${{f(p.dbpr, 2)}}</td><td><b>${{f(p.bpr, 2)}}</b></td><td>${{f(p.box_bpr, 2)}}</td><td>${{p.bpr_poss || '—'}}</td><td>${{p.bpr_poss ? sg(p.bpr_aem) : '—'}}</td><td>${{p.bpr_poss ? (p.bpr_pm > 0 ? '+' : '') + p.bpr_pm : '—'}}</td>`;
+    if (p.school === 'Moorpark') tr.querySelectorAll('td').forEach(td => td.style.background = '#ffe599');
+  }});
+}}
+
 function renderBpm2(data) {{
   const tb = document.getElementById('adv-tbody');
   if (!tb) return;
@@ -10920,6 +10997,7 @@ function renderAdv(data, catKey) {{
   tb.innerHTML = '';
   document.querySelectorAll('.bpm2-th').forEach(th => th.style.display = 'none');
   document.querySelectorAll('.ws-th').forEach(th => th.style.display = 'none');
+  document.querySelectorAll('.bpr-th').forEach(th => th.style.display = 'none');
   const statTh = document.getElementById('adv-stat-th');
   const volumeTh = document.getElementById('adv-volume-th');
   const showMakeAttempt = ADV_MAKE_ATTEMPT_CAT_KEYS.has(catKey);
@@ -10934,6 +11012,10 @@ function renderAdv(data, catKey) {{
   }}
   if (catKey === 'ws') {{
     renderWs(data);
+    return;
+  }}
+  if (catKey === 'bpr') {{
+    renderBpr(data);
     return;
   }}
   const qualified = data.filter(p => advCatQualifies(p, catKey));

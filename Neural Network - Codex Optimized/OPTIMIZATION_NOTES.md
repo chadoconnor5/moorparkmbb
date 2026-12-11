@@ -365,3 +365,8 @@ holding its old copy (Safari on the iPad) fetches the new one; unchanged files k
   only by `../hof.html` in a frame (`hof.html?v=` + hof.js's SD_VER). In the `--fast` writable list; a fast build reads
   the past seasons' season_/boxes_/records_ files from season_data since it doesn't carry them. Writes
   `hall_of_fame.json` (the permanent inductee list).
+
+## BPR fields (12/11/2026)
+Player rows (load_players) carry obpr, dbpr, bpr, box_bpr, bpr_poss, bpr_aem, bpr_pm from
+internal_data/ccc_bpr_<season>.csv (compute_bpr.py), null where there is none, so the columnar packing stays uniform.
+_CACHE_V went to 4 so every PC rebuilds its player caches once.
