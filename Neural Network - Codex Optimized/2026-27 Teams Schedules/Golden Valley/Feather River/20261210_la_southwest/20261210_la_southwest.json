@@ -1,0 +1,180 @@
+{
+  "visitor": "LA Southwest",
+  "home": "Feather River",
+  "date": "12/10/2026",
+  "score": {
+    "LA Southwest": 59,
+    "Feather River": 55
+  },
+  "teams": {
+    "LA Southwest": [
+      {
+        "name": "#1 Don Tinsley",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "8-14",
+          "3PM-A": "0-0",
+          "FTM-A": "7-7",
+          "OREB": "2",
+          "DREB": "3",
+          "REB": "5",
+          "AST": "0",
+          "STL": "2",
+          "BLK": "1",
+          "TO": "3",
+          "PF": "2",
+          "PTS": "23"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Caron Smith",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-12",
+          "3PM-A": "2-7",
+          "FTM-A": "2-2",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "12"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#8 Jaquawn Overton",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "2"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Tre Walker",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-3",
+          "3PM-A": "0-0",
+          "FTM-A": "2-3",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "2"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#15 Karifala Conde",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-10",
+          "3PM-A": "0-0",
+          "FTM-A": "2-5",
+          "OREB": "3",
+          "DREB": "5",
+          "REB": "8",
+          "AST": "1",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "3",
+          "PTS": "10"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#3 Tristian Davis",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-5",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "3",
+          "STL": "4",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "4",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#21 Darrian Henry",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-2",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "2"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#35 Almami Aw",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-5",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "2",
+          "DREB": "4",
+          "REB": "6",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "6",
+          "TO": "3",
+          "PF": "4",
+          "PTS": "5"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
+    "Feather River": []
+  },
+  "minutes_quality": {
+    "LA Southwest": {
+      "minutes": "PLACEHOLDER",
+      "total": 8
+    }
+  }
+}

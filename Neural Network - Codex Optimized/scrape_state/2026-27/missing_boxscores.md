@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-09T21:45:29
+Updated 2026-12-10T22:54:30
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -44,10 +44,20 @@ Updated 2026-12-09T21:45:29
 | 2026-12-08 | Bakersfield vs Lemoore | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-09T21:45 |
 | 2026-12-08 | Hartnell vs Napa Valley | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-09T21:45 |
 | 2026-12-08 | Los Medanos vs West Valley | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-09T21:45 |
-| 2026-12-09 | American River vs Butte | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-09T21:45 |
-| 2026-12-09 | Cuyamaca vs Long Beach | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-09T21:45 |
-| 2026-12-09 | Gavilan vs Porterville | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-09T21:45 |
-| 2026-12-09 | Las Positas vs Reedley | PARTIAL | only Reedley posted stats; missing Las Positas | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_jw8f.xml | 1 | 2026-12-09T21:43 |
-| 2026-12-09 | Marin vs Skyline | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-09T21:45 |
-| 2026-12-09 | Merced vs Ohlone | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-09T21:45 |
-| 2026-12-09 | Mt. San Jacinto vs San Diego Mesa | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-09T21:45 |
+| 2026-12-09 | American River vs Butte | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-10T22:52 |
+| 2026-12-09 | Cuyamaca vs Long Beach | PARTIAL | only Cuyamaca posted stats; missing Long Beach | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ldvt.xml | 2 | 2026-12-10T22:47 |
+| 2026-12-09 | Gavilan vs Porterville | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-10T22:52 |
+| 2026-12-09 | Las Positas vs Reedley | PARTIAL | only Reedley posted stats; missing Las Positas | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_jw8f.xml | 2 | 2026-12-10T22:53 |
+| 2026-12-09 | Marin vs Skyline | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-10T22:53 |
+| 2026-12-09 | Merced vs Ohlone | PARTIAL | only Merced posted stats; missing Ohlone | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_43xk.xml | 2 | 2026-12-10T22:45 |
+| 2026-12-09 | Mt. San Jacinto vs San Diego Mesa | PARTIAL | only Mt. San Jacinto posted stats; missing San Diego Mesa | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ent6.xml | 2 | 2026-12-10T22:46 |
+| 2026-12-10 | Allan Hancock vs Monterey Peninsula | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
+| 2026-12-10 | Canyons vs Merritt | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
+| 2026-12-10 | Cosumnes River vs Solano | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
+| 2026-12-10 | De Anza vs Los Medanos | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_dqot.xml | 2 | 2026-12-10T22:54 |
+| 2026-12-10 | LA Southwest vs Feather River | PARTIAL | only LA Southwest posted stats; missing Feather River | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_vw34.xml | 1 | 2026-12-10T22:52 |
+| 2026-12-10 | Foothill vs Redwoods | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
+| 2026-12-10 | Hartnell vs Sequoias | PARTIAL | only Sequoias posted stats; missing Hartnell | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_z1fs.xml | 1 | 2026-12-10T22:52 |
+| 2026-12-10 | Lemoore vs San Jose | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
+| 2026-12-10 | Napa Valley vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
+| 2026-12-10 | Santa Rosa vs Shasta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-10T22:53 |
