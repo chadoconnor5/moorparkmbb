@@ -822,4 +822,17 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   build_splits; quads on the opponent's net rank in that season's ratings) into season_data/splits_<key>.js (lazy,
   ensureSplits; qualified players only, ~2-5 MB a season). Players qualify in every game-subset scope with 75% of
   their team's games in it (Conference Only's rule; the 20-game minimum emptied past seasons' Last 5 / 10).
+- Misc -> Rate (12/11/2026, EvanMiya's CBB Team Ratings, build_rate_rows, every season): each game's offense and
+  defense against what the two teams' ratings expect (home court 0.75 a side) -> offensive / defensive Opponent Tilt
+  (slope on the opponent's net) and Pace Tilt (slope on the game's pace minus the team's usual), shrunk as if
+  RATE_TILT_K = 8 games sat at the league, centered on it. O-Rate / D-Rate = offense / defense above average plus the
+  tilts against its peers (RATE_PEERS = 5 ranked above and below: their net and tempo); Net = O-Rate + D-Rate; then
+  neighbours swapped until each team is predicted head to head (both teams' tilts) to beat the one below it (so Net
+  can sit slightly out of order). Columns: Change (net, last 30 days, current season), Opp / Pace Tilt bars, kill
+  shots (KS/G, KSA/G, margin, totals; current season's play-by-play), True Tempo, Off / Def / Tempo / Resume (WAB) /
+  Home ranks (home minus away vs expectation, 2+ of each). No preseason columns (the user's call); no injury /
+  eligibility / roster grade (no data). Team badges after the name (RATE_BADGES): Volatile / Consistent (top / bottom
+  15% game-to-game swing, 8+ games), Hot Streak / Bad Recently (last 5 vs expectation top / bottom 15% and 4+ / 1-
+  wins), better / worse recently (last 5 vs the rest, top / bottom 15% and 5+ per 100, 10+ games), Cinderella
+  Candidate (Opp Tilt top 15%, outside the top quarter).
 

@@ -5045,6 +5045,226 @@ def build_game_boxes(stats_dir) -> dict:
     return games
 
 
+# ── Rate tab: EvanMiya's CBB Team Ratings, fitted to CCC games ─────────────────────────────────────────────────────
+RATE_PEERS = 5          # teams above and below that make a team's peer group
+RATE_TILT_K = 8.0       # tilt slopes shrunk toward the league as if this many games sat on the average
+RATE_HCA = 0.75         # home court per side per 100 (3.0 in all, the ratings' own)
+_WAB_FILES = {"2627": "wab_results_2026_27.json", "2526": "wab_results.json", "2425": "wab_results_2024_25.json",
+              "2324": "wab_results_2023_24.json", "2223": "wab_results_2022_23.json", "2122": "wab_results_2021_22.json",
+              "1718": "wab_results_2017_18.json", "1617": "wab_results_2016_17.json"}
+
+
+def _rate_slope(pairs, s2):
+    """Shrunk least-squares slope of y on x (pairs), as if RATE_TILT_K more games sat at the league's x spread s2."""
+    if len(pairs) < 3:
+        return 0.0
+    n = len(pairs)
+    mx = sum(x for x, _ in pairs) / n
+    my = sum(y for _, y in pairs) / n
+    sxy = sum((x - mx) * (y - my) for x, y in pairs)
+    sxx = sum((x - mx) ** 2 for x, _ in pairs)
+    return sxy / (sxx + RATE_TILT_K * s2) if (sxx + RATE_TILT_K * s2) > 0 else 0.0
+
+
+def build_rate_rows(team_list, skey=None, runs=None):
+    """Misc -> Rate rows (EvanMiya's CBB Team Ratings glossary, on our opponent-adjusted ratings):
+    - each game's offense and defense against what the two teams' ratings expect (home court in) -> offensive /
+      defensive Opponent Tilt (slope on the opponent's net rating) and Pace Tilt (slope on the game's pace minus the
+      team's usual), shrunk toward the league and centered on it;
+    - O-Rate / D-Rate = the team's offense / defense above average plus its tilts against its peers (RATE_PEERS ranked
+      above and below: their average net rating and tempo); Net = O-Rate + D-Rate; re-ranked until the order holds,
+      then neighbours swapped until each team is predicted (head to head, both teams' tilts) to beat the one below;
+    - Change (net rating over the last 30 days, current season), kill shots (current season's play-by-play), True
+      Tempo, Off / Def / Tempo ranks, Resume rank (WAB), Home rank (how much better at
+      home than away against expectation)."""
+    valid = [t for t in team_list or [] if (t.get("ortg") or 0) > 0]
+    if not valid:
+        return []
+    N = len(valid)
+    by = {t["team"]: t for t in valid}
+    norm = {_box_norm(t["team"]): t["team"] for t in valid}
+    avg_o = sum(t["ortg"] for t in valid) / N
+    avg_d = sum(t["drtg"] for t in valid) / N
+    avg_t = sum(t.get("tempo") or 68.0 for t in valid) / N
+    net = {t["team"]: (t["ortg"] - avg_o) - (t["drtg"] - avg_d) for t in valid}
+    tempo = {t["team"]: t.get("tempo") or avg_t for t in valid}
+    # per-game residuals
+    games, xs2, ps2 = {}, [], []
+    for t in valid:
+        rows = []
+        for g in t.get("game_ratings") or []:
+            if g.get("result") not in ("W", "L") or not g.get("ortg") or not g.get("drtg"):
+                continue
+            o = norm.get(_box_norm(g.get("canonical_opponent") or g.get("opponent") or ""))
+            if not o:
+                continue
+            h = RATE_HCA if g.get("location") == "Home" else -RATE_HCA if g.get("location") == "Away" else 0.0
+            ob = by[o]
+            ro = g["ortg"] - (t["ortg"] + (ob["drtg"] - avg_d) + h)
+            rd = (t["drtg"] + (ob["ortg"] - avg_o) - h) - g["drtg"]
+            pace = (g.get("possessions") or 0) - tempo[t["team"]] if g.get("possessions") else None
+            rows.append((net[o], pace, ro, rd, g.get("location"), g.get("date") or "", g.get("result")))
+            xs2.append(net[o] ** 2)
+            if pace is not None:
+                ps2.append(pace ** 2)
+        games[t["team"]] = rows
+    s2x = sum(xs2) / len(xs2) if xs2 else 1.0
+    s2p = sum(ps2) / len(ps2) if ps2 else 1.0
+    tilt = {}
+    for tm, rows in games.items():
+        tilt[tm] = [_rate_slope([(r[0], r[2]) for r in rows], s2x), _rate_slope([(r[0], r[3]) for r in rows], s2x),
+                    _rate_slope([(r[1], r[2]) for r in rows if r[1] is not None], s2p),
+                    _rate_slope([(r[1], r[3]) for r in rows if r[1] is not None], s2p)]
+    for i in range(4):   # centered on the league: a comparison, not a bonus
+        m = sum(v[i] for v in tilt.values()) / len(tilt)
+        for v in tilt.values():
+            v[i] -= m
+    base_o = {tm: by[tm]["ortg"] - avg_o for tm in by}
+    base_d = {tm: avg_d - by[tm]["drtg"] for tm in by}
+
+    def vs(a, b):   # a's offense and defense above average against b
+        ot, dt, op, dp = tilt[a]
+        x, pace = net[b], tempo[b] - avg_t
+        return base_o[a] + ot * x + op * pace, base_d[a] + dt * x + dp * pace
+
+    order = sorted(by, key=lambda tm: -net[tm])
+    rate = {}
+    for _ in range(50):
+        for i, tm in enumerate(order):
+            peers = order[max(0, i - RATE_PEERS):i] + order[i + 1:i + 1 + RATE_PEERS]
+            vals = [vs(tm, b) for b in peers] or [(base_o[tm], base_d[tm])]
+            rate[tm] = (sum(v[0] for v in vals) / len(vals), sum(v[1] for v in vals) / len(vals))
+        new = sorted(by, key=lambda tm: -(rate[tm][0] + rate[tm][1]))
+        if new == order:
+            break
+        order = new
+
+    def h2h(a, b):   # a's predicted margin per 100 over b, both teams' tilts
+        ao, ad = vs(a, b)
+        bo, bd = vs(b, a)
+        return (ao - bd) + (ad - bo)
+
+    for _ in range(N):
+        swapped = False
+        for i in range(N - 1):
+            if h2h(order[i + 1], order[i]) > 0:
+                order[i], order[i + 1] = order[i + 1], order[i]
+                swapped = True
+        if not swapped:
+            break
+
+    # extras
+    change = {}
+    if skey == "2627":
+        try:
+            import datetime as _dt
+            dr = json.load(open("daily_ranks/2026-27.json"))
+            days = sorted((_dt.datetime.strptime(k, "%m/%d/%Y").date(), v) for k, v in dr.items() if k != "preseason")
+            if days:
+                cut = days[-1][0] - _dt.timedelta(days=30)
+                old = [v for d, v in days if d <= cut]
+                if old and old[-1].get("net"):
+                    for tm in by:
+                        if tm in old[-1]["net"]:
+                            change[tm] = round(by[tm]["net_rtg"] - old[-1]["net"][tm], 1)
+        except Exception:
+            pass
+    resume = {}
+    try:
+        wab = json.load(open(_WAB_FILES[skey])) if skey in _WAB_FILES else []
+        wab = wab if isinstance(wab, list) else wab.get("teams", [])
+        for i, r in enumerate(sorted(wab, key=lambda r: -(r.get("wab") or 0))):
+            resume[r.get("team")] = i + 1
+    except Exception:
+        pass
+    home = {}
+    for tm, rows in games.items():
+        hm = [r[2] + r[3] for r in rows if r[4] == "Home"]
+        aw = [r[2] + r[3] for r in rows if r[4] == "Away"]
+        if len(hm) >= 2 and len(aw) >= 2:
+            home[tm] = sum(hm) / len(hm) - sum(aw) / len(aw)
+    # Team badges (EvanMiya's team emojis): each game's result against expectation (offense + defense, per 100)
+    def _dkey(d):
+        try:
+            m, dd, y = d.split("/")
+            return (int(y), int(m), int(dd))
+        except Exception:
+            return (0, 0, 0)
+
+    form = {}
+    for tm, rows in games.items():
+        seq = [(r[5], r[2] + r[3], r[6]) for r in rows]
+        seq.sort(key=lambda x: _dkey(x[0]))
+        if len(seq) < 6:
+            continue
+        res = [x[1] for x in seq]
+        mu = sum(res) / len(res)
+        sd = (sum((v - mu) ** 2 for v in res) / len(res)) ** 0.5
+        last = res[-5:]
+        form[tm] = {"sd": sd, "n": len(res), "last": sum(last) / 5, "w5": sum(1 for x in seq[-5:] if x[2] == "W"),
+                    "trend": (sum(last) / 5 - sum(res[:-5]) / len(res[:-5])) if len(res) >= 10 else None}
+
+    def _pct(vals, q):
+        v = sorted(vals)
+        return v[min(len(v) - 1, int(q * len(v)))] if v else None
+
+    sds = [f["sd"] for f in form.values() if f["n"] >= 8]
+    hi_sd, lo_sd = _pct(sds, 0.85), _pct(sds, 0.15)
+    lasts = [f["last"] for f in form.values()]
+    hi_l, lo_l = _pct(lasts, 0.85), _pct(lasts, 0.15)
+    trs = [f["trend"] for f in form.values() if f["trend"] is not None]
+    hi_t, lo_t = _pct(trs, 0.85), _pct(trs, 0.15)
+    tilts = sorted(tilt[tm][0] + tilt[tm][1] for tm in tilt)
+    hi_tilt = tilts[min(len(tilts) - 1, int(0.85 * len(tilts)))] if tilts else None
+    badges = {}
+    for i, tm in enumerate(order):
+        f, b = form.get(tm), []
+        if f:
+            if f["n"] >= 8 and hi_sd is not None and f["sd"] >= hi_sd:
+                b.append("volatile")
+            elif f["n"] >= 8 and lo_sd is not None and f["sd"] <= lo_sd:
+                b.append("consistent")
+            if f["last"] >= hi_l and f["last"] > 0 and f["w5"] >= 4:
+                b.append("hot")
+            elif f["last"] <= lo_l and f["last"] < 0 and f["w5"] <= 1:
+                b.append("cold")
+            if f["trend"] is not None and f["trend"] >= hi_t and f["trend"] >= 5:
+                b.append("up")
+            elif f["trend"] is not None and f["trend"] <= lo_t and f["trend"] <= -5:
+                b.append("down")
+        if hi_tilt is not None and tilt[tm][0] + tilt[tm][1] >= hi_tilt and i >= N // 4 and len(games.get(tm, [])) >= 6:
+            b.append("cinderella")
+        badges[tm] = b
+    rk = lambda d, rev=True: {tm: i + 1 for i, tm in enumerate(sorted(d, key=lambda k: -d[k] if rev else d[k]))}
+    off_rk = rk({tm: rate[tm][0] for tm in by})
+    def_rk = rk({tm: rate[tm][1] for tm in by})
+    tmp_rk = rk(tempo)
+    home_rk = rk(home)
+    net_rk = rk(net)
+    out = []
+    for i, tm in enumerate(order):
+        t, ru = by[tm], (runs or {}).get(tm) or {}
+        g = ru.get("g") or 0
+        ot, dt, op, dp = tilt[tm]
+        out.append({
+            "team": tm, "conference": t.get("conference", ""), "rank_rel": i + 1,
+            "o_rate": round(rate[tm][0], 2), "d_rate": round(rate[tm][1], 2),
+            "rel_rating": round(rate[tm][0] + rate[tm][1], 2),
+            "net_rtg": t.get("net_rtg"), "rank_net": net_rk[tm],
+            "opp_adjust": round(ot + dt, 3), "pace_adjust": round(op + dp, 3),
+            "o_tilt": round(ot, 3), "d_tilt": round(dt, 3), "o_ptilt": round(op, 3), "d_ptilt": round(dp, 3),
+            "change": change.get(tm),
+            "ks_pg": round(ru["ks"] / g, 2) if g else None, "ksa_pg": round(ru["ks_a"] / g, 2) if g else None,
+            "ksm_pg": round((ru["ks"] - ru["ks_a"]) / g, 2) if g else None,
+            "ks": ru.get("ks") if g else None, "ksa": ru.get("ks_a") if g else None,
+            "tempo": round(tempo[tm], 1), "rank_off": off_rk[tm], "rank_def": def_rk[tm], "rank_tempo": tmp_rk[tm],
+            "rank_resume": resume.get(tm), "rank_home": home_rk.get(tm),
+            "home_adv": round(home[tm], 1) if tm in home else None,
+            "badges": badges.get(tm, []),
+        })
+    return out
+
+
 def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, conf_teams_2024=None,
                   players_2024=None, conf_players_2024=None, storylines_2024=None,
                   teams_2023=None, conf_teams_2023=None,
@@ -5267,9 +5487,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     height_data_json = _embed(height_data)
     try:   # Misc -> Kills: kill shots (10-0 runs) and kills (3 stops in a row), current season's play-by-play
         import pbp_runs
-        runs_data_json = _embed(pbp_runs.season_runs())
+        runs_cur = pbp_runs.season_runs()
+        runs_data_json = _embed(runs_cur)
     except Exception as e:
         print(f"  kills table skipped: {e}")
+        runs_cur = {}
         runs_data_json = _embed({})
     champion_data_json = _embed(champion_data)
     conf_ff_json = _embed(conf_ff or {})
@@ -5956,73 +6178,20 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     league_avg_1617["shot_dist_fta"] = round(0.475 * t1617_fta / _sd1617_base * 100, 1)
     league_avg_1617_json = _embed(league_avg_1617)
 
-    # Compute Miyakawa-style Relative Ratings for both seasons
-    def _compute_relative_ratings(team_list):
-        """Iterative peer-adjusted relative rating (O-Rate, D-Rate, Rel-Rtg)."""
-        valid = [t for t in team_list if t.get("ortg", 0) > 0]
-        if not valid:
-            return []
-        N = len(valid)
-        avg_ortg  = sum(t["ortg"]  for t in valid) / N
-        avg_drtg  = sum(t["drtg"]  for t in valid) / N
-        avg_tempo = sum(t.get("tempo", 68.0) for t in valid) / N
-        avg_net   = avg_ortg - avg_drtg
-        base = {t["team"]: t["net_rtg"] - avg_net for t in valid}
-        scores = dict(base)
-        PEER_K = 5
-        def smooth(vals, idx):
-            lo, hi = max(0, idx - PEER_K), min(len(vals) - 1, idx + PEER_K)
-            w = vals[lo:hi+1]
-            return sum(w) / len(w)
-        for _ in range(50):
-            srt = sorted(valid, key=lambda t: scores[t["team"]], reverse=True)
-            s_scores = [scores[t["team"]] for t in srt]
-            s_tempos = [t.get("tempo", 68.0) for t in srt]
-            ns = {}
-            for i, t in enumerate(srt):
-                ps = smooth(s_scores, i)
-                pt = smooth(s_tempos, i)
-                adj = t.get("opp_adjust", 0) * ps + t.get("pace_adjust", 0) * (pt - avg_tempo)
-                ns[t["team"]] = base[t["team"]] + adj
-            mean_s = sum(ns.values()) / N
-            ns = {k: v - mean_s for k, v in ns.items()}
-            if max(abs(ns[t["team"]] - scores[t["team"]]) for t in valid) < 0.001:
-                scores = ns
-                break
-            scores = ns
-        srt_final = sorted(valid, key=lambda t: scores[t["team"]], reverse=True)
-        results = []
-        for idx, t in enumerate(srt_final):
-            # Use the adj already encoded in the converged score so that
-            # O-Rate + D-Rate == Rel-Rtg exactly (recomputing adj independently
-            # diverges because of the mean re-centering done each iteration).
-            adj_encoded = scores[t["team"]] - base[t["team"]]
-            results.append({
-                "team":        t["team"],
-                "conference":  t["conference"],
-                "o_rate":      round((t["ortg"] - avg_ortg) + adj_encoded / 2, 2),
-                "d_rate":      round((avg_drtg - t["drtg"]) + adj_encoded / 2, 2),
-                "rel_rating":  round(scores[t["team"]], 2),
-                "net_rtg":     t["net_rtg"],
-                "opp_adjust":  t.get("opp_adjust", 0),
-                "pace_adjust": t.get("pace_adjust", 0),
-                "rank_rel":    idx + 1,
-            })
-        net_sorted = sorted(results, key=lambda x: x["net_rtg"], reverse=True)
-        for i, r in enumerate(net_sorted):
-            r["rank_net"] = i + 1
-        return results
+    # Rate tab (EvanMiya's CBB Team Ratings, build_rate_rows), every season
+    def _compute_relative_ratings(team_list, skey=None):
+        return build_rate_rows(team_list, skey, runs=runs_cur if skey == "2627" else None)
 
-    rel_ratings_2627 = _compute_relative_ratings(teams)
-    rel_ratings_2526 = _compute_relative_ratings(teams_2025 or [])
-    rel_ratings_2425 = _compute_relative_ratings(teams_2024 or [])
-    rel_ratings_2324 = _compute_relative_ratings(teams_2023 or [])
-    rel_ratings_2223 = _compute_relative_ratings(teams_2022 or [])
-    rel_ratings_2122 = _compute_relative_ratings(teams_2021 or [])
-    rel_ratings_1920 = _compute_relative_ratings(teams_2019 or [])
-    rel_ratings_1819 = _compute_relative_ratings(teams_1819 or [])
-    rel_ratings_1718 = _compute_relative_ratings(teams_1718 or [])
-    rel_ratings_1617 = _compute_relative_ratings(teams_1617 or [])
+    rel_ratings_2627 = _compute_relative_ratings(teams, "2627")
+    rel_ratings_2526 = _compute_relative_ratings(teams_2025 or [], "2526")
+    rel_ratings_2425 = _compute_relative_ratings(teams_2024 or [], "2425")
+    rel_ratings_2324 = _compute_relative_ratings(teams_2023 or [], "2324")
+    rel_ratings_2223 = _compute_relative_ratings(teams_2022 or [], "2223")
+    rel_ratings_2122 = _compute_relative_ratings(teams_2021 or [], "2122")
+    rel_ratings_1920 = _compute_relative_ratings(teams_2019 or [], "1920")
+    rel_ratings_1819 = _compute_relative_ratings(teams_1819 or [], "1819")
+    rel_ratings_1718 = _compute_relative_ratings(teams_1718 or [], "1718")
+    rel_ratings_1617 = _compute_relative_ratings(teams_1617 or [], "1617")
     rel_ratings_2627_json = _embed(rel_ratings_2627)
     rel_ratings_2526_json = _embed(rel_ratings_2526)
     rel_ratings_2425_json = _embed(rel_ratings_2425)
@@ -7561,6 +7730,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
      column pinned while the stats scroll sideways. Wider screens (iPad landscape, PC) keep the fixed sidebar. ── */
   #mob-bar, #mob-backdrop {{ display: none; }}
   .sl-table-wrap {{ max-width: 100%; }}   /* a wide table scrolls inside the page instead of widening it */
+  #sl-tab-rate .sl-table-wrap {{ display: block; overflow-x: auto; }}   /* 21 columns: scroll sideways */
+  #rate-table th, #rate-table td {{ padding: 6px 7px; font-size: 12px; white-space: nowrap; }}
   @media (max-width: 1024px) {{
     body {{ margin-left: 0; padding: 54px 10px 32px; }}
     #mob-bar {{
@@ -8311,15 +8482,28 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         <button class="sl-wab-btn" id="sl-rate-btn-26" onclick="slRateSeasonFilter('2526')">2025-26</button>
         <button class="sl-wab-btn active" id="sl-rate-btn-27" onclick="slRateSeasonFilter('2627')">2026-27</button>
       </div>
+      <div id="rate-badge-legend" style="text-align:center;font-size:12px;color:#555;padding:0 0 10px"></div>
       <div class="sl-table-outer"><div class="sl-table-wrap"><table class="sl-table" id="rate-table"><thead><tr>
-        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_rel')">Rk</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_rel')" title="Relative Ranking: predicted head to head (both teams\u2019 tilts) to beat every team below and lose to every team above, among similarly ranked teams.">Rk</th>
         <th style="cursor:pointer" onclick="slSortRate('team')">Team</th>
         <th style="cursor:pointer" onclick="slSortRate('conference')">Conference</th>
-        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('o_rate')" title="Offensive Efficiency Rating vs peer-ranked teams. Higher = better offense.">O-Rate</th>
-        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('d_rate')" title="Defensive Efficiency Rating vs peer-ranked teams. Higher = better defense.">D-Rate</th>
-        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rel_rating')" title="Net Relative Rating: overall strength calibrated vs similarly-ranked opponents. Higher = better.">Rel-Rtg</th>
-        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('opp_adjust')" title="Opponent Adjust: Red bar (right) = plays UP to competition. Blue bar (left) = beats weak teams but struggles vs strong. Near zero = consistent.">OPP ADJ</th>
-        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('pace_adjust')" title="Pace Adjust: Orange bar (right) = better in up-tempo games. Blue bar (left) = better in slower games. Near zero = consistent regardless of pace.">PCE ADJ</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('o_rate')" title="Points per 100 possessions better than average on offense, as the offense would play against similarly ranked teams (its opponent and pace tilts in). Higher is better.">O-Rate</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('d_rate')" title="Points per 100 possessions better than average on defense, as the defense would play against similarly ranked teams. Higher is better.">D-Rate</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rel_rating')" title="O-Rate + D-Rate: points per 100 possessions better than an average team, as the team would play against similarly ranked teams.">Net</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('change')" title="Net rating change over the last 30 days (current season).">Change</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('opp_adjust')" title="Red (right): plays better than expected against strong opponents and worse against weak ones (plays up / down to competition). Blue (left): handles weaker teams, less so the best. Neither is better.">Opp Tilt</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('pace_adjust')" title="Orange (right): better than expected in faster games than usual. Blue (left): better in slower games.">Pace Tilt</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('ks_pg')" title="Kill shots per game: 10-0 runs (play-by-play, current season).">KS/G</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('ksa_pg')" title="Kill shots allowed per game.">KSA/G</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('ksm_pg')" title="Kill shots minus kill shots allowed, per game.">KS Mrg/G</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('ks')" title="Total kill shots.">KS</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('ksa')" title="Total kill shots allowed.">KSA</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('tempo')" title="Possessions a game against an average-paced opponent.">True Tempo</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_off')" title="Rank in O-Rate.">Off Rk</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_def')" title="Rank in D-Rate.">Def Rk</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_tempo')" title="Rank in True Tempo (fastest first).">Tempo Rk</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_resume')" title="Rank in Wins Above Bubble: the season resume, every team equal at the start.">Resume Rk</th>
+        <th class="sl-th-r" style="cursor:pointer" onclick="slSortRate('rank_home')" title="Rank in how much better the team plays at home than on the road, against expectation (2+ home and 2+ away games).">Home Rk</th>
       </tr></thead><tbody id="sl-body-rate"></tbody></table></div></div>
     </div>
     <div id="sl-tab-tiers" class="sl-tab-content" style="display:none">
@@ -15417,7 +15601,7 @@ function slSwitchTab(tab, label) {{
       if (countEl) countEl.style.display = 'none';
     }} else if (tab === 'rate') {{
       const yr = activeSeason === '1617' ? '2016-17' : activeSeason === '1718' ? '2017-18' : activeSeason === '1819' ? '2018-19' : activeSeason === '1920' ? '2019-20' : activeSeason === '2122' ? '2021-22' : activeSeason === '2223' ? '2022-23' : activeSeason === '2324' ? '2023-24' : activeSeason === '2425' ? '2024-25' : activeSeason === '2526' ? '2025-26' : '2026-27';
-      title.textContent = yr + ' Relative Ratings (O-Rate / D-Rate / Rel-Rtg)';
+      title.textContent = yr + ' Relative Ratings (O-Rate / D-Rate / Net)';
       if (countEl) countEl.style.display = 'none';
     }} else if (tab === 'records') {{
       title.textContent = 'Records';
@@ -16332,18 +16516,32 @@ function slSortRate(col) {{
   }} else {{
     slRateSortCol = col;
     // rank cols default asc (lower = better); value cols default desc (higher = better)
-    slRateSortDir = col === 'rank_rel' || col === 'team' || col === 'conference' ? 1 : -1;
+    slRateSortDir = col.startsWith('rank_') || col === 'team' || col === 'conference' || col === 'ksa_pg' || col === 'ksa' ? 1 : -1;
   }}
   slRenderRate(slRateSeason);
 }}
 
+const RATE_BADGES = {{
+  volatile: ['🎢', 'Volatile: results swing the most against expectation from game to game (top 15%)'],
+  consistent: ['🎯', 'Consistent: plays closest to expectation game to game (bottom 15% in swings)'],
+  hot: ['🔥', 'Hot Streak: last 5 games well above expectation (top 15%), 4+ wins'],
+  cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 15%), 1 win or none'],
+  up: ['📈', 'Better in recent games than earlier in the season (last 5 vs the rest, top 15%)'],
+  down: ['📉', 'Worse in recent games than earlier in the season (last 5 vs the rest, bottom 15%)'],
+  cinderella: ['👠', 'Cinderella Candidate: plays up to strong opponents (Opp Tilt top 15%) from outside the top quarter'],
+}};
+function rateBadgeLegend() {{
+  return Object.values(RATE_BADGES).map(([e, t]) => `<span style="margin:0 8px;white-space:nowrap" title="${{t}}">${{e}} ${{t.split(':')[0].split(' (')[0]}}</span>`).join('');
+}}
 function slRenderRate(season) {{
   const _s = season || slRateSeason;
   const src = _s === '1617' ? REL_RATINGS_1617 : _s === '1718' ? REL_RATINGS_1718 : _s === '1819' ? REL_RATINGS_1819 : _s === '1920' ? REL_RATINGS_1920 : _s === '2122' ? REL_RATINGS_2021 : _s === '2223' ? REL_RATINGS_2022 : _s === '2324' ? REL_RATINGS_2023 : _s === '2425' ? REL_RATINGS_2024 : _s === '2526' ? REL_RATINGS_2025 : REL_RATINGS;
   const body = document.getElementById('sl-body-rate');
   if (!body) return;
+  const leg = document.getElementById('rate-badge-legend');
+  if (leg) leg.innerHTML = rateBadgeLegend();
   if (!src || !src.length) {{
-    body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#555;padding:24px">No rating data available</td></tr>';
+    body.innerHTML = '<tr><td colspan="20" style="text-align:center;color:#555;padding:24px">No rating data available</td></tr>';
     return;
   }}
   const col = slRateSortCol;
@@ -16351,7 +16549,10 @@ function slRenderRate(season) {{
   const rows = src.slice().sort((a, b) => {{
     const av = a[col], bv = b[col];
     if (typeof av === 'string') return dir * av.localeCompare(bv);
-    return dir * ((av ?? 0) - (bv ?? 0));
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;   // blanks last either way
+    if (bv == null) return -1;
+    return dir * (av - bv);
   }});
   // Update header sort indicators
   const table = document.getElementById('rate-table');
@@ -16366,22 +16567,37 @@ function slRenderRate(season) {{
     const oppVal = r.opp_adjust != null ? parseFloat(r.opp_adjust) : 0;
     const pceVal = r.pace_adjust != null ? parseFloat(r.pace_adjust) : 0;
     const oppBar = `<div class="opp-bar-wrap" data-opptip="${{getOppAdjMsg(r.team, oppVal)}}"><div style="position:relative;width:50px;height:14px;background:transparent;border-radius:2px"><div style="position:absolute;top:0;height:100%;border-radius:2px;${{oppVal >= 0 ? `left:50%;width:${{Math.min(Math.abs(oppVal)/0.35*50,50)}}%;background:#c0564a` : `right:50%;width:${{Math.min(Math.abs(oppVal)/0.35*50,50)}}%;background:#4a7fb5`}}"></div><div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:#aab3bf"></div></div></div>`;
-    const pceBar = `<div class="pace-bar-wrap" data-pacetip="${{getPaceAdjMsg(r.team, pceVal)}}"><div style="position:relative;width:50px;height:14px;background:transparent;border-radius:2px"><div style="position:absolute;top:0;height:100%;border-radius:2px;${{pceVal >= 0 ? `left:50%;width:${{Math.min(Math.abs(pceVal)/0.35*50,50)}}%;background:#d08437` : `right:50%;width:${{Math.min(Math.abs(pceVal)/0.35*50,50)}}%;background:#4a7fb5`}}"></div><div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:#aab3bf"></div></div></div>`;
+    const pceBar = `<div class="pace-bar-wrap" data-pacetip="${{getPaceAdjMsg(r.team, pceVal)}}"><div style="position:relative;width:50px;height:14px;background:transparent;border-radius:2px"><div style="position:absolute;top:0;height:100%;border-radius:2px;${{pceVal >= 0 ? `left:50%;width:${{Math.min(Math.abs(pceVal)/0.8*50,50)}}%;background:#d08437` : `right:50%;width:${{Math.min(Math.abs(pceVal)/0.8*50,50)}}%;background:#4a7fb5`}}"></div><div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:#aab3bf"></div></div></div>`;
     const hlStyle = mpGold(r.team);
     const oRate = typeof r.o_rate === 'number' ? r.o_rate.toFixed(1) : r.o_rate;
     const dRate = typeof r.d_rate === 'number' ? r.d_rate.toFixed(1) : r.d_rate;
     const relRtg = typeof r.rel_rating === 'number' ? r.rel_rating.toFixed(1) : r.rel_rating;
-    const teamLink = teamPageLink(r.team, 'color:inherit;text-decoration:none;font-weight:600');
+    const teamLink = teamPageLink(r.team, 'color:inherit;text-decoration:none;font-weight:600')
+      + (r.badges || []).map(k => RATE_BADGES[k] ? ` <span title="${{RATE_BADGES[k][1]}}" style="cursor:help">${{RATE_BADGES[k][0]}}</span>` : '').join('');
     const goldCls2 = r.team === 'Moorpark' ? ' class="mp-gold-row"' : '';
+    const f = (v, d) => v == null ? '\u2014' : Number(v).toFixed(d);
+    const chg = r.change == null ? '\u2014' : `<span style="color:${{r.change > 0 ? '#1a7f37' : r.change < 0 ? '#b42318' : 'inherit'}}">${{r.change > 0 ? '+' : ''}}${{r.change.toFixed(1)}}</span>`;
     return `<tr${{goldCls2}}>
-      <td class="sl-rank">${{i + 1}}</td>
+      <td class="sl-rank">${{r.rank_rel ?? i + 1}}</td>
       <td>${{teamLink}}</td>
       <td style="color:#555;font-size:12px">${{r.conference}}</td>
       <td class="sl-val-cell">${{oRate}}</td>
       <td class="sl-val-cell">${{dRate}}</td>
       <td class="sl-val-cell" style="font-weight:700">${{relRtg}}</td>
+      <td class="sl-val-cell">${{chg}}</td>
       <td style="padding:0 4px;vertical-align:middle">${{oppBar}}</td>
       <td style="padding:0 4px;vertical-align:middle">${{pceBar}}</td>
+      <td class="sl-val-cell">${{f(r.ks_pg, 2)}}</td>
+      <td class="sl-val-cell">${{f(r.ksa_pg, 2)}}</td>
+      <td class="sl-val-cell">${{r.ksm_pg == null ? '\u2014' : (r.ksm_pg > 0 ? '+' : '') + r.ksm_pg.toFixed(2)}}</td>
+      <td class="sl-val-cell">${{f(r.ks, 0)}}</td>
+      <td class="sl-val-cell">${{f(r.ksa, 0)}}</td>
+      <td class="sl-val-cell">${{f(r.tempo, 1)}}</td>
+      <td class="sl-val-cell">${{f(r.rank_off, 0)}}</td>
+      <td class="sl-val-cell">${{f(r.rank_def, 0)}}</td>
+      <td class="sl-val-cell">${{f(r.rank_tempo, 0)}}</td>
+      <td class="sl-val-cell">${{f(r.rank_resume, 0)}}</td>
+      <td class="sl-val-cell" title="${{r.home_adv == null ? '' : 'Home minus away vs expectation: ' + (r.home_adv > 0 ? '+' : '') + r.home_adv.toFixed(1) + ' per 100'}}">${{f(r.rank_home, 0)}}</td>
     </tr>`;
   }}).join('');
 }}
