@@ -1519,7 +1519,16 @@ def player_card(c, p):
                             S(8, False, WHITE, TA_RIGHT))]], colWidths=[2.9 * inch, 2.5 * inch, 2.1 * inch])
     hdr.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), DARK), ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
         ('LEFTPADDING', (0, 0), (-1, -1), 8), ('RIGHTPADDING', (0, 0), (-1, -1), 8), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]))
-    items = [hdr] + syn_rows(c, p)
+    sr = syn_rows(c, p)
+    if not sr:   # no Synergy page: BPM Role still shows (it comes from the box score), in the same strip
+        br = _bpm_role(c, name)
+        if br:
+            t = Table([[Paragraph(f'<b>BPM Role:</b>  {bpm_role_text(br[0])}  <font size="7" color="#8b95a3">1 = creator, 5 = receiver</font>', S(8.5, False, GOLD))]],
+                      colWidths=[7.5 * inch])
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#0d1a2e')), ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+                                   ('LEFTPADDING', (0, 0), (-1, -1), 10), ('RIGHTPADDING', (0, 0), (-1, -1), 10), ('BOX', (0, 0), (-1, -1), 0.5, BLUE)]))
+            sr = [t]
+    items = [hdr] + sr
     txt = narrative(c, p, 0)
     sb = syn_board_sentence(c, name)
     if sb: txt += ' ' + sb

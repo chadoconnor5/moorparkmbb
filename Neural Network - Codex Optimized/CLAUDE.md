@@ -607,7 +607,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   bpr_pm, plus Role (bpm_role: BPM 2.0's offensive role, 1 creator - 5 receiver, from ccc_bpm creation_role). Letting
   the box weights slide by BPM position / role (BPM 2.0's PG-C and creator-receiver interpolation) was tested 12/11 and
   didn't help (5229.3 vs 5230.8 held-out error): not in the rating. Scouting reports' Synergy box shows "BPM Role" under
-  the Synergy Archetype (generate_opponent_report._bpm_role). Seasons without stints (before 2026-27) have none.
+  the Synergy Archetype (generate_opponent_report._bpm_role); a player without a Synergy page gets it in its own strip under
+  his card header (every edition). Seasons without stints (before 2026-27) have none.
 - Box scores typed in from screenshots: saved where scrape.py saves them (`2026-27 Teams Schedules/<Conf>/<Team>/
   YYYYMMDD_<opponent slug>/<same>.json`, scrape_team.parse_boxscore's format, one copy per member team). The nightly
   takes a box score on disk first: the game is COMPLETE with no request, its teams rebuild, and a night with every game
