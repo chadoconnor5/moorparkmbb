@@ -370,3 +370,10 @@ holding its old copy (Safari on the iPad) fetches the new one; unchanged files k
 Player rows (load_players) carry obpr, dbpr, bpr, box_bpr, bpr_poss, bpr_aem, bpr_pm from
 internal_data/ccc_bpr_<season>.csv (compute_bpr.py), null where there is none, so the columnar packing stays uniform.
 _CACHE_V went to 4 so every PC rebuilds its player caches once.
+
+## Chart game splits (12/11/2026)
+season_data/splits_<key>.js, one per season: `__installSplits('<key>', {split: {"t": packed team rows, "p": packed
+player rows}})`, each list columnar-packed with _embed. Loaded only when a split scope is picked (ensureSplits). Kept
+small: no team totals, only qualified players, players' region / conference restored on the page from their team's row,
+whole numbers written as ints. Past seasons ride the dataset cache (`<key>_splits`).
+
