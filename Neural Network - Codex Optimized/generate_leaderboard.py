@@ -3188,6 +3188,33 @@ def _jersey(n) -> str:
     return n if n in ("0", "00") else (n.lstrip("0") or "0")
 
 
+def _single_zero(pairs) -> bool:
+    """pairs: (player, number) for one team. True when its 00 should show as 0: box scores write some 0s as 00 (Derek
+    Peterson, West LA, is #0 in some and #00 in others), so 00 stays only when a different player wears 0."""
+    pairs = set(pairs)
+    zero = {n for n, j in pairs if j == "0"}
+    dbl = {n for n, j in pairs if j == "00"}
+    return bool(dbl) and not (zero - dbl)
+
+
+def _fix_double_zero_boxes(games):
+    """Box score rows ("j"): 00 -> 0 for every team whose season has no separate 0."""
+    seen, by_team = set(), {}
+    recs = [r for r in games.values() if id(r) not in seen and not seen.add(id(r))]
+    for rec in recs:
+        for tn, rows in (rec.get("t") or {}).items():
+            by_team.setdefault(tn, set()).update((r.get("n"), r.get("j")) for r in rows)
+    fix = {tn for tn, js in by_team.items() if _single_zero(js)}
+    for rec in recs:
+        tables = [rec.get("t") or {}] + list((rec.get("hv") or {}).values())
+        for t in tables:
+            for tn, rows in t.items():
+                if tn in fix:
+                    for r in rows:
+                        if r.get("j") == "00":
+                            r["j"] = "0"
+
+
 def attach_player_jerseys(players, season_dir="2025-26 Teams Schedules"):
     """Add jersey numbers to aggregate player rows from the saved box scores."""
     if not players:
@@ -3214,6 +3241,12 @@ def attach_player_jerseys(players, season_dir="2025-26 Teams Schedules"):
                     continue
                 key = (team_name, _player_key(match.group(2)))
                 jersey_by_team_player.setdefault(key, _jersey(match.group(1)))
+    team_nums = {}
+    for (team, pk), j in jersey_by_team_player.items():
+        team_nums.setdefault(team, set()).add((pk, j))
+    for key, j in jersey_by_team_player.items():
+        if j == "00" and _single_zero(team_nums[key[0]]):
+            jersey_by_team_player[key] = "0"
     for player in players:
         if not isinstance(player, dict) or player.get("jersey"):
             continue
@@ -4941,6 +4974,7 @@ def build_game_boxes(stats_dir) -> dict:
             for row in record["t"][tn]:
                 if row["n"] in res:
                     row["bpm"], row["obpm"], row["dbpm"] = res[row["n"]]
+    _fix_double_zero_boxes(games)
     return games
 
 
@@ -7367,6 +7401,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     fill: #444;
     font-size: 12px;
   }}
+  .chart-avg {{ stroke: #b8bcc4; stroke-width: 2; }}
+  .chart-avg-head {{ fill: #b8bcc4; }}
   .chart-grid {{
     stroke: #e3e3e3;
     stroke-width: 1;
@@ -8642,6 +8678,86 @@ function __boxNorm(name) {{
 }}
 function __boxKey(date, a, b) {{
   return date + '|' + [__boxNorm(a), __boxNorm(b)].sort().join('|');
+}}
+
+// ── Game splits (team page Basic, charts): which of a team's played games fall in a split, from its game_ratings
+// and the season's box scores (GAME_BOXES, ensureBoxes first). Quads use the Quads table's rule (Misc -> Quads:
+// opponent's net rank, thresholds by site scaled from the NCAA's); Quad 1 includes 1A, Quad 1+2 includes 1A-2.
+const GAME_SPLITS = [
+  ['full', 'Full Season'], ['wins', 'Wins'], ['losses', 'Losses'],
+  ['home', 'Home'], ['away', 'Away'], ['neutral', 'Neutral'], ['away_neutral', 'Away + Neutral'],
+  ['conf', 'Conference'], ['conf_wins', 'Conference Wins'], ['conf_losses', 'Conference Losses'],
+  ['conf_home', 'Conference Home'], ['conf_away', 'Conference Away'],
+  ['nonconf', 'Non-Conference'], ['nonconf_wins', 'Non-Conference Wins'], ['nonconf_losses', 'Non-Conference Losses'],
+  ['last5', 'Last 5 Games'], ['last10', 'Last 10 Games'],
+  ['q1a', 'Quad 1A'], ['q1', 'Quad 1'], ['q2', 'Quad 2'], ['q12', 'Quad 1+2'], ['q3', 'Quad 3'], ['q4', 'Quad 4'],
+];
+function __splitLabel(k) {{ const s = GAME_SPLITS.find(x => x[0] === k); return s ? s[1] : 'Full Season'; }}
+function __netRanks(pool) {{
+  const r = {{}};
+  pool.filter(d => d.ortg > 0).sort((a, b) => b.net_rtg - a.net_rtg).forEach((d, i) => {{ r[d.team] = i + 1; }});
+  return r;
+}}
+function __gameQuad(oppRank, loc, N) {{
+  if (!oppRank) return null;
+  const l = loc === 'Home' || loc === 'Away' ? loc : 'Neutral';
+  const t = (h, n, a) => (l === 'Home' ? h : l === 'Away' ? a : n) * N / 353;
+  return oppRank <= t(15, 25, 40) ? '1A' : oppRank <= t(30, 50, 75) ? '1' : oppRank <= t(75, 100, 135) ? '2'
+    : oppRank <= t(160, 200, 240) ? '3' : '4';
+}}
+function __inSplit(k, gr, quad) {{
+  const W = gr.result === 'W', L = gr.result === 'L', C = !!gr.is_conference;
+  const H = gr.location === 'Home', A = gr.location === 'Away', N = !H && !A;
+  switch (k) {{
+    case 'full': case 'last5': case 'last10': return true;
+    case 'wins': return W; case 'losses': return L;
+    case 'home': return H; case 'away': return A; case 'neutral': return N; case 'away_neutral': return !H;
+    case 'conf': return C; case 'conf_wins': return C && W; case 'conf_losses': return C && L;
+    case 'conf_home': return C && H; case 'conf_away': return C && A;
+    case 'nonconf': return !C; case 'nonconf_wins': return !C && W; case 'nonconf_losses': return !C && L;
+    case 'q1a': return quad === '1A'; case 'q1': return quad === '1A' || quad === '1';
+    case 'q2': return quad === '2'; case 'q12': return quad === '1A' || quad === '1' || quad === '2';
+    case 'q3': return quad === '3'; case 'q4': return quad === '4';
+  }}
+  return true;
+}}
+// A team's played games in split k: [{{gr, rows (its box), oppRows}}], oldest first. Last 5 / 10: none until played.
+function __splitTeamGames(team, k, teamPool) {{
+  const pool = teamPool || activeFullTeamData();
+  const t = pool.find(d => d.team === team);
+  if (!t) return [];
+  const boxes = GAME_BOXES[activeSeason] || {{}};
+  const ranks = __netRanks(pool), N = Object.keys(ranks).length;
+  let out = [];
+  (t.game_ratings || []).forEach(gr => {{
+    if (gr.result !== 'W' && gr.result !== 'L') return;
+    const opp = gr.canonical_opponent || gr.opponent || '';
+    if (!__inSplit(k, gr, __gameQuad(ranks[opp], gr.location, N))) return;
+    const g = boxes[__boxKey(gr.date, team, opp)];
+    if (!g) return;
+    const tKey = Object.keys(g.t).find(x => __boxNorm(x) === __boxNorm(team));
+    const oKey = Object.keys(g.t).find(x => __boxNorm(x) !== __boxNorm(team));
+    if (!tKey || !oKey) return;
+    out.push({{ gr, rows: g.t[tKey], oppRows: g.t[oKey] }});
+  }});
+  if (k === 'last5') out = out.length >= 5 ? out.slice(-5) : [];
+  if (k === 'last10') out = out.length >= 10 ? out.slice(-10) : [];
+  return out;
+}}
+// One player's Basic row over a set of his team's games (the team page's Basic columns; counting stats summed).
+function __splitBasicRow(name, games) {{
+  const mine = games.map(g => g.rows.find(r => r.n === name)).filter(Boolean);
+  const P = __ppSum(mine);
+  const gp = mine.filter(r => (r.min || 0) > 0 || (r.fga || 0) > 0 || (r.pts || 0) > 0).length;
+  if (!gp) return null;
+  const pg = v => v / gp, pct = (m, a) => a > 0 ? m / a * 100 : 0;
+  const ts = (P.FGA + 0.475 * P.FTA) > 0 ? P.PTS / (2 * (P.FGA + 0.475 * P.FTA)) * 100 : 0;
+  return {{ name, gp, mpg: pg(P.MIN), ppg: pg(P.PTS), orpg: pg(P.OREB), drpg: pg(P.DREB), rpg: pg(P.OREB + P.DREB),
+           apg: pg(P.AST), spg: pg(P.STL), bpg: pg(P.BLK), topg: pg(P.TO),
+           fgm: P.FGM, fga: P.FGA, fgp: pct(P.FGM, P.FGA), twom: P.FGM - P.TPM, twoa: P.FGA - P.TPA,
+           twop: pct(P.FGM - P.TPM, P.FGA - P.TPA), tpm: P.TPM, tpa: P.TPA, tpp: pct(P.TPM, P.TPA),
+           efg_pct: P.FGA > 0 ? (P.FGM + 0.5 * P.TPM) / P.FGA * 100 : 0, ftm: P.FTM, fta: P.FTA, ftp: pct(P.FTM, P.FTA),
+           ts_pct: ts }};
 }}
 
 function openBoxScore(date, teamA, teamB) {{
@@ -10139,6 +10255,20 @@ function renderCharts() {{
   }}
   addLine(m.left, m.top + ph, m.left + pw, m.top + ph, 'chart-axis');
   addLine(m.left, m.top, m.left, m.top + ph, 'chart-axis');
+  // Average crosshair (the plotted points' mean on each axis): grey double arrows behind the bubbles
+  const __avg = arr => arr.reduce((t, v) => t + v, 0) / arr.length;
+  const ax = sx(__avg(xs)), ay = sy(__avg(ys));
+  const __arrow = (pts) => {{
+    const pg = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    pg.setAttribute('points', pts); pg.setAttribute('class', 'chart-avg-head');
+    staticLayer.appendChild(pg);
+  }};
+  addLine(ax, m.top + 6, ax, m.top + ph - 6, 'chart-avg');
+  addLine(m.left + 6, ay, m.left + pw - 6, ay, 'chart-avg');
+  __arrow(`${{ax-6}},${{m.top+10}} ${{ax+6}},${{m.top+10}} ${{ax}},${{m.top}}`);
+  __arrow(`${{ax-6}},${{m.top+ph-10}} ${{ax+6}},${{m.top+ph-10}} ${{ax}},${{m.top+ph}}`);
+  __arrow(`${{m.left+10}},${{ay-6}} ${{m.left+10}},${{ay+6}} ${{m.left}},${{ay}}`);
+  __arrow(`${{m.left+pw-10}},${{ay-6}} ${{m.left+pw-10}},${{ay+6}} ${{m.left+pw}},${{ay}}`);
   addText(m.left + pw / 2, H - 22, xMetric.label, 'chart-axis-label', {{ 'text-anchor': 'middle' }});
   addText(24, m.top + ph / 2, yMetric.label, 'chart-axis-label', {{ 'text-anchor': 'middle', transform: 'rotate(-90 24 ' + (m.top + ph / 2) + ')' }});
   const sorted = [...plotPoints].sort((a, b) => {{
@@ -12404,6 +12534,11 @@ function closeMinutesMatrix() {{
    team player-stats layout with usage-band groupings. ── */
 let teamStatsReturnTeam = null;
 let teamStatsMode = 'basic';
+let teamStatsSplit = 'full';   // Basic table's game split (GAME_SPLITS)
+function setTeamStatsSplit(k) {{
+  teamStatsSplit = k || 'full';
+  if (teamStatsReturnTeam) ensureBoxes(activeSeason, () => renderTeamStats(teamStatsReturnTeam));
+}}
 
 function showTeamStats(teamName) {{
   teamStatsReturnTeam = teamName;
@@ -12603,8 +12738,18 @@ function renderTeamStats(teamName) {{
   const roster = (TEAM_ROSTERS[activeSeason] || {{}})[teamName];
   if (t && !roster && activeSeason === '2627' && PRESEASON_ROSTERS[teamName]) {{ renderPreseasonRoster(t); return; }}
   if (!t || !roster) {{ alert('No roster data for this team.'); return; }}
-  const rows = roster.players || [];
+  let rows = roster.players || [];
   const advOk = roster.adv === 1;
+  let splitNote = '';
+  if (teamStatsMode === 'basic' && teamStatsSplit !== 'full') {{
+    if (!__loadedBoxes.has(activeSeason)) {{ ensureBoxes(activeSeason, () => renderTeamStats(teamName)); return; }}
+    const games = __splitTeamGames(teamName, teamStatsSplit);
+    const names = [...new Set([].concat(...games.map(g => g.rows.map(r => r.n))))];
+    rows = names.map(n => __splitBasicRow(n, games)).filter(Boolean);
+    const w = games.filter(g => g.gr.result === 'W').length;
+    splitNote = games.length ? `${{__splitLabel(teamStatsSplit)}}: ${{games.length}} game${{games.length === 1 ? '' : 's'}} (${{w}}-${{games.length - w}}) with box scores`
+                             : `${{__splitLabel(teamStatsSplit)}}: no games with box scores`;
+  }}
 
   const netRtgRanks = {{}};
   activeTeamData.filter(d => d.ortg > 0).sort((a, b) => b.net_rtg - a.net_rtg)
@@ -12644,6 +12789,7 @@ function renderTeamStats(teamName) {{
     #teamstats-content .ts-mode {{ background: #fff; border: 1px solid #ced4da; color: #4f5a67; font-weight: 600; padding: 3px 14px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }}
     #teamstats-content .ts-mode:hover {{ color: #1f3a5f; border-color: #b9c4d2; }}
     #teamstats-content .ts-mode.active {{ background: #1f3a5f; border-color: #1f3a5f; color: #fff; }}
+    #teamstats-content .ts-split {{ border: 1px solid #ced4da; border-radius: 4px; padding: 3px 8px; font-size: 0.8rem; color: #1f3a5f; font-weight: 600; background: #fff; }}
   </style>
   <div style="background:#242f3c;border:1px solid #1d2733;border-radius:6px;padding:16px 20px;margin-bottom:16px;text-align:center">
     <div style="color:#5b9bd5;font-size:1.1rem;font-weight:700">#${{netRtgRanks[teamName] || '—'}} NET RTG</div>
@@ -12654,7 +12800,9 @@ function renderTeamStats(teamName) {{
   <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px">
     <button class="ts-mode${{teamStatsMode === 'basic' ? ' active' : ''}}" onclick="setTeamStatsMode('basic')">Basic</button>
     <button class="ts-mode${{teamStatsMode === 'advanced' ? ' active' : ''}}" onclick="setTeamStatsMode('advanced')">Advanced</button>
+    ${{teamStatsMode === 'basic' ? `<select class="ts-split" onchange="setTeamStatsSplit(this.value)" title="Games">${{GAME_SPLITS.map(([k, l]) => `<option value="${{k}}"${{k === teamStatsSplit ? ' selected' : ''}}>${{l}}</option>`).join('')}}</select>` : ''}}
   </div>
+  ${{splitNote ? `<div style="text-align:center;font-size:0.8rem;color:#4f5a67;margin:-4px 0 10px">${{splitNote}}</div>` : ''}}
   ${{advNote}}
   <div style="background:#fff;border-radius:8px;padding:16px;border:1px solid #ccc;overflow-x:auto;max-width:fit-content;margin:0 auto">
     ${{teamStatsMode === 'basic' ? __tsBasicTable(rows) : __tsAdvTable(rows, advOk, teamName, advOk ? __tsRankMaps() : {{}})}}

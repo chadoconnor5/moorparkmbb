@@ -438,6 +438,29 @@ def game_units(pbp, rosters, unsure=None):
     return out, {"fixes": fixes[0], "stints": st, "clean": clean, "notes": notes}
 
 
+def _zero_jerseys(obj):
+    """00 -> 0 unless a different player on the team wears 0 (box scores write some 0s as 00: Derek Peterson, West LA,
+    is #0 in some and #00 in others)."""
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "num" in o and "name" in o:
+                found.append(o)
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(obj)
+    zero = {d["name"] for d in found if d["num"] == "0"}
+    dbl = {d["name"] for d in found if d["num"] == "00"}
+    if dbl and not (zero - dbl):   # 00 stays only when a different player wears 0
+        for d in found:
+            if d["num"] == "00":
+                d["num"] = "0"
+
+
 def _blk():
     return {"secs": 0, "pf": 0, "pa": 0, "o": {}, "d": {}}
 
@@ -548,6 +571,7 @@ def build(season, only=None, verbose=False):
             total = len(entry["games"]) + len(entry["skipped"])
         adj.update({"team": team, "season": season, "source": "play-by-play",
                     "pbpGames": len(entry["games"]), "teamGames": total, "skippedGames": entry["skipped"]})
+        _zero_jerseys(adj)
         json.dump(adj, open(out_dir / f"{slug(team)}.json", "w"), separators=(",", ":"))
         written += 1
         if verbose:
