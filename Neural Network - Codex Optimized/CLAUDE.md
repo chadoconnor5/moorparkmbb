@@ -889,3 +889,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Possession tracker Subs / Stint records (subStints, 12/12/2026): technical free throws (outside possessions) count in the
   stint each player on the floor then has open, so a stint's +/- matches its score in / out (12/4 San Diego City: the last
   two FTs at 15.4 went in as technical FTs and the five closers read 2 short of 71-66). Garbage-time technicals stay out.
+- Possession tracker ⬇ Excel: subs & stints (12/12/2026, Subs and Stint records headings, exportSubsBook / subsBook): one .xlsx
+  for the Lineups picker's games and half (built-in xlsx writer xlBook, no library): Player stints (Subs' own stints: score
+  in / out, possessions, points, +/-, technical FT +/-, swing), Lineup stints (each stretch with the same five), Players and
+  Lineups totals (possessions, points, +/-, ORtg / DRtg / net), Possessions (every one: how it ended, score after, leverage,
+  garbage time, both fives). Garbage time out of all but Possessions. Checked 12/12 on the 11/30 export: every stint's +/-
+  = its score out minus score in; five times each game's lineup +/- = its players' summed +/-.
