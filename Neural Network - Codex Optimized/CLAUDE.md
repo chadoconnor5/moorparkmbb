@@ -544,6 +544,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   so both sides' were scaled to 200 (largest remainder) and count as real (the user's call: Synergy's minutes match the state's).
   Cerro Coso's side is the site's with Synergy's minutes (the site posted 1 each): box["min_source"] = {team: note}
   keeps hand-entered minutes through a re-scrape until the site's minutes for that side add up to 150+ (keep_provisional).
+  12/12: 12/11 Citrus at Riverside (79-101), both sides typed in from the 3C2A page's screenshots (box "source"; every
+  column checked against the totals row; minutes 200 a side, real).
   12/9: 12/3 Sierra at Irvine Valley, Irvine Valley's side from Synergy's box (no minutes in it; 61 of the official 63 points).
   12/4 Irvine Valley vs Solano, Irvine's side: Synergy's box is regulation only (73-73; the official 87-77 went to
   overtime), so its stats are 73 of 87. 12/5 Irvine Valley at Monterey Peninsula: the site posted nothing, not even a
