@@ -11606,9 +11606,9 @@
  },
  "20261210|allan_hancock|monterey_peninsula|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:18:23",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11619,9 +11619,9 @@
  },
  "20261210|canyons|merritt|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:18:23",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11701,9 +11701,9 @@
  },
  "20261210|cosumnes_river|solano|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:18:23",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11714,9 +11714,9 @@
  },
  "20261210|de_anza|los_medanos|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_dqot.xml",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:54:30",
+  "last_checked": "2026-12-12T10:19:00",
   "minutes": {
    "De Anza": {
     "minutes": "PLACEHOLDER",
@@ -11724,12 +11724,12 @@
    }
   },
   "note": "",
-  "reason": "box score page has no stats yet",
+  "reason": "only De Anza posted stats; missing Los Medanos",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "PARTIAL"
  },
  "20261210|el_camino|oxnard|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_jos9.xml",
@@ -11756,9 +11756,9 @@
  },
  "20261210|feather_river|la_southwest|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_vw34.xml",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-12-10T22:52:12",
-  "last_checked": "2026-12-10T22:52:12",
+  "last_checked": "2026-12-12T10:19:29",
   "minutes": {
    "LA Southwest": {
     "minutes": "PLACEHOLDER",
@@ -11775,9 +11775,9 @@
  },
  "20261210|foothill|redwoods|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:19:29",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11811,9 +11811,9 @@
  },
  "20261210|hartnell|sequoias|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_z1fs.xml",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:52:45",
+  "last_checked": "2026-12-12T10:19:56",
   "minutes": {
    "Hartnell": {
     "minutes": "PLACEHOLDER",
@@ -11855,11 +11855,30 @@
   ],
   "status": "COMPLETE"
  },
+ "20261210|lassen|modesto|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_7kqs.xml",
+  "checks": 1,
+  "first_seen": "2026-12-12T10:07:45",
+  "last_checked": "2026-12-12T10:07:45",
+  "minutes": {
+   "Modesto": {
+    "minutes": "PLACEHOLDER",
+    "total": 10
+   }
+  },
+  "note": "",
+  "reason": "only Modesto posted stats; missing Lassen",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
+ },
  "20261210|lemoore|san_jose|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:19:56",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11870,9 +11889,9 @@
  },
  "20261210|napa_valley|siskiyous|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:19:56",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11882,10 +11901,52 @@
   "status": "NO_BOX"
  },
  "20261210|santa_rosa|shasta|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_ufwp.xml",
+  "checks": 2,
+  "first_seen": "2026-10-29T10:26:53",
+  "last_checked": "2026-12-12T10:08:27",
+  "minutes": {
+   "Santa Rosa": {
+    "minutes": "PLACEHOLDER",
+    "total": 10
+   }
+  },
+  "note": "",
+  "reason": "only Santa Rosa posted stats; missing Mendocino",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
+ },
+ "20261211|allan_hancock|sequoias|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_noz1.xml",
+  "checks": 1,
+  "first_seen": "2026-10-29T10:26:53",
+  "last_checked": "2026-12-12T10:14:28",
+  "minutes": {
+   "Allan Hancock": {
+    "minutes": "PLACEHOLDER",
+    "total": 5
+   },
+   "Sequoias": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "only Sequoias posted stats; missing Allan Hancock",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
+ },
+ "20261211|canada|merced|1": {
   "boxscore_url": "",
   "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-10T22:53:25",
+  "last_checked": "2026-12-12T10:19:56",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -11894,100 +11955,433 @@
   ],
   "status": "NO_BOX"
  },
- "20261211|allan_hancock|sequoias|1": {
-  "checks": 0,
-  "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
- },
- "20261211|canada|merced|1": {
-  "checks": 0,
-  "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
- },
  "20261211|cerritos|east_los_angeles|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_p5dz.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:14:58",
+  "minutes": {
+   "Cerritos": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "East Los Angeles": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|chabot|san_jose|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_pr0h.xml",
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:21:17",
+  "minutes": {},
+  "note": "",
+  "reason": "box score page has no stats yet",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261211|citrus|riverside|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_tzar.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:16:59",
+  "minutes": {
+   "Citrus": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "Riverside": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
+ },
+ "20261211|coalinga|santa_ana|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ab5s.xml",
+  "checks": 1,
+  "first_seen": "2026-12-12T10:12:10",
+  "last_checked": "2026-12-12T10:12:10",
+  "minutes": {
+   "Coalinga": {
+    "minutes": "REAL",
+    "total": 198
+   },
+   "Santa Ana": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|contra_costa|santa_rosa|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_7a1o.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:11:33",
+  "minutes": {
+   "Santa Rosa": {
+    "minutes": "PLACEHOLDER",
+    "total": 9
+   }
+  },
+  "note": "",
+  "reason": "only Santa Rosa posted stats; missing Contra Costa",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
  },
  "20261211|cuyamaca|cypress|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:19:56",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
+ },
+ "20261211|el_camino|santa_monica|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_6nqk.xml",
+  "checks": 1,
+  "first_seen": "2026-12-12T10:11:06",
+  "last_checked": "2026-12-12T10:11:06",
+  "minutes": {
+   "El Camino": {
+    "minutes": "REAL",
+    "total": 250
+   },
+   "Santa Monica": {
+    "minutes": "REAL",
+    "total": 251
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|foothill|santa_rosa_tourney|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:19:56",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
+ },
+ "20261211|fresno|oxnard|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_tf5e.xml",
+  "checks": 1,
+  "first_seen": "2026-12-12T10:16:28",
+  "last_checked": "2026-12-12T10:16:28",
+  "minutes": {
+   "Fresno": {
+    "minutes": "REAL",
+    "total": 197
+   },
+   "Oxnard": {
+    "minutes": "REAL",
+    "total": 201
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|fullerton|san_diego_city|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_rh3v.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:15:54",
+  "minutes": {
+   "Fullerton": {
+    "minutes": "REAL",
+    "total": 199
+   },
+   "San Diego City": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|gavilan|sacramento_city|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:19:56",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261211|glendale|long_beach|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_yhqd.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:18:23",
+  "minutes": {
+   "Glendale": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "Long Beach": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|hartnell|siskiyous|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:19:56",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
+ },
+ "20261211|la_southwest|san_francisco|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ulov.xml",
+  "checks": 1,
+  "first_seen": "2026-12-12T10:17:40",
+  "last_checked": "2026-12-12T10:17:40",
+  "minutes": {
+   "LA Southwest": {
+    "minutes": "PLACEHOLDER",
+    "total": 8
+   }
+  },
+  "note": "",
+  "reason": "only LA Southwest posted stats; missing San Francisco",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "PARTIAL"
+ },
+ "20261211|la_valley|santa_barbara|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_n51a.xml",
+  "checks": 1,
+  "first_seen": "2026-12-12T10:13:07",
+  "last_checked": "2026-12-12T10:13:07",
+  "minutes": {
+   "LA Valley": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "Santa Barbara": {
+    "minutes": "REAL",
+    "total": 199
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|las_positas|west_valley|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_gz1u.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:12:39",
+  "minutes": {
+   "Las Positas": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "West Valley": {
+    "minutes": "WRONG_TOTAL",
+    "total": 187
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|lemoore|monterey_peninsula|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:19:56",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261211|marin|ohlone|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:19:56",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261211|miracosta|orange_coast|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_5axg.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:10:10",
+  "minutes": {
+   "MiraCosta": {
+    "minutes": "REAL",
+    "total": 194
+   },
+   "Orange Coast": {
+    "minutes": "REAL",
+    "total": 202
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|mt__san_antonio|san_bernardino_valley|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_142x.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:09:33",
+  "minutes": {
+   "Mt. San Antonio": {
+    "minutes": "REAL",
+    "total": 201
+   },
+   "San Bernardino Valley": {
+    "minutes": "REAL",
+    "total": 201
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|saddleback|west_la|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_61tg.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:10:38",
+  "minutes": {
+   "Saddleback": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "West LA": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "Saddleback player points 64 vs score 66",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261211|san_diego_miramar|santiago_canyon|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_neyu.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-12T10:13:45",
+  "minutes": {
+   "San Diego Miramar": {
+    "minutes": "REAL",
+    "total": 199
+   },
+   "Santiago Canyon": {
+    "minutes": "REAL",
+    "total": 199
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261212|allan_hancock|hartnell|1": {
   "checks": 0,
