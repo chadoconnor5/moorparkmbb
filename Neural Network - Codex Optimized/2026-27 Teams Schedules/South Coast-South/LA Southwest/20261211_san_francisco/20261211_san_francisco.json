@@ -1,0 +1,180 @@
+{
+  "visitor": "San Francisco",
+  "home": "LA Southwest",
+  "date": "12/11/2026",
+  "score": {
+    "San Francisco": 88,
+    "LA Southwest": 81
+  },
+  "teams": {
+    "San Francisco": [],
+    "LA Southwest": [
+      {
+        "name": "#1 Don Tinsley",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "6-13",
+          "3PM-A": "0-1",
+          "FTM-A": "3-6",
+          "OREB": "3",
+          "DREB": "4",
+          "REB": "7",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "1",
+          "TO": "1",
+          "PF": "5",
+          "PTS": "15"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Caron Smith",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-10",
+          "3PM-A": "1-8",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "4",
+          "PTS": "9"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#8 Jaquawn Overton",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-6",
+          "3PM-A": "0-0",
+          "FTM-A": "1-4",
+          "OREB": "2",
+          "DREB": "4",
+          "REB": "6",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "2",
+          "PTS": "7"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Tre Walker",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-7",
+          "3PM-A": "2-6",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "3",
+          "PTS": "8"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#15 Karifala Conde",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "11-16",
+          "3PM-A": "0-0",
+          "FTM-A": "3-7",
+          "OREB": "3",
+          "DREB": "12",
+          "REB": "15",
+          "AST": "1",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "3",
+          "PTS": "25"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#3 Tristian Davis",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-8",
+          "3PM-A": "0-0",
+          "FTM-A": "2-3",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "2",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "6",
+          "PF": "3",
+          "PTS": "10"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#21 Darrian Henry",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-3",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "0",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "4"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#35 Almami Aw",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "2",
+          "DREB": "4",
+          "REB": "6",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "5",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ]
+  },
+  "minutes_quality": {
+    "LA Southwest": {
+      "minutes": "PLACEHOLDER",
+      "total": 8
+    }
+  }
+}
