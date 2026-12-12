@@ -213,6 +213,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   REC_NEAR of, ties or breaks its school's or the state's single-game team record (points, FGM, 3PM, FTM, OREB, DREB, REB,
   AST, STL, BLK, margin); the records ride in each team file's "records" (export_ratings.team_records, from the
   Records files).
+  A mark shared with another game says so (12/12/2026, RECENT row's 9th field "tied"): "Tied Moorpark record", "TIED STATE
+  RECORD", "tied state #4 all-time" (12/10 Eric Kubel's 8 threes tie Andreolli, Nawabi and Cotton).
 
 - Hall of Fame (its own sidebar entry under Miscellaneous, btn-hof / openHof: the Misc view's hidden 'hof' tab, not in
   the Misc tab list; hall_of_fame.py -> ../season_data/hof.js; the page is ../hof.html, edited by hand, shown in a

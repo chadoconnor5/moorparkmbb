@@ -407,8 +407,8 @@ def _season_of(date):
 
 def recent(rb):
     """Every single game this season that set (or tied) a school record or made the state's all-time top 10, individual and team:
-    [date, scope ("" = state, else the team), cat, rank, value, player ("" for a team), team, opponent], newest first.
-    A tie counts at its shared rank."""
+    [date, scope ("" = state, else the team), cat, rank, value, player ("" for a team), team, opponent, tied (1 = the
+    mark is shared with another game)], newest first. A tie counts at its shared rank."""
     cur = rb["periods"][-1]
     out = []
     for scope, lists in [("", rb["state"])] + list(rb["teams"].items()):
@@ -425,7 +425,8 @@ def recent(rb):
                 date = r[4] if ind else r[3]
                 if _season_of(date) != cur:
                     continue
-                out.append([date, scope, cat, rank, r[0], r[1] if ind else "", r[2] if ind else r[1], r[3] if ind else r[2]])
+                tied = int(sum(1 for x in rows if x[0] == r[0]) > 1)    # shares the mark with another game
+                out.append([date, scope, cat, rank, r[0], r[1] if ind else "", r[2] if ind else r[1], r[3] if ind else r[2], tied])
     out.sort(key=lambda x: (int(x[0].split("/")[2]), int(x[0].split("/")[0]), int(x[0].split("/")[1]), -x[3]), reverse=True)
     return out
 
