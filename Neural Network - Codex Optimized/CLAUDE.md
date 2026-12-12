@@ -213,6 +213,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   REC_NEAR of, ties or breaks its school's or the state's single-game team record (points, FGM, 3PM, FTM, OREB, DREB, REB,
   AST, STL, BLK, margin); the records ride in each team file's "records" (export_ratings.team_records, from the
   Records files).
+  A mark shared with another game says so (12/12/2026, RECENT row's 9th field "tied"): "Tied Moorpark record", "TIED STATE
+  RECORD", "tied state #4 all-time" (12/10 Eric Kubel's 8 threes tie Andreolli, Nawabi and Cotton).
 
 - Hall of Fame (its own sidebar entry under Miscellaneous, btn-hof / openHof: the Misc view's hidden 'hof' tab, not in
   the Misc tab list; hall_of_fame.py -> ../season_data/hof.js; the page is ../hof.html, edited by hand, shown in a
@@ -544,6 +546,8 @@ This repository contains a pipeline for scraping, aggregating, and analyzing Cal
   so both sides' were scaled to 200 (largest remainder) and count as real (the user's call: Synergy's minutes match the state's).
   Cerro Coso's side is the site's with Synergy's minutes (the site posted 1 each): box["min_source"] = {team: note}
   keeps hand-entered minutes through a re-scrape until the site's minutes for that side add up to 150+ (keep_provisional).
+  12/12: 12/11 Citrus at Riverside (79-101), typed in from the 3C2A page's screenshots, then the site posted the same
+  box score (every player's line identical); the site's copy kept.
   12/9: 12/3 Sierra at Irvine Valley, Irvine Valley's side from Synergy's box (no minutes in it; 61 of the official 63 points).
   12/4 Irvine Valley vs Solano, Irvine's side: Synergy's box is regulation only (73-73; the official 87-77 went to
   overtime), so its stats are 73 of 87. 12/5 Irvine Valley at Monterey Peninsula: the site posted nothing, not even a
@@ -857,3 +861,21 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
   Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
   school). 2016-17 (no season before it) has none.
+- Film tracker (12/12/2026, film_tracker/, runs on the PC; nothing on the site): player tracking from game film, like
+  the AI film apps. 1) python film_tracker/track.py <film.mp4> [--start 2:00 --end 5:00] -> <film>.tracks.json: YOLO +
+  ByteTrack people tracks (joined across short losses), each frame's camera turn / zoom against the first frame (a
+  tripod camera's pan; background matched on every frame, players and fixed graphics masked), jersey colours in three
+  groups. pip install ultralytics opencv-python lap. 2) film_tracker/viewer.html (open the file in Chrome; pick the
+  film, the tracks file and the game's 2026-27 Play by Play file, whose box tables give both rosters with numbers):
+  calibrate the court by clicking 4+ court marks on the film then on the diagram (any moments of the clip; "New anchor"
+  if the map drifts later on), say which colour group is which team, click players to tag them (a new track after a
+  loss is tagged again and joins him), sync the play-by-play with "Selected play happens now" (one sync puts every play
+  on the film; add more after stoppages). Shows the tags on the film, play captions and the score, a live court map
+  (bench / crowd off the court dropped), heat maps per player or team, a shot chart (each play-by-play shot placed
+  where the tagged shooter stood 0.6 s before it was logged), a box score from the play-by-play (plays on the film or
+  the whole game) with distance run and top speed from the film. Work saves in the browser per film; Save work /
+  Load work move it as <film>.film_work.json (also lists the placed shots). 3) python film_tracker/render.py <film>
+  <tracks> <work> -> <film>.tracked.mp4 (rings, numbers, court-map inset). Tested on 30 s of the 11/3 San Bernardino
+  Valley home film (screen recording, cropped): camera followed through the whole pan, 4 clicked marks put the court
+  lines back on the film. The ball is rarely detected (shots come from the play-by-play); jersey numbers are not read
+  (tagging is by click). Next: read the scoreboard graphic's game clock to sync the play-by-play automatically.

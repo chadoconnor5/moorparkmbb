@@ -9464,21 +9464,22 @@ const TS_ATT_PG_MIN = {TS_ATT_PER_GAME_MIN};
 const HEIGHT_DATA = __unpack({height_data_json});
 const RUNS_DATA = __unpack({runs_data_json});
 // Records set this season (record_book.recent): a school record (set or tied) or a state all-time top 10, single games,
-// individual and team: [date, scope ('' = state), cat, rank, value, player, team, opponent]
+// individual and team: [date, scope ('' = state), cat, rank, value, player, team, opponent, tied]
 const RECENT_RECORDS = {rec_recent_json};
 function __recEntries(keep) {{     // grouped per performance: one line with its school and state marks
   const by = new Map();
-  (RECENT_RECORDS.rows || []).filter(keep).forEach(([d, sc, cat, rk, v, pl, tm, op]) => {{
+  (RECENT_RECORDS.rows || []).filter(keep).forEach(([d, sc, cat, rk, v, pl, tm, op, tied]) => {{
     const k = [d, tm, pl, cat].join('|');
     const e = by.get(k) || {{ d, tm, pl, cat, v, op, school: false, state: null }};
-    if (sc) e.school = true; else e.state = rk;
+    if (sc) {{ e.school = true; e.schoolTie = !!tied; }} else {{ e.state = rk; e.stateTie = !!tied; }}
     by.set(k, e);
   }});
   return [...by.values()];
 }}
 function __recLine(e, withDate) {{
   const lab = (RECENT_RECORDS.cats[e.cat] || e.cat).toLowerCase();
-  const marks = [e.school ? e.tm + ' record' : '', e.state ? (e.state === 1 ? 'STATE RECORD' : 'state #' + e.state + ' all-time') : ''].filter(Boolean).join(' · ');
+  const marks = [e.school ? (e.schoolTie ? 'Tied ' + e.tm + ' record' : e.tm + ' record') : '',
+    e.state ? (e.state === 1 ? (e.stateTie ? 'TIED STATE RECORD' : 'STATE RECORD') : (e.stateTie ? 'tied ' : '') + 'state #' + e.state + ' all-time') : ''].filter(Boolean).join(' · ');
   return '<div style="padding:2px 0">🏆 ' + (withDate ? e.d + ' · ' : '') + (e.pl ? '<b>' + e.pl + '</b>, ' + e.tm : '<b>' + e.tm + '</b>')
     + ' · ' + (e.cat === 'tg_low_PA' ? 'held ' + e.op + ' to ' + e.v : (e.cat === 'tg_margin' ? '+' : '') + e.v + ' ' + lab + ' vs ' + e.op) + ' · <span style="color:#b8860b;font-weight:700">' + marks + '</span></div>';
 }}

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film tracker</title>
+<style>
+:root{--bg:#0f1419;--panel:#182029;--line:#2a3542;--text:#e6edf3;--mute:#8b98a5;--acc:#4ea1ff;--good:#3fb950;--bad:#f85149}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+header b{font-size:15px;margin-right:6px}
+label.file{display:inline-flex;gap:6px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+label.file input{display:none}
+label.file.done{border-color:var(--good);color:var(--good)}
+button,select,input[type=number]{background:#223041;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font:inherit;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:10px;padding:10px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+#stage{position:relative;background:#000;line-height:0}
+#vid{width:100%;display:block}
+#ovl{position:absolute;left:0;top:0;width:100%;height:100%}
+#caps{position:absolute;left:8px;top:8px;right:8px;pointer-events:none;line-height:1.35}
+#caps div{display:inline-block;background:rgba(10,14,20,.82);padding:3px 8px;border-radius:5px;margin:0 0 4px;font-size:14px}
+#score{position:absolute;right:8px;bottom:8px;background:rgba(10,14,20,.85);padding:4px 10px;border-radius:6px;font:600 15px system-ui;line-height:1.3;pointer-events:none}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#seek{flex:1;min-width:160px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.mute{color:var(--mute)}
+#court{width:100%;display:block;background:#c99d66;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+#plays{max-height:360px;overflow:auto}
+#plays div{padding:3px 6px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:8px}
+#plays div:hover{background:#223041}
+#plays div.sel{background:#1f3b5c}
+#plays div.now{outline:1px solid var(--acc)}
+#plays .t{color:var(--mute);width:62px;flex:none}
+#plays .v{color:var(--good);width:46px;flex:none;text-align:right}
+.menu{position:fixed;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;max-height:70vh;overflow:auto;box-shadow:0 6px 24px #000a;min-width:220px}
+.menu .h{color:var(--mute);font-size:11px;margin:6px 4px 2px}
+.menu button{display:block;width:100%;text-align:left;margin:2px 0;padding:3px 8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #0006}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.hint{background:#1f3b5c;border-radius:6px;padding:6px 8px;margin:6px 0}
+.small{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <b>Film tracker</b>
+  <label class="file" id="fVid">🎞 Film <input type="file" accept="video/*" id="inVid"></label>
+  <label class="file" id="fTrk">📍 Tracks (.tracks.json) <input type="file" accept=".json" id="inTrk"></label>
+  <label class="file" id="fPbp">📋 Play-by-play (.json) <input type="file" accept=".json" id="inPbp"></label>
+  <span class="mute small" id="status">Pick the film, its tracks file (from track.py) and the game's play-by-play file.</span>
+  <span style="flex:1"></span>
+  <button id="btnExport">Save work</button>
+  <label class="file">Load work <input type="file" accept=".json" id="inWork"></label>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <div id="stage"><video id="vid" playsinline muted></video><canvas id="ovl"></canvas><div id="caps"></div><div id="score" hidden></div></div>
+      <div class="ctl">
+        <button id="bPlay">▶</button>
+        <button id="bBack" title="Back 2 s (←)">−2s</button>
+        <button id="bFr" title="Back one frame (,)">‹</button>
+        <button id="bFf" title="Forward one frame (.)">›</button>
+        <button id="bFwd" title="Forward 2 s (→)">+2s</button>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span id="tlab" class="mute">0:00.0</span>
+        <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select>
+      </div>
+      <div class="ctl">
+        <span class="mute">Click on the film to:</span>
+        <button id="mTag" class="on">Tag a player</button>
+        <button id="mCal">Calibrate the court</button>
+        <label class="row" style="margin:0"><input type="checkbox" id="showAll"> show crowd / bench boxes</label>
+      </div>
+      <div class="hint small" id="calHint" hidden></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="tabs" id="tabsB">
+        <button data-t="teams" class="on">Teams</button>
+        <button data-t="plays">Play-by-play</button>
+        <button data-t="stats">Stats</button>
+      </div>
+      <div id="pTeams"></div>
+      <div id="pPlays" hidden>
+        <div class="row">
+          <button id="bSync" disabled>⏱ Selected play happens now</button>
+          <button id="bUnsync">Clear sync</button>
+          <span class="mute small" id="syncInfo"></span>
+        </div>
+        <div class="mute small">Find a play on the film, pause on it (the ball goes in, the whistle), click the play in the list and press the button. One sync puts every play on the film; add another after long stoppages (timeouts, free throws) to keep them in step.</div>
+        <div id="plays"></div>
+      </div>
+      <div id="pStats" hidden>
+        <div class="row"><select id="statScope"><option value="film">Plays on this film</option><option value="game">Whole game</option></select>
+        <span class="mute small">Box score from the play-by-play; Feet and Ft/s from the film (tagged players).</span></div>
+        <div id="statTables"></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <div class="tabs" id="tabsC">
+        <button data-c="live" class="on">Court map</button>
+        <button data-c="heat">Heat map</button>
+        <button data-c="shots">Shot chart</button>
+      </div>
+      <canvas id="court" width="1000" height="560"></canvas>
+      <div class="row" id="heatCtl" hidden><select id="heatWho"></select><span class="mute small" id="heatInfo"></span></div>
+      <div class="row" id="shotCtl" hidden><select id="shotWho"></select><span class="mute small" id="shotInfo"></span></div>
+      <div class="mute small" id="courtInfo">Calibrate the court to see the players on it.</div>
+    </div>
+  </section>
+</main>
+<div class="menu" id="menu" hidden></div>
+<script>
+'use strict';
+// ---------- state ----------
+const $ = id => document.getElementById(id);
+const vid = $('vid'), ovl = $('ovl'), ctx = ovl.getContext('2d'), court = $('court'), cc = court.getContext('2d');
+let TR = null, PBP = null, ROSTER = {visitor: [], home: []}, filmName = '';
+let W = {assign: {}, groups: {}, calib: [[]], sync: [], colors: {}};   // the work, saved per film
+let mode = 'tag', courtTab = 'live', calPending = null, selPlay = -1, posCache = null;
+const FT = 94, FW = 50, M = 3;                                           // court, feet; M = margin drawn around it
+const LANDMARKS = [[0,0],[47,0],[94,0],[0,50],[47,50],[94,50],[47,25],[0,19],[0,31],[19,19],[19,31],[19,25],
+  [94,19],[94,31],[75,19],[75,31],[75,25],[0,3.35],[0,46.65],[94,3.35],[94,46.65],[47,19],[47,31]];
+
+// ---------- small linear algebra ----------
+const mul3 = (A, B) => { const C = new Array(9).fill(0); for (let i=0;i<3;i++) for (let j=0;j<3;j++) for (let k=0;k<3;k++) C[i*3+j] += A[i*3+k]*B[k*3+j]; return C; };
+const app3 = (H, x, y) => { const w = H[6]*x + H[7]*y + H[8]; return [(H[0]*x + H[1]*y + H[2]) / w, (H[3]*x + H[4]*y + H[5]) / w]; };
+function inv3(m) {
+  const [a,b,c,d,e,f,g,h,i] = m, A = e*i-f*h, B = -(d*i-f*g), C = d*h-e*g, det = a*A + b*B + c*C;
+  return [A, -(b*i-c*h), b*f-c*e, B, a*i-c*g, -(a*f-c*d), C, -(a*h-b*g), a*e-b*d].map(v => v / det);
+}
+function solve(A, b) {                                     // Gaussian elimination, partial pivoting
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c+1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    if (Math.abs(M[c][c]) < 1e-12) return null;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  return M.map((r, i) => r[n] / r[i]);
+}
+function normT(pts) {                                      // Hartley normalisation
+  const mx = pts.reduce((s, p) => s + p[0], 0) / pts.length, my = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const d = pts.reduce((s, p) => s + Math.hypot(p[0]-mx, p[1]-my), 0) / pts.length || 1, s = Math.SQRT2 / d;
+  return [s, 0, -s*mx, 0, s, -s*my, 0, 0, 1];
+}
+function homography(src, dst) {                            // DLT least squares, h33 = 1
+  if (src.length < 4) return null;
+  const T1 = normT(src), T2 = normT(dst);
+  const s = src.map(p => app3(T1, ...p)), d = dst.map(p => app3(T2, ...p));
+  const N = Array.from({length: 8}, () => new Array(8).fill(0)), r = new Array(8).fill(0);
+  s.forEach(([x, y], k) => {
+    const [u, v] = d[k];
+    for (const [row, rhs] of [[[x,y,1,0,0,0,-u*x,-u*y], u], [[0,0,0,x,y,1,-v*x,-v*y], v]])
+      for (let i = 0; i < 8; i++) { r[i] += row[i]*rhs; for (let j = 0; j < 8; j++) N[i][j] += row[i]*row[j]; }
+  });
+  const h = solve(N, r); if (!h) return null;
+  return mul3(mul3(inv3(T2), [...h, 1]), T1);
+}
+
+// ---------- tracks ----------
+function frameAt(t) {                                      // the sampled frame nearest t (null if none close)
+  if (!TR) return null;
+  const F = TR.frames; let lo = 0, hi = F.length - 1;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (F[m].t < t) lo = m + 1; else hi = m; }
+  let k = lo; if (k > 0 && Math.abs(F[k-1].t - t) < Math.abs(F[k].t - t)) k--;
+  return Math.abs(F[k].t - t) <= 1.5 / TR.fps ? F[k] : null;
+}
+function calibFor(t) {                                     // the court anchor whose points were set nearest t
+  let best = null;
+  for (const set of W.calib) {
+    if (set.length < 4) continue;
+    const st = set.reduce((s, p) => s + p.t, 0) / set.length;
+    if (!best || Math.abs(st - t) < best.d) best = {d: Math.abs(st - t), H: set.H || (set.H = homography(set.map(p => p.img), set.map(p => p.court)))};
+  }
+  return best && best.H;
+}
+function toCourt(fr, x, y) {                               // film pixel in frame fr -> court feet (null off court)
+  const H = calibFor(fr.t); if (!H) return null;
+  const p = app3(fr.cam, x, y), c = app3(H, p[0], p[1]);
+  return c;
+}
+const onCourt = c => c && c[0] > -4 && c[0] < FT + 4 && c[1] > -3 && c[1] < FW + 3;
+const ident = tid => W.assign[tid] || null;
+function teamOf(tid) {
+  const a = ident(tid); if (a) return a.team || a.role;
+  const g = TR && TR.tracks[tid]; return g ? (W.groups[g.group] || 'none') : 'none';
+}
+function teamColor(team) {
+  if (W.colors[team]) return W.colors[team];
+  return {visitor: '#ff7b54', home: '#4ea1ff', ref: '#cfcfcf'}[team] || '#888';
+}
+function label(tid) {
+  const a = ident(tid); if (!a) return '';
+  if (a.role === 'ref') return 'REF';
+  if (a.role === 'none') return '';
+  const m = /^#(\d+)/.exec(a.name || ''); return m ? m[1] : (a.name || '').split(' ').pop();
+}
+// every tagged player's court position at each sampled frame (built once per change)
+function positions() {
+  if (posCache) return posCache;
+  const P = {};   // key -> [[t, x, y]]
+  if (TR) for (const fr of TR.frames) for (const [tid, c, x1, y1, x2, y2] of fr.d) {
+    if (c !== 0) continue;
+    const pos = toCourt(fr, (x1 + x2) / 2, y2); if (!onCourt(pos)) continue;
+    const a = ident(tid), key = a && a.name ? a.team + '|' + a.name : 'team:' + teamOf(tid);
+    (P[key] = P[key] || []).push([fr.t, pos[0], pos[1], tid]);
+  }
+  return posCache = P;
+}
+const dirty = () => { posCache = null; for (const s of W.calib) delete s.H; save(); };
+
+// ---------- play-by-play ----------
+const plen = p => p <= 2 ? 1200 : 300;
+function gameSec(p, clk) { let s = 0; for (let q = 1; q < p; q++) s += plen(q); const [m, x] = clk.split(':').map(Number); return s + plen(p) - (m*60 + x); }
+function rosterFrom(d) {
+  const R = {visitor: [], home: []}, seen = {visitor: new Set(), home: new Set()};
+  for (const per of Object.values(d.periods || {})) for (const [team, rows] of Object.entries(per)) {
+    const side = team === d.visitor ? 'visitor' : team === d.home ? 'home' : null; if (!side) continue;
+    for (const r of rows) if (!seen[side].has(r.name)) { seen[side].add(r.name); R[side].push(r.name); }
+  }
+  for (const s of ['visitor', 'home']) R[s].sort((a, b) => (+(/#(\d+)/.exec(a) || [0, 99])[1]) - (+(/#(\d+)/.exec(b) || [0, 99])[1]));
+  return R;
+}
+function rosterName(side, pbpName) {                       // "COLEMAN,AMADO" -> "#22 Amado Coleman"
+  if (!pbpName || pbpName === 'TEAM') return null;
+  const w = pbpName.replace(',', ' ').toLowerCase().split(/\s+/).filter(Boolean).sort().join(' ');
+  return ROSTER[side].find(n => n.replace(/^#\d+\s*/, '').toLowerCase().split(/\s+/).sort().join(' ') === w) || null;
+}
+function videoTime(g) {                                    // game seconds -> film seconds (null if not synced)
+  const S = [...W.sync].sort((a, b) => a.g - b.g); if (!S.length) return null;
+  if (S.length === 1 || g <= S[0].g) return S[0].v + (g - S[0].g);
+  for (let i = 1; i < S.length; i++) if (g <= S[i].g) { const a = S[i-1], b = S[i]; return a.v + (g - a.g) * (b.v - a.v) / ((b.g - a.g) || 1); }
+  const z = S[S.length - 1]; return z.v + (g - z.g);
+}
+function playList() {
+  if (!PBP) return [];
+  return PBP.plays.map((p, i) => {
+    const side = p[2] === 0 ? 'visitor' : 'home', g = gameSec(p[0], p[1]);
+    return {i, per: p[0], clock: p[1], side, raw: p[3], who: rosterName(side, p[3]), act: p[4], sv: p[5], sh: p[6], g, v: videoTime(g)};
+  });
+}
+function kind(act) {
+  const a = act.toLowerCase();
+  if (a.includes('free throw')) return {ft: 1, made: a.startsWith('made')};
+  if (/(made|missed) .*(shot|layup|dunk|tip-in)/.test(a)) return {fga: 1, made: a.startsWith('made'), three: a.includes('3-pt')};
+  return {};
+}
+function caption(pl) {
+  const name = pl.who || (pl.raw ? pl.raw.split(',').reverse().join(' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : '');
+  const team = pl.side === 'visitor' ? PBP.visitor : PBP.home;
+  let a = pl.act.replace(/ by$/i, '');
+  return `${a.charAt(0).toUpperCase() + a.slice(1)}${name ? ' — ' + name : ''} <span class="mute">(${team})</span>`;
+}
+
+// ---------- drawing: film overlay ----------
+function fit() { ovl.width = vid.clientWidth; ovl.height = vid.clientHeight; }
+function drawOverlay() {
+  fit(); ctx.clearRect(0, 0, ovl.width, ovl.height);
+  const t = vid.currentTime, fr = frameAt(t);
+  const sx = ovl.width / (TR ? TR.w : vid.videoWidth || 1), sy = ovl.height / (TR ? TR.h : vid.videoHeight || 1);
+  if (fr) for (const [tid, c, x1, y1, x2, y2] of fr.d) {
+    if (c !== 0) continue;
+    const pos = toCourt(fr, (x1 + x2) / 2, y2), team = teamOf(tid);
+    if (!$('showAll').checked && ((pos && !onCourt(pos)) || team === 'none')) continue;
+    const col = teamColor(team), lab = label(tid);
+    ctx.strokeStyle = col; ctx.lineWidth = lab ? 2 : 1; ctx.globalAlpha = lab ? 1 : .55;
+    ctx.beginPath(); ctx.ellipse((x1 + x2) / 2 * sx, y2 * sy, (x2 - x1) * sx * .45, 4, 0, 0, 7); ctx.stroke();
+    if (mode === 'tag' || !lab) { ctx.strokeRect(x1 * sx, y1 * sy, (x2 - x1) * sx, (y2 - y1) * sy); }
+    ctx.globalAlpha = 1;
+    if (lab) {
+      ctx.font = '600 12px system-ui'; const w = ctx.measureText(lab).width + 10, cx = (x1 + x2) / 2 * sx;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(cx - w/2, y1 * sy - 18, w, 16, 8); ctx.fill();
+      ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.fillText(lab, cx, y1 * sy - 6); ctx.textAlign = 'left';
+    }
+  }
+  // calibration points: where each court landmark falls on this frame
+  if (mode === 'cal' && fr) {
+    const Hi = inv3(fr.cam);
+    W.calib.forEach((set, si) => set.forEach(p => {
+      const q = app3(Hi, ...p.img); ctx.fillStyle = '#ffd33d'; ctx.beginPath(); ctx.arc(q[0]*sx, q[1]*sy, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#000'; ctx.font = '10px system-ui'; ctx.fillText(si + 1, q[0]*sx - 3, q[1]*sy + 3);
+    }));
+    const H = calibFor(t);
+    if (H) {                                               // the court lines as the calibration sees them
+      const Ci = inv3(H); ctx.strokeStyle = '#ffd33d'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+      for (const seg of courtLines()) { ctx.beginPath(); seg.forEach(([x, y], k) => { const q = app3(Hi, ...app3(Ci, x, y)); k ? ctx.lineTo(q[0]*sx, q[1]*sy) : ctx.moveTo(q[0]*sx, q[1]*sy); }); ctx.stroke(); }
+      ctx.setLineDash([]);
+    }
+  }
+  if (TR && fr && fr.ok === false) { ctx.fillStyle = '#f85149'; ctx.font = '12px system-ui'; ctx.fillText('camera not matched here', 8, ovl.height - 8); }
+  // captions and score
+  const L = playList(); let html = '', last = null;
+  for (const pl of L) { if (pl.v === null) break; if (pl.v <= t + .05) last = pl; if (pl.v <= t + .05 && pl.v > t - 3.5) html += `<div>${caption(pl)}</div>`; }
+  $('caps').innerHTML = html;
+  const sc = $('score');
+  if (PBP && W.sync.length) { sc.hidden = false; sc.innerHTML = `${PBP.visitor} ${last ? last.sv : 0} &nbsp; ${PBP.home} ${last ? last.sh : 0}` + (last ? `<div class="mute small">${last.per <= 2 ? 'H' + last.per : 'OT' + (last.per - 2)} ${last.clock}</div>` : ''); }
+  else sc.hidden = true;
+  if (courtTab === 'live') drawCourtLive(fr);
+}
+
+// ---------- drawing: court ----------
+function courtLines() {                                    // polylines in feet
+  const arc = (cx, cy, r, a0, a1, n = 40) => Array.from({length: n + 1}, (_, k) => { const a = a0 + (a1 - a0) * k / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const L = [[[0,0],[94,0],[94,50],[0,50],[0,0]], [[47,0],[47,50]], arc(47, 25, 6, 0, 2*Math.PI)];
+  for (const [b, s] of [[0, 1], [94, -1]]) {
+    L.push([[b,19],[b+19*s,19],[b+19*s,31],[b,31]]);
+    L.push(arc(b + 19*s, 25, 6, -Math.PI/2, Math.PI/2).map(([x, y]) => [b + 19*s + (x - b - 19*s) * s, y]));
+    const r = 22.146, hx = b + 5.25*s, ang = Math.asin(21.65 / r);
+    const pts = arc(hx, 25, r, -ang, ang).map(([x, y]) => [hx + (x - hx) * s, y]);
+    L.push([[b, 25 - 21.65], ...pts, [b, 25 + 21.65]]);
+  }
+  return L;
+}
+const CS = () => court.width / (FT + 2 * M);
+function drawCourtBase() {
+  const s = CS(); cc.setTransform(1, 0, 0, 1, 0, 0); cc.fillStyle = '#b48a57'; cc.fillRect(0, 0, court.width, court.height);
+  if (PBP) { cc.fillStyle = '#0008'; cc.font = '600 12px system-ui'; cc.fillText('▼ camera side', 8, court.height - 6); }
+  cc.setTransform(1, 0, 0, 1, M * s, M * s); cc.fillStyle = '#c99d66'; cc.fillRect(0, 0, FT * s, FW * s);
+  cc.strokeStyle = '#fff'; cc.lineWidth = 2;
+  for (const seg of courtLines()) { cc.beginPath(); seg.forEach(([x, y], k) => k ? cc.lineTo(x*s, y*s) : cc.moveTo(x*s, y*s)); cc.stroke(); }
+  cc.fillStyle = '#ff7b00'; for (const x of [5.25, 88.75]) { cc.beginPath(); cc.arc(x*s, 25*s, 5, 0, 7); cc.fill(); }
+}
+function dot(x, y, col, lab, r = 11) {
+  const s = CS(); cc.fillStyle = col; cc.beginPath(); cc.arc(x*s, y*s, r, 0, 7); cc.fill();
+  cc.strokeStyle = '#000a'; cc.lineWidth = 1.5; cc.stroke();
+  if (lab) { cc.fillStyle = '#000'; cc.font = '600 11px system-ui'; cc.textAlign = 'center'; cc.fillText(lab, x*s, y*s + 4); cc.textAlign = 'left'; }
+}
+function drawCourtLive(fr) {
+  drawCourtBase();
+  if (mode === 'cal') {                                    // landmarks to click, and the points set
+    for (const [x, y] of LANDMARKS) { cc.strokeStyle = '#000'; cc.lineWidth = 1; cc.beginPath(); cc.arc(x*CS(), y*CS(), 5, 0, 7); cc.stroke(); }
+    W.calib.forEach((set, si) => set.forEach(p => dot(p.court[0], p.court[1], '#ffd33d', String(si + 1), 7)));
+    $('courtInfo').textContent = calPending ? 'Now click the same spot on this court diagram (it snaps to the nearest line mark).' : 'Click a court mark on the film first (a corner, the half-court line at a sideline, a lane corner...).';
+    return;
+  }
+  if (!fr) { $('courtInfo').textContent = TR ? 'No tracked frame here.' : 'Load the tracks file.'; return; }
+  let n = 0, off = 0;
+  for (const [tid, c, x1, y1, x2, y2] of fr.d) {
+    if (c !== 0) continue;
+    const pos = toCourt(fr, (x1 + x2) / 2, y2); if (!pos) continue;
+    if (!onCourt(pos)) { off++; continue; }
+    const team = teamOf(tid); if (team === 'none') continue;
+    dot(pos[0], pos[1], teamColor(team), label(tid), team === 'ref' ? 7 : 11); n++;
+  }
+  $('courtInfo').textContent = calibFor(fr.t) ? `${n} on the court${off ? `, ${off} off it (bench, crowd)` : ''}.` : 'Calibrate the court to see the players on it.';
+}
+function heatOptions(sel) {
+  const P = positions(), keys = Object.keys(P).filter(k => k !== 'team:none').sort();
+  const cur = sel.value; sel.innerHTML = keys.map(k => `<option value="${k}">${k.startsWith('team:') ? 'All ' + teamName(k.slice(5)) + ' (untagged too)' : k.split('|')[1] + ' — ' + teamName(k.split('|')[0])}</option>`).join('');
+  if (keys.includes(cur)) sel.value = cur;
+}
+const teamName = s => PBP ? (s === 'visitor' ? PBP.visitor : s === 'home' ? PBP.home : s === 'ref' ? 'officials' : s) : s;
+function drawHeat() {
+  drawCourtBase(); heatOptions($('heatWho'));
+  const pts = positions()[$('heatWho').value] || [], s = CS(), G = 2, nx = FT / G, ny = FW / G, grid = new Float32Array(nx * ny);
+  for (const [, x, y] of pts) { const i = Math.min(nx - 1, Math.max(0, x / G | 0)), j = Math.min(ny - 1, Math.max(0, y / G | 0)); grid[j * nx + i]++; }
+  // a little blur so a few frames read as an area
+  const b = new Float32Array(nx * ny); let mx = 0;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let v = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const a = i + di, c = j + dj; if (a >= 0 && a < nx && c >= 0 && c < ny) v += grid[c * nx + a] * (di || dj ? .5 : 1); } b[j * nx + i] = v; mx = Math.max(mx, v); }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = b[j * nx + i] / (mx || 1); if (v < .03) continue; cc.fillStyle = `rgba(${Math.round(255 * Math.min(1, v * 2))},${Math.round(200 * (1 - v))},40,${.25 + .6 * v})`; cc.fillRect(i * G * s, j * G * s, G * s + 1, G * s + 1); }
+  $('heatInfo').textContent = `${pts.length} tracked frames (${(pts.length / (TR ? TR.fps : 10)).toFixed(0)} s on the court).`;
+}
+function shotList() {                                      // play-by-play shots on the film, placed at the shooter
+  const out = []; const P = positions();
+  for (const pl of playList()) {
+    const k = kind(pl.act); if (!k.fga || pl.v === null || !pl.who) continue;
+    if (!TR || pl.v < TR.frames[0].t - 1 || pl.v > TR.frames[TR.frames.length - 1].t + 1) continue;
+    const track = P[pl.side + '|' + pl.who] || [];
+    // where he was just before the shot went up (the scorekeeper logs it as it lands / is rebounded)
+    let best = null; for (const q of track) { const d = Math.abs(q[0] - (pl.v - .6)); if (d < 1.2 && (!best || d < best.d)) best = {d, x: q[1], y: q[2]}; }
+    out.push({pl, made: k.made, three: k.three, x: best && best.x, y: best && best.y});
+  }
+  return out;
+}
+function drawShots() {
+  drawCourtBase();
+  const sel = $('shotWho'), all = shotList(), keys = [...new Set(all.map(s => s.pl.side + '|' + s.pl.who))];
+  const cur = sel.value; sel.innerHTML = '<option value="">Both teams</option><option value="t:visitor">' + teamName('visitor') + '</option><option value="t:home">' + teamName('home') + '</option>' + keys.map(k => `<option value="${k}">${k.split('|')[1]}</option>`).join('');
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+  const v = sel.value, S = all.filter(s => !v || (v.startsWith('t:') ? s.pl.side === v.slice(2) : s.pl.side + '|' + s.pl.who === v));
+  let placed = 0, s = CS();
+  for (const sh of S) {
+    if (sh.x == null) continue; placed++;
+    const col = teamColor(sh.pl.side); cc.lineWidth = 3; cc.strokeStyle = col;
+    if (sh.made) { dot(sh.x, sh.y, col, '', 7); }
+    else { const x = sh.x * s, y = sh.y * s; cc.beginPath(); cc.moveTo(x - 6, y - 6); cc.lineTo(x + 6, y + 6); cc.moveTo(x + 6, y - 6); cc.lineTo(x - 6, y + 6); cc.stroke(); }
+  }
+  const m = S.filter(x => x.made).length;
+  $('shotInfo').textContent = S.length ? `${m}-${S.length} on the film; ${placed} placed (● made, ✕ missed)${placed < S.length ? `; ${S.length - placed} not placed: tag the shooter's track near that moment` : ''}.` : 'No synced shots on this film yet (sync the play-by-play).';
+}
+function drawCourt() { drawOverlay(); if (courtTab === 'heat') drawHeat(); else if (courtTab === 'shots') drawShots(); }
+
+// ---------- panels ----------
+function renderTeams() {
+  if (!TR) { $('pTeams').innerHTML = '<div class="mute">Load the tracks file.</div>'; return; }
+  const groups = {}; for (const [tid, g] of Object.entries(TR.tracks)) { (groups[g.group] = groups[g.group] || {n: 0, rgb: [0, 0, 0], k: 0}); const G = groups[g.group]; G.n += g.n; G.k++; G.rgb = G.rgb.map((v, i) => v + g.rgb[i] * g.n); }
+  const opts = [['visitor', PBP ? PBP.visitor + ' (visitor)' : 'Visitor'], ['home', PBP ? PBP.home + ' (home)' : 'Home'], ['ref', 'Officials'], ['none', 'Ignore (crowd, bench)']];
+  let h = '<div class="mute small">track.py sorted everyone it followed into three jersey colours. Say who each is; tag players one by one by clicking them on the film.</div>';
+  for (const [g, G] of Object.entries(groups)) {
+    const rgb = G.rgb.map(v => Math.round(v / G.n));
+    h += `<div class="row"><span class="sw" style="background:rgb(${rgb})"></span>${G.k} tracks <select data-g="${g}">${opts.map(([v, t]) => `<option value="${v}"${W.groups[g] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
+  }
+  h += '<div class="row">Colours: ' + ['visitor', 'home'].map(s => `${teamName(s)} <input type="color" data-c="${s}" value="${teamColor(s)}">`).join(' ') + '</div>';
+  const tagged = Object.entries(W.assign).filter(([, a]) => a.name);
+  const byP = {}; for (const [tid, a] of tagged) (byP[a.team + '|' + a.name] = byP[a.team + '|' + a.name] || []).push(tid);
+  h += `<div class="hint small">${tagged.length} tracks tagged to ${Object.keys(byP).length} players. The tracker loses a player in traffic and starts a new track when it finds him again; tag each new one (click him) and it joins the same player.</div>`;
+  $('pTeams').innerHTML = h;
+  $('pTeams').querySelectorAll('select[data-g]').forEach(s => s.onchange = () => { W.groups[s.dataset.g] = s.value; dirty(); drawCourt(); });
+  $('pTeams').querySelectorAll('input[data-c]').forEach(s => s.oninput = () => { W.colors[s.dataset.c] = s.value; save(); drawCourt(); });
+}
+function renderPlays() {
+  const L = playList();
+  if (!PBP) { $('plays').innerHTML = '<div class="mute">Load the game\'s play-by-play file (2026-27 Play by Play/<date>_<visitor>_at_<home>.json).</div>'; return; }
+  $('plays').innerHTML = L.map(pl => {
+    if (/enters the game|goes to the bench/.test(pl.act)) return '';
+    const vt = pl.v === null ? '' : fmt(pl.v);
+    return `<div data-i="${pl.i}" class="${pl.i === selPlay ? 'sel' : ''}"><span class="t">${pl.per <= 2 ? 'H' + pl.per : 'OT' + (pl.per - 2)} ${pl.clock}</span><span>${caption(pl)} <span class="mute">${pl.sv}-${pl.sh}</span></span><span style="flex:1"></span><span class="v">${vt}</span></div>`;
+  }).join('');
+  $('plays').querySelectorAll('div[data-i]').forEach(d => d.onclick = () => {
+    selPlay = +d.dataset.i; $('bSync').disabled = false;
+    const pl = L[selPlay]; if (pl.v !== null && pl.v >= 0 && pl.v <= (vid.duration || 1e9)) vid.currentTime = pl.v;
+    $('plays').querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); d.classList.add('sel');
+  });
+  $('syncInfo').textContent = W.sync.length ? `${W.sync.length} sync point${W.sync.length > 1 ? 's' : ''}` : 'not synced';
+}
+function renderStats() {
+  if (!PBP) { $('statTables').innerHTML = '<div class="mute">Load the play-by-play.</div>'; return; }
+  const scope = $('statScope').value, dur = vid.duration || (TR ? TR.frames[TR.frames.length - 1].t : 0);
+  const B = {};
+  const row = (side, who) => (B[side + '|' + who] = B[side + '|' + who] || {side, who, pts: 0, fgm: 0, fga: 0, tpm: 0, tpa: 0, ftm: 0, fta: 0, or: 0, dr: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0});
+  for (const pl of playList()) {
+    if (scope === 'film' && (pl.v === null || pl.v < 0 || pl.v > dur)) continue;
+    if (!pl.who) continue;
+    const r = row(pl.side, pl.who), a = pl.act.toLowerCase(), k = kind(pl.act);
+    if (k.ft) { r.fta++; if (k.made) { r.ftm++; r.pts++; } }
+    else if (k.fga) { r.fga++; if (k.three) r.tpa++; if (k.made) { r.fgm++; r.pts += k.three ? 3 : 2; if (k.three) r.tpm++; } }
+    else if (a.startsWith('offensive rebound')) r.or++;
+    else if (a.startsWith('defensive rebound')) r.dr++;
+    else if (a.startsWith('assist')) r.ast++;
+    else if (a.startsWith('steal')) r.stl++;
+    else if (a.startsWith('block')) r.blk++;
+    else if (a.startsWith('turnover')) r.to++;
+    else if (a.startsWith('foul')) r.pf++;
+  }
+  // film: distance and top speed of tagged players (positions smoothed over 5 samples)
+  const P = positions(), film = {};
+  for (const [key, pts] of Object.entries(P)) {
+    if (key.startsWith('team:')) continue;
+    const sm = pts.map((p, i) => { const w = pts.slice(Math.max(0, i - 2), i + 3).filter(q => Math.abs(q[0] - p[0]) < .6); return [p[0], w.reduce((s, q) => s + q[1], 0) / w.length, w.reduce((s, q) => s + q[2], 0) / w.length]; });
+    let dist = 0, top = 0;
+    for (let i = 1; i < sm.length; i++) { const dt = sm[i][0] - sm[i-1][0]; if (dt <= 0 || dt > .5) continue; const d = Math.hypot(sm[i][1] - sm[i-1][1], sm[i][2] - sm[i-1][2]); if (d / dt > 32) continue; dist += d; top = Math.max(top, d / dt); }
+    film[key] = {dist, top, secs: pts.length / (TR ? TR.fps : 10)};
+    row(...key.split('|'));
+  }
+  let h = '';
+  for (const side of ['visitor', 'home']) {
+    const rows = Object.values(B).filter(r => r.side === side).sort((a, b) => b.pts - a.pts || a.who.localeCompare(b.who));
+    if (!rows.length) continue;
+    h += `<h4 style="margin:10px 0 4px">${teamName(side)}</h4><table><tr><th>Player</th><th>PTS</th><th>FG</th><th>3PT</th><th>FT</th><th>OR</th><th>DR</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>PF</th><th title="seen on the court in the film">On film</th><th>Feet</th><th>Top ft/s</th></tr>`;
+    for (const r of rows) { const f = film[side + '|' + r.who]; h += `<tr><td>${r.who}</td><td>${r.pts}</td><td>${r.fgm}-${r.fga}</td><td>${r.tpm}-${r.tpa}</td><td>${r.ftm}-${r.fta}</td><td>${r.or}</td><td>${r.dr}</td><td>${r.ast}</td><td>${r.stl}</td><td>${r.blk}</td><td>${r.to}</td><td>${r.pf}</td><td>${f ? f.secs.toFixed(0) + 's' : ''}</td><td>${f ? Math.round(f.dist) : ''}</td><td>${f ? f.top.toFixed(1) : ''}</td></tr>`; }
+    h += '</table>';
+  }
+  $('statTables').innerHTML = h || '<div class="mute">No plays in this range (sync the play-by-play, or pick Whole game).</div>';
+}
+
+// ---------- clicks on the film ----------
+function filmXY(e) {
+  const r = ovl.getBoundingClientRect(), x = (e.clientX - r.left) * (TR ? TR.w : vid.videoWidth) / r.width, y = (e.clientY - r.top) * (TR ? TR.h : vid.videoHeight) / r.height;
+  return [x, y];
+}
+ovl.addEventListener('click', e => {
+  if (!TR) return;
+  const [x, y] = filmXY(e), fr = frameAt(vid.currentTime);
+  if (!fr) { status('No tracked frame at this moment (the tracks file starts at ' + fmt(TR.frames[0].t) + ').'); return; }
+  if (mode === 'cal') { calPending = {img: app3(fr.cam, x, y), t: fr.t}; vid.pause(); drawOverlay(); return; }
+  let hit = null;
+  for (const d of fr.d) { const [tid, c, x1, y1, x2, y2] = d; if (c === 0 && x >= x1 && x <= x2 && y >= y1 && y <= y2 && (!hit || (x2 - x1) * (y2 - y1) < hit.a)) hit = {tid, a: (x2 - x1) * (y2 - y1)}; }
+  if (hit) { vid.pause(); tagMenu(hit.tid, e.clientX, e.clientY); }
+});
+court.addEventListener('click', e => {
+  if (mode !== 'cal' || !calPending) return;
+  const r = court.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width * (FT + 2 * M) - M, fy = (e.clientY - r.top) / r.height * (FW + 2 * M) - M;
+  let best = null; for (const L of LANDMARKS) { const d = Math.hypot(L[0] - fx, L[1] - fy); if (!best || d < best.d) best = {d, L}; }
+  const pt = best.d < 4 ? best.L : [fx, fy];
+  W.calib[W.calib.length - 1].push({img: calPending.img, court: pt, t: calPending.t});
+  calPending = null; dirty(); calHint(); drawOverlay();
+});
+function tagMenu(tid, x, y) {
+  const m = $('menu'), cur = ident(tid);
+  let h = `<div class="h">Track ${tid}${cur && cur.name ? ' — now ' + cur.name : ''}</div>`;
+  for (const side of ['visitor', 'home']) {
+    h += `<div class="h">${teamName(side)}</div>`;
+    if (ROSTER[side].length) h += ROSTER[side].map(n => `<button data-s="${side}" data-n="${n}"><span class="sw" style="background:${teamColor(side)}"></span>${n}</button>`).join('');
+    else h += `<button data-s="${side}" data-ask="1">Jersey number…</button>`;
+  }
+  h += '<div class="h">Other</div><button data-r="ref">Official</button><button data-r="none">Not a player (bench, crowd)</button><button data-r="clear">Clear the tag</button>';
+  m.innerHTML = h; m.hidden = false;
+  m.style.left = Math.min(x, innerWidth - 240) + 'px'; m.style.top = Math.min(y, innerHeight - 320) + 'px';
+  m.querySelectorAll('button').forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
+    if (b.dataset.r === 'clear') delete W.assign[tid];
+    else if (b.dataset.r) W.assign[tid] = {role: b.dataset.r};
+    else if (b.dataset.ask) { const n = prompt('Jersey number'); if (n) W.assign[tid] = {team: b.dataset.s, name: '#' + n.trim()}; }
+    else W.assign[tid] = {team: b.dataset.s, name: b.dataset.n};
+    m.hidden = true; dirty(); renderTeams(); drawCourt();
+  });
+}
+document.addEventListener('click', e => { if (!$('menu').contains(e.target) && e.target !== ovl) $('menu').hidden = true; });
+function calHint() {
+  const set = W.calib[W.calib.length - 1], h = $('calHint');
+  h.hidden = mode !== 'cal';
+  h.innerHTML = `Court anchor ${W.calib.length}: ${set.length} point${set.length === 1 ? '' : 's'} (4+ needed, 6+ spread across the floor is better). Click a court mark on the film, then the same mark on the court diagram. Pause on different moments to reach marks the camera shows only when it pans.
+   <div class="row"><button id="bUndo">Undo last point</button><button id="bNewSet">New anchor from here (if the map drifts later in the film)</button><button id="bClearCal">Clear all</button></div>`;
+  $('bUndo').onclick = () => { set.pop(); dirty(); calHint(); drawOverlay(); };
+  $('bNewSet').onclick = () => { if (set.length >= 4) W.calib.push([]); calHint(); };
+  $('bClearCal').onclick = () => { if (confirm('Clear every calibration point?')) { W.calib = [[]]; dirty(); calHint(); drawOverlay(); } };
+}
+
+// ---------- loading / saving ----------
+const status = s => $('status').textContent = s;
+const fmt = s => { if (s == null) return ''; const neg = s < 0; s = Math.abs(s); return (neg ? '-' : '') + Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
+const key = () => 'filmtracker:' + (TR ? TR.film : filmName);
+function save() { try { const c = JSON.parse(JSON.stringify(W)); c.calib.forEach(s => delete s.H); localStorage.setItem(key(), JSON.stringify(c)); } catch (e) {} }
+function restore() {
+  try { const s = localStorage.getItem(key()); if (s) { W = Object.assign({assign: {}, groups: {}, calib: [[]], sync: [], colors: {}}, JSON.parse(s)); if (!W.calib.length) W.calib = [[]]; } } catch (e) {}
+  if (TR && !Object.keys(W.groups).length) {                // first look: the two biggest colour groups are the teams
+    const n = {}; for (const g of Object.values(TR.tracks)) n[g.group] = (n[g.group] || 0) + g.n;
+    const order = Object.keys(n).sort((a, b) => n[b] - n[a]);
+    ['visitor', 'home', 'ref'].forEach((r, i) => { if (order[i] != null) W.groups[order[i]] = r; });
+  }
+  posCache = null;
+}
+const readJSON = f => f.text().then(JSON.parse);
+$('inVid').onchange = e => { const f = e.target.files[0]; if (!f) return; filmName = f.name; vid.src = URL.createObjectURL(f); $('fVid').classList.add('done'); $('fVid').firstChild.textContent = '🎞 ' + f.name + ' '; };
+$('inTrk').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { TR = await readJSON(f); } catch (err) { status('Not a tracks file: ' + err.message); return; }
+  TR.frames.forEach(fr => { if (!fr.cam) fr.cam = [1,0,0,0,1,0,0,0,1]; });
+  $('fTrk').classList.add('done'); restore(); renderTeams(); drawCourt();
+  status(`${TR.frames.length} frames (${fmt(TR.frames[0].t)}-${fmt(TR.frames[TR.frames.length - 1].t)}), ${Object.keys(TR.tracks).length} tracks.`);
+};
+$('inPbp').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { PBP = await readJSON(f); } catch (err) { status('Not a play-by-play file: ' + err.message); return; }
+  if (!PBP.plays) { status('That file has no plays.'); PBP = null; return; }
+  ROSTER = rosterFrom(PBP); $('fPbp').classList.add('done');
+  renderTeams(); renderPlays(); renderStats(); drawCourt();
+};
+$('btnExport').onclick = () => {
+  const c = JSON.parse(JSON.stringify(W)); c.calib.forEach(s => delete s.H);
+  const out = {film: TR ? TR.film : filmName, work: c, shots: shotList().filter(s => s.x != null).map(s => ({period: s.pl.per, clock: s.pl.clock, team: teamName(s.pl.side), player: s.pl.who, made: s.made, three: !!s.three, x_ft: +s.x.toFixed(1), y_ft: +s.y.toFixed(1)}))};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'}));
+  a.download = (out.film || 'film').replace(/\.[^.]+$/, '') + '.film_work.json'; a.click();
+};
+$('inWork').onchange = async e => { const f = e.target.files[0]; if (!f) return; const d = await readJSON(f); W = Object.assign({assign: {}, groups: {}, calib: [[]], sync: [], colors: {}}, d.work || d); dirty(); renderTeams(); renderPlays(); drawCourt(); };
+
+// ---------- controls ----------
+$('bPlay').onclick = () => vid.paused ? vid.play() : vid.pause();
+vid.onplay = () => $('bPlay').textContent = '⏸'; vid.onpause = () => $('bPlay').textContent = '▶';
+const step = d => { vid.pause(); vid.currentTime = Math.max(0, Math.min(vid.duration || 0, vid.currentTime + d)); };
+$('bBack').onclick = () => step(-2); $('bFwd').onclick = () => step(2);
+$('bFr').onclick = () => step(-1 / (TR ? TR.fps : 10)); $('bFf').onclick = () => step(1 / (TR ? TR.fps : 10));
+$('speed').onchange = () => vid.playbackRate = +$('speed').value;
+$('seek').oninput = () => { if (vid.duration) vid.currentTime = $('seek').value / 1000 * vid.duration; };
+vid.ontimeupdate = () => { if (vid.duration) $('seek').value = vid.currentTime / vid.duration * 1000; $('tlab').textContent = fmt(vid.currentTime); };
+vid.onseeked = () => drawCourt(); vid.onloadedmetadata = () => drawCourt();
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); $('bPlay').click(); }
+  else if (e.key === 'ArrowLeft') step(-2); else if (e.key === 'ArrowRight') step(2);
+  else if (e.key === ',') $('bFr').click(); else if (e.key === '.') $('bFf').click();
+});
+$('mTag').onclick = () => { mode = 'tag'; calPending = null; $('mTag').classList.add('on'); $('mCal').classList.remove('on'); calHint(); drawOverlay(); };
+$('mCal').onclick = () => { mode = 'cal'; $('mCal').classList.add('on'); $('mTag').classList.remove('on'); calHint(); setCourtTab('live'); };
+$('showAll').onchange = () => drawOverlay();
+$('bSync').onclick = () => {
+  const pl = playList()[selPlay]; if (!pl) return;
+  W.sync = W.sync.filter(s => Math.abs(s.g - pl.g) > 1); W.sync.push({g: pl.g, v: vid.currentTime});
+  save(); renderPlays(); renderStats(); drawCourt();
+};
+$('bUnsync').onclick = () => { W.sync = []; save(); renderPlays(); renderStats(); drawCourt(); };
+$('statScope').onchange = renderStats;
+$('heatWho').onchange = drawHeat; $('shotWho').onchange = drawShots;
+document.querySelectorAll('#tabsB button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabsB button').forEach(x => x.classList.toggle('on', x === b));
+  $('pTeams').hidden = b.dataset.t !== 'teams'; $('pPlays').hidden = b.dataset.t !== 'plays'; $('pStats').hidden = b.dataset.t !== 'stats';
+  if (b.dataset.t === 'plays') renderPlays(); if (b.dataset.t === 'stats') renderStats(); if (b.dataset.t === 'teams') renderTeams();
+});
+function setCourtTab(t) {
+  courtTab = t; document.querySelectorAll('#tabsC button').forEach(x => x.classList.toggle('on', x.dataset.c === t));
+  $('heatCtl').hidden = t !== 'heat'; $('shotCtl').hidden = t !== 'shots'; $('courtInfo').hidden = t !== 'live';
+  drawCourt();
+}
+document.querySelectorAll('#tabsC button').forEach(b => b.onclick = () => setCourtTab(b.dataset.c));
+addEventListener('resize', () => drawOverlay());
+(function loop() { if (!vid.paused) drawOverlay(); requestAnimationFrame(loop); })();
+renderTeams(); renderPlays(); drawCourtBase();
+</script>
+</body>
+</html>
