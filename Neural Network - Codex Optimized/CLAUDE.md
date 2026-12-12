@@ -886,3 +886,6 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   tracker's own plays (it logs our shots to TEAM): compute_pbp_lineups' stints now carry each side's counts ("c") and
   each player's own counts ("pc"); export_ratings.stat_shift puts every clean stretch (repaired ones left out) in each
   team file as "shift" {k, p, g} (~20-30 KB a team). Garbage time out unless toggled in.
+- Possession tracker Subs / Stint records (subStints, 12/12/2026): technical free throws (outside possessions) count in the
+  stint each player on the floor then has open, so a stint's +/- matches its score in / out (12/4 San Diego City: the last
+  two FTs at 15.4 went in as technical FTs and the five closers read 2 short of 71-66). Garbage-time technicals stay out.
