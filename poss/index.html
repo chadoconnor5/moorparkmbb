@@ -1399,7 +1399,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.12.1';
+const VERSION = 'v2026.12.12.2';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -8381,9 +8381,19 @@ function subStints(list) {
           if (!newHalf) { const A = subNet(L.slice(i, i + SUB_W).filter(same)), B = subNet(L.slice(Math.max(0, i - SUB_W), i).filter(same));
             if (A.op + A.dp >= SUB_MIN && B.op + B.dp >= SUB_MIN && A.net != null && B.net != null) { s.aft = A; s.bef = B; } }
           open[id] = s; out.push(s); }
-        open[id].poss.push(x); }); }); });
-  out.forEach(s => { const N = subNet(s.poss); s.len = Math.max(1, Math.round(s.poss.length / 2)); s.pm = N.of - N.df;
-    s.to = s.poss[s.poss.length - 1].score; s.swing = s.aft ? s.aft.net - s.bef.net : null; });
+        open[id].poss.push(x); }); });
+    /* Technical free throws (and FTs logged on a technical) sit outside possessions: they go to the stint each player on
+       the floor then has open (its latest possession is the last one before the technical), so a stint's +/- matches its
+       score in / out. 12/4 San Diego City: the last two FTs at 15.4 went in as technical FTs and the five closers' +/-
+       read 2 short of 71-66. */
+    const at = new Set(L), byP = new Map(); out.forEach(s => { if (s.g === g) s.poss.forEach(q => byP.set(s.id + '|' + q.id, s)); });
+    let last = null;
+    D.items.forEach(it => { if (it.kind === 'poss') { last = at.has(it.p) ? it.p : null; return; }   // garbage time: no stint takes it
+      if (it.kind !== 'tech' || !last || last.per !== it.e.per || !(it.e.ftm > 0)) return;
+      const v = other(it.e.team) === 'a' ? it.e.ftm : -it.e.ftm;
+      ((it.five && it.five.a) || []).forEach(id => { const s = byP.get(id + '|' + last.id); if (s) { s.tech = (s.tech || 0) + v; if (s.poss[s.poss.length - 1] === last) s.techTo = it.score; } }); }); });
+  out.forEach(s => { const N = subNet(s.poss); s.len = Math.max(1, Math.round(s.poss.length / 2)); s.pm = N.of - N.df + (s.tech || 0);
+    s.to = s.techTo || s.poss[s.poss.length - 1].score; s.swing = s.aft ? s.aft.net - s.bef.net : null; });
   return out;
 }
 // A player's fade buckets over a set of stints, and where (if) he fades.
