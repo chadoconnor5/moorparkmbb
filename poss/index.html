@@ -1322,6 +1322,18 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 .rn-ks .rn-ks-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
 .rn-ks b{font-size:22px;line-height:1.1}
 
+.ss-top{gap:8px;align-items:center;flex-wrap:wrap}.ss-top select{min-width:220px}
+.ss-mates{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ss-m{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.ss-m span{color:var(--muted);font-weight:500;font-size:11px;margin-left:3px}.ss-m.on{border-color:var(--gold);background:rgba(216,184,96,.18);box-shadow:0 0 0 1px var(--gold)}
+.ss-tabs{gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ss-t th,.ss-t td{text-align:center}.ss-t td.ss-k,.ss-t th:first-child{text-align:left;font-weight:700}.ss-t .thin{opacity:.55}
+.ss-d{display:inline-block;padding:1px 7px;border-radius:5px;font-weight:700;font-size:12px}.ss-d.up{background:rgba(92,191,149,.2);color:var(--good)}.ss-d.down{background:rgba(226,115,109,.2);color:var(--bad)}.ss-d.flat{background:var(--card2);color:var(--muted)}
+.modal.ss-modal{max-width:460px;width:calc(100vw - 32px)}.ss-cm-h{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:6px}
+.ss-cm-g{font-weight:700;color:var(--muted);font-size:13px;margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.ss-cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.ss-cb{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.ss-cb input{width:18px;height:18px;accent-color:var(--gold)}
+.ss-cm-f{display:flex;gap:8px;align-items:center;margin-top:18px;padding-top:12px;border-top:1px solid var(--border)}.ss-clr{color:var(--bad)}
+.card[data-mode="shift"] .rs-roster,.card[data-mode="shift"] [data-act="r-save"],.card[data-mode="shift"] [data-act="rr-add"],.card[data-mode="shift"] [data-act="r-fill-lb"],.card[data-mode="shift"] .rs-roster-note{display:none}
 </style>
 </head>
 <body>
@@ -1387,7 +1399,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.11.1';
+const VERSION = 'v2026.12.12.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -3440,7 +3452,7 @@ function rostersView() {
       <div class="card" data-mode="${UI.rsMode || 'roster'}"><h3 style="display:flex;align-items:center"><span style="color:${isM ? 'var(--us)' : (teamPalette(sel) || {}).text || 'var(--them-text)'}">${esc(isM ? 'Moorpark' : sel)}</span>&nbsp;roster
         <span class="row" style="gap:6px;margin-left:auto">${!isM && ofSummary(sel) ? `<button class="btn btn-sm" data-act="of-open" data-n="${esc(sel)}">📁 Last time</button>` : ''}${isM && lsGet(LS_ROSTER, null) ? '<button class="btn btn-sm" data-act="roster-reset">Use the game tracker\'s</button>' : ''}${!isM && teamFile(sel) ? '<button class="btn btn-sm" data-act="r-fill-lb">⬇ Fill from leaderboard</button>' : ''}<button class="btn btn-sm" data-act="rr-add">+ Player</button><button class="btn btn-sm btn-good" data-act="r-save">Save</button></span></h3>
         ${teamLine(sel)}
-        <div class="row rs-seg" style="gap:6px;margin:0 0 10px">${[['roster', 'Roster'], ['basic', 'Basic'], ['adv', 'Advanced'], ['sched', 'Schedule']].map(([k, l]) => `<button class="btn btn-sm ${(UI.rsMode || 'roster') === k ? 'btn-primary' : ''}" data-act="rs-mode" data-m="${k}">${l}</button>`).join('')}<button class="btn btn-sm" data-act="lg-open">Labels guide</button><span class="small muted rs-src">${teamFile(sel) ? `Leaderboard team stats · ${esc(String(teamFile(sel).generatedAt || '').slice(0, 10))}` : ''}</span></div>
+        <div class="row rs-seg" style="gap:6px;margin:0 0 10px">${[['roster', 'Roster'], ['basic', 'Basic'], ['adv', 'Advanced'], ['sched', 'Schedule'], ['shift', 'Stat shift']].map(([k, l]) => `<button class="btn btn-sm ${(UI.rsMode || 'roster') === k ? 'btn-primary' : ''}" data-act="rs-mode" data-m="${k}">${l}</button>`).join('')}<button class="btn btn-sm" data-act="lg-open">Labels guide</button><span class="small muted rs-src">${teamFile(sel) ? `Leaderboard team stats · ${esc(String(teamFile(sel).generatedAt || '').slice(0, 10))}` : ''}</span></div>
         <div class="rs-stats">${rsStats(sel, UI.rsMode || 'roster')}</div>
         <div class="tbl-wrap rs-roster"><table class="tbl redit"><thead><tr>${cols.map(([, l]) => `<th>${l}</th>`).join('')}<th></th></tr></thead><tbody id="rbody">${players.map(row).join('')}</tbody></table></div>
         <div class="small muted rs-roster-note" style="margin-top:8px">${isM ? 'Labels show on the player cards, in this order (one line; the rest behind +N). Saved in this tracker.' : 'Shared with the game tracker. Pos and the labels show on the player cards on the Live screen, in this order (one line; the rest behind +N).'}</div></div>
@@ -3895,7 +3907,109 @@ function renderBoxScore(g, keepPeriod) {
   document.body.style.overflow = 'hidden';
 }
 
-const rsStats = (name, mode) => mode === 'roster' ? '' : mode === 'sched' ? schedTable(name) : teamStatsTable(name, mode);
+const rsStats = (name, mode) => mode === 'roster' ? '' : mode === 'sched' ? schedTable(name) : mode === 'shift' ? ssView(name) : teamStatsTable(name, mode);
+/* STAT SHIFT (Rosters -> Stat shift; databallr's StatLineShift): a player's numbers with the teammates you pick all on
+   the floor vs all of them off ("Alone"), per 100 possessions, from the state play-by-play (export_ratings.stat_shift:
+   every clean stretch with the same ten on the floor; repaired stretches left out). Any team with a leaderboard file,
+   Moorpark included (the tracker logs our shots to TEAM, so the play-by-play names the shooter). Garbage time out
+   unless the button says otherwise. Overview shows the stats picked in ⚙ Customize (saved on this iPad). */
+const SS_STATS = [
+  ['Scoring', [['usg', 'USG'], ['pts', 'PTS'], ['ts', 'TS%'], ['fta', 'FTA'], ['fgm', 'FGM'], ['fga', 'FGA'], ['fg3m', '3PM'], ['fg3a', '3PA'], ['ftm', 'FTM']]],
+  ['Playmaking', [['ast', 'AST'], ['reb', 'REB'], ['tov', 'TOV'], ['astto', 'AST/TO'], ['oreb', 'OREB'], ['dreb', 'DREB'], ['stl', 'STL'], ['blk', 'BLK'], ['pf', 'PF']]],
+  ['Shooting', [['p3', '3P%'], ['fgp', 'FG%'], ['p2', '2P%'], ['ftp', 'FT%'], ['efg', 'eFG%'], ['fg2a', '2PA'], ['par3', '3PAr'], ['ftr', 'FTr']]],
+  ['On court', [['ortg', 'ORTG'], ['drtg', 'DRTG'], ['net', 'NET'], ['pace', 'PACE'], ['tts', 'TS%'], ['ttov', 'TOV%'], ['torb', 'OREB%'], ['tftf', 'FT/FGA'], ['ptsh', 'PTS%'], ['pm', '+/-']]]];
+const SS_DEF = ['usg', 'pts', 'ts', 'fta', 'ast', 'reb', 'tov', 'p3', 'pm'];
+const SS_LOW = new Set(['tov', 'pf', 'drtg', 'ttov']), SS_FLAT = new Set(['usg', 'pace', 'par3', 'fga', 'fg3a', 'fg2a']);   // lower is better / no better or worse
+const SS_PCT = new Set(['usg', 'ts', 'p3', 'fgp', 'p2', 'ftp', 'efg', 'par3', 'ftr', 'tts', 'ttov', 'torb', 'tftf', 'ptsh']);
+const SS_TABS = [['ov', 'Overview'], ['Scoring', 'Scoring'], ['Playmaking', 'Playmaking'], ['Shooting', 'Shooting'], ['On court', 'On court']];
+const ssPicked = () => { try { const v = JSON.parse(localStorage.getItem('pt2_ss_stats')); if (Array.isArray(v)) return v; } catch (e) {} return SS_DEF.slice(); };
+const ssFile = name => name === 'MPK' ? teamFiles()['Moorpark'] || null : teamFile(name);
+// Sum the stretches player p is on for: W = every picked teammate on, A = every one off (and both with none picked).
+function ssAgg(S, p, picks, gt) {
+  const K = S.k.length, z = () => ({ g: new Set(), secs: 0, o: 0, d: 0, pf: 0, pa: 0, tc: Array(K).fill(0), oc: Array(K).fill(0), pc: Array(K).fill(0) });
+  const W = z(), A = z(), mates = {}, tot = {};
+  S.g.forEach(([date, , , rows], gi) => rows.forEach(r => { const [five, secs, o, d, pf, pa, isGt, tc, oc, pl] = r;
+    if (isGt && !gt) return;
+    five.forEach(i => { tot[i] = (tot[i] || 0) + (o + d) / 2; });
+    if (!five.includes(p)) return;
+    five.forEach(i => { if (i !== p) mates[i] = (mates[i] || 0) + (o + d) / 2; });
+    const on = picks.filter(i => five.includes(i)).length, bins = [];
+    if (on === picks.length) bins.push(W); if (on === 0) bins.push(A);
+    const mine = pl.find(x => x[0] === p);
+    bins.forEach(b => { b.g.add(gi); b.secs += secs; b.o += o; b.d += d; b.pf += pf; b.pa += pa;
+      for (let k = 0; k < K; k++) { b.tc[k] += tc[k]; b.oc[k] += oc[k]; if (mine) b.pc[k] += mine[k + 1]; } }); }));
+  return { W, A, mates, tot };
+}
+function ssVals(S, b) {
+  const ix = {}; S.k.forEach((k, i) => { ix[k] = i; });
+  const P = k => b.pc[ix[k]], T = k => b.tc[ix[k]], O = k => b.oc[ix[k]], poss = (b.o + b.d) / 2;
+  const per = v => poss > 0 ? 100 * v / poss : null, pct = (a, c) => c > 0 ? 100 * a / c : null;
+  const pts = P('fgm') * 2 + P('fg3m') + P('ftm'), tpts = T('fgm') * 2 + T('fg3m') + T('ftm');
+  const use = P('fga') + 0.44 * P('fta') + P('tov'), tuse = T('fga') + 0.44 * T('fta') + T('tov');
+  const ortg = b.o > 0 ? 100 * b.pf / b.o : null, drtg = b.d > 0 ? 100 * b.pa / b.d : null;
+  return { usg: pct(use, tuse), pts: per(pts), ts: pct(pts, 2 * (P('fga') + 0.44 * P('fta'))), fta: per(P('fta')), fgm: per(P('fgm')), fga: per(P('fga')),
+    fg3m: per(P('fg3m')), fg3a: per(P('fg3a')), ftm: per(P('ftm')),
+    ast: per(P('ast')), reb: per(P('oreb') + P('dreb')), tov: per(P('tov')), astto: P('tov') ? P('ast') / P('tov') : P('ast') ? null : null, oreb: per(P('oreb')), dreb: per(P('dreb')),
+    stl: per(P('stl')), blk: per(P('blk')), pf: per(P('pf')),
+    p3: pct(P('fg3m'), P('fg3a')), fgp: pct(P('fgm'), P('fga')), p2: pct(P('fgm') - P('fg3m'), P('fga') - P('fg3a')), ftp: pct(P('ftm'), P('fta')),
+    efg: pct(P('fgm') + 0.5 * P('fg3m'), P('fga')), fg2a: per(P('fga') - P('fg3a')), par3: pct(P('fg3a'), P('fga')), ftr: pct(P('fta'), P('fga')),
+    ortg, drtg, net: ortg != null && drtg != null ? ortg - drtg : null, pace: b.secs > 0 ? 2400 * poss / b.secs : null,
+    tts: pct(tpts, 2 * (T('fga') + 0.44 * T('fta'))), ttov: b.o > 0 ? 100 * T('tov') / b.o : null, torb: pct(T('oreb'), T('oreb') + O('dreb')),
+    tftf: pct(T('ftm'), T('fga')), ptsh: pct(pts, tpts), pm: per(b.pf - b.pa), _poss: poss, _min: b.secs / 60, _g: b.g.size };
+}
+function ssView(name) {
+  const F = ssFile(name), S = F && F.shift;
+  if (!S || !S.g || !S.g.length) return `<div class="small muted" style="padding:8px 0 12px">${F ? 'No play-by-play stretches for this team yet (the next leaderboard build adds them; games without play-by-play can\'t be split).' : 'No leaderboard file for this team on the iPad yet.'}</div>`;
+  const gt = !!UI.ssGt, all = ssAgg(S, -1, [], gt).tot;
+  const order = Object.keys(all).map(Number).sort((a, b) => all[b] - all[a]);
+  if (UI.ssTeam !== name) { UI.ssTeam = name; UI.ssP = null; UI.ssW = []; }
+  const p = UI.ssP != null && all[UI.ssP] != null ? UI.ssP : order[0]; UI.ssP = p;
+  const R = ssAgg(S, p, (UI.ssW || []).filter(i => i !== p), gt), picks = (UI.ssW || []).filter(i => i !== p && R.mates[i]); UI.ssW = picks;
+  const num = n => { const x = F.players && F.players[n]; return x && x.num != null && x.num !== '' ? '#' + x.num + ' ' : ''; };
+  const nm = i => S.p[i];
+  const mates = Object.keys(R.mates).map(Number).sort((a, b) => R.mates[b] - R.mates[a]);
+  const W = ssVals(S, R.W), A = ssVals(S, R.A), tab = UI.ssTab || 'ov';
+  const keys = tab === 'ov' ? ssPicked() : (SS_STATS.find(x => x[0] === tab) || [, []])[1].map(x => x[0]);
+  const label = Object.fromEntries(SS_STATS.flatMap(([grp, L]) => L.map(([k, l]) => [k, l + (grp === 'On court' && k === 'tts' ? ' (team)' : '')])));
+  const fmt = (k, v) => v == null ? '—' : k === 'astto' ? v.toFixed(2) : (k === 'pm' || k === 'net') ? (v > 0 ? '+' : '') + v.toFixed(1) : v.toFixed(1) + (SS_PCT.has(k) ? '%' : '');
+  const none = !picks.length;
+  const diff = k => { if (none || W[k] == null || A[k] == null) return ''; const d = W[k] - A[k];
+    const good = SS_FLAT.has(k) ? 0 : (SS_LOW.has(k) ? -d : d), cls = Math.abs(d) < 0.05 ? 'flat' : !good ? 'flat' : good > 0 ? 'up' : 'down';
+    return `<span class="ss-d ${cls}">${d > 0 ? '+' : ''}${k === 'astto' ? d.toFixed(2) : d.toFixed(1)}</span>`; };
+  const thin = b => b._poss < 25 ? ' thin' : '';
+  const head = none ? `<th>On the floor<div class="tiny muted">${Math.round(W._poss)} poss · ${Math.round(W._min)} min · ${W._g} g</div></th>`
+    : `<th class="${thin(W)}">With ${picks.length === 1 ? esc(lastName(nm(picks[0]))) : 'all ' + picks.length}<div class="tiny muted">${Math.round(W._poss)} poss · ${Math.round(W._min)} min · ${W._g} g</div></th><th class="${thin(A)}">Alone<div class="tiny muted">${Math.round(A._poss)} poss · ${Math.round(A._min)} min · ${A._g} g</div></th><th>Diff</th>`;
+  const rows = keys.filter(k => label[k]).map(k => `<tr><td class="ss-k">${esc(label[k])}</td><td class="${thin(W)}">${fmt(k, W[k])}</td>${none ? '' : `<td class="${thin(A)}">${fmt(k, A[k])}</td><td>${diff(k)}</td>`}</tr>`).join('');
+  return `<div class="ss">
+    <div class="row ss-top"><label class="small muted">Player</label><select data-act="ss-p">${order.map(i => `<option value="${i}" ${i === p ? 'selected' : ''}>${esc(num(nm(i)) + nm(i))}</option>`).join('')}</select>
+      <button class="btn btn-sm ${gt ? 'btn-primary' : ''}" data-act="ss-gt">${gt ? 'Garbage time in' : 'No garbage time'}</button></div>
+    <div class="small muted" style="margin:6px 0 4px">Teammates (tap to pick; possessions together):</div>
+    <div class="ss-mates">${mates.map(i => `<button class="ss-m ${picks.includes(i) ? 'on' : ''}" data-act="ss-w" data-i="${i}">${esc(num(nm(i)) + lastName(nm(i)))} <span>${Math.round(R.mates[i])}</span></button>`).join('')}${picks.length ? '<button class="btn btn-sm" data-act="ss-w-clear">Clear</button>' : ''}</div>
+    <div class="row ss-tabs">${SS_TABS.map(([k, l]) => `<button class="btn btn-sm ${tab === k ? 'btn-primary' : ''}" data-act="ss-tab" data-t="${esc(k)}">${l}</button>`).join('')}<button class="btn btn-sm" data-act="ss-cust" style="margin-left:auto">⚙ Customize</button></div>
+    <div class="tbl-wrap"><table class="tbl ss-t"><thead><tr><th>${esc(nm(p))}</th>${head}</tr></thead><tbody>${rows || `<tr><td colspan="4" class="muted">No stats picked: ⚙ Customize.</td></tr>`}</tbody></table></div>
+    <div class="tiny muted" style="margin-top:6px">${none ? 'Pick one or more teammates to split his numbers: with all of them on the floor vs none of them. ' : `With = ${esc(nm(p))} on with ${esc(picks.map(i => lastName(nm(i))).join(', '))} all on; Alone = he's on and none of them are. `}His counting stats per 100 possessions on the floor (both ends averaged); USG = his share of the team's shots, FTs and turnovers while he's on; On court = the team's numbers with him on (+/- per 100). Green = better, red = worse (TOV, PF, DRTG: lower is better; USG, pace, attempts and 3PAr aren't graded). Dimmed under 25 possessions. From the state play-by-play, stretches the scorekeeper logged cleanly; ${S.g.length} game${S.g.length === 1 ? '' : 's'}.</div></div>`;
+}
+function ssCustomize() {
+  const on = new Set(ssPicked());
+  modal(`<div class="ss-cm"><div class="ss-cm-h"><b>Customize Stats</b><button class="btn btn-sm" data-act="ss-cancel" aria-label="Close">✕</button></div>
+    ${SS_STATS.map(([grp, L]) => `<div class="ss-cm-g">${grp}</div><div class="ss-cm-grid">${L.map(([k, l]) => `<label class="ss-cb"><input type="checkbox" value="${k}" ${on.has(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div>`).join('')}
+    <div class="ss-cm-f"><button class="btn btn-sm" data-act="ss-def">Defaults</button><button class="btn btn-sm ss-clr" data-act="ss-clear">Clear All</button><span style="flex:1"></span><button class="btn" data-act="ss-cancel">Cancel</button><button class="btn btn-good" data-act="ss-save">Save Changes</button></div></div>`, 'ss-modal');
+}
+const ssRefresh = () => { const c = document.querySelector('.rs-stats'); if (c && UI.rsMode === 'shift') { const y = window.scrollY; c.innerHTML = rsStats(UI.rosterSel || (cur() ? cur().opp : 'MPK'), 'shift'); window.scrollTo(0, y); } else render(); };
+document.addEventListener('change', ev => { const s = ev.target.closest && ev.target.closest('select[data-act="ss-p"]'); if (!s) return; UI.ssP = +s.value; UI.ssW = []; ssRefresh(); });
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-act^="ss-"]'); if (!b || b.tagName === 'SELECT') return;
+  const a = b.dataset.act;
+  if (a === 'ss-w') { const i = +b.dataset.i, W = UI.ssW = UI.ssW || [], j = W.indexOf(i); if (j < 0) W.push(i); else W.splice(j, 1); ssRefresh(); }
+  else if (a === 'ss-w-clear') { UI.ssW = []; ssRefresh(); }
+  else if (a === 'ss-gt') { UI.ssGt = !UI.ssGt; ssRefresh(); }
+  else if (a === 'ss-tab') { UI.ssTab = b.dataset.t; ssRefresh(); }
+  else if (a === 'ss-cust') ssCustomize();
+  else if (a === 'ss-def') document.querySelectorAll('.ss-cm input').forEach(x => { x.checked = SS_DEF.includes(x.value); });
+  else if (a === 'ss-clear') document.querySelectorAll('.ss-cm input').forEach(x => { x.checked = false; });
+  else if (a === 'ss-cancel') closeModal();
+  else if (a === 'ss-save') { const v = [...document.querySelectorAll('.ss-cm input:checked')].map(x => x.value);
+    try { localStorage.setItem('pt2_ss_stats', JSON.stringify(v)); } catch (e) {} closeModal(); UI.ssTab = 'ov'; ssRefresh(); } });
+
 /* SCHEDULE (Rosters -> Schedule): the team's season from its leaderboard file (export_ratings.py team_schedule): every
    game on its schedule, results for the ones played; tap a played game for both box scores. */
 function schedTable(name) {
