@@ -879,3 +879,10 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   Valley home film (screen recording, cropped): camera followed through the whole pan, 4 clicked marks put the court
   lines back on the film. The ball is rarely detected (shots come from the play-by-play); jersey numbers are not read
   (tagging is by click). Next: read the scoreboard graphic's game clock to sync the play-by-play automatically.
+- Possession tracker Stat shift (12/12/2026, Rosters -> Stat shift, ssView; databallr's StatLineShift): any team with a
+  leaderboard file, Moorpark included. Pick a player and teammates: his numbers with all of them on the floor vs none of
+  them ("Alone"), per 100 possessions, with a Diff badge; tabs Overview / Scoring / Playmaking / Shooting / On court,
+  Overview's stats chosen in ⚙ Customize (saved on the iPad, pt2_ss_stats). From the state play-by-play, not the
+  tracker's own plays (it logs our shots to TEAM): compute_pbp_lineups' stints now carry each side's counts ("c") and
+  each player's own counts ("pc"); export_ratings.stat_shift puts every clean stretch (repaired ones left out) in each
+  team file as "shift" {k, p, g} (~20-30 KB a team). Garbage time out unless toggled in.

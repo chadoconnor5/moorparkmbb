@@ -1149,7 +1149,53 @@ def team_file(season, ratings, team):
         body["schedule"] = team_schedule(season, team)
     except Exception as ex:   # extra too
         print(f"export_ratings: no schedule for {team}: {ex}")
+    try:
+        sh = stat_shift(season, team)
+        if sh:
+            body["shift"] = sh
+    except Exception as ex:   # extra too
+        print(f"export_ratings: no stat shift data for {team}: {ex}")
     return body
+
+
+SHIFT_K = ("fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "oreb", "dreb", "ast", "stl", "blk", "tov", "pf")
+_STINTS = {}
+
+
+def stat_shift(season, team):
+    """The tracker's Stat shift (a player's stats with chosen teammates on / off the floor): every clean stretch of
+    the team's play-by-play games with the same ten on the floor (compute_pbp_lineups' stints; repaired stretches
+    left out). {"k": count keys, "p": player names, "g": [[date, opponent, H/A, [stint, ...]]]}; a stint is
+    [five (indexes into p), secs, own poss, opp poss, pts for, pts against, garbage time 0/1, team counts,
+    opponent counts, [[player index, counts...], ...]] with counts in SHIFT_K order."""
+    if season not in _STINTS:
+        try:
+            _STINTS[season] = json.load(open(Path(__file__).resolve().parent / "internal_data" / "pbp_stints" / f"{season}.json"))
+        except (OSError, ValueError):
+            _STINTS[season] = {}
+    games = [g for g in _STINTS[season].get("games") or [] if team in (g.get("visitor"), g.get("home"))]
+    names, ix, out = [], {}, []
+
+    def pi(n):
+        if n not in ix:
+            ix[n] = len(names)
+            names.append(n)
+        return ix[n]
+
+    cnt = lambda c: [int(c.get(k, 0)) for k in SHIFT_K]
+    for g in sorted(games, key=lambda g: g["date"]):
+        s = 0 if g["visitor"] == team else 1
+        rows = []
+        for x in g.get("stints") or []:
+            if x.get("unsure") or "pc" not in x:
+                continue
+            five = x["v"] if s == 0 else x["h"]
+            rows.append([[pi(n) for n in five], x["secs"], x["poss"][s], x["poss"][1 - s], x["pts"][s], x["pts"][1 - s],
+                         int(bool(x.get("gt"))), cnt(x["c"][s]), cnt(x["c"][1 - s]),
+                         [[pi(n)] + cnt(c) for n, c in x["pc"][s].items()]])
+        if rows:
+            out.append([g["date"], g["home"] if s == 0 else g["visitor"], "N" if g.get("site") == "neutral" else "A" if s == 0 else "H", rows])
+    return {"k": list(SHIFT_K), "p": names, "g": out} if out else None
 
 
 def export_teams(season, ratings, out_dir, generated, teams):

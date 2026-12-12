@@ -355,10 +355,14 @@ def game_units(pbp, rosters, unsure=None):
         if len(on[0]) == 5 and len(on[1]) == 5:
             key = (tuple(sorted(on[0])), tuple(sorted(on[1])))
             if cur is None or cur["key"] != key:
-                cur = {"key": key, "secs": 0, "c": [{}, {}], "pts": [0, 0], "gt": False, "lev": {}}
+                cur = {"key": key, "secs": 0, "c": [{}, {}], "pc": [{}, {}], "pts": [0, 0], "gt": False, "lev": {}}
                 stints.append(cur)
             for k, v in c.items():
                 cur["c"][s][k] = cur["c"][s].get(k, 0) + v
+            if actor and c:   # the player's own counts in this stint (the tracker's Stat shift)
+                pc = cur["pc"][s].setdefault(actor["name"], {})
+                for k, v in c.items():
+                    pc[k] = pc.get(k, 0) + v
             cur["pts"][0] += pts[0]; cur["pts"][1] += pts[1]
             cur["gt"] = cur["gt"] or (gt and not ot)
             cur["unsure"] = cur.get("unsure") or off(0, t) or off(1, t)
@@ -432,7 +436,8 @@ def game_units(pbp, rosters, unsure=None):
         out.append(us)
     st = [{"v": list(x["key"][0]), "h": list(x["key"][1]), "secs": x["secs"],
            "poss": [round(_poss(x["c"][0]), 2), round(_poss(x["c"][1]), 2)], "pts": x["pts"], "gt": x["gt"],
-           "lev": max(x["lev"], key=x["lev"].get) if x["lev"] else None, "unsure": bool(x.get("unsure"))}
+           "lev": max(x["lev"], key=x["lev"].get) if x["lev"] else None, "unsure": bool(x.get("unsure")),
+           "c": x["c"], "pc": x["pc"]}
           for x in stints if x["secs"] > 0 or any(x["c"][0].values()) or any(x["c"][1].values())]
     clean = [round(1 - sum(b - a for a, b in unsure[s]) / end, 3) for s in (0, 1)]
     return out, {"fixes": fixes[0], "stints": st, "clean": clean, "notes": notes}
