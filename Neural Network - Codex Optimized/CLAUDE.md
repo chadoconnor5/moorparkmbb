@@ -859,3 +859,21 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
   Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
   school). 2016-17 (no season before it) has none.
+- Film tracker (12/12/2026, film_tracker/, runs on the PC; nothing on the site): player tracking from game film, like
+  the AI film apps. 1) python film_tracker/track.py <film.mp4> [--start 2:00 --end 5:00] -> <film>.tracks.json: YOLO +
+  ByteTrack people tracks (joined across short losses), each frame's camera turn / zoom against the first frame (a
+  tripod camera's pan; background matched on every frame, players and fixed graphics masked), jersey colours in three
+  groups. pip install ultralytics opencv-python lap. 2) film_tracker/viewer.html (open the file in Chrome; pick the
+  film, the tracks file and the game's 2026-27 Play by Play file, whose box tables give both rosters with numbers):
+  calibrate the court by clicking 4+ court marks on the film then on the diagram (any moments of the clip; "New anchor"
+  if the map drifts later on), say which colour group is which team, click players to tag them (a new track after a
+  loss is tagged again and joins him), sync the play-by-play with "Selected play happens now" (one sync puts every play
+  on the film; add more after stoppages). Shows the tags on the film, play captions and the score, a live court map
+  (bench / crowd off the court dropped), heat maps per player or team, a shot chart (each play-by-play shot placed
+  where the tagged shooter stood 0.6 s before it was logged), a box score from the play-by-play (plays on the film or
+  the whole game) with distance run and top speed from the film. Work saves in the browser per film; Save work /
+  Load work move it as <film>.film_work.json (also lists the placed shots). 3) python film_tracker/render.py <film>
+  <tracks> <work> -> <film>.tracked.mp4 (rings, numbers, court-map inset). Tested on 30 s of the 11/3 San Bernardino
+  Valley home film (screen recording, cropped): camera followed through the whole pan, 4 clicked marks put the court
+  lines back on the film. The ball is rarely detected (shots come from the play-by-play); jersey numbers are not read
+  (tagging is by click). Next: read the scoreboard graphic's game clock to sync the play-by-play automatically.
