@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-14T20:38:07
+Updated 2026-12-14T20:47:59
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -362,7 +362,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-11 | Contra Costa vs Santa Rosa | Contra Costa: PLACEHOLDER (10 min), Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_7a1o.xml |
 | 2026-12-11 | Yuba vs Feather River | Feather River: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_xd77.xml |
 | 2026-12-11 | Gavilan vs Sacramento City | Gavilan: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_0fku.xml |
-| 2026-12-11 | San Francisco vs LA Southwest | San Francisco: PLACEHOLDER (12 min), LA Southwest: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ulov.xml |
+| 2026-12-11 | San Francisco vs LA Southwest | LA Southwest: PLACEHOLDER (8 min), San Francisco: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ulov.xml |
 | 2026-12-11 | Las Positas vs West Valley | West Valley: WRONG_TOTAL (187 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_gz1u.xml |
 | 2026-12-11 | Marin vs Ohlone | Ohlone: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_b0b9.xml |
 | 2026-12-12 | Barstow vs Desert | Barstow: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_w3fh.xml |
