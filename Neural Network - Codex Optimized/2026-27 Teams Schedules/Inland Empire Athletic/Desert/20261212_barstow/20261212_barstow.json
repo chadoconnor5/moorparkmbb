@@ -1,0 +1,260 @@
+{
+  "visitor": "Barstow",
+  "home": "Desert",
+  "date": "12/12/2026",
+  "score": {
+    "Barstow": 75,
+    "Desert": 54
+  },
+  "teams": {
+    "Barstow": [
+      {
+        "name": "#4 Arion Valentine",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-10",
+          "3PM-A": "1-5",
+          "FTM-A": "0-0",
+          "OREB": "2",
+          "DREB": "3",
+          "REB": "5",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "11"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#10 Trestyne Nguru",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "7-14",
+          "3PM-A": "3-8",
+          "FTM-A": "3-3",
+          "OREB": "1",
+          "DREB": "2",
+          "REB": "3",
+          "AST": "7",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "20"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Asher Smith",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "0-3",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "2"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#13 Chris Holland",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "8-15",
+          "3PM-A": "0-1",
+          "FTM-A": "5-5",
+          "OREB": "5",
+          "DREB": "11",
+          "REB": "16",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "21"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#21 Ar'Maun Pollock",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-6",
+          "3PM-A": "1-1",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "2",
+          "REB": "3",
+          "AST": "4",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "9"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Jaedin Perry",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#3 Elijah Baba",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-4",
+          "3PM-A": "1-1",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "0",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#5 Malcolm Wilson",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-3",
+          "3PM-A": "0-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#12 Owen Bentea",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-1",
+          "3PM-A": "0-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#15 Jacob Henry",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-3",
+          "3PM-A": "0-0",
+          "FTM-A": "2-3",
+          "OREB": "1",
+          "DREB": "2",
+          "REB": "3",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#20 Ellion Bailey",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-2",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#24 Jeramiah Potts",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
+    "Desert": []
+  },
+  "minutes_quality": {
+    "Barstow": {
+      "minutes": "PLACEHOLDER",
+      "total": 12
+    }
+  }
+}

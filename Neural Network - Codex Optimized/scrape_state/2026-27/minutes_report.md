@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-14T10:06:16
+Updated 2026-12-14T20:38:07
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -10,7 +10,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | American River | 0 | 9 | 0 | 0 |
 | Antelope Valley | 9 | 0 | 0 | 0 |
 | Bakersfield | 8 | 1 | 2 | 0 |
-| Barstow | 9 | 2 | 0 | 0 |
+| Barstow | 9 | 3 | 0 | 0 |
 | Butte | 0 | 14 | 0 | 0 |
 | Cabrillo | 0 | 10 | 0 | 0 |
 | Canada | 0 | 9 | 0 | 0 |
@@ -18,15 +18,15 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Cerritos | 10 | 0 | 0 | 0 |
 | Cerro Coso | 9 | 3 | 1 | 0 |
 | Chabot | 0 | 8 | 0 | 0 |
-| Chaffey | 11 | 0 | 0 | 0 |
+| Chaffey | 12 | 0 | 0 | 0 |
 | Citrus | 10 | 1 | 0 | 0 |
 | Coalinga | 3 | 9 | 0 | 0 |
 | College of Marin | 1 | 0 | 0 | 0 |
 | College of the Siskiyous | 1 | 0 | 0 | 0 |
 | Columbia | 0 | 11 | 0 | 0 |
 | Compton | 11 | 0 | 0 | 0 |
-| Contra Costa | 0 | 5 | 0 | 0 |
-| Copper Mountain | 9 | 3 | 0 | 0 |
+| Contra Costa | 1 | 6 | 0 | 0 |
+| Copper Mountain | 9 | 4 | 0 | 0 |
 | Cosumnes River | 3 | 7 | 0 | 0 |
 | Cuesta | 6 | 2 | 1 | 0 |
 | Cuyamaca | 5 | 4 | 0 | 0 |
@@ -36,7 +36,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Diablo Valley | 9 | 1 | 0 | 0 |
 | East Los Angeles | 10 | 0 | 0 | 0 |
 | El Camino | 12 | 1 | 0 | 0 |
-| Feather River | 0 | 12 | 0 | 0 |
+| Feather River | 0 | 14 | 0 | 0 |
 | Folsom Lake | 9 | 0 | 0 | 0 |
 | Foothill | 0 | 10 | 0 | 0 |
 | Fresno | 3 | 2 | 1 | 0 |
@@ -79,7 +79,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Pasadena City | 11 | 1 | 0 | 0 |
 | Porterville | 10 | 0 | 0 | 0 |
 | Redwoods | 10 | 1 | 0 | 0 |
-| Reedley | 2 | 10 | 0 | 0 |
+| Reedley | 2 | 11 | 0 | 0 |
 | Rio Hondo | 13 | 1 | 0 | 0 |
 | Riverside | 12 | 0 | 0 | 0 |
 | Sacramento City | 8 | 0 | 0 | 0 |
@@ -88,7 +88,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | San Diego City | 11 | 0 | 0 | 0 |
 | San Diego Mesa | 5 | 2 | 0 | 0 |
 | San Diego Miramar | 4 | 5 | 0 | 0 |
-| San Francisco | 4 | 4 | 0 | 0 |
+| San Francisco | 4 | 5 | 0 | 0 |
 | San Joaquin Delta | 3 | 5 | 1 | 0 |
 | San Jose | 5 | 7 | 0 | 0 |
 | San Mateo | 0 | 8 | 0 | 0 |
@@ -110,7 +110,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 6 | 1 | 0 |
 | Yuba | 0 | 9 | 0 | 0 |
 
-## Games without real minutes (255)
+## Games without real minutes (260)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -359,13 +359,18 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-10 | Lassen vs Modesto | Modesto: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_7kqs.xml |
 | 2026-12-10 | Santa Rosa vs Shasta | Santa Rosa: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_ufwp.xml |
 | 2026-12-11 | Allan Hancock vs Sequoias | Allan Hancock: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_noz1.xml |
-| 2026-12-11 | Contra Costa vs Santa Rosa | Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_7a1o.xml |
+| 2026-12-11 | Contra Costa vs Santa Rosa | Contra Costa: PLACEHOLDER (10 min), Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_7a1o.xml |
+| 2026-12-11 | Yuba vs Feather River | Feather River: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_xd77.xml |
 | 2026-12-11 | Gavilan vs Sacramento City | Gavilan: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_0fku.xml |
-| 2026-12-11 | San Francisco vs LA Southwest | LA Southwest: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ulov.xml |
+| 2026-12-11 | San Francisco vs LA Southwest | San Francisco: PLACEHOLDER (12 min), LA Southwest: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ulov.xml |
 | 2026-12-11 | Las Positas vs West Valley | West Valley: WRONG_TOTAL (187 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_gz1u.xml |
 | 2026-12-11 | Marin vs Ohlone | Ohlone: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_b0b9.xml |
+| 2026-12-12 | Barstow vs Desert | Barstow: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_w3fh.xml |
 | 2026-12-12 | Butte vs Diablo Valley | Butte: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_xvxo.xml |
+| 2026-12-12 | Chaffey vs Copper Mountain | Copper Mountain: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_bn71.xml |
 | 2026-12-12 | Cuesta vs Rio Hondo | Rio Hondo: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_429v.xml |
+| 2026-12-12 | Feather River vs Napa Valley | Feather River: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_809v.xml |
 | 2026-12-12 | Los Medanos vs LA Southwest | LA Southwest: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_tdzl.xml |
-| 2026-12-12 | Mt. San Jacinto vs Victor Valley | Mt. San Jacinto: PLACEHOLDER (5 min), Victor Valley: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_upqa.xml |
+| 2026-12-12 | Mt. San Jacinto vs Victor Valley | Mt. San Jacinto: PLACEHOLDER (5 min), Victor Valley: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_upqa.xml |
+| 2026-12-12 | Reedley vs Skyline | Reedley: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_duns.xml |
 | 2026-12-12 | San Jose vs Sequoias | San Jose: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_1b3c.xml |

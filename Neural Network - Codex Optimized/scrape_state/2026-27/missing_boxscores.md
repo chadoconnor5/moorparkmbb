@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-14T10:06:16
+Updated 2026-12-14T20:38:07
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -62,28 +62,28 @@ Updated 2026-12-14T10:06:16
 | 2026-12-10 | Lemoore vs San Jose | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T10:19 |
 | 2026-12-10 | Napa Valley vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T10:19 |
 | 2026-12-10 | Santa Rosa vs Shasta | PARTIAL | only Santa Rosa posted stats; missing Mendocino | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_ufwp.xml | 2 | 2026-12-12T10:08 |
-| 2026-12-11 | Allan Hancock vs Sequoias | PARTIAL | only Sequoias posted stats; missing Allan Hancock | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_noz1.xml | 2 | 2026-12-12T22:56 |
-| 2026-12-11 | Canada vs Merced | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T22:56 |
-| 2026-12-11 | Chabot vs San Jose | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_pr0h.xml | 4 | 2026-12-12T22:59 |
-| 2026-12-11 | Contra Costa vs Santa Rosa | PARTIAL | only Santa Rosa posted stats; missing Contra Costa | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_7a1o.xml | 2 | 2026-12-12T22:57 |
-| 2026-12-11 | Cuyamaca vs Cypress | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T22:57 |
-| 2026-12-11 | Foothill vs Santa Rosa Tourney | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T22:57 |
-| 2026-12-11 | Gavilan vs Sacramento City | PARTIAL | only Gavilan posted stats; missing Sacramento City | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_0fku.xml | 2 | 2026-12-12T22:46 |
-| 2026-12-11 | Hartnell vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T22:57 |
-| 2026-12-11 | San Francisco vs LA Southwest | PARTIAL | only LA Southwest posted stats; missing San Francisco | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_ulov.xml | 2 | 2026-12-12T22:58 |
-| 2026-12-11 | Lemoore vs Monterey Peninsula | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-12T22:58 |
-| 2026-12-12 | Allan Hancock vs Hartnell | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Barstow vs Desert | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Butte vs Diablo Valley | PARTIAL | only Butte posted stats; missing Diablo Valley | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_xvxo.xml | 1 | 2026-12-12T22:56 |
-| 2026-12-12 | Chabot vs Lemoore | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Chaffey vs Copper Mountain | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Columbia vs Sacramento City | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | De Anza vs Folsom Lake | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Foothill vs Santa Rosa Tourney | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Irvine Valley vs San Diego Miramar | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Los Medanos vs LA Southwest | PARTIAL | only LA Southwest posted stats; missing Los Medanos | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_tdzl.xml | 1 | 2026-12-12T22:54 |
-| 2026-12-12 | Monterey Peninsula vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | Mt. San Jacinto vs Victor Valley | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_upqa.xml | 2 | 2026-12-12T23:00 |
-| 2026-12-12 | Reedley vs Skyline | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
-| 2026-12-12 | San Jose vs Sequoias | PARTIAL | only Sequoias posted stats; missing San Jose | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_1b3c.xml | 1 | 2026-12-12T22:48 |
-| 2026-12-12 | Santa Rosa vs Shasta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-12T22:58 |
+| 2026-12-11 | Allan Hancock vs Sequoias | PARTIAL | only Sequoias posted stats; missing Allan Hancock | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_noz1.xml | 3 | 2026-12-14T20:32 |
+| 2026-12-11 | Canada vs Merced | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-14T20:32 |
+| 2026-12-11 | Chabot vs San Jose | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_pr0h.xml | 6 | 2026-12-14T20:38 |
+| 2026-12-11 | Cuyamaca vs Cypress | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-14T20:33 |
+| 2026-12-11 | Yuba vs Feather River | PARTIAL | only Feather River posted stats; missing Yuba | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_xd77.xml | 1 | 2026-12-14T20:28 |
+| 2026-12-11 | Foothill vs Santa Rosa Tourney | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-14T20:33 |
+| 2026-12-11 | Gavilan vs Sacramento City | PARTIAL | only Gavilan posted stats; missing Sacramento City | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261211_0fku.xml | 3 | 2026-12-14T20:34 |
+| 2026-12-11 | Hartnell vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-14T20:34 |
+| 2026-12-11 | Lemoore vs Monterey Peninsula | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-14T20:34 |
+| 2026-12-12 | Allan Hancock vs Hartnell | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:34 |
+| 2026-12-12 | Barstow vs Desert | PARTIAL | only Barstow posted stats; missing Desert | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_w3fh.xml | 2 | 2026-12-14T20:31 |
+| 2026-12-12 | Butte vs Diablo Valley | PARTIAL | only Butte posted stats; missing Diablo Valley | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_xvxo.xml | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | Chabot vs Lemoore | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | Chaffey vs Copper Mountain | PARTIAL | only Chaffey posted stats; missing Copper Mountain | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_bn71.xml | 2 | 2026-12-14T20:30 |
+| 2026-12-12 | Columbia vs Sacramento City | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | De Anza vs Folsom Lake | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | Feather River vs Napa Valley | PARTIAL | only Feather River posted stats; missing Napa Valley | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_809v.xml | 1 | 2026-12-14T20:29 |
+| 2026-12-12 | Foothill vs Santa Rosa Tourney | PARTIAL | only Contra Costa posted stats; missing Foothill | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_vr1j.xml | 2 | 2026-12-14T20:31 |
+| 2026-12-12 | Irvine Valley vs San Diego Miramar | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | Los Medanos vs LA Southwest | PARTIAL | only LA Southwest posted stats; missing Los Medanos | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_tdzl.xml | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | Monterey Peninsula vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:35 |
+| 2026-12-12 | Mt. San Jacinto vs Victor Valley | PARTIAL | only Victor Valley posted stats; missing Mt. San Jacinto | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_upqa.xml | 3 | 2026-12-14T20:36 |
+| 2026-12-12 | Reedley vs Skyline | PARTIAL | only Reedley posted stats; missing Skyline | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_duns.xml | 2 | 2026-12-14T20:30 |
+| 2026-12-12 | San Jose vs Sequoias | PARTIAL | only Sequoias posted stats; missing San Jose | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_1b3c.xml | 2 | 2026-12-14T20:36 |
+| 2026-12-12 | Santa Rosa vs Shasta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-14T20:36 |
