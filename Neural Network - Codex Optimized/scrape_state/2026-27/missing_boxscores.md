@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-14T20:47:59
+Updated 2026-12-14T22:32:20
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -87,3 +87,6 @@ Updated 2026-12-14T20:47:59
 | 2026-12-12 | Reedley vs Skyline | PARTIAL | only Reedley posted stats; missing Skyline | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_duns.xml | 3 | 2026-12-14T20:47 |
 | 2026-12-12 | San Jose vs Sequoias | PARTIAL | only Sequoias posted stats; missing San Jose | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_1b3c.xml | 3 | 2026-12-14T20:47 |
 | 2026-12-12 | Santa Rosa vs Shasta | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 3 | 2026-12-14T20:47 |
+| 2026-12-14 | Columbia vs Modesto | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-14T22:31 |
+| 2026-12-14 | Compton vs Southwestern | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_5ld9.xml | 2 | 2026-12-14T22:32 |
+| 2026-12-14 | Long Beach vs Riverside | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-14T22:31 |

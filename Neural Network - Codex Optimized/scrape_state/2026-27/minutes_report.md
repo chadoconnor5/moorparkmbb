@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-14T20:47:59
+Updated 2026-12-14T22:32:20
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -42,7 +42,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Fresno | 3 | 2 | 1 | 0 |
 | Fullerton | 11 | 0 | 0 | 0 |
 | Gavilan | 2 | 10 | 0 | 0 |
-| Glendale | 11 | 0 | 0 | 0 |
+| Glendale | 12 | 0 | 0 | 0 |
 | Grossmont | 9 | 0 | 1 | 0 |
 | Hartnell | 1 | 11 | 0 | 0 |
 | Imperial Valley | 3 | 6 | 0 | 0 |
@@ -86,7 +86,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Saddleback | 13 | 0 | 0 | 0 |
 | San Bernardino Valley | 12 | 0 | 0 | 0 |
 | San Diego City | 11 | 0 | 0 | 0 |
-| San Diego Mesa | 5 | 2 | 0 | 0 |
+| San Diego Mesa | 6 | 2 | 0 | 0 |
 | San Diego Miramar | 4 | 5 | 0 | 0 |
 | San Francisco | 4 | 5 | 0 | 0 |
 | San Joaquin Delta | 3 | 5 | 1 | 0 |
