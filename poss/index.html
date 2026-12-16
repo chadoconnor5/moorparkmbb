@@ -1399,7 +1399,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.12.2';
+const VERSION = 'v2026.12.12.3';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -3036,7 +3036,7 @@ function lineupsView(g) {
       <div class="lu-f"><span class="lu-l">Situation</span>${sitSel}</div>
     </div>
     ${splitPicker()}
-    ${FIT ? FIT : UI.luRec ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> stint records <span class="muted">· won / lost / tied while he's on the court · ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${stintRecView(g)}</div>` : UI.luSubs ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> subs <span class="muted">· every stint, starters included · ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${subsView(g)}</div>` : UI.luOO ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> player on / off <span class="muted">· ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${onOffView(g)}</div>` : UI.luProj ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> projected fives &amp; synergy <span class="muted">· ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${projectedView(g)}</div>` : UI.luRot ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> rotation map <span class="muted">· ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${rotView(g)}</div>` : UI.luWowy ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> WOWY <span class="muted">· with or without you · ${esc(splitName(UI.luScope === 'season' ? UI.luSplit : 'full'))}</span></h3>${wowyView(g)}</div>` : `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> ${(UI.luK || 5) === 5 ? 'lineups' : (UI.luK) + '-man combos'} <span class="muted">· tap a row for how its possessions ended</span></h3>${luTeamLine(g, D)}${(() => { const T = lineupTable(g, D, 'a', null, null, UI.luK || 5, true); return luBuilderPanel(g, D, UI.luK || 5) + luMinSlider() + `<div class="tbl-wrap">${T}</div>`; })()}</div>`}
+    ${FIT ? FIT : UI.luRec ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> stint records <span class="muted">· won / lost / tied while he's on the court · ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span><button class="btn btn-sm" data-act="subs-xlsx" style="float:right">⬇ Excel: subs &amp; stints</button></h3>${stintRecView(g)}</div>` : UI.luSubs ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> subs <span class="muted">· every stint, starters included · ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span><button class="btn btn-sm" data-act="subs-xlsx" style="float:right">⬇ Excel: subs &amp; stints</button></h3>${subsView(g)}</div>` : UI.luOO ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> player on / off <span class="muted">· ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${onOffView(g)}</div>` : UI.luProj ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> projected fives &amp; synergy <span class="muted">· ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${projectedView(g)}</div>` : UI.luRot ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> rotation map <span class="muted">· ${esc(UI.luScope === 'season' ? splitName(UI.luSplit || 'full') : 'This game')}</span></h3>${rotView(g)}</div>` : UI.luWowy ? `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> WOWY <span class="muted">· with or without you · ${esc(splitName(UI.luScope === 'season' ? UI.luSplit : 'full'))}</span></h3>${wowyView(g)}</div>` : `<div class="card"><h3><span style="color:var(--us)">Moorpark</span> ${(UI.luK || 5) === 5 ? 'lineups' : (UI.luK) + '-man combos'} <span class="muted">· tap a row for how its possessions ended</span></h3>${luTeamLine(g, D)}${(() => { const T = lineupTable(g, D, 'a', null, null, UI.luK || 5, true); return luBuilderPanel(g, D, UI.luK || 5) + luMinSlider() + `<div class="tbl-wrap">${T}</div>`; })()}</div>`}
     ${FIT || UI.luWowy || UI.luRot || UI.luSubs || UI.luRec ? '' : UI.luScope === 'season' || UI.luOO || UI.luProj ? luDataCard() : `<div class="card"><h3><span style="color:var(--them-text)">${esc(g.opp)}</span> ${(UI.luK || 5) === 5 ? 'lineups' : (UI.luK) + '-man combos'}</h3><div class="tbl-wrap">${lineupTable(g, D, 'b', null, null, UI.luK || 5)}</div></div>`}
     ${FIT || UI.luWowy || UI.luRot || UI.luSubs || UI.luRec || UI.luOO || UI.luProj ? '' : `<div class="small muted">POSS = possessions on the floor together (both ends averaged). +/- = actual points scored minus allowed (technical FTs included). ORTG / DRTG = points per 100 possessions${UI.luRaw || !ratingsData() ? ', raw' : ', <b>adjusted for the opponent</b> (their rating, home / away, time of season)'}. Offense: eFG%, TO% (turnovers per possession), OREB%, FT rate (FTA / FGA). Defense: the opponent's eFG%, TO% and FT rate, and our DREB%${UI.luRaw || !ratingsData() ? '' : '; all four factors adjusted too'}. Italic rows: no rated opponent in this view, so raw.</div>`}`;
 }
@@ -5113,6 +5113,7 @@ document.addEventListener('click', ev => {
     case 'rot-w': UI.rotW = +b.dataset.s; UI.rotCell = null; render(); break;
     case 'rot-cell': { const y = window.scrollY; UI.rotCell = { id: b.dataset.id, c: +b.dataset.c }; render(); window.scrollTo(0, y); break; }
     case 'wowy-clear': UI.wowy = []; render(); break;
+    case 'subs-xlsx': exportSubsBook(g); break;
     case 'lu-b-clear': UI.luB = []; render(); break;
     case 'lu-raw': UI.luRaw = !UI.luRaw; render(); break;
     case 'rn-scope': UI.rnScope = b.dataset.s; UI.rnFive = null; render(); break;
@@ -8413,6 +8414,89 @@ const subRec = L => { const w = L.filter(s => s.pm > 0).length, l = L.filter(s =
 const subRecTxt = R => `${R.w}-${R.l}-${R.t}`;
 const subRecCls = R => R.w > R.l ? 'pos' : R.w < R.l ? 'neg' : '';
 const subCls = v => v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+/* ---------- Subs & stints workbook (Subs / Stint records → ⬇ Excel) ----------
+   One .xlsx for the games the Lineups picker covers (this game or the season split), garbage time out like the views:
+     Player stints  every stint (Subs): game, half, player, Start / In, for whom, score in / out, possessions, points, +/-, swing
+     Lineup stints  every stretch with the same Moorpark five on the floor, in order: score in / out, possessions, points, ratings
+     Players        each player's totals: stints, starts / ins, possessions, points for / against, +/-, net per 100
+     Lineups        each five's totals over the games
+     Possessions    every possession (garbage time flagged): who had it, how it ended, points, score after, both fives
+   Technical free throws count in the stint / stretch open when they were shot. Written with a small built-in xlsx writer
+   (stored zip, inline strings): Excel, Numbers and Google Sheets open it. */
+const XL_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const xlCrc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = XL_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function xlZip(files) {   // [[name, string]] -> Blob (stored, no compression)
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach(([name, text]) => { const n = enc.encode(name), d = enc.encode(text), crc = xlCrc(d);
+    const head = [...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)];
+    parts.push(new Uint8Array(head), n, d);
+    cen.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), n);
+    off += head.length + n.length + d.length; });
+  const cs = cen.reduce((t, x) => t + x.length, 0);
+  return new Blob([...parts, ...cen, new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), ...u16(0)])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xlBook(sheets) {   // [{ name, rows: [[cell...]] }]: row 0 = header (bold, frozen); numbers stay numbers
+  const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const sheet = rows => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => { const ref = col(ci) + (ri + 1), st = ri ? '' : ' s="1"';
+    return v == null || v === '' ? '' : typeof v === 'number' && isFinite(v) ? `<c r="${ref}"${st}><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${st}><is><t>${x(v)}</t></is></c>`; }).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const W = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  return xlZip([
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${W}" xmlns:r="${R}"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${W}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0" xfId="0"/><xf fontId="1" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet(s.rows)])]);
+}
+function subsBook(g) {
+  const sea = UI.luScope === 'season', list = (sea ? splitGames() : [g]).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const site = x => ({ H: 'Home', A: 'Away', N: 'Neutral' })[x.loc] || '', sc = o => o ? `${o.a}-${o.b}` : '', r1 = v => v == null ? '' : Math.round(10 * v) / 10;
+  const num = (x, t, id) => pInfo(x, t, id).num || '', name = (x, t, id) => pInfo(x, t, id).name || id;
+  const fiveNums = (x, t, f) => fiveSorted(x, t, f).map(id => num(x, t, id) ? '#' + num(x, t, id) : name(x, t, id)).join(' '), fiveNames = (x, t, f) => fiveSorted(x, t, f).map(id => lastName(name(x, t, id))).join(', ');
+  const rate = (pts, n) => n ? r1(100 * pts / n) : '';
+  // Player stints (Subs' own stints, so the numbers match the screen).
+  const S = subStints(list).filter(subPer);
+  const ps = [['Date', 'Opponent', 'Site', 'Half', '#', 'Player', 'Start / In', 'For', 'Score in (MPK-Opp)', 'Score out', 'Poss', 'Off poss', 'Def poss', 'Pts for', 'Pts against', '+/-', 'Tech FT +/-', 'Swing']];
+  S.forEach(s => { const N = subNet(s.poss), x = s.g;
+    ps.push([x.date, x.opp, site(x), PER_NAME(s.per), num(x, 'a', s.id), name(x, 'a', s.id), s.kind === 'start' ? 'Start' : 'In', s.replaced.map(id => '#' + (num(x, 'a', id) || lastName(name(x, 'a', id)))).join(' '),
+      sc(s.from), sc(s.to), s.poss.length / 2, N.op, N.dp, N.of + Math.max(0, s.tech || 0), N.df + Math.max(0, -(s.tech || 0)), s.pm, s.tech || '', s.kind === 'in' && s.swing != null ? Math.round(s.swing) : '']); });
+  // Lineup stretches: the same Moorpark five, possession after possession in one half (garbage time out); technical FTs
+  // go to the stretch on the floor when they were shot.
+  const ls = [['Date', 'Opponent', 'Site', 'Half', 'Five (#)', 'Five', 'Score in (MPK-Opp)', 'Score out', 'Poss', 'Off poss', 'Def poss', 'Pts for', 'Pts against', '+/-', 'ORtg', 'DRtg', 'Net']], LU = {};
+  const pos = [['Date', 'Opponent', 'Half', 'Poss # (half)', 'Team', 'Ended', 'Pts', 'Score after (MPK-Opp)', 'Leverage', 'Garbage time', 'Moorpark five', 'Opponent five']];
+  list.forEach(x => { const D = derive(x); let cur = null, last = null; const out = [];
+    D.items.forEach(it => {
+      if (it.kind === 'poss') { const p = it.p;
+        pos.push([x.date, x.opp, PER_NAME(p.per), p.seq, p.team === 'a' ? 'Moorpark' : x.opp, ({ 2: 'Made 2', 3: 'Made 3', FT: 'Free throws', x2: 'Missed 2', x3: 'Missed 3', xFT: 'Missed FTs', TO: 'Turnover', STL: 'Steal', CHG: 'Charge', OFF: 'Offensive foul' })[p.end.col] || p.end.col || '', p.pts, sc(p.score), p.clutch ? 'Clutch' : p.lev ? ({ high: 'High', med: 'Medium', low: 'Low' })[p.lev] : '', p.gt ? 'Yes' : '',
+          (p.five.a || []).length ? fiveNums(x, 'a', p.five.a) : '', (p.five.b || []).length ? fiveNums(x, 'b', p.five.b) : '']);
+        if (!subPer({ g: x, per: p.per }) || p.gt || (p.five.a || []).length !== 5) { last = null; cur = null; return; }
+        const k = fiveKey(p.five.a);
+        if (!cur || cur.key !== k || cur.per !== p.per) { cur = { key: k, five: p.five.a.slice(), per: p.per, from: p.before, to: p.score, op: 0, dp: 0, pf: 0, pa: 0 }; out.push(cur); }
+        if (p.team === 'a') { cur.op++; cur.pf += p.pts; } else { cur.dp++; cur.pa += p.pts; }
+        cur.to = p.score; last = p; return; }
+      if (it.kind === 'tech' && cur && last && last.per === it.e.per && it.e.ftm > 0) { if (other(it.e.team) === 'a') cur.pf += it.e.ftm; else cur.pa += it.e.ftm; cur.to = it.score; } });
+    out.forEach(u => { ls.push([x.date, x.opp, site(x), PER_NAME(u.per), fiveNums(x, 'a', u.five), fiveNames(x, 'a', u.five), sc(u.from), sc(u.to), (u.op + u.dp) / 2, u.op, u.dp, u.pf, u.pa, u.pf - u.pa,
+        rate(u.pf, u.op), rate(u.pa, u.dp), u.op && u.dp ? r1(100 * u.pf / u.op - 100 * u.pa / u.dp) : '']);
+      const T = LU[u.key] = LU[u.key] || { five: u.five, g: x, games: new Set(), n: 0, op: 0, dp: 0, pf: 0, pa: 0 };
+      T.games.add(x.id); T.n++; T.op += u.op; T.dp += u.dp; T.pf += u.pf; T.pa += u.pa; }); });
+  const pl = [['#', 'Player', 'Games', 'Stints', 'Starts', 'Ins', 'Poss', 'Off poss', 'Def poss', 'Pts for', 'Pts against', '+/-', 'ORtg', 'DRtg', 'Net']], P = {};
+  S.forEach(s => { const N = subNet(s.poss), T = P[s.id] = P[s.id] || { g: s.g, games: new Set(), n: 0, st: 0, op: 0, dp: 0, pf: 0, pa: 0 };
+    T.games.add(s.g.id); T.n++; if (s.kind === 'start') T.st++; T.op += N.op; T.dp += N.dp; T.pf += N.of + Math.max(0, s.tech || 0); T.pa += N.df + Math.max(0, -(s.tech || 0)); });
+  Object.entries(P).sort((a, b) => (b[1].op + b[1].dp) - (a[1].op + a[1].dp)).forEach(([id, T]) => pl.push([num(T.g, 'a', id), name(T.g, 'a', id), T.games.size, T.n, T.st, T.n - T.st, (T.op + T.dp) / 2, T.op, T.dp, T.pf, T.pa, T.pf - T.pa,
+    rate(T.pf, T.op), rate(T.pa, T.dp), T.op && T.dp ? r1(100 * T.pf / T.op - 100 * T.pa / T.dp) : '']));
+  const lt = [['Five (#)', 'Five', 'Games', 'Stretches', 'Poss', 'Off poss', 'Def poss', 'Pts for', 'Pts against', '+/-', 'ORtg', 'DRtg', 'Net']];
+  Object.values(LU).sort((a, b) => (b.op + b.dp) - (a.op + a.dp)).forEach(T => lt.push([fiveNums(T.g, 'a', T.five), fiveNames(T.g, 'a', T.five), T.games.size, T.n, (T.op + T.dp) / 2, T.op, T.dp, T.pf, T.pa, T.pf - T.pa,
+    rate(T.pf, T.op), rate(T.pa, T.dp), T.op && T.dp ? r1(100 * T.pf / T.op - 100 * T.pa / T.dp) : '']));
+  return { list, sheets: [{ name: 'Player stints', rows: ps }, { name: 'Lineup stints', rows: ls }, { name: 'Players', rows: pl }, { name: 'Lineups', rows: lt }, { name: 'Possessions', rows: pos }] };
+}
+function exportSubsBook(g) {
+  const B = subsBook(g); if (!B.list.length) { toast('No games in this view', 'bad'); return; }
+  const tag = UI.luScope === 'season' ? splitName(UI.luSplit || 'full').replace(/[^\w]+/g, '_') : `${g.date}_${String(g.opp).replace(/[^\w]+/g, '_')}`;
+  const per = luPer(g), a = document.createElement('a'); a.href = URL.createObjectURL(xlBook(B.sheets));
+  a.download = `moorpark_subs_stints_${tag}${per ? '_' + String(per).replace('*', '') : ''}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
 function subsView(g) {
   const sea = UI.luScope === 'season', list = sea ? splitGames() : [g], all = subStints(list), S = all.filter(subPer);
   if (!S.length) return '<div class="muted small">No stints yet: needs possessions with a full five.</div>';
