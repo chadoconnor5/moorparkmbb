@@ -12957,9 +12957,9 @@
  },
  "20261214|columbia|modesto|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-14T22:31:03",
+  "last_checked": "2026-12-16T09:00:29",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -12970,17 +12970,27 @@
  },
  "20261214|compton|southwestern|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_5ld9.xml",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-12-14T22:30:46",
-  "last_checked": "2026-12-14T22:32:20",
-  "minutes": {},
+  "last_checked": "2026-12-16T09:01:00",
+  "minutes": {
+   "Compton": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "Southwestern": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
   "note": "",
-  "reason": "box score page has no stats yet",
+  "reason": "",
+  "resolved": "2026-12-16T09:01:00",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "COMPLETE"
  },
  "20261214|glendale|san_diego_mesa|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_n9yp.xml",
@@ -13007,9 +13017,9 @@
  },
  "20261214|long_beach|riverside|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-14T22:31:03",
+  "last_checked": "2026-12-16T09:01:00",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13019,64 +13029,199 @@
   "status": "NO_BOX"
  },
  "20261215|bakersfield|cuesta|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:00:29",
+  "minutes": {
+   "Bakersfield": {
+    "minutes": "WRONG_TOTAL",
+    "total": 188
+   },
+   "Cuesta": {
+    "minutes": "REAL",
+    "total": 201
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261215|cabrillo|chabot|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|citrus|east_los_angeles|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_okgk.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T08:59:15",
+  "minutes": {
+   "Citrus": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "East Los Angeles": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261215|compton|southwestern|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|contra_costa|marin|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|fresno|moorpark|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|la_harbor|santa_ana|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_nfo4.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T08:58:43",
+  "minutes": {
+   "LA Harbor": {
+    "minutes": "REAL",
+    "total": 224
+   },
+   "Santa Ana": {
+    "minutes": "REAL",
+    "total": 228
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261215|mendocino|solano|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_tnh5.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T08:59:57",
+  "minutes": {
+   "Mendocino": {
+    "minutes": "REAL",
+    "total": 200
+   },
+   "Solano": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261215|merritt|yuba|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|monterey_peninsula|san_mateo|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|redwoods|simpson_university_jv|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261215|santa_monica|ventura|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-16T09:01:00",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261216|american_river|feather_river|1": {
   "checks": 0,
