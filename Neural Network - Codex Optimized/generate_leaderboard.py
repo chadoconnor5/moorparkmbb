@@ -3772,6 +3772,7 @@ BADGE_SKILLS = ("scorer", "sniper", "finisher", "icewater", "floorgen", "glass",
 
 HOF_MIN_GP = 20   # a Hall of Fame season needs this many games: a solid sample that won't swing
 HOF_SHARE = 0.03  # Hall of Fame: the top 3% of player-seasons ever for each badge, every season since 2017-18 pooled
+SECRET_WEAPON = ("Alex Bello", "Moorpark")   # 🤫 Hall of Fame Secret Weapon: a ceremonial badge only he can ever have
 TIERS = ((0.03, 3), (0.07, 2), (0.15, 1))   # skill badges this season: Gold top 3%, Silver top 7%, Bronze top 15%
 RANK_TIERS = ((10, 3), (25, 2), (50, 1))    # rank badges: Gold top 10, Silver 11-25, Bronze 26-50
 
@@ -4253,6 +4254,8 @@ def attach_badges(players, history=(), teams=None, conf_players=None, conf_teams
         # Silver All-State to HoF)
         if any(b[0] == "allstate" and b[1] >= 3 for b in bs):
             bs = [b for b in bs if b[0] not in ("allconf", "engine", "anchor")]
+        if (p.get("name"), p.get("school")) == SECRET_WEAPON:   # ceremonial, his alone: every season he plays
+            bs = bs + [["secret", 4]]
         if bs:
             p["bdg"] = bs
 
@@ -9585,6 +9588,7 @@ var BADGES = {{
   rimprot: ['✋', 'Rim Protector', 'block rate (Blk%)', 'skill', 'block rate'],
   greenlight: ['🚦', 'Green Light', 'shot volume: his share of the team\u2019s shots while he\u2019s on the floor (%Shots)', 'skill', 'share of his team\u2019s shots'],
   indisp: ['🔑', 'Indispensable', 'The biggest shares of their team\u2019s win shares in the state', 'role', 'share of his team\u2019s win shares'],
+  secret: ['🤫', 'Hall of Fame Secret Weapon', 'A ceremonial badge: one player, ever', 'special'],
   glue: ['🧩', 'Glue Guy', 'Does the dirty work: under 17% usage and top 30% in the state in 3+ of OR%, DR%, Stl%, Blk% and assist rate (the Glue guy label)', 'role', 'dirty work (OR%, DR%, Stl%, Blk% and assist rate together)'],
 }};
 const BDG_TIER = {{ 4: 'Hall of Fame', 3: 'Gold', 2: 'Silver', 1: 'Bronze' }};
@@ -9600,6 +9604,7 @@ function __bdgText(code, tier, est, abbr) {{
   if (tier === 4) return lv + 'all-time top 3% in ' + b[4] + ' (every season since 2016-17 pooled, ' + BDG_HOF_GP + '+ games)' + e;
   if (b[3] === 'skill') return lv + 'top ' + BDG_SHARE[tier] + ' in the state in ' + b[2] + e;
   if (code === 'poy') return b[1] + ': the best player in his region by PRPG! and BPM blended' + e;
+  if (code === 'secret') return '🤫 ' + b[1] + ': a ceremonial badge only he can ever have';
   if (code === 'dandy') return b[1] + ': the best freshman in his region by PRPG! and BPM blended' + e;
   if (code === 'allstate') return (tier === 3 ? 'All-State first team' : 'All-State honorable mention') + ' (24 first team, 14 honorable mention; PRPG! and BPM blended)' + e;
   if (code === 'allconf') return (tier === 3 ? 'All-Conference first team' : 'All-Conference second team') + ' (conference games; picks by his team\u2019s place in the conference standings)' + e;
@@ -9626,7 +9631,7 @@ function __bdgHex(code, tier, big, est, abbr) {{
 function __ppBadges(dRow) {{
   const bs = dRow ? dRow.bdg : null;
   if (!bs || !bs.length) return '';
-  return '<div class="bdg-pp">' + bs.slice().sort((a, b) => (BADGES[b[0]][3] === 'conf') - (BADGES[a[0]][3] === 'conf') || b[1] - a[1]).map(([c, t, e, a]) => '<span class="bdg-item">' + __bdgHex(c, t, false, e, a) + '<span>' + (BADGES[c][3] === 'conf' ? (a ? a + ' ' : '') : c === 'poy' || c === 'dandy' ? '' : c === 'allconf' ? (t === 3 ? '1st Team ' : '2nd Team ') : t === 4 ? 'HoF ' : BDG_TIER[t] + ' ') + BADGES[c][1] + (e ? '<sup title="estimated from per-game numbers (no real minutes)">est.</sup>' : '') + '</span></span>').join('')
+  return '<div class="bdg-pp">' + bs.slice().sort((a, b) => (BADGES[b[0]][3] === 'conf') - (BADGES[a[0]][3] === 'conf') || b[1] - a[1]).map(([c, t, e, a]) => '<span class="bdg-item">' + __bdgHex(c, t, false, e, a) + '<span>' + (BADGES[c][3] === 'conf' ? (a ? a + ' ' : '') : c === 'poy' || c === 'dandy' || c === 'secret' ? '' : c === 'allconf' ? (t === 3 ? '1st Team ' : '2nd Team ') : t === 4 ? 'HoF ' : BDG_TIER[t] + ' ') + BADGES[c][1] + (e ? '<sup title="estimated from per-game numbers (no real minutes)">est.</sup>' : '') + '</span></span>').join('')
     + '<a href="#" onclick="ppBadgeGuide();return false" class="bdg-help">What badges mean</a></div>';
 }}
 function ppBadgeGuideClose() {{ const el = document.getElementById('bdg-guide'); if (el) el.remove(); }}

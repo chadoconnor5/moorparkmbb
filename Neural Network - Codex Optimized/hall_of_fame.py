@@ -190,6 +190,8 @@ def build(season_files):
             x = P[k]
             x["seasons"][s] = p
             for b in p.get("bdg") or []:
+                if b[0] == "secret":   # the ceremonial 🤫 badge (generate_leaderboard.SECRET_WEAPON) counts for nothing
+                    continue
                 if b[0] == "allstate" and b[1] >= 3:
                     x["as1"].append(s)
                 if b[0] == "poy":
@@ -792,7 +794,7 @@ def build(season_files):
         for s in sorted(v["seasons"]):
             p = v["seasons"][s]
             for b in p.get("bdg") or []:
-                if b[1] == 4:
+                if b[1] == 4 and b[0] != "secret":
                     hof.append(dict({f: p.get(f) for f in STAT}, season=s, code=b[0], name=name, school=school))
             bd = [list(b) for b in p.get("bdg") or []]
             if any(b[0] == "cpoy" for b in bd):     # Conference Player of the Year is above the 1st Team: shown alone

@@ -861,6 +861,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
   Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
   school). 2016-17 (no season before it) has none.
+- Hall of Fame Secret Weapon (🤫, 12/16/2026, generate_leaderboard.SECRET_WEAPON, badge code "secret", tier 4 / the HoF
+  hexagon, kind 'special' so the badge guide's sections skip it): a ceremonial badge only Alex Bello (Moorpark) can ever
+  have, every season he plays. hall_of_fame.py ignores it (no Hall of Fame badge line, no resume credit).
 - Film tracker (12/12/2026, film_tracker/, runs on the PC; nothing on the site): player tracking from game film, like
   the AI film apps. 1) python film_tracker/track.py <film.mp4> [--start 2:00 --end 5:00] -> <film>.tracks.json: YOLO +
   ByteTrack people tracks (joined across short losses), each frame's camera turn / zoom against the first frame (a
