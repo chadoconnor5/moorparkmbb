@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-16T09:01:00
+Updated 2026-12-16T23:12:29
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -8,17 +8,17 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 |---|---|---|---|---|
 | Allan Hancock | 10 | 1 | 0 | 0 |
 | American River | 0 | 9 | 0 | 0 |
-| Antelope Valley | 9 | 0 | 0 | 0 |
+| Antelope Valley | 10 | 0 | 0 | 0 |
 | Bakersfield | 8 | 1 | 3 | 0 |
 | Barstow | 9 | 3 | 0 | 0 |
 | Butte | 0 | 14 | 0 | 0 |
 | Cabrillo | 0 | 10 | 0 | 0 |
 | Canada | 0 | 9 | 0 | 0 |
 | Canyons | 7 | 0 | 0 | 0 |
-| Cerritos | 10 | 0 | 0 | 0 |
+| Cerritos | 11 | 0 | 0 | 0 |
 | Cerro Coso | 9 | 3 | 1 | 0 |
 | Chabot | 0 | 8 | 0 | 0 |
-| Chaffey | 12 | 0 | 0 | 0 |
+| Chaffey | 13 | 0 | 0 | 0 |
 | Citrus | 11 | 1 | 0 | 0 |
 | Coalinga | 3 | 9 | 0 | 0 |
 | College of Marin | 1 | 0 | 0 | 0 |
@@ -30,44 +30,44 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Cosumnes River | 3 | 7 | 0 | 0 |
 | Cuesta | 7 | 2 | 1 | 0 |
 | Cuyamaca | 5 | 4 | 0 | 0 |
-| Cypress | 10 | 1 | 0 | 0 |
-| De Anza | 3 | 7 | 0 | 0 |
+| Cypress | 11 | 1 | 0 | 0 |
+| De Anza | 3 | 8 | 0 | 0 |
 | Desert | 10 | 1 | 0 | 0 |
 | Diablo Valley | 9 | 1 | 0 | 0 |
 | East Los Angeles | 11 | 0 | 0 | 0 |
-| El Camino | 12 | 1 | 0 | 0 |
-| Feather River | 0 | 14 | 0 | 0 |
+| El Camino | 13 | 1 | 0 | 0 |
+| Feather River | 0 | 15 | 0 | 0 |
 | Folsom Lake | 9 | 0 | 0 | 0 |
 | Foothill | 0 | 10 | 0 | 0 |
 | Fresno | 3 | 2 | 1 | 0 |
-| Fullerton | 11 | 0 | 0 | 0 |
+| Fullerton | 12 | 0 | 0 | 0 |
 | Gavilan | 2 | 10 | 0 | 0 |
 | Glendale | 12 | 0 | 0 | 0 |
-| Grossmont | 9 | 0 | 1 | 0 |
+| Grossmont | 10 | 0 | 1 | 0 |
 | Hartnell | 1 | 11 | 0 | 0 |
 | Imperial Valley | 3 | 6 | 0 | 0 |
-| Irvine Valley | 5 | 2 | 0 | 0 |
+| Irvine Valley | 6 | 2 | 0 | 0 |
 | LA Harbor | 9 | 1 | 0 | 0 |
-| LA Pierce | 11 | 2 | 0 | 0 |
-| LA Southwest | 6 | 7 | 0 | 0 |
+| LA Pierce | 12 | 2 | 0 | 0 |
+| LA Southwest | 7 | 7 | 0 | 0 |
 | LA Trade Tech | 9 | 3 | 0 | 0 |
-| LA Valley | 11 | 0 | 0 | 0 |
+| LA Valley | 12 | 0 | 0 | 0 |
 | Las Positas | 12 | 0 | 0 | 0 |
 | Lassen | 1 | 12 | 0 | 0 |
 | Lemoore | 0 | 7 | 0 | 0 |
-| Long Beach | 9 | 0 | 0 | 0 |
-| Los Angeles City | 11 | 0 | 1 | 0 |
+| Long Beach | 10 | 0 | 0 | 0 |
+| Los Angeles City | 12 | 0 | 1 | 0 |
 | Los Medanos | 0 | 7 | 0 | 0 |
 | Marin | 9 | 0 | 0 | 0 |
 | Mendocino | 2 | 8 | 0 | 0 |
 | Merced | 0 | 10 | 0 | 0 |
 | Merritt | 0 | 5 | 1 | 0 |
-| MiraCosta | 10 | 0 | 0 | 0 |
+| MiraCosta | 11 | 0 | 0 | 0 |
 | Modesto | 3 | 5 | 0 | 0 |
-| Monterey Peninsula | 0 | 8 | 0 | 0 |
+| Monterey Peninsula | 0 | 9 | 0 | 0 |
 | Moorpark | 10 | 0 | 0 | 0 |
-| Mt. San Antonio | 9 | 0 | 0 | 0 |
-| Mt. San Jacinto | 12 | 1 | 0 | 0 |
+| Mt. San Antonio | 10 | 0 | 0 | 0 |
+| Mt. San Jacinto | 13 | 1 | 0 | 0 |
 | Napa Valley | 10 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
 | New Mexico Military Institute | 0 | 0 | 1 | 0 |
@@ -94,9 +94,9 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | San Mateo | 0 | 8 | 0 | 0 |
 | Santa Ana | 10 | 0 | 2 | 0 |
 | Santa Barbara | 13 | 0 | 0 | 0 |
-| Santa Monica | 11 | 0 | 0 | 0 |
+| Santa Monica | 12 | 0 | 0 | 0 |
 | Santa Rosa | 1 | 10 | 0 | 0 |
-| Santiago Canyon | 12 | 0 | 0 | 0 |
+| Santiago Canyon | 13 | 0 | 0 | 0 |
 | Sequoias | 11 | 0 | 0 | 0 |
 | Shasta | 1 | 11 | 0 | 0 |
 | Sierra | 0 | 9 | 0 | 0 |
@@ -104,13 +104,13 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Skyline | 0 | 9 | 0 | 0 |
 | Solano | 3 | 10 | 0 | 0 |
 | Southwestern | 9 | 1 | 0 | 0 |
-| Ventura | 9 | 2 | 1 | 0 |
-| Victor Valley | 9 | 3 | 0 | 0 |
+| Ventura | 10 | 2 | 1 | 0 |
+| Victor Valley | 10 | 3 | 0 | 0 |
 | West LA | 11 | 1 | 1 | 0 |
 | West Valley | 3 | 6 | 1 | 0 |
 | Yuba | 0 | 9 | 0 | 0 |
 
-## Games without real minutes (261)
+## Games without real minutes (264)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -375,3 +375,6 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-12 | Reedley vs Skyline | Reedley: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_duns.xml |
 | 2026-12-12 | San Jose vs Sequoias | San Jose: PLACEHOLDER (5 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_1b3c.xml |
 | 2026-12-15 | Bakersfield vs Cuesta | Bakersfield: WRONG_TOTAL (188 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml |
+| 2026-12-15 | Monterey Peninsula vs San Mateo | Monterey Peninsula: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_6e1n.xml |
+| 2026-12-16 | American River vs Feather River | Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_ghjk.xml |
+| 2026-12-16 | De Anza vs Merced | De Anza: PLACEHOLDER (15 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_9ajk.xml |

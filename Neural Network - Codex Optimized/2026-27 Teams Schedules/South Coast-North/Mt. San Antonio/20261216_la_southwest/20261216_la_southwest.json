@@ -1,0 +1,405 @@
+{
+  "visitor": "LA Southwest",
+  "home": "Mt. San Antonio",
+  "date": "12/16/2026",
+  "score": {
+    "LA Southwest": 82,
+    "Mt. San Antonio": 87
+  },
+  "teams": {
+    "LA Southwest": [
+      {
+        "name": "#1 Don Tinsley",
+        "stats": {
+          "MIN": "40",
+          "FGM-A": "9-18",
+          "3PM-A": "0-0",
+          "FTM-A": "3-4",
+          "OREB": "1",
+          "DREB": "4",
+          "REB": "5",
+          "AST": "3",
+          "STL": "5",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "21"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Caron Smith",
+        "stats": {
+          "MIN": "21",
+          "FGM-A": "2-6",
+          "3PM-A": "1-5",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "5"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Tre Walker",
+        "stats": {
+          "MIN": "28",
+          "FGM-A": "4-5",
+          "3PM-A": "4-5",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "3",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "5",
+          "PTS": "12"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#15 Karifala Conde",
+        "stats": {
+          "MIN": "33",
+          "FGM-A": "8-20",
+          "3PM-A": "0-0",
+          "FTM-A": "2-2",
+          "OREB": "6",
+          "DREB": "3",
+          "REB": "9",
+          "AST": "3",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "18"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#35 Almami Aw",
+        "stats": {
+          "MIN": "27",
+          "FGM-A": "4-9",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "5",
+          "DREB": "5",
+          "REB": "10",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "2",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "9"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#3 Tristian Davis",
+        "stats": {
+          "MIN": "12",
+          "FGM-A": "2-3",
+          "3PM-A": "0-0",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "4",
+          "PF": "2",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#8 Jaquawn Overton",
+        "stats": {
+          "MIN": "13",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "2",
+          "DREB": "0",
+          "REB": "2",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "1"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#10 Demaree Collins",
+        "stats": {
+          "MIN": "22",
+          "FGM-A": "3-8",
+          "3PM-A": "2-6",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "2",
+          "STL": "3",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "10"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#21 Darrian Henry",
+        "stats": {
+          "MIN": "4",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
+    "Mt. San Antonio": [
+      {
+        "name": "#3 Logan Dorsey",
+        "stats": {
+          "MIN": "31",
+          "FGM-A": "5-9",
+          "3PM-A": "0-2",
+          "FTM-A": "7-7",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "5",
+          "STL": "5",
+          "BLK": "0",
+          "TO": "5",
+          "PF": "1",
+          "PTS": "17"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#5 Derek Moreland",
+        "stats": {
+          "MIN": "30",
+          "FGM-A": "7-9",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "2",
+          "DREB": "9",
+          "REB": "11",
+          "AST": "5",
+          "STL": "1",
+          "BLK": "2",
+          "TO": "2",
+          "PF": "1",
+          "PTS": "15"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Omari Abdallah",
+        "stats": {
+          "MIN": "24",
+          "FGM-A": "7-11",
+          "3PM-A": "1-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "2",
+          "STL": "3",
+          "BLK": "2",
+          "TO": "4",
+          "PF": "5",
+          "PTS": "15"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#20 Julius Brower",
+        "stats": {
+          "MIN": "37",
+          "FGM-A": "3-11",
+          "3PM-A": "3-8",
+          "FTM-A": "6-6",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "4",
+          "PF": "0",
+          "PTS": "15"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#35 Alejandro Munoz",
+        "stats": {
+          "MIN": "38",
+          "FGM-A": "5-7",
+          "3PM-A": "0-2",
+          "FTM-A": "10-10",
+          "OREB": "2",
+          "DREB": "6",
+          "REB": "8",
+          "AST": "3",
+          "STL": "0",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "1",
+          "PTS": "20"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#1 Dario Johnson",
+        "stats": {
+          "MIN": "9",
+          "FGM-A": "0-2",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#2 Dayvion Gates",
+        "stats": {
+          "MIN": "23",
+          "FGM-A": "2-3",
+          "3PM-A": "1-1",
+          "FTM-A": "0-1",
+          "OREB": "3",
+          "DREB": "5",
+          "REB": "8",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "2",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "5"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#15 Jeremiah Davis",
+        "stats": {
+          "MIN": "5",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#21 Baraka Thompson",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#24 Xzavier Miller",
+        "stats": {
+          "MIN": "2",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ]
+  },
+  "minutes_quality": {
+    "LA Southwest": {
+      "minutes": "REAL",
+      "total": 200
+    },
+    "Mt. San Antonio": {
+      "minutes": "REAL",
+      "total": 200
+    }
+  }
+}
