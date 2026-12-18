@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-16T23:12:29
+Updated 2026-12-18T09:25:26
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -10,13 +10,13 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | American River | 0 | 9 | 0 | 0 |
 | Antelope Valley | 10 | 0 | 0 | 0 |
 | Bakersfield | 8 | 1 | 3 | 0 |
-| Barstow | 9 | 3 | 0 | 0 |
-| Butte | 0 | 14 | 0 | 0 |
+| Barstow | 9 | 4 | 0 | 0 |
+| Butte | 0 | 15 | 0 | 0 |
 | Cabrillo | 0 | 10 | 0 | 0 |
 | Canada | 0 | 9 | 0 | 0 |
 | Canyons | 7 | 0 | 0 | 0 |
 | Cerritos | 11 | 0 | 0 | 0 |
-| Cerro Coso | 9 | 3 | 1 | 0 |
+| Cerro Coso | 9 | 4 | 1 | 0 |
 | Chabot | 0 | 8 | 0 | 0 |
 | Chaffey | 13 | 0 | 0 | 0 |
 | Citrus | 11 | 1 | 0 | 0 |
@@ -29,7 +29,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Copper Mountain | 9 | 4 | 0 | 0 |
 | Cosumnes River | 3 | 7 | 0 | 0 |
 | Cuesta | 7 | 2 | 1 | 0 |
-| Cuyamaca | 5 | 4 | 0 | 0 |
+| Cuyamaca | 5 | 5 | 0 | 0 |
 | Cypress | 11 | 1 | 0 | 0 |
 | De Anza | 3 | 8 | 0 | 0 |
 | Desert | 10 | 1 | 0 | 0 |
@@ -84,8 +84,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Riverside | 12 | 0 | 0 | 0 |
 | Sacramento City | 8 | 0 | 0 | 0 |
 | Saddleback | 13 | 0 | 0 | 0 |
-| San Bernardino Valley | 12 | 0 | 0 | 0 |
-| San Diego City | 11 | 0 | 0 | 0 |
+| San Bernardino Valley | 13 | 0 | 0 | 0 |
+| San Diego City | 12 | 0 | 0 | 0 |
 | San Diego Mesa | 6 | 2 | 0 | 0 |
 | San Diego Miramar | 4 | 5 | 0 | 0 |
 | San Francisco | 4 | 5 | 0 | 0 |
@@ -110,7 +110,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 6 | 1 | 0 |
 | Yuba | 0 | 9 | 0 | 0 |
 
-## Games without real minutes (264)
+## Games without real minutes (267)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -377,4 +377,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-15 | Bakersfield vs Cuesta | Bakersfield: WRONG_TOTAL (188 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml |
 | 2026-12-15 | Monterey Peninsula vs San Mateo | Monterey Peninsula: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_6e1n.xml |
 | 2026-12-16 | American River vs Feather River | Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_ghjk.xml |
+| 2026-12-16 | Barstow vs Cerro Coso | Cerro Coso: PLACEHOLDER (10 min), Barstow: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_z8eb.xml |
+| 2026-12-16 | Butte vs Cosumnes River | Butte: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_w97d.xml |
+| 2026-12-16 | Cuyamaca vs San Diego City | Cuyamaca: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_4jdt.xml |
 | 2026-12-16 | De Anza vs Merced | De Anza: PLACEHOLDER (15 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_9ajk.xml |
