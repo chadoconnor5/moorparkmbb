@@ -14720,8 +14720,10 @@ function renderMinutesMatrix(teamName) {{
   document.getElementById('minmatrix-content').innerHTML = `<style>
     #minmatrix-content table {{ width: auto; border-collapse: collapse; font-size: 0.78rem; white-space: nowrap; margin: 0 auto; }}
     #minmatrix-content th {{ background: #242f3c; color: #e7ecf2; padding: 4px 6px; font-size: 0.72rem; border-bottom: 1px solid #1d2733; }}
-    #minmatrix-content th.mm-p {{ height: 120px; vertical-align: bottom; width: 26px; max-width: 26px; padding: 2px 0; position: relative; }}
-    #minmatrix-content th.mm-p > div {{ writing-mode: vertical-rl; transform: rotate(180deg); margin: 0 auto; font-weight: 600; }}
+    #minmatrix-content th.mm-p {{ height: 96px; vertical-align: bottom; width: 26px; min-width: 26px; max-width: 26px; padding: 0; position: relative; }}
+    /* names at 45 degrees, rising to the right from the bottom of each column */
+    #minmatrix-content th.mm-p > div {{ position: absolute; left: 50%; bottom: 6px; transform-origin: 0 100%; transform: rotate(-45deg); white-space: nowrap; font-weight: 600; z-index: 2; }}
+    #minmatrix-content th.mm-p.mm-last {{ padding-right: 46px; }}   /* room for the last label's slant */
     #minmatrix-content td {{ padding: 3px 6px; border-bottom: 1px solid #ddd; text-align: center; color: #000; background: #fff; }}
     #minmatrix-content td.mm-date {{ text-align: left; }}
     #minmatrix-content td.mm-opp {{ text-align: left; font-weight: 600; }}
@@ -14741,7 +14743,7 @@ function renderMinutesMatrix(teamName) {{
   <div style="background:#fff;border-radius:8px;padding:16px;border:1px solid #ccc;overflow-x:auto;max-width:fit-content;margin:0 auto">
     <table><thead><tr>
       <th style="text-align:left">Date</th><th>Rk</th><th style="text-align:left">Opponent</th><th style="text-align:left">Result</th>
-      ${{headCells}}<th class="mm-p"><div>Lineup #</div></th>
+      ${{headCells}}<th class="mm-p mm-last"><div>Lineup #</div></th>
     </tr></thead><tbody>${{rowsHtml}}</tbody></table>
     <div style="font-size:0.72rem;color:#888;margin-top:8px">
       Boxed number = started the game &nbsp;|&nbsp; Lineup # = distinct starting five, numbered by first appearance &nbsp;|&nbsp;
