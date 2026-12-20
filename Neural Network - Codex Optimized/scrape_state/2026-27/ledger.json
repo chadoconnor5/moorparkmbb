@@ -2497,9 +2497,9 @@
  },
  "20261106|imperial_valley|lemoore|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261106_cuu4.xml",
-  "checks": 19,
+  "checks": 20,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-08T11:08:57",
+  "last_checked": "2026-12-20T15:00:17",
   "minutes": {
    "Imperial Valley": {
     "minutes": "PLACEHOLDER",
@@ -2944,22 +2944,27 @@
  },
  "20261107|chabot|fresno|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_apbt.xml",
-  "checks": 19,
+  "checks": 20,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-08T11:09:40",
+  "last_checked": "2026-12-20T15:00:47",
   "minutes": {
    "Chabot": {
     "minutes": "PLACEHOLDER",
     "total": 10
+   },
+   "Fresno": {
+    "minutes": "PLACEHOLDER",
+    "total": 12
    }
   },
-  "note": "",
-  "reason": "only Chabot posted stats; missing Fresno",
+  "note": "Fresno player points 71 vs score 67",
+  "reason": "",
+  "resolved": "2026-12-20T15:00:47",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "PARTIAL"
+  "status": "COMPLETE"
  },
  "20261107|columbia|las_positas|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_hc1m.xml",
@@ -2986,9 +2991,9 @@
  },
  "20261107|compton|feather_river|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_cnyw.xml",
-  "checks": 19,
+  "checks": 20,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-08T11:10:21",
+  "last_checked": "2026-12-20T15:01:20",
   "minutes": {
    "Feather River": {
     "minutes": "PLACEHOLDER",
@@ -13552,9 +13557,9 @@
  },
  "20261215|cabrillo|chabot|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:35:44",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13588,9 +13593,9 @@
  },
  "20261215|compton|southwestern|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:35:44",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13601,9 +13606,9 @@
  },
  "20261215|contra_costa|marin|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:35:44",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13614,9 +13619,9 @@
  },
  "20261215|fresno|moorpark|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:35:44",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13673,9 +13678,9 @@
  },
  "20261215|merritt|yuba|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:35:44",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13705,9 +13710,9 @@
  },
  "20261215|redwoods|simpson_university_jv|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:35:44",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -13872,9 +13877,9 @@
  },
  "20261216|copper_mountain|desert|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:37:17",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14142,9 +14147,9 @@
  },
  "20261217|marin|napa_valley|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:38:43",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14193,9 +14198,9 @@
  },
  "20261217|san_mateo|west_valley|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:38:43",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14229,9 +14234,9 @@
  },
  "20261218|cabrillo|merced|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:15",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14311,9 +14316,9 @@
  },
  "20261218|cuesta|san_joaquin_delta_tournament|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:15",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14411,9 +14416,9 @@
  },
  "20261218|grossmont|san_diego_mesa|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:15",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14470,9 +14475,9 @@
  },
  "20261218|las_positas|san_jose|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:15",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14544,9 +14549,9 @@
  },
  "20261218|san_diego_miramar|southwestern|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14645,9 +14650,9 @@
  },
  "20261219|canada|napa_valley|1": {
   "boxscore_url": "",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14658,9 +14663,9 @@
  },
  "20261219|chaffey|palo_verde|1": {
   "boxscore_url": "",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14694,9 +14699,9 @@
  },
  "20261219|cuesta|san_joaquin_delta_tournament|1": {
   "boxscore_url": "",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14775,9 +14780,9 @@
  },
  "20261219|gavilan|merced|1": {
   "boxscore_url": "",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14857,9 +14862,9 @@
  },
  "20261219|lemoore|orange_coast|1": {
   "boxscore_url": "",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14870,9 +14875,9 @@
  },
  "20261219|skyline|solano|1": {
   "boxscore_url": "",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:55",
+  "last_checked": "2026-12-20T15:00:12",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [

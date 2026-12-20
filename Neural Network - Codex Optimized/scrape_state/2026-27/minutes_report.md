@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-20T10:51:26
+Updated 2026-12-20T15:02:02
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -39,7 +39,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Feather River | 0 | 18 | 0 | 0 |
 | Folsom Lake | 11 | 0 | 0 | 0 |
 | Foothill | 0 | 10 | 0 | 0 |
-| Fresno | 5 | 3 | 1 | 0 |
+| Fresno | 5 | 4 | 1 | 0 |
 | Fullerton | 13 | 0 | 0 | 0 |
 | Gavilan | 2 | 11 | 0 | 0 |
 | Glendale | 13 | 0 | 0 | 0 |
@@ -174,7 +174,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-11-07 | American River vs Gavilan | American River: PLACEHOLDER (12 min), Gavilan: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_d3ux.xml |
 | 2026-11-07 | Butte vs Cosumnes River | Butte: PLACEHOLDER (7 min), Cosumnes River: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_ws4d.xml |
 | 2026-11-07 | Cabrillo vs San Joaquin Delta | Cabrillo: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_h25z.xml |
-| 2026-11-07 | Chabot vs Fresno | Chabot: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_apbt.xml |
+| 2026-11-07 | Chabot vs Fresno | Fresno: PLACEHOLDER (12 min), Chabot: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_apbt.xml |
 | 2026-11-07 | Columbia vs Las Positas | Columbia: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_hc1m.xml |
 | 2026-11-07 | Compton vs Feather River | Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_cnyw.xml |
 | 2026-11-07 | Los Medanos vs Contra Costa | Contra Costa: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_yhbv.xml |

@@ -7,7 +7,248 @@
     "Chabot": 88
   },
   "teams": {
-    "Fresno": [],
+    "Fresno": [
+      {
+        "name": "#1 Landen Haynes",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "1-4",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "2",
+          "REB": "3",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "1",
+          "TO": "4",
+          "PF": "0",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#2 Kadynn Ward",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "6-13",
+          "3PM-A": "1-4",
+          "FTM-A": "3-6",
+          "OREB": "1",
+          "DREB": "5",
+          "REB": "6",
+          "AST": "5",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "16"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#3 Shale Smith",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-2",
+          "3PM-A": "0-2",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "2"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#5 Wesley Henderson",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#7 Marcus Cooper",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "6-18",
+          "3PM-A": "1-3",
+          "FTM-A": "6-8",
+          "OREB": "5",
+          "DREB": "7",
+          "REB": "12",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "19"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#9 Kai Ngono",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#10 Kylan Allen",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-7",
+          "3PM-A": "0-1",
+          "FTM-A": "3-6",
+          "OREB": "3",
+          "DREB": "5",
+          "REB": "8",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "2",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "7"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Devin Gaines",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "1"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#12 Ja'Michael Murray",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-8",
+          "3PM-A": "0-2",
+          "FTM-A": "4-6",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "0",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "8"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#13 Henry Madden",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "6-8",
+          "3PM-A": "0-0",
+          "FTM-A": "2-3",
+          "OREB": "4",
+          "DREB": "3",
+          "REB": "7",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "0",
+          "PTS": "14"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#14 Stevie Estrada",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "1"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#15 Chetan Gill",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
     "Chabot": [
       {
         "name": "#0 Jonathon Chapple",
@@ -212,6 +453,10 @@
     ]
   },
   "minutes_quality": {
+    "Fresno": {
+      "minutes": "PLACEHOLDER",
+      "total": 12
+    },
     "Chabot": {
       "minutes": "PLACEHOLDER",
       "total": 10
