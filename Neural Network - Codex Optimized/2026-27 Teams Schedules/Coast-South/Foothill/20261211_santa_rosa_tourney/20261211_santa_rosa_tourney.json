@@ -1,0 +1,240 @@
+{
+  "visitor": "Canyons",
+  "home": "Foothill",
+  "date": "12/11/2026",
+  "score": {
+    "Canyons": 62,
+    "Foothill": 86
+  },
+  "teams": {
+    "Canyons": [
+      {
+        "name": "#10 Julius Washington",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-15",
+          "3PM-A": "1-5",
+          "FTM-A": "0-0",
+          "OREB": "2",
+          "DREB": "4",
+          "REB": "6",
+          "AST": "2",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "11"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#13 Dwayne Boston Jr.",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-13",
+          "3PM-A": "0-5",
+          "FTM-A": "5-6",
+          "OREB": "1",
+          "DREB": "4",
+          "REB": "5",
+          "AST": "2",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "13"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#20 Jeremiah Williams",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-8",
+          "3PM-A": "1-4",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "4",
+          "PF": "4",
+          "PTS": "5"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#35 Jaiarby Brown",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-5",
+          "3PM-A": "0-0",
+          "FTM-A": "3-5",
+          "OREB": "5",
+          "DREB": "5",
+          "REB": "10",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "4",
+          "PTS": "11"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#55 Aten Hassan",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-10",
+          "3PM-A": "0-1",
+          "FTM-A": "0-1",
+          "OREB": "1",
+          "DREB": "5",
+          "REB": "6",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "8"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Muhammad Butler",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-7",
+          "3PM-A": "3-6",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "1",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "11"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#21 Braden White",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-1",
+          "3PM-A": "0-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#25 Shu Kaneko",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-5",
+          "3PM-A": "1-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#30 Emiliano Lopez",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-4",
+          "3PM-A": "0-1",
+          "FTM-A": "0-1",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#34 Fatani Bloomfield",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#44 Magnus Siegel",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
+    "Foothill": []
+  },
+  "minutes_quality": {
+    "Canyons": {
+      "minutes": "PLACEHOLDER",
+      "total": 11
+    }
+  }
+}

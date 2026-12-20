@@ -1,0 +1,280 @@
+{
+  "visitor": "Canyons",
+  "home": "Merritt",
+  "date": "12/10/2026",
+  "score": {
+    "Canyons": 77,
+    "Merritt": 62
+  },
+  "teams": {
+    "Canyons": [
+      {
+        "name": "#10 Julius Washington",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-10",
+          "3PM-A": "1-5",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "4",
+          "REB": "5",
+          "AST": "4",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "4",
+          "PTS": "7"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#15 Thomas Pickens",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "8-14",
+          "3PM-A": "4-9",
+          "FTM-A": "3-3",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "6",
+          "STL": "2",
+          "BLK": "2",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "23"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#20 Jeremiah Williams",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "6-11",
+          "3PM-A": "1-5",
+          "FTM-A": "2-3",
+          "OREB": "3",
+          "DREB": "4",
+          "REB": "7",
+          "AST": "5",
+          "STL": "5",
+          "BLK": "4",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "15"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#54 Craig Irons",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-11",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "3",
+          "DREB": "3",
+          "REB": "6",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "1",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "11"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#55 Aten Hassan",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-4",
+          "3PM-A": "0-1",
+          "FTM-A": "3-4",
+          "OREB": "3",
+          "DREB": "1",
+          "REB": "4",
+          "AST": "2",
+          "STL": "2",
+          "BLK": "1",
+          "TO": "0",
+          "PF": "4",
+          "PTS": "3"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#11 Muhammad Butler",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-3",
+          "3PM-A": "0-1",
+          "FTM-A": "2-2",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "0",
+          "STL": "2",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#13 Dwayne Boston Jr.",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "4-13",
+          "3PM-A": "2-3",
+          "FTM-A": "2-2",
+          "OREB": "1",
+          "DREB": "4",
+          "REB": "5",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "4",
+          "PTS": "12"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#21 Braden White",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-1",
+          "3PM-A": "0-1",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#25 Shu Kaneko",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#30 Emiliano Lopez",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#34 Fatani Bloomfield",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#35 Jaiarby Brown",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "1",
+          "REB": "2",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#44 Magnus Siegel",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-2",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
+    "Merritt": []
+  },
+  "minutes_quality": {
+    "Canyons": {
+      "minutes": "PLACEHOLDER",
+      "total": 13
+    }
+  }
+}
