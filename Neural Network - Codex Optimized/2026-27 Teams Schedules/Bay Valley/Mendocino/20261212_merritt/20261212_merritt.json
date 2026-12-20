@@ -1,0 +1,200 @@
+{
+  "visitor": "Merritt",
+  "home": "Mendocino",
+  "date": "12/12/2026",
+  "score": {
+    "Merritt": 80,
+    "Mendocino": 67
+  },
+  "teams": {
+    "Merritt": [],
+    "Mendocino": [
+      {
+        "name": "#2 Marcel Longmire",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-8",
+          "3PM-A": "0-1",
+          "FTM-A": "2-3",
+          "OREB": "3",
+          "DREB": "6",
+          "REB": "9",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "1",
+          "PTS": "8"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#4 Travus Boyd",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "9-17",
+          "3PM-A": "1-4",
+          "FTM-A": "2-3",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "4",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "1",
+          "PTS": "21"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#13 Brandon Logan",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-6",
+          "3PM-A": "3-6",
+          "FTM-A": "2-2",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "11"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#23 Julian Galvan",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "0-0",
+          "FTM-A": "1-1",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "2",
+          "TO": "2",
+          "PF": "1",
+          "PTS": "3"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#24 Bode Douglass",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-9",
+          "3PM-A": "1-7",
+          "FTM-A": "0-2",
+          "OREB": "1",
+          "DREB": "4",
+          "REB": "5",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "1",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "5"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#0 Cayden Clagett",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-3",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "3",
+          "DREB": "2",
+          "REB": "5",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#5 Ferdy Lopez",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-6",
+          "3PM-A": "1-5",
+          "FTM-A": "1-2",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Walker Shields",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-9",
+          "3PM-A": "3-6",
+          "FTM-A": "0-0",
+          "OREB": "2",
+          "DREB": "3",
+          "REB": "5",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "13"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#32 Brayden Ereaux",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-3",
+          "3PM-A": "0-3",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "4",
+          "REB": "4",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ]
+  },
+  "minutes_quality": {
+    "Mendocino": {
+      "minutes": "PLACEHOLDER",
+      "total": 9
+    }
+  }
+}
