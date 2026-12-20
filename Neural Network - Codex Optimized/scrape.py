@@ -835,6 +835,7 @@ class Run:
         self.synced = set()      # team pages fetched this run
         self.box_cache = {}      # box url -> parsed box (fetched while matching composite links)
         self.composites = {}     # date -> list of box urls, or None if unusable
+        self.skip_fresh = False  # plain `missing`: days ordered by day_order (read today -> last)
         self.processed = set()   # game keys already handled this run
         self.log = []
         self.events = []         # the night's log (scrape_state/<season>/logs/): pages read and why a game failed
@@ -883,6 +884,8 @@ class Run:
         print(f"Composite: {d}")
         try:
             html = self.fetcher.get(url)
+            # when each day's page was last read (day_order's running tab), kept with the master schedule
+            self.state.master.setdefault("composites_read", {})[d.isoformat()] = now_iso()
         except (urllib.error.HTTPError, urllib.error.URLError) as err:   # blocked / down: those games stay missing
             self.events.append(f"Composite {d}: REFUSED ({err}) — that night's games without a box score stay missing")
             print(f"    composite page refused ({err}) — no box scores from it this run; "
@@ -903,6 +906,19 @@ class Run:
                            f"{self.fetcher.last.get('at', '?')} via {self.fetcher.last.get('via', '?')}"
                            + (" — not that date's page: team pages used" if self.composites[d] is None else ""))
         return self.composites[d]
+
+    def composite_read(self, d: date) -> str:
+        """When this day's composite page was last read ("" if never), from the running tab in the master schedule."""
+        return (self.state.master.get("composites_read") or {}).get(d.isoformat()) or ""
+
+    def day_order(self, d: date):
+        """A plain `missing` run's order for the days to read: days not read yet today first (the last RECENT_DAYS
+        newest first, then older days least recently read, so they come round in turn), then the days already read
+        today, least recently first: back-to-back runs move on to the days not read yet. A new calendar day resets it."""
+        read = self.composite_read(d)
+        today_read = read[:10] == date.today().isoformat()
+        recent = (date.today() - d).days <= RECENT_DAYS
+        return (today_read, read if today_read else "", not recent, -d.toordinal() if recent else 0, read, -d.toordinal())
 
     def attach_links(self, d: date, links: list):
         """Match each new box score link to its game in the master schedule."""
@@ -989,10 +1005,18 @@ class Run:
                                                    or has_tba(self.state, d))}
         if discover:
             fallback = []
-            for d in sorted({game_date(self.state.games[k]) for k in keys} | days):
+            # newest day first (a plain `missing` run: day_order), so the request cap ends a run before the oldest days
+            # rather than before this week's (12/20/2026: back-to-back runs each started at 11/17)
+            def unlinked(d):   # a day with a game still without its box score link (or a forced night)
+                return d in days or any(not self.state.games[k].get("boxscore_url") for k in keys
+                                        if self.state.games[k]["date"] == d.isoformat())
+            todo = [d for d in {game_date(self.state.games[k]) for k in keys} | days if unlinked(d)]
+            order = sorted(todo, key=self.day_order) if self.skip_fresh else sorted(todo, reverse=True)
+            low = [d for d in order if self.skip_fresh and self.composite_read(d)[:10] == date.today().isoformat()]
+            if low:
+                print(f"  {len(low)} day(s) already read today go last: " + ", ".join(f"{d:%m/%d}" for d in sorted(low)))
+            for d in order:
                 day = [k for k in keys if self.state.games[k]["date"] == d.isoformat()]
-                if d not in days and not any(not self.state.games[k].get("boxscore_url") for k in day):
-                    continue   # every game that day already has its link
                 links = self.composite(d)
                 if links is None:
                     fallback += day
@@ -1334,6 +1358,7 @@ def cmd_missing(run: Run, args):
             print(f"  {len(held)} older games checked {STALE_CHECKS}+ times wait (checked in the last {STALE_GAP_DAYS} days)")
     keys.sort(key=lambda k: (not recent(k), state.entry(k).get("last_checked") or "", state.games[k]["date"]))
     print(f"Re-checking {len(keys)} games missing stats (last {RECENT_DAYS} days first, then least recently checked)")
+    run.skip_fresh = not (args.date or args.team or args.conference)
     run.process(keys)
 
 
