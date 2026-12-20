@@ -7,7 +7,228 @@
     "Butte": 78
   },
   "teams": {
-    "Diablo Valley": [],
+    "Diablo Valley": [
+      {
+        "name": "#1 James Roberts",
+        "stats": {
+          "MIN": "37",
+          "FGM-A": "5-9",
+          "3PM-A": "0-1",
+          "FTM-A": "2-7",
+          "OREB": "2",
+          "DREB": "7",
+          "REB": "9",
+          "AST": "1",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "3",
+          "PTS": "12"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Julian Plaza",
+        "stats": {
+          "MIN": "34",
+          "FGM-A": "1-9",
+          "3PM-A": "0-5",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "3",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "2"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#3 Brandon Earl",
+        "stats": {
+          "MIN": "34",
+          "FGM-A": "7-17",
+          "3PM-A": "2-7",
+          "FTM-A": "7-7",
+          "OREB": "1",
+          "DREB": "5",
+          "REB": "6",
+          "AST": "3",
+          "STL": "2",
+          "BLK": "2",
+          "TO": "1",
+          "PF": "2",
+          "PTS": "23"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#15 Tyler Robbins",
+        "stats": {
+          "MIN": "7",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#21 Dylan Devinney",
+        "stats": {
+          "MIN": "20",
+          "FGM-A": "2-13",
+          "3PM-A": "1-7",
+          "FTM-A": "4-4",
+          "OREB": "2",
+          "DREB": "2",
+          "REB": "4",
+          "AST": "5",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "3",
+          "PTS": "9"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#0 Jestus Akudinobi",
+        "stats": {
+          "MIN": "23",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "1-2",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "1"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#4 Jaleel Jackson",
+        "stats": {
+          "MIN": "10",
+          "FGM-A": "0-1",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "1",
+          "REB": "1",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#10 Steven Barnett",
+        "stats": {
+          "MIN": "10",
+          "FGM-A": "2-5",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "2",
+          "DREB": "1",
+          "REB": "3",
+          "AST": "0",
+          "STL": "1",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "0",
+          "PTS": "4"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#11 Derek Covert",
+        "stats": {
+          "MIN": "4",
+          "FGM-A": "0-0",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "0",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#24 Mason Riggs",
+        "stats": {
+          "MIN": "18",
+          "FGM-A": "6-11",
+          "3PM-A": "4-7",
+          "FTM-A": "2-3",
+          "OREB": "0",
+          "DREB": "4",
+          "REB": "4",
+          "AST": "1",
+          "STL": "3",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "0",
+          "PTS": "18"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#33 Nicolas Arranz",
+        "stats": {
+          "MIN": "12",
+          "FGM-A": "3-6",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "0",
+          "REB": "1",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "6"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
     "Butte": [
       {
         "name": "#0 Zhalei Van",
@@ -15,7 +236,7 @@
           "MIN": "1",
           "FGM-A": "10-18",
           "3PM-A": "2-5",
-          "FTM-A": "8-8",
+          "FTM-A": "8-9",
           "OREB": "0",
           "DREB": "10",
           "REB": "10",
@@ -172,6 +393,10 @@
     ]
   },
   "minutes_quality": {
+    "Diablo Valley": {
+      "minutes": "REAL",
+      "total": 209
+    },
     "Butte": {
       "minutes": "PLACEHOLDER",
       "total": 8
