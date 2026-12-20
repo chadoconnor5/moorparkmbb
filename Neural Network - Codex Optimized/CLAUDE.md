@@ -861,6 +861,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
   Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
   school). 2016-17 (no season before it) has none.
+- `scrape.py missing` day order (12/20/2026, Run.day_order): each day's composite page read is logged in the master
+  schedule (master["composites_read"], date -> when). A plain run reads days not read yet today first (the last
+  RECENT_DAYS newest first, then older days least recently read, so they come round), then days already read today
+  (least recently first), so back-to-back runs move on instead of restarting at the oldest day; a new calendar day
+  resets it. Before, every run walked oldest -> newest and the 40-request cap ended it before this week's games.
+  --date / --team / --conference runs and the nightly: newest day first, no tab ordering. Logged only after a read.
 - Hall of Fame Secret Weapon (🤫, 12/16/2026, generate_leaderboard.SECRET_WEAPON, badge code "secret", tier 4 / the HoF
   hexagon, kind 'special' so the badge guide's sections skip it): a ceremonial badge only Alex Bello (Moorpark) can ever
   have, every season he plays. hall_of_fame.py ignores it (no Hall of Fame badge line, no resume credit).
