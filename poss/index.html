@@ -333,6 +333,8 @@ table{border-collapse:collapse}
 .feed div{display:flex;align-items:center;gap:6px} .feed div > span{flex:1;min-width:0}
 .flagbtn{background:none;border:0;padding:2px 4px;font-size:13px;opacity:.28;filter:grayscale(1);flex-shrink:0}
 .flagbtn.on{opacity:1;filter:none}
+#note-live{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;max-width:min(640px,92vw);background:#b3261e;color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.note-row b{color:var(--warn,#f5c518)}
 .feed div.flagged,.pbp-row.flagged{background:rgba(239,68,68,.10)}
 .ctrls .flag-last{grid-column:1 / -1}
 .ctrls .flag-last.on{border-color:#ef4444;color:#fca5a5}
@@ -1399,7 +1401,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.12.3';
+const VERSION = 'v2026.12.20.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -2118,7 +2120,7 @@ function scorebar(g, D) {
       ${(() => { const r = liveRun(g, D); return r ? `<div class="sb-cap" style="color:${r.team === 'a' ? 'var(--us)' : 'var(--them-text)'};font-weight:800">${esc(teamAbbr(g, r.team))} ${r.f}-${r.a} run</div>` : ''; })()}
       ${(() => { const N = gradeNow(g, D); if (!N) return '<div style="margin-top:4px"><span class="lev lev-low">FINAL</span></div>';
         return `<div class="row" style="gap:4px;justify-content:center;margin-top:4px">${N.gt ? '<span class="lev lev-gt">🗑 GARBAGE TIME</span>' : `<span class="lev lev-${N.tier}">${LEV_LABEL[N.tier]}</span>${N.clutch ? '<span class="lev lev-clutch">CLUTCH</span>' : ''}`}</div>`; })()}
-      <div class="sb-tools"><button class="btn btn-sm sb-settime" data-act="set-time">⏱ Set time</button><button class="btn btn-sm sb-settime" data-act="set-score">🏀 Set score</button><button class="btn btn-sm sb-settime" data-act="adjust">± Fouls / TOs</button><button class="btn btn-sm sb-settime" data-act="huddle">📋 Huddle</button></div></div>
+      <div class="sb-tools"><button class="btn btn-sm sb-settime" data-act="set-time">⏱ Set time</button><button class="btn btn-sm sb-settime" data-act="set-score">🏀 Set score</button><button class="btn btn-sm sb-settime" data-act="adjust">± Fouls / TOs</button><button class="btn btn-sm sb-settime" data-act="huddle">📋 Huddle</button><button class="btn btn-sm sb-settime ${NOTE_LIVE ? 'btn-bad' : ''}" data-act="note">${NOTE_LIVE ? '⏹ Save note' : '🎙 Note'}</button></div></div>
     <div class="sb-team b"><div class="sb-name">${logo(g.opp, 34)}<span class="sb-nm" style="color:var(--them-text)" title="${esc(g.opp)}">${esc(g.opp)}</span></div><div class="sb-score">${G.pts.b}</div>
       <div class="sb-id">
       <div class="sb-meta">${dots('b')}<span>Fouls ${teamFouls(g, 'b', per)}</span></div>
@@ -2158,7 +2160,7 @@ function ftTrip(g) {
   if (g.ftNext) return g.ftNext;
   if (g.ftPrev) return null;   // a counted trip (FT Shooter) just finished: the next free throw starts a new trip, so it asks who
   for (let i = g.ev.length - 1; i >= 0; i--) { const e = g.ev[i];
-    if (e.t === 'sub' || e.t === 'to' || e.t === 'clock' || e.t === 'score') continue;
+    if (e.t === 'sub' || e.t === 'to' || e.t === 'clock' || e.t === 'score' || e.t === 'note') continue;
     return e.t === 'play' && FT_K.has(e.k) ? { team: e.team, player: e.player || 'TEAM' } : null; }
   return null;
 }
@@ -2296,6 +2298,8 @@ function feedText0(g, x) {
   if (x.kind === 'score') { const t = scoreAt(g, g.ev.indexOf(e)), ok = t.a === e.a && t.b === e.b;
     return { cls: 's', html: `🏀 Scoreboard ${e.a}–${e.b} · ${ok ? '<b class="pos">matches</b>' : `<b class="neg">tracker ${t.a}–${t.b}</b>`}`, id: e.id }; }
   if (x.kind === 'to') return { cls: 's', html: `${esc(teamName(g, e.team))} ${e.kind === 'full' ? 'full' : '30-second'} timeout${e.clock != null ? ' · ' + fmtSecs(e.clock) : ''}`, id: e.id };
+  if (x.kind === 'note') { const t = scoreAt(g, g.ev.indexOf(e));
+    return { cls: 's note-row', html: `${NOTE_KIND[e.kind] || NOTE_KIND.fix} <b>${e.kind === 'film' ? 'Film tag' : 'Fix'}</b> · ${esc(e.text || '(no words)')}${e.at ? ` <span class="muted">· noticed ${new Date(e.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span>` : ''}`, sc: `${t.a}–${t.b}`, id: e.id }; }
   return { cls: 's', html: '', id: e.id };
 }
 
@@ -4471,6 +4475,80 @@ function setTimeModal() {
     ${clockPad(STM.d, len, 'st-key')}
     <div class="modal-foot"><button class="btn btn-lg" data-act="st-cancel">Cancel</button><button class="btn btn-good btn-lg" data-act="st-ok" ${secs != null ? '' : 'disabled'}>Set ${secs != null ? fmtSecs(secs) : ''}</button></div>`, 'to-modal');
 }
+/* 🎙 NOTE (Live, next to Set score): tap it and talk; logging goes on as normal while it listens (no window, nothing
+   blocked); tap ⏹ Save note and the note goes into the game log right after the last play logged when the mic was
+   tapped (where it was noticed), with the time. A 🔧 Fix ("forgot a sub for Niles") is flagged (Play-by-Play →
+   Flagged); tap the note there to make it a 🎬 Film tag ("got backdoored after the 2 make"), edit or delete it.
+   No speech-to-text in the browser: the 🎙 tap opens a box to type in instead.
+   {t:'note', kind: 'fix'|'film', text, at}: no possession, score or stat; Undo skips it. */
+const NOTE_KIND = { fix: '🔧', film: '🎬' };
+let NOTE = null, NOTE_REC = null, NOTE_LIVE = null;
+function noteStrip() {
+  let el = document.getElementById('note-live');
+  if (!NOTE_LIVE) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'note-live'; document.body.appendChild(el); }
+  const txt = (NOTE_LIVE.base + ' ' + NOTE_LIVE.cur).trim();
+  el.innerHTML = `<b>🎙 Listening</b> · ${txt ? esc(txt) : '<span style="opacity:.7">say the note — keep logging plays</span>'}`;
+}
+function noteStart() {
+  const g = liveGame(); if (!g) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { noteModal(); return; }   // no speech-to-text here: type it
+  const last = g.ev[g.ev.length - 1];
+  NOTE_LIVE = { gid: g.id, after: last ? last.id : null, per: g.per, at: new Date().toISOString(), base: '', cur: '' };
+  const listen = () => {
+    const r = new SR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true;
+    r.onresult = ev => { let s = ''; for (const x of ev.results) s += x[0].transcript; if (NOTE_LIVE) { NOTE_LIVE.cur = s.trim(); noteStrip(); } };
+    r.onerror = ev => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { toast('Microphone not allowed — the note is saved as a marker; tap it in Play-by-Play to type it', 'warn'); noteFinish(); } };
+    // Safari stops listening after a pause: keep going until ⏹ Save note
+    r.onend = () => { if (!NOTE_LIVE || NOTE_LIVE.rec !== r) return;
+      NOTE_LIVE.base = (NOTE_LIVE.base + ' ' + NOTE_LIVE.cur).trim(); NOTE_LIVE.cur = '';
+      if (NOTE_LIVE.stopping) noteCommit(); else { try { listen(); } catch (err) { noteCommit(); } } };
+    NOTE_LIVE.rec = r; r.start();
+  };
+  try { listen(); } catch (err) { NOTE_LIVE = null; noteModal(); return; }
+  noteStrip(); render();
+}
+function noteFinish() {
+  if (!NOTE_LIVE || NOTE_LIVE.stopping) return;
+  NOTE_LIVE.stopping = true;
+  try { NOTE_LIVE.rec.stop(); } catch (err) { }
+  const L = NOTE_LIVE; setTimeout(() => { if (NOTE_LIVE === L) noteCommit(); }, 1500);   // the last words arrive just after stop
+}
+function noteCommit() {
+  const L = NOTE_LIVE; if (!L) return; NOTE_LIVE = null; noteStrip();
+  const g = games.find(x => x.id === L.gid); if (!g) return;
+  const text = (L.base + ' ' + L.cur).trim();
+  const e = { t: 'note', kind: 'fix', text, at: L.at, id: uid(), per: L.per, flag: true };
+  const i = L.after ? g.ev.findIndex(x => x.id === L.after) : -1;   // right after the play logged when the mic was tapped
+  if (L.after && i < 0) g.ev.push(e); else g.ev.splice(i + 1, 0, e);
+  save(); render();
+  toast(text ? '🔧 Note saved where you noticed it — Play-by-Play → Flagged (tap it to make it a 🎬 Film tag)' : '🔧 Nothing heard — a marker is saved there; tap it in Play-by-Play to type the note', text ? 'good' : 'warn');
+}
+function noteModal(id) {
+  const g = cur(), e = id && g.ev.find(x => x.id === id);
+  NOTE = { id: id || null, kind: e ? e.kind || 'fix' : 'fix' };
+  const i = e ? g.ev.indexOf(e) : g.ev.length, t = scoreAt(g, i);
+  const prev = g.ev.slice(0, i).reverse().find(x => x.t === 'play' || x.t === 'foul' || x.t === 'sub');
+  const prevTxt = prev ? (prev.t === 'sub' ? '⇄ ' + teamName(g, prev.team) + ' sub' : (prev.player && prev.player !== 'TEAM' ? pShort(g, prev.team, prev.player) + ' ' : teamAbbr(g, prev.team) + ' ') + (prev.t === 'foul' ? 'foul' : (STAT_LABEL[prev.k] || '').toLowerCase())) : 'the tip';
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  modal(`<h2>${e ? (NOTE_KIND[NOTE.kind] || '🔧') + ' Note' : '🎙 Note'}</h2><div class="small muted" style="margin-bottom:8px">${esc(PER_NAME(e ? e.per : g.per))} · ${t.a}–${t.b} · right after ${esc(prevTxt)}${e && e.at ? ' · noticed ' + new Date(e.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''}</div>
+    <div class="row" style="gap:6px;margin-bottom:8px">${Object.entries({ fix: '🔧 Fix (an error to go back to)', film: '🎬 Film tag (a play to watch)' }).map(([k, l]) => `<button class="btn ${NOTE.kind === k ? 'btn-primary' : ''}" data-act="note-kind" data-k="${k}">${l}</button>`).join('')}</div>
+    <textarea id="note-t" rows="3" style="width:100%;font-size:17px" placeholder="${SR ? 'Talk, or type' : 'Type, or use the keyboard\u2019s 🎤'}">${esc(e ? e.text || '' : '')}</textarea>
+    <div class="modal-foot" style="justify-content:space-between">${e ? `<button class="btn btn-bad" data-act="ed-del" data-id="${e.id}">Delete</button>` : SR ? '<button class="btn" id="note-mic" data-act="note-mic">🎙 Dictate</button>' : '<span></span>'}<span class="row" style="gap:8px"><button class="btn btn-lg" data-act="note-cancel">Cancel</button><button class="btn btn-good btn-lg" data-act="note-ok">Save</button></span></div>`);
+}
+function noteStop() { if (NOTE_REC) { try { NOTE_REC.stop(); } catch (err) { } NOTE_REC = null; } }
+function noteDictate() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, ta = $('#note-t'), btn = $('#note-mic');
+  if (!SR || !ta) { if (ta) ta.focus(); return; }
+  if (NOTE_REC) { noteStop(); return; }
+  const r = new SR(), base = ta.value.trim() ? ta.value.trim() + ' ' : '';
+  r.lang = 'en-US'; r.interimResults = true; r.continuous = true;
+  r.onresult = ev => { let s = ''; for (const x of ev.results) s += x[0].transcript; ta.value = base + s.trim(); };
+  r.onend = () => { if (NOTE_REC === r) NOTE_REC = null; const b2 = $('#note-mic'); if (b2) { b2.textContent = '🎙 Dictate'; b2.classList.remove('btn-bad'); } };
+  r.onerror = ev => { if (ev.error !== 'no-speech' && ev.error !== 'aborted') toast('Dictation: ' + ev.error + ' — type it instead', 'warn'); };
+  try { r.start(); NOTE_REC = r; if (btn) { btn.textContent = '⏹ Stop'; btn.classList.add('btn-bad'); } } catch (err) { ta.focus(); }
+}
 let SCM = null;   // the Set score modal: { id (editing a checkpoint), a, b }
 function scoreModal(id) {
   const g = cur(), e = id && g.ev.find(x => x.id === id), t = scoreAt(g, e ? g.ev.indexOf(e) : g.ev.length);
@@ -4602,7 +4680,7 @@ const isLocked = (g, e) => !!e && (e.lock || (e.t === 'sub' && !g.ev.some(x => x
 const MISS_K = new Set(['2x', '3x', 'ftx']);
 function impliedReb(evs, i, e) {
   if (!e || e.t !== 'play' || e.k === 'oreb' || e.k === 'dreb' || e.tech) return null;
-  let L = null; for (let j = i - 1; j >= 0; j--) { const x = evs[j]; if (['sub', 'to', 'clock', 'score', 'foul', 'tech'].includes(x.t) || x.tech) continue; L = x; break; }
+  let L = null; for (let j = i - 1; j >= 0; j--) { const x = evs[j]; if (['sub', 'to', 'clock', 'score', 'foul', 'tech', 'note'].includes(x.t) || x.tech) continue; L = x; break; }
   if (!L || L.t !== 'play' || !MISS_K.has(L.k) || L.noReb || L.per !== e.per) return null;
   if (L.k === 'ftx' && isFT(e.k) && offOf(e) === L.team) return null;   // the next free throw of the trip
   const h = offOf(e);
@@ -4863,12 +4941,14 @@ document.addEventListener('click', ev => {
       logStat(b.dataset.team, 'TEAM'); break;
     case 'ed-t': { const e = g.ev.find(x => x.id === b.dataset.id); e.team = b.dataset.t; save(); editModal(e.id); render(); break; }
     case 'flag': { ev.stopPropagation(); const e = g.ev.find(x => x.id === b.dataset.id); if (!e) return; e.flag = !e.flag; save(); render(); toast(e.flag ? '🚩 Flagged — find it under Play-by-Play → Flagged' : 'Flag removed'); break; }
-    case 'undo': { UI.reb = null; const last = g.ev[g.ev.length - 1];
-      if (!last || isLocked(g, last)) { toast('Nothing to undo — the starting fives stay (change them with ⇄ Sub)'); return; }
+    case 'undo': { UI.reb = null;
+      const notes = []; while (g.ev.length && g.ev[g.ev.length - 1].t === 'note') notes.unshift(g.ev.pop());   // notes stay: Undo takes the last play
+      const last = g.ev[g.ev.length - 1];
+      if (!last || isLocked(g, last)) { g.ev.push(...notes); toast('Nothing to undo — the starting fives stay (change them with ⇄ Sub)'); return; }
       const popped = g.ev.pop(); UI.redo.push(popped);
       { const r = g.ev[g.ev.length - 1]; if (r && r.auto && r.with === popped.id) UI.redo.push(g.ev.pop()); }   // its auto rebound goes too
       if (!g.ftNext && g.ftPrev && last.t === 'play' && FT_K.has(last.k) && last.team === g.ftPrev.team) { g.ftNext = g.ftPrev; delete g.ftPrev; }   // un-ends the trip
-      save(); render(); break; }
+      g.ev.push(...notes); save(); render(); break; }
     case 'redo': { if (!UI.redo.length) return; g.ev.push(UI.redo.pop()); save(); render(); break; }
     case 'sub': SUB = null; subModal(); break;
     case 'pend': UI.pendOut = []; pendModal(); break;
@@ -4924,6 +5004,16 @@ document.addEventListener('click', ev => {
     case 'to-cancel': TOM = null; closeModal(); break;
     case 'set-time': STM = null; setTimeModal(); break;
     case 'set-score': SCM = null; scoreModal(); break;
+    case 'note': if (NOTE_LIVE) noteFinish(); else noteStart(); break;
+    case 'note-mic': noteDictate(); break;
+    case 'note-kind': NOTE.kind = b.dataset.k; document.querySelectorAll('[data-act="note-kind"]').forEach(x => x.classList.toggle('btn-primary', x.dataset.k === NOTE.kind)); break;
+    case 'note-cancel': noteStop(); NOTE = null; closeModal(); break;
+    case 'note-ok': { noteStop(); const text = ($('#note-t').value || '').trim();
+      let e = NOTE.id && g.ev.find(x => x.id === NOTE.id);
+      if (e) { e.text = text; e.kind = NOTE.kind; }
+      else { e = { t: 'note', kind: NOTE.kind, text, at: new Date().toISOString(), id: uid(), per: g.per }; g.ev.push(e); }   // where it was noticed: the end of the log, even mid-insert
+      if (e.kind === 'fix') e.flag = true; else delete e.flag;
+      NOTE = null; save(); closeModal(); render(); toast(e.kind === 'fix' ? '🔧 Fix note saved — under Play-by-Play → Flagged' : '🎬 Film tag saved — in Play-by-Play', 'good'); break; }
     case 'sc-n': { const k = b.dataset.t; SCM.a = +($('#sc-a').value) || 0; SCM.b = +($('#sc-b').value) || 0; SCM[k] = Math.max(0, SCM[k] + +b.dataset.d); scoreModal(SCM.id); break; }
     case 'sc-cancel': SCM = null; closeModal(); break;
     case 'sc-ok': { const a = parseInt($('#sc-a').value, 10), bb = parseInt($('#sc-b').value, 10); if (!(a >= 0) || !(bb >= 0)) { toast('Enter both scores', 'bad'); return; }
@@ -5055,7 +5145,7 @@ document.addEventListener('click', ev => {
       const cOut = e.coach && g.ev.filter(x => x.t === 'tech' && x.coach && x.team === e.team).length >= 2;
       toast(techText(g, e) + (out ? ' — OUT OF THE GAME' : '') + (cOut ? ' — 2nd on the coach: EJECTED' : ''), out || cOut ? 'bad' : ''); break; }
 
-    case 'edit': { const e = g && g.ev.find(x => x.id === b.dataset.id); if (e && e.t === 'sub') { SUBED = null; subEditModal(e.id); } else if (e && e.t === 'score') { SCM = null; scoreModal(e.id); } else editModal(b.dataset.id); break; }
+    case 'edit': { const e = g && g.ev.find(x => x.id === b.dataset.id); if (e && e.t === 'sub') { SUBED = null; subEditModal(e.id); } else if (e && e.t === 'score') { SCM = null; scoreModal(e.id); } else if (e && e.t === 'note') { noteModal(e.id); } else editModal(b.dataset.id); break; }
     case 'se-p': { if (!SUBED) break; const id = b.dataset.p, S = SUBED.five[b.dataset.t]; if (S.has(id)) S.delete(id); else S.add(id); subEditModal(SUBED.id); break; }
     case 'se-cancel': SUBED = null; closeModal(); break;
     case 'se-save': { if (!SUBED) break; const e = g.ev.find(x => x.id === SUBED.id); if (!e) break;

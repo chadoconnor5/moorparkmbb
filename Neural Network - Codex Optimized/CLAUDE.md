@@ -861,6 +861,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
   Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
   school). 2016-17 (no season before it) has none.
+- Possession tracker 🎙 Note (12/20/2026, Live, next to Set score; noteStart / noteFinish / noteCommit, noteModal):
+  tap it and talk; logging goes on (no window; a red strip shows what's heard); tap ⏹ Save note and {t:'note',
+  kind:'fix', text, at, flag} goes into g.ev right after the play that was last when the mic was tapped. Fix notes are
+  flagged (Play-by-Play → Flagged); tapping one there edits it or makes it a 🎬 Film tag (kind 'film', unflagged).
+  Browser speech-to-text (webkitSpeechRecognition; restarted after Safari's pauses); none: a box to type in. Notes
+  score nothing: derive passes them as kind 'note', impliedReb / ftTrip skip them, Undo lifts trailing notes off.
 - `scrape.py missing` day order (12/20/2026, Run.day_order): each day's composite page read is logged in the master
   schedule (master["composites_read"], date -> when). A plain run reads days not read yet today first (the last
   RECENT_DAYS newest first, then older days least recently read, so they come round), then days already read today
