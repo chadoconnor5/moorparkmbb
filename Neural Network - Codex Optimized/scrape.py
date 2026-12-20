@@ -1692,9 +1692,14 @@ def main(argv=None):
     write_night_log(state, run, args, fetcher, started, stopped)
     for line in run.log:
         print(f"  {line}")
-    missing = len(missing_rows(state, sorted(state.games)))
+    rows = missing_rows(state, sorted(state.games))
     print(f"\n{fetcher.count} requests in {time.time() - started:.0f}s. "
-          f"{missing} games missing stats -> {state.missing_path}")
+          f"{len(rows)} games missing stats -> {state.missing_path}")
+    one = sum(r["status"] == PARTIAL for r in rows)
+    both = sum(r["status"] == NO_BOX for r in rows)
+    other = len(rows) - one - both
+    print(f"  {one} missing one team's stats (the other team's are in), {both} missing both teams'"
+          + (f", {other} stale / postponed" if other else ""))
     if not args.no_rebuild:
         rebuild(args.season, run.touched)
     if not args.no_push and args.cmd != "status":
