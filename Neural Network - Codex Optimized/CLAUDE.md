@@ -873,6 +873,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   (least recently first), so back-to-back runs move on instead of restarting at the oldest day; a new calendar day
   resets it. Before, every run walked oldest -> newest and the 40-request cap ended it before this week's games.
   --date / --team / --conference runs and the nightly: newest day first, no tab ordering. Logged only after a read.
+  A page read in the last REST_HOURS (6) isn't read again in a plain run: neither a day's composite page nor a game's
+  box score page (entry last_checked); the run moves on to pages not read lately and ends early when there are none.
+  12/20/2026: a third run in two hours re-read the 9 composite pages and 31 PARTIAL box scores read an hour before (97 -> 96).
 - Hall of Fame Secret Weapon (🤫, 12/16/2026, generate_leaderboard.SECRET_WEAPON, badge code "secret", tier 4 / the HoF
   hexagon, kind 'special' so the badge guide's sections skip it): a ceremonial badge only Alex Bello (Moorpark) can ever
   have, every season he plays. hall_of_fame.py ignores it (no Hall of Fame badge line, no resume credit).

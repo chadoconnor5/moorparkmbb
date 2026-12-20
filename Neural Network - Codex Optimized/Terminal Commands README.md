@@ -73,7 +73,7 @@ python3 scrape.py conference "WSC North" --date 2026-11-14
 python3 scrape.py conference "WSC North" "WSC South"
 
 # --- Missing / incomplete box scores ---
-python3 scrape.py missing
+python3 scrape.py missing                      # skips pages read in the last 6 hours (--team / --date read them anyway)
 python3 scrape.py missing --team Moorpark
 python3 scrape.py missing --conference "WSC North"
 python3 scrape.py missing --include-stale      # also STALE and POSTPONED games
