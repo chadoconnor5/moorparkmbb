@@ -1012,6 +1012,13 @@ class Run:
                                         if self.state.games[k]["date"] == d.isoformat())
             todo = [d for d in {game_date(self.state.games[k]) for k in keys} | days if unlinked(d)]
             order = sorted(todo, key=self.day_order) if self.skip_fresh else sorted(todo, reverse=True)
+            # a page read in the last REST_HOURS isn't read again (12/20/2026: a third run in two hours spent all 40
+            # requests re-reading pages read an hour before, 97 -> 96 missing)
+            rest = [d for d in order if self.skip_fresh and rested(self.composite_read(d))]
+            if rest:
+                order = [d for d in order if d not in rest]
+                print(f"  {len(rest)} day(s) read in the last {REST_HOURS} hours wait for a later run: "
+                      + ", ".join(f"{d:%m/%d}" for d in sorted(rest)))
             low = [d for d in order if self.skip_fresh and self.composite_read(d)[:10] == date.today().isoformat()]
             if low:
                 print(f"  {len(low)} day(s) already read today go last: " + ", ".join(f"{d:%m/%d}" for d in sorted(low)))
@@ -1024,12 +1031,19 @@ class Run:
                     keys += [k for k in self.attach_links(d, links) if k not in keys]
             for team in self.pages_for(fallback):
                 self.sync(team)
+        held = []
         for k in keys:
             if k in self.state.games:
+                if (self.skip_fresh and k not in self.processed and self.state.games[k].get("boxscore_url")
+                        and rested(self.state.entry(k).get("last_checked"))):
+                    held.append(k)   # its box score page was read in the last REST_HOURS: unchanged, most likely
+                    continue
                 self.process_game(k)
+        if held:
+            print(f"  {len(held)} box score(s) read in the last {REST_HOURS} hours wait for a later run")
         # A box score page that came back without stats is fetched once more at the end of the run (a minute or more
         # later): the site can serve a copy from before the stats were posted
-        again = [k for k in keys if k in self.state.games and k not in self.retried and self.state.games[k].get("boxscore_url")
+        again = [k for k in keys if k in self.state.games and k not in self.retried and k not in held and self.state.games[k].get("boxscore_url")
                  and self.state.entry(k)["status"] == NO_BOX and "no stats" in self.state.entry(k).get("reason", "")]
         if again and not self.dry:
             self.retried.update(again)
@@ -1327,6 +1341,17 @@ def cmd_teams(run: Run, teams: list, args):
 
 
 RECENT_DAYS = 10       # `missing`: games this recent go first (teams post recent games late)
+REST_HOURS = 6         # plain `missing`: a composite / box score page read this recently isn't read again
+
+
+def rested(iso) -> bool:
+    """Read within the last REST_HOURS (an ISO time from now_iso; "" / None = never)."""
+    if not iso:
+        return False
+    try:
+        return (datetime.now() - datetime.fromisoformat(iso[:19])).total_seconds() < REST_HOURS * 3600
+    except ValueError:
+        return False
 STALE_CHECKS = 10      # an older game checked this many times...
 STALE_GAP_DAYS = 3     # ...waits this long between checks in a plain `missing` run
 
