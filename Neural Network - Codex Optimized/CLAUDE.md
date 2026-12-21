@@ -861,8 +861,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   by the Player of the Year rating (PRPG! + BPM blend with the team-strength weight); the Region POY can be him too.
   Freshman = roster class "Fr" (2026-27 rosters); a season without classes: not in the season before (prev, any
   school). 2016-17 (no season before it) has none.
-- Possession tracker 🎙 Note (12/20/2026, Live, next to Set score; noteStart / noteFinish / noteCommit, noteModal):
-  tap it and talk; logging goes on (no window; a red strip shows what's heard); tap ⏹ Save note and {t:'note',
+- Possession tracker 🎙 Note (12/20/2026; since 12/21 a round floating button in the Live screen's bottom-right corner,
+  noteFab / noteTap, outside #view so a re-render never swaps it mid-tap; noteStart / noteFinish / noteCommit, noteModal):
+  tap it and talk; logging goes on (no window; a red strip above it shows what's heard, taps pass through it); tap ⏹ and {t:'note',
   kind:'fix', text, at, flag} goes into g.ev right after the play that was last when the mic was tapped. Fix notes are
   flagged (Play-by-Play → Flagged); tapping one there edits it or makes it a 🎬 Film tag (kind 'film', unflagged).
   Browser speech-to-text (webkitSpeechRecognition; restarted after Safari's pauses); none: a box to type in. Notes
