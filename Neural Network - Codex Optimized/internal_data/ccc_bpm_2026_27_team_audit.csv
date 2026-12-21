@@ -1,5 +1,5 @@
 conference,team,games_checked,games_used,games_rejected,strict_possessions,strict_ortg,strict_drtg,strict_net,bpm_team_target,obpm_team_target,team_bpm_adjustment,team_obpm_adjustment,reject_reasons
-Inland Empire Athletic,Chaffey,14,13,1,1012.8,96.2,109.1,-12.9,-5.17,-1.7,-12.243,-5.298,{'incomplete_player_box': 1}
+Inland Empire Athletic,Chaffey,14,13,1,1012.8,96.2,109.1,-12.9,-5.17,-1.7,-12.215,-5.268,{'incomplete_player_box': 1}
 Orange Empire Athletic,Santiago Canyon,14,13,1,1004.3,117.9,93.7,24.2,9.68,6.99,0.373,1.635,{'score_total_mismatch': 1}
 South Coast-North,Los Angeles City,14,13,1,928.6,99.0,100.3,-1.3,-0.52,-0.58,-6.711,-3.686,{'incomplete_minutes_total': 1}
 South Coast-North,Pasadena City,14,13,1,916.5,102.0,93.3,8.7,3.49,0.64,-4.092,-3.121,{'incomplete_minutes_total': 1}
@@ -43,12 +43,12 @@ South Coast-North,LA Trade Tech,12,9,3,734.3,97.5,101.0,-3.5,-1.42,-1.17,-8.697,
 South Coast-South,LA Harbor,11,9,2,731.7,105.1,91.3,13.8,5.52,1.87,-3.228,-2.298,"{'incomplete_minutes_total': 1, 'score_total_mismatch': 1}"
 WSC South,Bakersfield,13,9,4,698.9,98.7,93.4,5.3,2.12,-0.68,-4.759,-3.716,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 1}"
 Inland Empire Athletic,Barstow,14,8,6,534.6,101.6,103.2,-1.7,-0.67,0.46,-8.866,-4.442,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 2, 'score_total_mismatch': 1}"
-Inland Empire Athletic,Palo Verde,13,8,5,624.3,94.8,100.3,-5.4,-2.18,-2.24,-7.683,-4.528,{'incomplete_player_box': 5}
+Inland Empire Athletic,Palo Verde,13,8,5,624.3,94.8,100.3,-5.4,-2.18,-2.24,-7.683,-4.527,{'incomplete_player_box': 5}
 Orange Empire Athletic,Irvine Valley,13,7,6,484.2,102.0,88.0,14.0,5.62,0.64,-1.403,-3.05,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 4}"
 Orange Empire Athletic,Orange Coast,11,7,4,598.9,85.8,110.2,-24.4,-9.75,-5.84,-15.7,-8.032,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 1}"
 South Coast-South,LA Southwest,14,7,7,569.0,100.3,105.4,-5.1,-2.04,-0.03,-9.542,-3.783,"{'incomplete_minutes_total': 6, 'incomplete_player_box': 1}"
 WSC South,Canyons,8,7,1,550.0,102.2,91.5,10.7,4.29,0.71,-2.497,-2.817,{'incomplete_player_box': 1}
-Bay Valley,Napa Valley,14,6,8,449.1,83.9,96.0,-12.0,-4.81,-6.59,-10.23,-9.19,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 3}"
+Bay Valley,Napa Valley,14,6,8,449.1,83.9,96.0,-12.0,-4.81,-6.59,-10.24,-9.193,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 3}"
 Central Valley,Fresno,12,6,6,464.1,95.0,97.2,-2.2,-0.86,-2.16,-6.632,-4.366,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 3}"
 Pacific Coast Athletic,Cuyamaca,12,6,6,455.9,97.6,116.0,-18.4,-7.37,-1.13,-12.852,-3.773,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 1}"
 WSC North,Allan Hancock,13,6,7,428.8,93.8,105.6,-11.9,-4.76,-2.67,-11.145,-5.936,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 4, 'incomplete_player_box': 2}"
@@ -56,7 +56,7 @@ Pacific Coast Athletic,San Diego Mesa,10,5,5,357.3,97.1,101.9,-4.8,-1.9,-1.32,-9
 Coast-North,San Francisco,12,4,8,299.7,108.4,85.4,23.0,9.21,3.21,-1.514,-2.713,"{'incomplete_minutes_total': 7, 'incomplete_player_box': 1}"
 Coast-South,San Jose,14,4,10,287.4,112.4,106.8,5.6,2.23,4.79,-3.85,1.896,"{'incomplete_minutes_total': 7, 'score_total_mismatch': 1, 'incomplete_player_box': 2}"
 Pacific Coast Athletic,Imperial Valley,10,4,6,310.9,67.9,124.2,-56.3,-22.52,-13.02,-26.616,-14.266,"{'incomplete_minutes_total': 4, 'incomplete_player_box': 2}"
-Pacific Coast Athletic,San Diego Miramar,10,4,6,289.0,101.0,92.4,8.7,3.46,0.25,-1.984,-2.162,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 1}"
+Pacific Coast Athletic,San Diego Miramar,10,4,6,289.0,101.0,92.4,8.7,3.46,0.25,-1.983,-2.161,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 1}"
 Bay Valley,Solano,14,3,11,243.1,103.2,88.4,14.8,5.92,1.13,-2.644,-3.546,"{'incomplete_minutes_total': 10, 'incomplete_player_box': 1}"
 Big Eight,Cosumnes River,12,3,9,225.2,94.6,102.1,-7.5,-3.02,-2.34,-8.537,-5.057,"{'incomplete_minutes_total': 7, 'incomplete_player_box': 2}"
 Big Eight,Modesto,11,3,8,231.8,92.3,106.6,-14.2,-5.7,-3.23,-9.281,-4.421,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 3}"
