@@ -333,7 +333,11 @@ table{border-collapse:collapse}
 .feed div{display:flex;align-items:center;gap:6px} .feed div > span{flex:1;min-width:0}
 .flagbtn{background:none;border:0;padding:2px 4px;font-size:13px;opacity:.28;filter:grayscale(1);flex-shrink:0}
 .flagbtn.on{opacity:1;filter:none}
-#note-live{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;max-width:min(640px,92vw);background:#b3261e;color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+#note-fab{position:fixed;right:18px;bottom:18px;z-index:950;width:64px;height:64px;border-radius:50%;border:0;background:#1f2937;color:#fff;font-size:28px;line-height:64px;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.4);touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#note-fab.on{background:#b3261e;animation:notePulse 1.4s ease-in-out infinite}
+@keyframes notePulse{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.55)}50%{box-shadow:0 0 0 12px rgba(179,38,30,0)}}
+#note-live{position:fixed;right:18px;bottom:92px;z-index:950;max-width:min(300px,70vw);background:rgba(179,38,30,.92);color:#fff;padding:7px 12px;border-radius:14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+#note-live .note-hint{font-size:11px;opacity:.8;margin-top:2px}
 .note-row b{color:var(--warn,#f5c518)}
 .feed div.flagged,.pbp-row.flagged{background:rgba(239,68,68,.10)}
 .ctrls .flag-last{grid-column:1 / -1}
@@ -1401,7 +1405,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.20.1';
+const VERSION = 'v2026.12.21.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -2033,6 +2037,7 @@ function ff4(o, other, poss) {
 /* ---------- rendering ---------- */
 function render() {
   document.querySelectorAll('.nav .tab[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === UI.tab));
+  noteFab();
   const g = cur();
   applyTeamColors(g);
   const v = $('#view');
@@ -2120,7 +2125,7 @@ function scorebar(g, D) {
       ${(() => { const r = liveRun(g, D); return r ? `<div class="sb-cap" style="color:${r.team === 'a' ? 'var(--us)' : 'var(--them-text)'};font-weight:800">${esc(teamAbbr(g, r.team))} ${r.f}-${r.a} run</div>` : ''; })()}
       ${(() => { const N = gradeNow(g, D); if (!N) return '<div style="margin-top:4px"><span class="lev lev-low">FINAL</span></div>';
         return `<div class="row" style="gap:4px;justify-content:center;margin-top:4px">${N.gt ? '<span class="lev lev-gt">🗑 GARBAGE TIME</span>' : `<span class="lev lev-${N.tier}">${LEV_LABEL[N.tier]}</span>${N.clutch ? '<span class="lev lev-clutch">CLUTCH</span>' : ''}`}</div>`; })()}
-      <div class="sb-tools"><button class="btn btn-sm sb-settime" data-act="set-time">⏱ Set time</button><button class="btn btn-sm sb-settime" data-act="set-score">🏀 Set score</button><button class="btn btn-sm sb-settime" data-act="adjust">± Fouls / TOs</button><button class="btn btn-sm sb-settime" data-act="huddle">📋 Huddle</button><button class="btn btn-sm sb-settime ${NOTE_LIVE ? 'btn-bad' : ''}" data-act="note">${NOTE_LIVE ? '⏹ Save note' : '🎙 Note'}</button></div></div>
+      <div class="sb-tools"><button class="btn btn-sm sb-settime" data-act="set-time">⏱ Set time</button><button class="btn btn-sm sb-settime" data-act="set-score">🏀 Set score</button><button class="btn btn-sm sb-settime" data-act="adjust">± Fouls / TOs</button><button class="btn btn-sm sb-settime" data-act="huddle">📋 Huddle</button></div></div>
     <div class="sb-team b"><div class="sb-name">${logo(g.opp, 34)}<span class="sb-nm" style="color:var(--them-text)" title="${esc(g.opp)}">${esc(g.opp)}</span></div><div class="sb-score">${G.pts.b}</div>
       <div class="sb-id">
       <div class="sb-meta">${dots('b')}<span>Fouls ${teamFouls(g, 'b', per)}</span></div>
@@ -4483,12 +4488,28 @@ function setTimeModal() {
    {t:'note', kind: 'fix'|'film', text, at}: no possession, score or stat; Undo skips it. */
 const NOTE_KIND = { fix: '🔧', film: '🎬' };
 let NOTE = null, NOTE_REC = null, NOTE_LIVE = null;
+// The 🎙 button floats in the bottom-right corner of the Live screen (its own element, outside #view, so a re-render
+// never swaps it out from under a tap). Tap: listen; tap ⏹: save (the strip above it shows what's heard; taps pass
+// through it to the plays). 12/21/2026: the
+// button in the scoreboard tools row was hard to find and to hit while listening.
+function noteTap(ev) { if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (NOTE_LIVE) { if (NOTE_LIVE.stopping) noteCommit(); else noteFinish(); } else noteStart(); }
+function noteFab() {
+  let b = document.getElementById('note-fab');
+  const show = UI.tab === 'live' && !!liveGame() || !!NOTE_LIVE;
+  if (!show) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('button'); b.id = 'note-fab'; b.type = 'button'; b.addEventListener('click', noteTap); document.body.appendChild(b); }
+  b.classList.toggle('on', !!NOTE_LIVE);
+  b.innerHTML = NOTE_LIVE ? '⏹' : '🎙';
+  b.title = NOTE_LIVE ? 'Save note' : 'Voice note';
+}
 function noteStrip() {
   let el = document.getElementById('note-live');
+  noteFab();
   if (!NOTE_LIVE) { if (el) el.remove(); return; }
-  if (!el) { el = document.createElement('div'); el.id = 'note-live'; document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.id = 'note-live'; document.body.appendChild(el); }   // taps go through it to the plays
   const txt = (NOTE_LIVE.base + ' ' + NOTE_LIVE.cur).trim();
-  el.innerHTML = `<b>🎙 Listening</b> · ${txt ? esc(txt) : '<span style="opacity:.7">say the note — keep logging plays</span>'}`;
+  el.innerHTML = `<b>🎙 ${NOTE_LIVE.stopping ? 'Saving…' : 'Listening'}</b> · ${txt ? esc(txt) : '<span style="opacity:.75">say the note — keep logging plays</span>'}<div class="note-hint">tap ⏹ to save</div>`;
 }
 function noteStart() {
   const g = liveGame(); if (!g) return;
@@ -4511,7 +4532,7 @@ function noteStart() {
 }
 function noteFinish() {
   if (!NOTE_LIVE || NOTE_LIVE.stopping) return;
-  NOTE_LIVE.stopping = true;
+  NOTE_LIVE.stopping = true; noteStrip();
   try { NOTE_LIVE.rec.stop(); } catch (err) { }
   const L = NOTE_LIVE; setTimeout(() => { if (NOTE_LIVE === L) noteCommit(); }, 1500);   // the last words arrive just after stop
 }
