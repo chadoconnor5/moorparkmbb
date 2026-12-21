@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-20T15:02:02
+Updated 2026-12-20T21:53:07
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -18,7 +18,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Cerritos | 11 | 0 | 0 | 0 |
 | Cerro Coso | 9 | 4 | 1 | 0 |
 | Chabot | 0 | 10 | 0 | 0 |
-| Chaffey | 13 | 0 | 0 | 0 |
+| Chaffey | 14 | 0 | 0 | 0 |
 | Citrus | 12 | 1 | 0 | 0 |
 | Coalinga | 3 | 9 | 0 | 0 |
 | College of Marin | 1 | 0 | 0 | 0 |
@@ -28,7 +28,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Contra Costa | 2 | 6 | 0 | 0 |
 | Copper Mountain | 10 | 4 | 0 | 0 |
 | Cosumnes River | 3 | 8 | 0 | 0 |
-| Cuesta | 7 | 2 | 1 | 0 |
+| Cuesta | 7 | 3 | 1 | 0 |
 | Cuyamaca | 6 | 6 | 0 | 0 |
 | Cypress | 12 | 2 | 0 | 0 |
 | De Anza | 3 | 9 | 0 | 0 |
@@ -69,13 +69,13 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Moorpark | 12 | 0 | 0 | 0 |
 | Mt. San Antonio | 10 | 0 | 0 | 0 |
 | Mt. San Jacinto | 15 | 0 | 0 | 0 |
-| Napa Valley | 11 | 0 | 0 | 0 |
+| Napa Valley | 12 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
 | New Mexico Military Institute | 0 | 0 | 1 | 0 |
 | Ohlone | 0 | 11 | 0 | 0 |
 | Orange Coast | 7 | 3 | 0 | 0 |
 | Oxnard | 13 | 2 | 0 | 0 |
-| Palo Verde | 7 | 1 | 0 | 0 |
+| Palo Verde | 8 | 1 | 0 | 0 |
 | Palomar | 13 | 0 | 0 | 0 |
 | Pasadena City | 13 | 1 | 0 | 0 |
 | Porterville | 10 | 0 | 0 | 0 |
@@ -90,7 +90,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | San Diego Mesa | 6 | 3 | 0 | 0 |
 | San Diego Miramar | 4 | 6 | 0 | 0 |
 | San Francisco | 4 | 8 | 0 | 0 |
-| San Joaquin Delta | 3 | 5 | 1 | 0 |
+| San Joaquin Delta | 3 | 6 | 1 | 0 |
 | San Jose | 5 | 9 | 0 | 0 |
 | San Mateo | 0 | 8 | 0 | 0 |
 | Santa Ana | 10 | 0 | 2 | 0 |
@@ -111,7 +111,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 7 | 1 | 0 |
 | Yuba | 0 | 13 | 0 | 0 |
 
-## Games without real minutes (307)
+## Games without real minutes (308)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -174,7 +174,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-11-07 | American River vs Gavilan | American River: PLACEHOLDER (12 min), Gavilan: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_d3ux.xml |
 | 2026-11-07 | Butte vs Cosumnes River | Butte: PLACEHOLDER (7 min), Cosumnes River: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_ws4d.xml |
 | 2026-11-07 | Cabrillo vs San Joaquin Delta | Cabrillo: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_h25z.xml |
-| 2026-11-07 | Chabot vs Fresno | Fresno: PLACEHOLDER (12 min), Chabot: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_apbt.xml |
+| 2026-11-07 | Chabot vs Fresno | Chabot: PLACEHOLDER (10 min), Fresno: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_apbt.xml |
 | 2026-11-07 | Columbia vs Las Positas | Columbia: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_hc1m.xml |
 | 2026-11-07 | Compton vs Feather River | Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_cnyw.xml |
 | 2026-11-07 | Los Medanos vs Contra Costa | Contra Costa: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261107_yhbv.xml |
@@ -422,3 +422,4 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-18 | Los Medanos vs Ohlone | Ohlone: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261218_mplo.xml |
 | 2026-12-18 | Orange Coast vs Reedley | Reedley: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261218_sc8k.xml |
 | 2026-12-19 | Cabrillo vs Feather River | Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_6rpv.xml |
+| 2026-12-19 | Cuesta vs San Joaquin Delta Tournament | Cuesta: PLACEHOLDER (1 min), San Joaquin Delta: PLACEHOLDER (14 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_gysz.xml |

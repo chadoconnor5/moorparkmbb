@@ -14631,9 +14631,9 @@
  },
  "20261219|cabrillo|feather_river|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_6rpv.xml",
-  "checks": 2,
+  "checks": 3,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T10:40:15",
+  "last_checked": "2026-12-20T21:53:07",
   "minutes": {
    "Feather River": {
     "minutes": "PLACEHOLDER",
@@ -14649,30 +14649,47 @@
   "status": "PARTIAL"
  },
  "20261219|canada|napa_valley|1": {
-  "boxscore_url": "",
-  "checks": 3,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_qqo4.xml",
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-20T21:52:37",
+  "minutes": {
+   "Napa Valley": {
+    "minutes": "REAL",
+    "total": 220
+   }
+  },
   "note": "",
-  "reason": "no result or box score posted",
+  "reason": "only Napa Valley posted stats; missing Canada",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "PARTIAL"
  },
  "20261219|chaffey|palo_verde|1": {
-  "boxscore_url": "",
-  "checks": 3,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_nl9s.xml",
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-20T21:52:04",
+  "minutes": {
+   "Chaffey": {
+    "minutes": "REAL",
+    "total": 225
+   },
+   "Palo Verde": {
+    "minutes": "REAL",
+    "total": 225
+   }
+  },
   "note": "",
-  "reason": "no result or box score posted",
+  "reason": "",
+  "resolved": "2026-12-20T21:52:04",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "COMPLETE"
  },
  "20261219|copper_mountain|mt__san_jacinto|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_2ca0.xml",
@@ -14698,16 +14715,26 @@
   "status": "COMPLETE"
  },
  "20261219|cuesta|san_joaquin_delta_tournament|1": {
-  "boxscore_url": "",
-  "checks": 3,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_gysz.xml",
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-20T21:51:33",
+  "minutes": {
+   "Cuesta": {
+    "minutes": "PLACEHOLDER",
+    "total": 1
+   },
+   "San Joaquin Delta": {
+    "minutes": "PLACEHOLDER",
+    "total": 14
+   }
+  },
   "note": "",
-  "reason": "no result or box score posted",
+  "reason": "only San Joaquin Delta posted stats; missing Cuesta",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "PARTIAL"
  },
  "20261219|desert|san_bernardino_valley|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_69qu.xml",
@@ -14780,9 +14807,9 @@
  },
  "20261219|gavilan|merced|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-20T21:53:07",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14862,9 +14889,9 @@
  },
  "20261219|lemoore|orange_coast|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-20T21:53:07",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14875,9 +14902,9 @@
  },
  "20261219|skyline|solano|1": {
   "boxscore_url": "",
-  "checks": 3,
+  "checks": 4,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-20T21:53:07",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14887,9 +14914,16 @@
   "status": "NO_BOX"
  },
  "20261220|cuesta|san_joaquin_delta_tournament|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-20T21:53:07",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261221|cerritos|miracosta|1": {
   "checks": 0,
