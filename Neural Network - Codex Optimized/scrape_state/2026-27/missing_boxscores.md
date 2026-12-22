@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-20T21:53:07
+Updated 2026-12-21T22:12:29
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -98,4 +98,6 @@ Updated 2026-12-20T21:53:07
 | 2026-12-19 | Gavilan vs Merced | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T21:53 |
 | 2026-12-19 | Lemoore vs Orange Coast | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T21:53 |
 | 2026-12-19 | Skyline vs Solano | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T21:53 |
-| 2026-12-20 | Cuesta vs San Joaquin Delta Tournament | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-20T21:53 |
+| 2026-12-20 | Cuesta vs San Joaquin Delta Tournament | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-21T22:12 |
+| 2026-12-21 | Contra Costa vs Los Medanos | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-21T22:12 |
+| 2026-12-21 | Diablo Valley vs San Jose | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-21T22:12 |

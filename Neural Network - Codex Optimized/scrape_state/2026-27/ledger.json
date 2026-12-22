@@ -14915,9 +14915,9 @@
  },
  "20261220|cuesta|san_joaquin_delta_tournament|1": {
   "boxscore_url": "",
-  "checks": 1,
+  "checks": 2,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T21:53:07",
+  "last_checked": "2026-12-21T22:12:29",
   "note": "",
   "reason": "no result or box score posted",
   "source_url": [
@@ -14926,19 +14926,76 @@
   "status": "NO_BOX"
  },
  "20261221|cerritos|miracosta|1": {
-  "checks": 0,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261221_yv5o.xml",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-21T22:11:52",
+  "minutes": {
+   "Cerritos": {
+    "minutes": "REAL",
+    "total": 201
+   },
+   "MiraCosta": {
+    "minutes": "REAL",
+    "total": 199
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261221|contra_costa|los_medanos|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-21T22:12:29",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
  },
  "20261221|diablo_valley|san_jose|1": {
-  "checks": 0,
+  "boxscore_url": "",
+  "checks": 1,
   "first_seen": "2026-10-29T10:26:53",
-  "status": "SCHEDULED"
+  "last_checked": "2026-12-21T22:12:29",
+  "note": "",
+  "reason": "no result or box score posted",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "NO_BOX"
+ },
+ "20261221|moorpark|san_diego_miramar|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261221_di96.xml",
+  "checks": 1,
+  "first_seen": "2026-12-21T22:11:16",
+  "last_checked": "2026-12-21T22:11:16",
+  "minutes": {
+   "Moorpark": {
+    "minutes": "REAL",
+    "total": 225
+   },
+   "San Diego Miramar": {
+    "minutes": "REAL",
+    "total": 225
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
  },
  "20261222|american_river|santa_rosa|1": {
   "checks": 0,

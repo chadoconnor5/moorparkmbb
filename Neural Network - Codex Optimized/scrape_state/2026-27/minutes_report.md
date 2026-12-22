@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-20T21:53:07
+Updated 2026-12-21T22:12:29
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -15,7 +15,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Cabrillo | 0 | 11 | 0 | 0 |
 | Canada | 0 | 10 | 0 | 0 |
 | Canyons | 7 | 3 | 0 | 0 |
-| Cerritos | 11 | 0 | 0 | 0 |
+| Cerritos | 12 | 0 | 0 | 0 |
 | Cerro Coso | 9 | 4 | 1 | 0 |
 | Chabot | 0 | 10 | 0 | 0 |
 | Chaffey | 14 | 0 | 0 | 0 |
@@ -63,10 +63,10 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Mendocino | 2 | 10 | 0 | 0 |
 | Merced | 0 | 10 | 0 | 0 |
 | Merritt | 0 | 5 | 1 | 0 |
-| MiraCosta | 11 | 0 | 0 | 0 |
+| MiraCosta | 12 | 0 | 0 | 0 |
 | Modesto | 3 | 8 | 0 | 0 |
 | Monterey Peninsula | 0 | 13 | 0 | 0 |
-| Moorpark | 12 | 0 | 0 | 0 |
+| Moorpark | 13 | 0 | 0 | 0 |
 | Mt. San Antonio | 10 | 0 | 0 | 0 |
 | Mt. San Jacinto | 15 | 0 | 0 | 0 |
 | Napa Valley | 12 | 0 | 0 | 0 |
@@ -88,7 +88,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | San Bernardino Valley | 14 | 0 | 0 | 0 |
 | San Diego City | 13 | 0 | 0 | 0 |
 | San Diego Mesa | 6 | 3 | 0 | 0 |
-| San Diego Miramar | 4 | 6 | 0 | 0 |
+| San Diego Miramar | 5 | 6 | 0 | 0 |
 | San Francisco | 4 | 8 | 0 | 0 |
 | San Joaquin Delta | 3 | 6 | 1 | 0 |
 | San Jose | 5 | 9 | 0 | 0 |
