@@ -1405,7 +1405,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.21.1';
+const VERSION = 'v2026.12.22.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -1669,6 +1669,10 @@ function derive(g) {
     if (e.t === 'play' && e.tech && isFT(e.k)) { const v = e.k === 'ftm' ? 1 : 0; score[e.team] += v;
       items.push({ kind: 'tech', e: { t: 'tech', techFt: true, team: other(e.team), per: e.per, ftm: v, src: e, id: e.id }, score: { ...score }, five: snap() }); continue; }
     if (e.t === 'foul') { foulAt = { team: e.team, per: e.per, five: snap() }; items.push({ kind: 'foul', e, five: foulAt.five, p: open && open.per === e.per ? open : null }); continue; }
+    // 🏀 Set score sets the score from here on, whatever the plays add up to (12/21/2026: the clock operator put up a
+    // point no play explains, and it counted). The difference is points on no play and in no possession (adj).
+    if (e.t === 'score') { const adj = { a: e.a - score.a, b: e.b - score.b }; score.a = e.a; score.b = e.b;
+      items.push({ kind: 'score', e, adj, score: { ...score } }); continue; }
     if (e.t !== 'play') { items.push({ kind: e.t, e }); continue; }
     const fa = foulAt; foulAt = null;
     const off = offOf(e);
@@ -1862,6 +1866,7 @@ function perSums(D, per) {
   D.poss.filter(p => !per || p.per === per).forEach(p => { const d = other(p.team); s.poss[p.team]++; s.pts[p.team] += p.pts;
     if (p.kill) s.kills[d]++; if (p.skunk) s.skunks[d]++; if (p.dead) s.dead[d]++; s.streak = p.streak; });
   D.items.filter(x => x.kind === 'tech' && (!per || x.e.per === per)).forEach(x => { s.pts[other(x.e.team)] += x.e.ftm || 0; });
+  D.items.filter(x => x.kind === 'score' && x.adj && (!per || x.e.per === per)).forEach(x => { s.pts.a += x.adj.a; s.pts.b += x.adj.b; });
   return s;
 }
 const ppp = (pts, n) => n ? (pts / n).toFixed(2) : '—';
@@ -2301,7 +2306,7 @@ function feedText0(g, x) {
   if (x.kind === 'foul') return { cls: e.team, html: `${e.player ? esc(pShort(g, e.team, e.player)) : esc(teamName(g, e.team)) + ' team'} foul`, id: e.id };
   if (x.kind === 'clock') return { cls: 's', html: `Game clock · ${fmtSecs(e.clock)}`, id: e.id };
   if (x.kind === 'score') { const t = scoreAt(g, g.ev.indexOf(e)), ok = t.a === e.a && t.b === e.b;
-    return { cls: 's', html: `🏀 Scoreboard ${e.a}–${e.b} · ${ok ? '<b class="pos">matches</b>' : `<b class="neg">tracker ${t.a}–${t.b}</b>`}`, id: e.id }; }
+    return { cls: 's', html: `🏀 Score set ${e.a}–${e.b} · ${ok ? '<b class="pos">matched the plays</b>' : `<b class="neg">plays had ${t.a}–${t.b}</b> · score changed`}`, id: e.id }; }
   if (x.kind === 'to') return { cls: 's', html: `${esc(teamName(g, e.team))} ${e.kind === 'full' ? 'full' : '30-second'} timeout${e.clock != null ? ' · ' + fmtSecs(e.clock) : ''}`, id: e.id };
   if (x.kind === 'note') { const t = scoreAt(g, g.ev.indexOf(e));
     return { cls: 's note-row', html: `${NOTE_KIND[e.kind] || NOTE_KIND.fix} <b>${e.kind === 'film' ? 'Film tag' : 'Fix'}</b> · ${esc(e.text || '(no words)')}${e.at ? ` <span class="muted">· noticed ${new Date(e.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span>` : ''}`, sc: `${t.a}–${t.b}`, id: e.id }; }
@@ -3177,7 +3182,7 @@ function clockCheck(g, i) {
 /* SET SCORE (optional, like Set time): the scoreboard's score at that moment, logged as a checkpoint {t:'score', a, b}.
    Nothing is changed by it; the tracker's own score at that point is compared, and a difference is listed in Check
    game with how far it's off and since which checkpoint it last matched (only the plays in between need a look). */
-function scoreAt(g, i) { const sc = { a: 0, b: 0 }; for (let j = 0; j < i; j++) { const e = g.ev[j]; if (e.t === 'play') sc[e.team] += PTS[e.k] || 0; if (e.t === 'tech') sc[other(e.team)] += e.ftm || 0; } return sc; }
+function scoreAt(g, i) { const sc = { a: 0, b: 0 }; for (let j = 0; j < i; j++) { const e = g.ev[j]; if (e.t === 'play') sc[e.team] += PTS[e.k] || 0; if (e.t === 'tech') sc[other(e.team)] += e.ftm || 0; if (e.t === 'score') { sc.a = e.a; sc.b = e.b; } } return sc; }
 function scoreCheck(g, i) {
   const e = g.ev[i]; if (!e || e.t !== 'score' || e.chkOk) return null;
   const t = scoreAt(g, i); if (t.a === e.a && t.b === e.b) return null;
@@ -3192,7 +3197,7 @@ function gameChecks(g) {
   const techLeft = (e, i) => { if (e.t !== 'tech' || !e.ftLater || e.chkOk) return null; const left = (e.fta == null ? 2 : e.fta) - techFtsOf(g, e).length;
     return left > 0 && g.ev.slice(i + 1).some(x => x.t === 'play' && !isFT(x.k)) ? { msg: `${left} technical free throw${left > 1 ? 's' : ''} not logged (${techText(g, e).replace(/ — .*/, '')}): FT Shooter, the shooter, then Technical` } : null; };
   g.ev.forEach((e, i) => { const c = playCheck(g, i) || clockCheck(g, i) || scoreCheck(g, i) || techLeft(e, i); if (c) { out.push(Object.assign({ e, score: `${sc.a}–${sc.b}` }, c)); if (e.t === 'play' || e.t === 'foul') Object.defineProperty(e, 'chkFlag', { value: true, configurable: true, enumerable: false }); }
-    if (e.t === 'play') sc[e.team] += PTS[e.k] || 0; if (e.t === 'tech') sc[other(e.team)] += e.ftm || 0; });
+    if (e.t === 'play') sc[e.team] += PTS[e.k] || 0; if (e.t === 'tech') sc[other(e.team)] += e.ftm || 0; if (e.t === 'score') { sc.a = e.a; sc.b = e.b; } });
   g.ev.forEach(e => { delete e.chkFlag; });
   return out;
 }
@@ -4577,7 +4582,7 @@ function scoreModal(id) {
   const box = k => `<div class="field" style="flex:1"><label>${esc(teamName(g, k))}</label><div class="row" style="gap:6px;align-items:center">
     <button class="btn btn-lg" data-act="sc-n" data-t="${k}" data-d="-1">−</button><input id="sc-${k}" type="text" inputmode="numeric" value="${SCM[k]}" style="width:80px;font-size:26px;text-align:center;font-weight:800">
     <button class="btn btn-lg" data-act="sc-n" data-t="${k}" data-d="1">+</button></div></div>`;
-  modal(`<h2>🏀 Set score</h2><div class="small muted" style="margin-bottom:8px">The scoreboard's score now (optional). It isn't changed; the tracker (${t.a}–${t.b}) is checked against it and any difference goes to Play-by-Play → Check game.</div>
+  modal(`<h2>🏀 Set score</h2><div class="small muted" style="margin-bottom:8px">The scoreboard's score now. The game's score becomes this from here on, whatever the plays add up to (the tracker has ${t.a}–${t.b}); the difference counts as points on no play, and Play-by-Play → Check game lists it in case a play was missed.</div>
     <div class="row" style="gap:16px">${box('a')}${box('b')}</div>
     <div class="modal-foot" style="justify-content:space-between">${e ? `<button class="btn btn-bad" data-act="ed-del" data-id="${e.id}">Delete</button>` : '<span></span>'}<span class="row" style="gap:8px"><button class="btn btn-lg" data-act="sc-cancel">Cancel</button><button class="btn btn-good btn-lg" data-act="sc-ok">Save</button></span></div>`);
 }
@@ -5039,7 +5044,7 @@ document.addEventListener('click', ev => {
     case 'sc-cancel': SCM = null; closeModal(); break;
     case 'sc-ok': { const a = parseInt($('#sc-a').value, 10), bb = parseInt($('#sc-b').value, 10); if (!(a >= 0) || !(bb >= 0)) { toast('Enter both scores', 'bad'); return; }
       let e = SCM.id && g.ev.find(x => x.id === SCM.id); if (e) { e.a = a; e.b = bb; delete e.chkOk; } else { e = { t: 'score', a, b: bb }; push(g, e); }
-      SCM = null; save(); closeModal(); render(); const c = scoreCheck(g, g.ev.indexOf(e)); toast(c ? '⚠ ' + c.msg : `Scoreboard ${a}–${bb}: matches the tracker`, c ? 'warn' : 'good'); break; }
+      SCM = null; save(); closeModal(); render(); const c = scoreCheck(g, g.ev.indexOf(e)); toast(c ? `Score set to ${a}–${bb}. ⚠ ` + c.msg : `Scoreboard ${a}–${bb}: matches the tracker`, c ? 'warn' : 'good'); break; }
     case 'st-key': STM.d = padKey(STM.d, b.dataset.k); setTimeModal(); break;
     case 'st-cancel': STM = null; closeModal(); break;
     case 'st-ok': { const secs = padSecs(STM.d, perLen(g.per)); if (secs == null) return; push(g, { t: 'clock', clock: secs }); STM = null; save(); closeModal(); render(); { const c = clockCheck(g, g.ev.length - 1); toast(c ? '⚠ ' + c.msg + ': check it' : `Game clock set: ${fmtSecs(secs)}`, c ? 'warn' : 'good'); } break; }

@@ -914,3 +914,8 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   Lineups totals (possessions, points, +/-, ORtg / DRtg / net), Possessions (every one: how it ended, score after, leverage,
   garbage time, both fives). Garbage time out of all but Possessions. Checked 12/12 on the 11/30 export: every stint's +/-
   = its score out minus score in; five times each game's lineup +/- = its players' summed +/-.
+- Possession tracker 🏀 Set score (12/22/2026): the score typed in becomes the game's score from that point on, whatever
+  the plays add up to (derive: the difference is an item {kind:'score', adj} of points on no play and in no possession;
+  perSums adds it to the team points, scoreAt / gameChecks carry the set score forward). Before, it was only a check.
+  12/21 vs San Diego Miramar: the clock operator's phantom point (scoreboard 31-23, plays 30-23). Check game still lists
+  the difference in case a play was missed. Player stats and +/- are unchanged.
