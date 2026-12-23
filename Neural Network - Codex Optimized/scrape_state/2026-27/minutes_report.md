@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-22T23:34:43
+Updated 2026-12-23T10:25:15
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -17,7 +17,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Canyons | 8 | 3 | 0 | 0 |
 | Cerritos | 13 | 0 | 0 | 0 |
 | Cerro Coso | 9 | 4 | 1 | 0 |
-| Chabot | 0 | 10 | 0 | 0 |
+| Chabot | 0 | 11 | 0 | 0 |
 | Chaffey | 14 | 0 | 0 | 0 |
 | Citrus | 12 | 1 | 0 | 0 |
 | Coalinga | 3 | 9 | 0 | 0 |
@@ -66,7 +66,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | MiraCosta | 13 | 0 | 0 | 0 |
 | Modesto | 3 | 8 | 0 | 0 |
 | Monterey Peninsula | 0 | 13 | 0 | 0 |
-| Moorpark | 14 | 0 | 0 | 0 |
+| Moorpark | 15 | 0 | 0 | 0 |
 | Mt. San Antonio | 11 | 0 | 0 | 0 |
 | Mt. San Jacinto | 15 | 0 | 0 | 0 |
 | Napa Valley | 12 | 0 | 0 | 0 |
@@ -111,7 +111,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 7 | 1 | 0 |
 | Yuba | 0 | 13 | 0 | 0 |
 
-## Games without real minutes (310)
+## Games without real minutes (311)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -408,6 +408,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-12 | Santa Rosa vs Shasta | Canyons: PLACEHOLDER (7 min), Santa Rosa: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_txvm.xml |
 | 2026-12-14 | Columbia vs Modesto | Modesto: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_a0e0.xml |
 | 2026-12-15 | Bakersfield vs Cuesta | Bakersfield: WRONG_TOTAL (188 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml |
+| 2026-12-15 | Cabrillo vs Chabot | Chabot: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_0r6j.xml |
 | 2026-12-15 | Monterey Peninsula vs San Mateo | Monterey Peninsula: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_6e1n.xml |
 | 2026-12-16 | American River vs Feather River | Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_ghjk.xml |
 | 2026-12-16 | Barstow vs Cerro Coso | Barstow: PLACEHOLDER (9 min), Cerro Coso: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_z8eb.xml |

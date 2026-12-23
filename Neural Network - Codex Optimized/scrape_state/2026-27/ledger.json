@@ -13556,17 +13556,23 @@
   "status": "COMPLETE"
  },
  "20261215|cabrillo|chabot|1": {
-  "boxscore_url": "",
-  "checks": 4,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_0r6j.xml",
+  "checks": 5,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-23T10:24:47",
+  "minutes": {
+   "Chabot": {
+    "minutes": "PLACEHOLDER",
+    "total": 11
+   }
+  },
   "note": "",
-  "reason": "no result or box score posted",
+  "reason": "only Chabot posted stats; missing Cabrillo",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "PARTIAL"
  },
  "20261215|citrus|east_los_angeles|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_okgk.xml",
@@ -13618,17 +13624,23 @@
   "status": "NO_BOX"
  },
  "20261215|fresno|moorpark|1": {
-  "boxscore_url": "",
-  "checks": 4,
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_q4vq.xml",
+  "checks": 5,
   "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-20T15:00:12",
+  "last_checked": "2026-12-23T10:25:15",
+  "minutes": {
+   "Moorpark": {
+    "minutes": "REAL",
+    "total": 238
+   }
+  },
   "note": "",
-  "reason": "no result or box score posted",
+  "reason": "only Moorpark posted stats; missing Fresno",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
-  "status": "NO_BOX"
+  "status": "PARTIAL"
  },
  "20261215|la_harbor|santa_ana|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_nfo4.xml",

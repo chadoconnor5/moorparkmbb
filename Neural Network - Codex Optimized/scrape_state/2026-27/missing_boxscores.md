@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-22T23:34:43
+Updated 2026-12-23T10:25:15
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -65,10 +65,10 @@ Updated 2026-12-22T23:34:43
 | 2026-12-12 | Los Medanos vs LA Southwest | PARTIAL | only LA Southwest posted stats; missing Los Medanos | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_tdzl.xml | 4 | 2026-12-20T10:03 |
 | 2026-12-12 | Merritt vs Mendocino | PARTIAL | only Mendocino posted stats; missing Merritt | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_lllc.xml | 2 | 2026-12-20T10:47 |
 | 2026-12-14 | Columbia vs Modesto | PARTIAL | only Modesto posted stats; missing Columbia | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_a0e0.xml | 4 | 2026-12-20T10:48 |
-| 2026-12-15 | Cabrillo vs Chabot | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T15:00 |
+| 2026-12-15 | Cabrillo vs Chabot | PARTIAL | only Chabot posted stats; missing Cabrillo | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_0r6j.xml | 5 | 2026-12-23T10:24 |
 | 2026-12-15 | Compton vs Southwestern | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T15:00 |
 | 2026-12-15 | Contra Costa vs Marin | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T15:00 |
-| 2026-12-15 | Fresno vs Moorpark | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T15:00 |
+| 2026-12-15 | Fresno vs Moorpark | PARTIAL | only Moorpark posted stats; missing Fresno | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_q4vq.xml | 5 | 2026-12-23T10:25 |
 | 2026-12-15 | Merritt vs Yuba | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T15:00 |
 | 2026-12-15 | Monterey Peninsula vs San Mateo | PARTIAL | only Monterey Peninsula posted stats; missing San Mateo | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_6e1n.xml | 3 | 2026-12-20T10:35 |
 | 2026-12-15 | Redwoods vs Simpson University JV | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T15:00 |
