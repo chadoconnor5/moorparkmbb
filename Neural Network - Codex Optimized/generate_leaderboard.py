@@ -9708,7 +9708,9 @@ document.addEventListener('click', e => {{
 function buildConfPanel() {{
   const panel = document.getElementById('ms-conf-panel');
   panel.innerHTML = '';
-  const available = ALL_CONFS.filter(c => curRegion === 'All' || CONF_SECTIONS[c] === curRegion);
+  // only the season's own conferences (12/23/2026: 2026-27 listed WSC East, a 2017-19 conference)
+  const had = new Set((activeTeamData || []).map(t => t.conference));
+  const available = ALL_CONFS.filter(c => (curRegion === 'All' || CONF_SECTIONS[c] === curRegion) && (!had.size || had.has(c)));
   available.forEach(c => {{
     const lbl = document.createElement('label');
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = c;
@@ -10880,6 +10882,7 @@ function __switchSeasonNow(season) {{
     document.getElementById('btn-season-27').classList.add('active');
     document.getElementById('page-subtitle').textContent = '2026-27 Season \u2014 ' + subLabel;
   }}
+  buildConfPanel(); buildTeamPanel();
   renderTeams(getFilteredTeams());
   renderDefense(getFilteredTeams());
   refreshIndividual();
@@ -12660,7 +12663,9 @@ function showTeamDetail_inner(t, teamName) {{
     document.getElementById('team-view').style.display !== 'none' ||
     document.getElementById('team-defense-view').style.display !== 'none' ||
     document.getElementById('team-adv-offense-view').style.display !== 'none' ||
-    document.getElementById('team-adv-defense-view').style.display !== 'none'
+    document.getElementById('team-adv-defense-view').style.display !== 'none' ||
+    document.getElementById('team-basic-view').style.display !== 'none' ||
+    document.getElementById('team-basic-defense-view').style.display !== 'none'
   ) prevView = 'team';
   else if (document.getElementById('universe-view').style.display !== 'none') prevView = 'universe';
   else if (document.getElementById('storylines-view').style.display !== 'none') prevView = 'storylines';
@@ -12672,6 +12677,9 @@ function showTeamDetail_inner(t, teamName) {{
   document.getElementById('team-defense-view').style.display = 'none';
   document.getElementById('team-adv-offense-view').style.display = 'none';
   document.getElementById('team-adv-defense-view').style.display = 'none';
+  // 12/23/2026: Team Stats' Basic table stayed up with the team page under it
+  document.getElementById('team-basic-view').style.display = 'none';
+  document.getElementById('team-basic-defense-view').style.display = 'none';
   document.getElementById('universe-view').style.display = 'none';
   document.getElementById('storylines-view').style.display = 'none';
   document.getElementById('fanmatch-view').style.display = 'none';
