@@ -5060,7 +5060,7 @@ def build_game_boxes(stats_dir) -> dict:
 # ── Rate tab: EvanMiya's CBB Team Ratings, fitted to CCC games ─────────────────────────────────────────────────────
 RATE_PEERS = 5          # teams above and below that make a team's peer group
 RATE_TILT_K = 8.0       # tilt slopes shrunk toward the league as if this many games sat on the average
-CINDERELLA_TOP_GAMES = 3   # Cinderella: games against top-quarter teams (current net) needed, beating expectation in them
+CINDERELLA_TOP_GAMES = 2   # Cinderella: games against top-quarter teams (current net) needed, beating expectation in them
 CINDERELLA_SEEDS = (10, 24)   # ...and a projected seed in this range in its region (WAB order; 24 a region make it)
 CINDERELLA_REACH = 1.0     # ...or outside the 24 by no more than this much WAB (still a prospective playoff team)
 RATE_HCA = 0.75         # home court per side per 100 (3.0 in all, the ratings' own)
@@ -5254,15 +5254,8 @@ def build_rate_rows(team_list, skey=None, runs=None):
         res = [r[2] + r[3] for r in top]
         return (len(top) >= CINDERELLA_TOP_GAMES and sum(res) / len(res) > 0
                 and any(r[6] == "W" for r in top))   # knocked off at least one of them
-    import os as _os
-    if _os.environ.get("CINDER_DEBUG") and skey == "2627":
-        _ts = sorted(tilt[t][0] + tilt[t][1] for t in tilt)
-        json.dump({tm: {"seed": seed.get(tm), "reach": tm in reach, "tilt": round(tilt[tm][0] + tilt[tm][1], 3),
-                        "tilt_pct": round(sum(x <= tilt[tm][0] + tilt[tm][1] for x in _ts) / len(_ts), 2),
-                        "top": [[round(r[0], 1), r[6], round(r[2] + r[3], 1)] for r in games.get(tm, []) if top_cut is not None and r[0] >= top_cut]}
-                   for tm in tilt}, open(_os.environ["CINDER_DEBUG"], "w"), indent=1)
     tilts = sorted(tilt[tm][0] + tilt[tm][1] for tm in tilt)
-    hi_tilt = tilts[min(len(tilts) - 1, int(0.85 * len(tilts)))] if tilts else None
+    hi_tilt = tilts[min(len(tilts) - 1, int(0.75 * len(tilts)))] if tilts else None   # Cinderella: top quarter
     badges = {}
     for i, tm in enumerate(order):
         f, b = form.get(tm), []
@@ -16660,7 +16653,7 @@ const RATE_BADGES = {{
   cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 20%), 2 wins or fewer'],
   up: ['📈', 'Better in recent games than earlier in the season (last 5 vs the rest, top 15%)'],
   down: ['📉', 'Worse in recent games than earlier in the season (last 5 vs the rest, bottom 15%)'],
-  cinderella: ['👠', 'Cinderella Candidate: plays up to strong opponents (Opp Tilt top 15%) from outside the top quarter, and beat expectation over 3+ games against top-quarter teams'],
+  cinderella: ['👠', 'Cinderella Candidate: a projected 10-24 seed in its region (or just outside) that plays up to strong opponents: Opp Tilt top 25%, better than expected over 2+ games against top-quarter teams, and a win over one'],
 }};
 function rateBadgeLegend() {{
   return Object.values(RATE_BADGES).map(([e, t]) => `<span style="margin:0 8px;white-space:nowrap" title="${{t}}">${{e}} ${{t.split(':')[0].split(' (')[0]}}</span>`).join('');
