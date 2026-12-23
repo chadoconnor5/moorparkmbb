@@ -385,6 +385,9 @@ def team_metrics(name, a, s):
             'fg2_pct': round(100 * (tot.get('FGM', 0) - tot.get('3PM', 0)) / max(tot.get('FGA', 0) - tot.get('3PA', 0), 1), 1),
             'fg3_pct': round(100 * tot.get('3PM', 0) / max(tot.get('3PA', 0), 1), 1),
             'ft_pct': round(100 * tot.get('FTM', 0) / max(tot.get('FTA', 0), 1), 1),
+            'opp_fg2_pct': round(100 * (otot.get('FGM', 0) - otot.get('3PM', 0)) / max(otot.get('FGA', 0) - otot.get('3PA', 0), 1), 1),
+            'opp_fg3_pct': round(100 * otot.get('3PM', 0) / max(otot.get('3PA', 0), 1), 1),
+            'opp_ft_pct': round(100 * otot.get('FTM', 0) / max(otot.get('FTA', 0), 1), 1),
             '3par': round(av.get('3PA', 0) / fga * 100, 1), 'ppg': av.get('PTS', 0), 'oppg': ov.get('PTS', 0),
             'stl': av.get('STL', 0), 'blk': av.get('BLK', 0), 'ast': av.get('AST', 0), 'tov': av.get('TO', 0)}
 
@@ -393,7 +396,8 @@ HB = {'net_rtg': True, 'ortg': True, 'drtg': False, 'efg_pct': True, 'opp_efg_pc
       'opp_tov_pct': True, 'oreb_pct': True, 'dreb_pct': True, 'ft_rate': True, 'opp_ft_rate': False, 'ts_pct': True,
       'opp_ts_pct': False, 'pace': True, 'stl_pct': True, 'blk_pct': True, 'hkm_pct': True, 'stl_to': True, 'pf_eff': True,
       'stl_pf': True, 'blk_pf': True, 'ast_rate': True, 'ast_ratio': True, 'ast_to': True, 'nst_pct': False,
-      'fc_per_40': False, '3par': True, 'fg2_pct': True, 'fg3_pct': True, 'ft_pct': True, 'ppg': True, 'oppg': False, 'stl': True, 'blk': True, 'ast': True}
+      'fc_per_40': False, '3par': True, 'fg2_pct': True, 'fg3_pct': True, 'ft_pct': True,
+      'opp_fg2_pct': False, 'opp_fg3_pct': False, 'opp_ft_pct': False, 'ppg': True, 'oppg': False, 'stl': True, 'blk': True, 'ast': True}
 
 ZERO_REAL = {"net_rtg"}     # 11/30: Santa Monica's net 0.0 was left out ("#3/98")
 
@@ -683,7 +687,7 @@ def page_cover(c):
         ('FT Rate', 'ft_rate', ''), ('3PAR', '3par', '%'), ('AST Rate', 'ast_rate', '%'), ('AST Ratio', 'ast_ratio', ''), ('AST/TO', 'ast_to', ''),
         ('TOV%', 'tov_pct', '%'), ('NST%', 'nst_pct', '%'), ('Tempo', 'pace', '')]]
     dfn = [hdr('ADV DEFENSE')] + [_adv_row(*x) for x in [('DRtg', 'drtg', ''), ('Opp eFG%', 'opp_efg_pct', '%'), ('Opp TS%', 'opp_ts_pct', '%'),
-        ('DREB%', 'dreb_pct', '%'), ('Opp FT Rate', 'opp_ft_rate', ''), ('Opp TOV%', 'opp_tov_pct', '%'), ('STL%', 'stl_pct', '%'), ('BLK%', 'blk_pct', '%'),
+        ('Opp 2P%', 'opp_fg2_pct', '%'), ('Opp 3P%', 'opp_fg3_pct', '%'), ('Opp FT%', 'opp_ft_pct', '%'), ('DREB%', 'dreb_pct', '%'), ('Opp FT Rate', 'opp_ft_rate', ''), ('Opp TOV%', 'opp_tov_pct', '%'), ('STL%', 'stl_pct', '%'), ('BLK%', 'blk_pct', '%'),
         ('HKM%', 'hkm_pct', '%'), ('STL/TOV', 'stl_to', ''), ('PF Eff', 'pf_eff', ''), ('STL/PF', 'stl_pf', ''), ('BLK/PF', 'blk_pf', ''), ('PF/G', 'fc_per_40', '')]]
     def _mk(rows):
         t = Table(rows, colWidths=[1.5 * inch, 0.62 * inch, 0.62 * inch, 0.71 * inch])
