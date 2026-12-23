@@ -5060,6 +5060,7 @@ def build_game_boxes(stats_dir) -> dict:
 # ── Rate tab: EvanMiya's CBB Team Ratings, fitted to CCC games ─────────────────────────────────────────────────────
 RATE_PEERS = 5          # teams above and below that make a team's peer group
 RATE_TILT_K = 8.0       # tilt slopes shrunk toward the league as if this many games sat on the average
+CINDERELLA_TOP_GAMES = 3   # Cinderella: games against top-quarter teams (current net) needed, beating expectation in them
 RATE_HCA = 0.75         # home court per side per 100 (3.0 in all, the ratings' own)
 _WAB_FILES = {"2627": "wab_results_2026_27.json", "2526": "wab_results.json", "2425": "wab_results_2024_25.json",
               "2324": "wab_results_2023_24.json", "2223": "wab_results_2022_23.json", "2122": "wab_results_2021_22.json",
@@ -5228,6 +5229,14 @@ def build_rate_rows(team_list, skey=None, runs=None):
     hi_l, lo_l = _pct(lasts, 0.80), _pct(lasts, 0.20)   # hot / cold: top / bottom 20% (12/11: 15% and 4+ / 1- wins gave 7 / 10)
     trs = [f["trend"] for f in form.values() if f["trend"] is not None]
     hi_t, lo_t = _pct(trs, 0.85), _pct(trs, 0.15)
+    # Cinderella has to have shown it against good teams (12/23/2026: Santa Barbara, SOS 94th, got it with a best
+    # opponent ranked 42nd): CINDERELLA_TOP_GAMES+ games against the top quarter by current net, better than expected
+    # in them on average (offense + defense residual per 100).
+    nets = sorted(net.values(), reverse=True)
+    top_cut = nets[max(0, len(nets) // 4 - 1)] if nets else None
+    def proved(tm):
+        top = [r[2] + r[3] for r in games.get(tm, []) if top_cut is not None and r[0] >= top_cut]
+        return len(top) >= CINDERELLA_TOP_GAMES and sum(top) / len(top) > 0
     tilts = sorted(tilt[tm][0] + tilt[tm][1] for tm in tilt)
     hi_tilt = tilts[min(len(tilts) - 1, int(0.85 * len(tilts)))] if tilts else None
     badges = {}
@@ -5246,7 +5255,7 @@ def build_rate_rows(team_list, skey=None, runs=None):
                 b.append("up")
             elif f["trend"] is not None and f["trend"] <= lo_t and f["trend"] <= -5:
                 b.append("down")
-        if hi_tilt is not None and tilt[tm][0] + tilt[tm][1] >= hi_tilt and i >= N // 4 and len(games.get(tm, [])) >= 6:
+        if hi_tilt is not None and tilt[tm][0] + tilt[tm][1] >= hi_tilt and i >= N // 4 and len(games.get(tm, [])) >= 6 and proved(tm):
             b.append("cinderella")
         badges[tm] = b
     rk = lambda d, rev=True: {tm: i + 1 for i, tm in enumerate(sorted(d, key=lambda k: -d[k] if rev else d[k]))}
@@ -16627,7 +16636,7 @@ const RATE_BADGES = {{
   cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 20%), 2 wins or fewer'],
   up: ['📈', 'Better in recent games than earlier in the season (last 5 vs the rest, top 15%)'],
   down: ['📉', 'Worse in recent games than earlier in the season (last 5 vs the rest, bottom 15%)'],
-  cinderella: ['👠', 'Cinderella Candidate: plays up to strong opponents (Opp Tilt top 15%) from outside the top quarter'],
+  cinderella: ['👠', 'Cinderella Candidate: plays up to strong opponents (Opp Tilt top 15%) from outside the top quarter, and beat expectation over 3+ games against top-quarter teams'],
 }};
 function rateBadgeLegend() {{
   return Object.values(RATE_BADGES).map(([e, t]) => `<span style="margin:0 8px;white-space:nowrap" title="${{t}}">${{e}} ${{t.split(':')[0].split(' (')[0]}}</span>`).join('');
