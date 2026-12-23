@@ -1,22 +1,4 @@
 # Potential opponents for the possession tracker: their team and player stats are published to
 # ../poss/teams/ with every leaderboard build (teams on Moorpark's schedule are published automatically).
-# One team per line; short names work (RCC, CCSF, SBVC, East LA). Remove a team when the event is over.
-
-# SBVC Alvin Hunter Classic (Nov 13-15): Riverside, Chaffey and Compton can no longer be Moorpark's opponent (11/14)
-East LA
-CCSF
-West LA
-SBVC
-
-# Grossmont Tournament (Dec 4-6): first game San Diego City, Fri 8 pm; then W/L of LA Trade Tech - Saddleback
-San Diego City
-LA Trade Tech
-Saddleback
-# other half of the bracket (Sunday final / 3rd place / consolation)
-Palomar
-Cypress
-De Anza
-Grossmont
-
-# Mira Costa Tournament (Dec 21-22): 12/21 vs San Diego Miramar, 2 PM, neutral
-San Diego Miramar
+# One team per line; short names work (RCC, CCSF, SBVC, East LA). Remove a team when the event is over:
+# its team file and scouting report leave the site and the iPad at the next rebuild.

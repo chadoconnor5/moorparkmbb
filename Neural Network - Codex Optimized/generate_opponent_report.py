@@ -1930,9 +1930,12 @@ def build_latest(teams, season, prune=False):
     ip = os.path.join(LATEST_DIR, 'index.json')
     try: index = json.load(open(ip))
     except (OSError, ValueError): index = {}
-    # Only this season's reports stay (the tracker shows one season): others leave the index and the folder. A full run
-    # (no --only) also drops teams the tracker no longer has files for (off the schedule and tracker_teams.txt).
-    index = {t: e for t, e in index.items() if e.get('season') == season and (not prune or t in teams)}
+    # Only this season's reports stay (the tracker shows one season): others leave the index and the folder, and so do
+    # teams the tracker no longer has files for (off the schedule and tracker_teams.txt), on every run (12/23/2026:
+    # tournament fields we never played stayed in Scout).
+    # prune: the teams to keep (the tracker's team files), True = only `teams`
+    keepset = set(teams) if prune is True else (prune or None)
+    index = {t: e for t, e in index.items() if e.get('season') == season and (keepset is None or t in keepset)}
     done = []
     for t in teams:
         f = f'{slug(t)}.pdf'; p = os.path.join(LATEST_DIR, f)
@@ -2030,8 +2033,9 @@ if __name__ == '__main__':
         if '--season' not in sys.argv:   # the tracker's copies are always its season
             from ccc_config import TRACKER_SEASON; a.season = TRACKER_SEASON
         T = tracker_teams(a.season)
+        keep = set(T)   # every run (--only too) drops reports for teams the tracker no longer has files for
         if a.only: T = [t for t in T if t in set(a.only)]
-        build_latest(T, a.season, prune=not a.only); sys.exit(0)
+        build_latest(T, a.season, prune=keep); sys.exit(0)
     if a.all:
         root = stats_root(a.season)
         teams = sorted(t for cf in os.listdir(root) if os.path.isdir(os.path.join(root, cf)) for t in os.listdir(os.path.join(root, cf))
