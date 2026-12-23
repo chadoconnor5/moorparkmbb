@@ -5060,7 +5060,9 @@ def build_game_boxes(stats_dir) -> dict:
 # ── Rate tab: EvanMiya's CBB Team Ratings, fitted to CCC games ─────────────────────────────────────────────────────
 RATE_PEERS = 5          # teams above and below that make a team's peer group
 RATE_TILT_K = 8.0       # tilt slopes shrunk toward the league as if this many games sat on the average
-CINDERELLA_TOP_GAMES = 3   # Cinderella: games against top-quarter teams (current net) needed, beating expectation in them
+CINDERELLA_TOP_GAMES = 2   # Cinderella: games against top-quarter teams (current net) needed, beating expectation in them
+CINDERELLA_SEEDS = (10, 24)   # ...and a projected seed in this range in its region (WAB order; 24 a region make it)
+CINDERELLA_REACH = 1.0     # ...or outside the 24 by no more than this much WAB (still a prospective playoff team)
 RATE_HCA = 0.75         # home court per side per 100 (3.0 in all, the ratings' own)
 _WAB_FILES = {"2627": "wab_results_2026_27.json", "2526": "wab_results.json", "2425": "wab_results_2024_25.json",
               "2324": "wab_results_2023_24.json", "2223": "wab_results_2022_23.json", "2122": "wab_results_2021_22.json",
@@ -5182,12 +5184,25 @@ def build_rate_rows(team_list, skey=None, runs=None):
                             change[tm] = round(by[tm]["net_rtg"] - old[-1]["net"][tm], 1)
         except Exception:
             pass
-    resume = {}
+    resume, seed, reach = {}, {}, set()
     try:
         wab = json.load(open(_WAB_FILES[skey])) if skey in _WAB_FILES else []
         wab = wab if isinstance(wab, list) else wab.get("teams", [])
         for i, r in enumerate(sorted(wab, key=lambda r: -(r.get("wab") or 0))):
             resume[r.get("team")] = i + 1
+        # projected playoff seed in the team's region (North / South) by WAB, the leaderboard's resume
+        regs = {}
+        for r in sorted(wab, key=lambda r: -(r.get("wab") or 0)):
+            tm = r.get("team")
+            if tm in by:
+                regs.setdefault(CONF_REGION.get(by[tm].get("conference"), "?"), []).append(r)
+        for rows_ in regs.values():
+            last_in = rows_[CINDERELLA_SEEDS[1] - 1].get("wab") or 0 if len(rows_) >= CINDERELLA_SEEDS[1] else None
+            for i, r in enumerate(rows_):
+                seed[r["team"]] = i + 1
+                if CINDERELLA_SEEDS[0] <= i + 1 <= CINDERELLA_SEEDS[1] or (
+                        i + 1 > CINDERELLA_SEEDS[1] and last_in is not None and (r.get("wab") or 0) >= last_in - CINDERELLA_REACH):
+                    reach.add(r["team"])
     except Exception:
         pass
     home = {}
@@ -5235,10 +5250,12 @@ def build_rate_rows(team_list, skey=None, runs=None):
     nets = sorted(net.values(), reverse=True)
     top_cut = nets[max(0, len(nets) // 4 - 1)] if nets else None
     def proved(tm):
-        top = [r[2] + r[3] for r in games.get(tm, []) if top_cut is not None and r[0] >= top_cut]
-        return len(top) >= CINDERELLA_TOP_GAMES and sum(top) / len(top) > 0
+        top = [r for r in games.get(tm, []) if top_cut is not None and r[0] >= top_cut]
+        res = [r[2] + r[3] for r in top]
+        return (len(top) >= CINDERELLA_TOP_GAMES and sum(res) / len(res) > 0
+                and any(r[6] == "W" for r in top))   # knocked off at least one of them
     tilts = sorted(tilt[tm][0] + tilt[tm][1] for tm in tilt)
-    hi_tilt = tilts[min(len(tilts) - 1, int(0.85 * len(tilts)))] if tilts else None
+    hi_tilt = tilts[min(len(tilts) - 1, int(0.75 * len(tilts)))] if tilts else None   # Cinderella: top quarter
     badges = {}
     for i, tm in enumerate(order):
         f, b = form.get(tm), []
@@ -5255,7 +5272,7 @@ def build_rate_rows(team_list, skey=None, runs=None):
                 b.append("up")
             elif f["trend"] is not None and f["trend"] <= lo_t and f["trend"] <= -5:
                 b.append("down")
-        if hi_tilt is not None and tilt[tm][0] + tilt[tm][1] >= hi_tilt and i >= N // 4 and len(games.get(tm, [])) >= 6 and proved(tm):
+        if hi_tilt is not None and tilt[tm][0] + tilt[tm][1] >= hi_tilt and tm in reach and len(games.get(tm, [])) >= 6 and proved(tm):
             b.append("cinderella")
         badges[tm] = b
     rk = lambda d, rev=True: {tm: i + 1 for i, tm in enumerate(sorted(d, key=lambda k: -d[k] if rev else d[k]))}
@@ -16636,7 +16653,7 @@ const RATE_BADGES = {{
   cold: ['🥶', 'Bad Recently: last 5 games well below expectation (bottom 20%), 2 wins or fewer'],
   up: ['📈', 'Better in recent games than earlier in the season (last 5 vs the rest, top 15%)'],
   down: ['📉', 'Worse in recent games than earlier in the season (last 5 vs the rest, bottom 15%)'],
-  cinderella: ['👠', 'Cinderella Candidate: plays up to strong opponents (Opp Tilt top 15%) from outside the top quarter, and beat expectation over 3+ games against top-quarter teams'],
+  cinderella: ['👠', 'Cinderella Candidate: a projected 10-24 seed in its region (or just outside) that plays up to strong opponents: Opp Tilt top 25%, better than expected over 2+ games against top-quarter teams, and a win over one'],
 }};
 function rateBadgeLegend() {{
   return Object.values(RATE_BADGES).map(([e, t]) => `<span style="margin:0 8px;white-space:nowrap" title="${{t}}">${{e}} ${{t.split(':')[0].split(' (')[0]}}</span>`).join('');
