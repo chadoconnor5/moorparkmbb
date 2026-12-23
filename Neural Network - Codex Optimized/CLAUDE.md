@@ -924,3 +924,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   site posts that side. 12/15 Moorpark at Fresno (99-93): Fresno's side from Moorpark's charting export (names by the
   jerseys in Fresno's 12/10-12/19 box scores; its #1 was listed as "Roberto Hernandez", Fresno's #1 is Kadynn Ward;
   starters not marked; the charted minutes add up to 243 in a 45-minute game, kept as charted).
+- Rate badge Cinderella Candidate (12/23/2026): besides Opp Tilt top 15% from outside the top quarter, 3+ games
+  (CINDERELLA_TOP_GAMES) against top-quarter teams by current net, better than expected in them on average. Santa
+  Barbara (SOS 94th, best opponent 42nd) had it from a slope against weak teams.
+- Leaderboard conference dropdown (buildConfPanel) lists only the season's own conferences (from activeTeamData),
+  rebuilt on every season switch: 2026-27 listed WSC East. Opening a team page hides Team Stats' Basic tables too
+  (team-basic-view / team-basic-defense-view), and Back returns to them.
