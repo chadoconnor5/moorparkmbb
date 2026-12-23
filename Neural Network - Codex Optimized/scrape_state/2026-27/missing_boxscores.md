@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-21T22:12:29
+Updated 2026-12-22T23:34:43
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -99,5 +99,9 @@ Updated 2026-12-21T22:12:29
 | 2026-12-19 | Lemoore vs Orange Coast | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T21:53 |
 | 2026-12-19 | Skyline vs Solano | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 4 | 2026-12-20T21:53 |
 | 2026-12-20 | Cuesta vs San Joaquin Delta Tournament | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-21T22:12 |
-| 2026-12-21 | Contra Costa vs Los Medanos | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-21T22:12 |
-| 2026-12-21 | Diablo Valley vs San Jose | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-21T22:12 |
+| 2026-12-21 | Contra Costa vs Los Medanos | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 2 | 2026-12-22T23:34 |
+| 2026-12-21 | Diablo Valley vs San Jose | PARTIAL | only Diablo Valley posted stats; missing San Jose | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261221_1p1o.xml | 2 | 2026-12-22T23:34 |
+| 2026-12-22 | American River vs Santa Rosa | PARTIAL | only Santa Rosa posted stats; missing American River | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261222_g8gk.xml | 1 | 2026-12-22T23:31 |
+| 2026-12-22 | De Anza vs Foothill | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-22T23:34 |
+| 2026-12-22 | Redwoods vs Yuba | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-22T23:34 |
+| 2026-12-22 | San Joaquin Delta vs Sierra | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-22T23:34 |
