@@ -919,3 +919,8 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   perSums adds it to the team points, scoreAt / gameChecks carry the set score forward). Before, it was only a check.
   12/21 vs San Diego Miramar: the clock operator's phantom point (scoreboard 31-23, plays 30-23). Check game still lists
   the difference in case a play was missed. Player stats and +/- are unchanged.
+- Hand-entered sides for good (12/23/2026, box["hand_entered"] = {team: note}): a side typed in from our own charting
+  counts as posted (classify_box: COMPLETE, off the missing list, never re-checked); keep_provisional keeps it unless the
+  site posts that side. 12/15 Moorpark at Fresno (99-93): Fresno's side from Moorpark's charting export (names by the
+  jerseys in Fresno's 12/10-12/19 box scores; its #1 was listed as "Roberto Hernandez", Fresno's #1 is Kadynn Ward;
+  starters not marked; the charted minutes add up to 243 in a 45-minute game, kept as charted).

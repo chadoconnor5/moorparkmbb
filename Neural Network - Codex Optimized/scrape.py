@@ -654,8 +654,12 @@ def classify_box(bs: dict, g: dict):
     score = bs.get("score", {})
     present, missing, notes = [], [], []
     prov = bs.get("provisional") or {}   # sides filled in from Synergy until the site posts them: still missing
+    hand = bs.get("hand_entered") or {}  # sides typed in by hand for good (our own charting): counted as posted
     for name in (bs.get("visitor"), bs.get("home")):
         players = teams.get(name) or []
+        if name in hand and players:
+            present.append(name)
+            continue
         if name in prov:
             missing.append(name)
             continue
@@ -745,6 +749,11 @@ def keep_provisional(p, box):
         old = json.load(open(p))
     except (OSError, ValueError):
         return
+    for team, src in (old.get("hand_entered") or {}).items():   # typed in for good: kept unless the site posts that side
+        rows = (box.get("teams") or {}).get(team) or []
+        if not rows or all(str(v).strip() in ("", "0", "0-0", "-", "--") for r in rows for k, v in (r.get("stats") or {}).items() if k != "MIN"):
+            box.setdefault("teams", {})[team] = old["teams"][team]
+            box.setdefault("hand_entered", {})[team] = src
     for team, src in (old.get("provisional") or {}).items():
         rows = (box.get("teams") or {}).get(team) or []
         blank = all(str(v).strip() in ("", "0", "0-0", "-", "--") for r in rows for k, v in (r.get("stats") or {}).items() if k != "MIN")
