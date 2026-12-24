@@ -51,6 +51,24 @@ async function leaderboard(b, base) {
     await p.evaluate(t => { try { (0, eval)(t); } catch (e) { throw e; } }, t); await p.waitForTimeout(600);
     check(`leaderboard: Misc ${t.match(/'([^']+)'/)[1]}`, errs.length === n, errs.slice(n).join(' | '));
   }
+  // Skill projections: Individual -> Mode Skills lists players; a player page has the lollipop chart and Expand works
+  {
+    const n = errs.length;
+    await p.evaluate(() => { showView('individual'); const s = document.getElementById('ind-mode-select'); s.value = 'skills'; s.dispatchEvent(new Event('change')); });
+    await p.waitForTimeout(800);
+    const rows = await p.evaluate(() => document.querySelectorAll('#skills-view tbody tr').length);
+    check('leaderboard: Skills table', rows >= 100 && errs.length === n, `${rows} rows`);
+    await p.evaluate(() => { const s = document.getElementById('ind-mode-select'); s.value = 'basic'; s.dispatchEvent(new Event('change')); });
+    const pl = await p.evaluate(() => (activeFullPlayerData().find(x => x.school === 'Moorpark' && x.sp && x.sc) || activeFullPlayerData().find(x => x.sp)));
+    await p.evaluate(x => showPlayerProfile(x.name, x.school), pl); await p.waitForTimeout(1000);
+    const card = await p.evaluate(() => { const c = document.getElementById('sk-card'); return c ? { dots: c.querySelectorAll('svg circle').length, tiles: c.querySelectorAll('[onclick^="skOpen"]').length } : null; });
+    check('leaderboard: player page skill projections', card && card.dots >= 12 && card.tiles >= 12, JSON.stringify(card));
+    await p.evaluate(() => document.querySelector('#sk-card [onclick^="skOpen"]').click()); await p.waitForTimeout(300);
+    const opened = await p.evaluate(() => /Projected vs a top-25 defense/.test(document.getElementById('sk-card').textContent));
+    check('leaderboard: skill Expand', opened && errs.length === n, errs.slice(n).join(' | '));
+    await p.screenshot({ path: path.join(OUT, 'skills_player.png'), fullPage: false });
+    await p.evaluate(() => showView('team')); await p.waitForTimeout(500);
+  }
   // Team Stats: each Mode table, then a team name opens the team page alone and Back returns
   await p.evaluate(() => showView('team')); await p.waitForTimeout(800);
   const modes = await p.evaluate(() => [...document.getElementById('team-mode-select').options].map(o => o.value));

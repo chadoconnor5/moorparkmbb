@@ -816,6 +816,24 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Rules and principles moved out of this file: root CLAUDE.md (index), docs/SECURITY.md, docs/PRODUCT.md,
   docs/DESIGN.md.
 
+## Player skill projections (12/24/2026)
+- `compute_player_projections.py` (in `scrape.py rebuild` before the leaderboard; `--all-seasons` writes every
+  season, `--refit` refits): each player's 12 skills projected from his career (this season plus last season with
+  the same team), EvanMiya-style. Per possession or per chance; each game divided by (what that opponent allows /
+  league)^beta; game weight 0.5^(games since / half-life); a prior at his position group's average worth k chances
+  (3P% moved by FT%); last season's games carry returners' typical one-year change. Half-life, k, beta and b are fitted
+  per skill (internal_data/player_projection_params.json) by predicting the last 40% of each player-season in the
+  three previous seasons from the first 60%: every skill beats the season-so-far rate (25-55% less error). 3P% and FT%
+  don't weigh recent games more (infinite half-life); 3PT volume, assists and rebounding react fastest.
+- Output internal_data/player_projections_<season>.json: "Team|Name" -> g (G/W/B from player_positions), gp, s
+  (skill -> [projected vs average opponent, vs a top-25 defense, this season raw, weight]), c (earlier seasons' raw
+  rates, current season only).
+- generate_leaderboard.attach_projections (after the cached loads) puts sp / s25 / sr / sg / sc on each player.
+  The player page's Skill Grades card becomes Skill Projections (lollipop chart sorted by percentile, grade tiles,
+  Expand: vs average opponent, vs top-25 defense, this season, last season, career line; vs position group or vs
+  all). Individual Stats -> Mode -> Skills: every player's grades / percentiles / projected values, strengths (75th+)
+  orange, weaknesses (25th-) blue, sortable, follows the region / conference / team filters.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
