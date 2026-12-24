@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-23T10:25:15
+Updated 2026-12-24T00:10:21
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -47,8 +47,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Hartnell | 2 | 13 | 0 | 0 |
 | Imperial Valley | 4 | 6 | 0 | 0 |
 | Irvine Valley | 7 | 3 | 0 | 0 |
-| LA Harbor | 10 | 1 | 0 | 0 |
-| LA Pierce | 13 | 2 | 0 | 0 |
+| LA Harbor | 11 | 1 | 0 | 0 |
+| LA Pierce | 14 | 2 | 0 | 0 |
 | LA Southwest | 7 | 7 | 0 | 0 |
 | LA Trade Tech | 9 | 3 | 0 | 0 |
 | LA Valley | 13 | 0 | 0 | 0 |
@@ -64,7 +64,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Merced | 0 | 10 | 0 | 0 |
 | Merritt | 0 | 5 | 1 | 0 |
 | MiraCosta | 13 | 0 | 0 | 0 |
-| Modesto | 3 | 8 | 0 | 0 |
+| Modesto | 3 | 9 | 0 | 0 |
 | Monterey Peninsula | 0 | 13 | 0 | 0 |
 | Moorpark | 15 | 0 | 0 | 0 |
 | Mt. San Antonio | 11 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Santiago Canyon | 14 | 0 | 0 | 0 |
 | Sequoias | 13 | 0 | 0 | 0 |
 | Shasta | 1 | 13 | 0 | 0 |
-| Sierra | 0 | 9 | 0 | 0 |
+| Sierra | 0 | 10 | 0 | 0 |
 | Siskiyous | 0 | 14 | 0 | 0 |
 | Skyline | 0 | 12 | 0 | 0 |
 | Solano | 3 | 11 | 0 | 0 |
@@ -111,7 +111,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 3 | 7 | 1 | 0 |
 | Yuba | 0 | 13 | 0 | 0 |
 
-## Games without real minutes (311)
+## Games without real minutes (313)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -426,3 +426,5 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-19 | Cuesta vs San Joaquin Delta Tournament | Cuesta: PLACEHOLDER (1 min), San Joaquin Delta: PLACEHOLDER (14 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_gysz.xml |
 | 2026-12-21 | Diablo Valley vs San Jose | Diablo Valley: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261221_1p1o.xml |
 | 2026-12-22 | American River vs Santa Rosa | Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261222_g8gk.xml |
+| 2026-12-22 | San Joaquin Delta vs Sierra | Sierra: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261222_zosl.xml |
+| 2026-12-23 | Modesto vs Sacramento City | Modesto: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261223_f3vs.xml |
