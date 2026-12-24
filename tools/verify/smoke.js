@@ -11,8 +11,8 @@ const want = process.argv.slice(2);
 const run = k => !want.length || want.includes(k);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
 const server = http.createServer((req, res) => {
-  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
-  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  let p; try { p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0])); } catch (e) { res.writeHead(400); return res.end(); }
+  if (!(p === ROOT || p.startsWith(ROOT + path.sep)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
@@ -98,8 +98,8 @@ async function tracker(b, base) {
 }
 
 (async () => {
-  await new Promise(r => server.listen(0, r));
-  const base = `http://localhost:${server.address().port}`;
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
   const b = await chromium.launch();
   try {
     if (run('leaderboard')) await leaderboard(b, base);

@@ -1531,13 +1531,21 @@ def rebuild(season: str, teams: set):
     subprocess.run([sys.executable, "generate_opponent_report.py", "--season", season, "--latest", "--only", *teams], check=False)
 
 
-def publish(season: str, label: str):
+# Built from the data by `rebuild` (relative to the repo root). When this run and GitHub both rebuilt them (the rebuild
+# after a merged PR, .github/workflows/rebuild.yml), the pull keeps this run's copy whole: merging two builds line by
+# line could leave a page half old, half new. Anything else that conflicts (box scores, the ledger, code) stops the push.
+NN_DIR = Path(__file__).resolve().parent.name
+GENERATED = ("index.html", "hof.html", "season_data", "poss/ratings.json", "poss/rosters.json", "poss/teams",
+             "poss/reports", f"{NN_DIR}/daily_ranks", f"{NN_DIR}/{DEFAULT_SEASON} Team Statistics")
+
+
+def publish(season: str, label: str) -> bool:
     """Commit and push what the run changed (box scores, stats, the leaderboard, the saved daily ranks, the tracker's
-    files), so the site and the iPad pick it up without a manual commit. Pulls first; on a merge conflict it stops
-    and leaves everything committed locally. --no-push skips it."""
+    files), so the site and the iPad pick it up without a manual commit. Pulls first; built files keep this run's
+    copy (GENERATED); any other conflict stops and leaves everything committed locally. --no-push skips it.
+    Returns False when nothing could be pushed (GitHub's rebuild job then fails visibly)."""
     root = Path(__file__).resolve().parent.parent
-    paths = [p for p in (Path(__file__).resolve().parent.name, "index.html", "season_data", "team_logos", "poss")
-             if (root / p).exists()]
+    paths = [p for p in (NN_DIR, "index.html", "hof.html", "season_data", "team_logos", "poss") if (root / p).exists()]
     git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
     page = root / "index.html"
     if page.exists() and page.stat().st_size < 1_000_000:   # the real page is ~8 MB: the build failed partway
@@ -1548,22 +1556,49 @@ def publish(season: str, label: str):
     git("add", "-A", "--", *paths)
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("\nNothing new to push.")
-        return
+        return True
     msg = f"{label} ({season}, {datetime.now():%Y-%m-%d %H:%M})"
     if git("commit", "-q", "-m", msg).returncode:
         print("\nPUSH SKIPPED: the commit failed; commit and push by hand.")
-        return
-    # -X ours: where both sides rebuilt the same generated file (this run and the GitHub rebuild after a merge,
-    # .github/workflows/rebuild.yml), keep this run's build; the next rebuild brings in anything it lacked
-    pull = git("pull", "--no-rebase", "--no-edit", "-X", "ours")
-    if pull.returncode:
-        git("merge", "--abort")
-        print("\nPUSH SKIPPED: pulling GitHub's changes conflicted. Your run is committed locally; "
-              "run `git pull`, fix the conflict, then `git push`.\n" + pull.stdout + pull.stderr)
-        return
-    push = git("push")
-    print(f"\nPushed: {msg}" if push.returncode == 0 else
-          "\nPUSH FAILED (committed locally; run `git push`):\n" + push.stderr)
+        return False
+    ours = git("rev-parse", "HEAD").stdout.strip()
+    gen = [g for g in GENERATED if (root / g).exists()]
+    is_gen = lambda f: any(f == g or f.startswith(g + "/") for g in gen)
+    for attempt in range(3):            # GitHub's rebuild may push in between: pull again and retry
+        pull = git("pull", "--no-rebase", "--no-edit")
+        if pull.returncode:
+            conflicted = [f for f in git("diff", "--name-only", "--diff-filter=U").stdout.splitlines() if f]
+            other = [f for f in conflicted if not is_gen(f)]
+            if not conflicted or other:
+                git("merge", "--abort")
+                print("\nPUSH SKIPPED: pulling GitHub's changes conflicted" + (f" in {', '.join(other[:5])}" if other else "")
+                      + ". Your run is committed locally; run `git pull`, fix the conflict, then `git push`.\n"
+                      + pull.stdout + pull.stderr)
+                return False
+            git("checkout", ours, "--", *gen)
+            git("add", "-A", "--", *gen)
+            if git("commit", "-q", "--no-edit").returncode:
+                git("merge", "--abort")
+                print("\nPUSH SKIPPED: couldn't finish the merge; run `git pull`, then `git push`.")
+                return False
+        elif git("rev-parse", "HEAD").stdout.strip() != ours:
+            # merged cleanly, but built files must still be one build: this run's, whole
+            git("checkout", ours, "--", *gen)
+            git("add", "-A", "--", *gen)
+            if git("diff", "--cached", "--quiet").returncode:
+                git("commit", "-q", "-m", "Keep this run's build of the site files")
+        if git("diff", "--quiet", ours, "HEAD", "--", f"{NN_DIR}/*.py").returncode:
+            print("\nGitHub had newer pipeline code than this run used: run `python scrape.py rebuild` again so the "
+                  "site is built with it.")
+        push = git("push")
+        if push.returncode == 0:
+            print(f"\nPushed: {msg}")
+            return True
+        if "rejected" not in push.stderr and "fetch first" not in push.stderr:
+            break
+        time.sleep(20)
+    print("\nPUSH FAILED (committed locally; run `git push`):\n" + push.stderr)
+    return False
 
 
 def build_parser():
@@ -1655,8 +1690,8 @@ def main(argv=None):
         teams = {t for k, g in state.games.items() if state.entry(k)["status"] in (COMPLETE, PARTIAL) for t in members_in(g)}
         print(f"Rebuilding from disk (no requests): {len(teams)} teams with box scores")
         rebuild(args.season, teams)
-        if not args.no_push:
-            publish(args.season, "scrape.py rebuild")
+        if not args.no_push and not publish(args.season, "scrape.py rebuild"):
+            return 1
         return 0
 
     fetcher = Fetcher(args.max_requests, browser=args.browser)
