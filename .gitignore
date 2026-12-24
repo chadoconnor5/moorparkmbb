@@ -8,3 +8,8 @@ Neural Network - Codex Optimized/*Box Score Screenshots/**/*.JPG
 
 # Box score pages that came back empty (scrape.py keeps them to diagnose; local only)
 Neural Network - Codex Optimized/scrape_state/*/unreadable/
+
+# Build caches (generate_leaderboard.py --cache) and Python bytecode: local only
+__pycache__/
+*.pyc
+Neural Network - Codex Optimized/internal_data/cache/

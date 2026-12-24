@@ -35,6 +35,7 @@ jobs:
         working-directory: "Neural Network - Codex Optimized"
         env:
           PYTHONUTF8: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           git config user.name "site-rebuild"
           git config user.email "site-rebuild@users.noreply.github.com"

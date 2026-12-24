@@ -1508,52 +1508,49 @@ def rebuild(season: str, teams: set):
     on Moorpark's schedule or in tracker_teams.txt (../poss/reports/, one current copy each). --no-rebuild skips it."""
     teams = sorted(t for t in teams)
     if not teams:
-        return
+        return []
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        # build on top of what GitHub already has (a merged fix, or the rebuild GitHub ran after it), so this run's
+        # push doesn't collide with that build. Git refuses without harm if it would touch tonight's unsaved files.
+        root = Path(__file__).resolve().parent.parent
+        pull = subprocess.run(["git", "-C", str(root), "pull", "--no-rebase", "--no-edit"], capture_output=True, text=True)
+        if pull.returncode:
+            subprocess.run(["git", "-C", str(root), "merge", "--abort"], capture_output=True)
+            print("  (couldn't pull GitHub's changes first; building from what's here)")
+    failed = []
+    step = lambda *cmd: failed.append(cmd[0]) if subprocess.run([sys.executable, *cmd], check=False).returncode else None
     print(f"\nRebuilding stats for {len(teams)} teams: {', '.join(teams)}")
-    subprocess.run([sys.executable, "generate_team_stats.py", "--season", season, "--teams", *teams], check=False)
+    step("generate_team_stats.py", "--season", season, "--teams", *teams)
     # every team, not just tonight's: each past game is re-graded against its opponent's current rating (ORtg/DRtg/
     # net, four factors, SOS, Opp/Pace Adjust), so a team's opponents move when it rises or slips
-    subprocess.run([sys.executable, "update_advanced_analytics.py", "--season", season, "--all"], check=False)
+    step("update_advanced_analytics.py", "--season", season, "--all")
     print("\nRebuilding every team's lineups from the play-by-play")
-    subprocess.run([sys.executable, "compute_pbp_lineups.py", "--season", season], check=False)
+    step("compute_pbp_lineups.py", "--season", season)
     print("\nRebuilding WAB and BPM for the season")
     # league-wide: WAB, WAB split sim, BPM, then BPR (box weights + play-by-play stints, needs this season's BPM pool)
     for script in ("calculate_wab.py", "compute_wab_sim.py", "compute_ccc_bpm.py", "compute_bpr.py"):
-        subprocess.run([sys.executable, script, "--season", season], check=False)
+        step(script, "--season", season)
     # Positions from the box scores (a player gets his once he has 5 games and 5 shots), before the leaderboard reads them
     print("\nUpdating positions from the box scores")
     pos = subprocess.run([sys.executable, "compute_positions_from_boxscore.py", "--season", season], check=False)
     if pos.returncode:
         print("  positions not updated (the step needs scikit-learn: pip install scikit-learn); the rest carries on")
     print("\nRebuilding the leaderboard (and the tracker's ratings / team files)")
-    subprocess.run([sys.executable, "generate_leaderboard.py", "--cache"], check=False)
+    step("generate_leaderboard.py", "--cache")
     print("\nUpdating scouting reports for the tracker")
-    subprocess.run([sys.executable, "generate_opponent_report.py", "--season", season, "--latest", "--only", *teams], check=False)
+    step("generate_opponent_report.py", "--season", season, "--latest", "--only", *teams)
+    if failed:
+        print(f"\nThese steps failed (look above for the error): {', '.join(failed)}")
+    return failed
 
 
-# Built from the data by `rebuild` (relative to the repo root). Two builders can overlap: the PC's run and GitHub's
-# rebuild after a merged PR (.github/workflows/rebuild.yml). GitHub's job never pushes over newer commits (they carry
-# their own, newer build). The PC's run keeps its own copy of these files whole when it pulls (merging two builds
-# line by line could leave a page half one, half the other); a conflict in anything else stops the push.
 NN_DIR = Path(__file__).resolve().parent.name
-
-
-def generated_paths(season: str):
-    s_ = season.replace("-", "_")
-    nn = lambda *p: [f"{NN_DIR}/{x}" for x in p]
-    return ["index.html", "hof.html", "season_data", "poss/ratings.json", "poss/rosters.json", "poss/teams",
-            "poss/reports"] + nn("daily_ranks", f"{season} Team Statistics", f"wab_results_{s_}.json",
-                                 f"wab_sim_split24_{s_}.json", f"internal_data/pbp_lineups/{season}",
-                                 f"internal_data/pbp_stints/{season}.json", f"internal_data/ccc_bpm_{s_}.json",
-                                 f"internal_data/ccc_bpr_{s_}.json", "internal_data/moorpark_onoff_adj.json",
-                                 f"internal_data/rate_rows_{s_}.json")
 
 
 def publish(season: str, label: str) -> bool:
     """Commit and push what the run changed (box scores, stats, the leaderboard, the saved daily ranks, the tracker's
-    files), so the site and the iPad pick it up without a manual commit. Pulls first; built files keep this run's
-    copy (generated_paths); any other conflict stops and leaves everything committed locally. --no-push skips it.
-    Returns False when nothing could be pushed (GitHub's rebuild job then fails visibly)."""
+    files), so the site and the iPad pick it up without a manual commit. Pulls first; on a merge conflict it stops
+    and leaves everything committed locally. --no-push skips it. Returns False when nothing could be pushed."""
     root = Path(__file__).resolve().parent.parent
     paths = [p for p in (NN_DIR, "index.html", "hof.html", "season_data", "team_logos", "poss") if (root / p).exists()]
     git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
@@ -1571,70 +1568,32 @@ def publish(season: str, label: str) -> bool:
     if git("commit", "-q", "-m", msg).returncode:
         print("\nPUSH SKIPPED: the commit failed; commit and push by hand.")
         return False
-    ours = git("rev-parse", "HEAD").stdout.strip()
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
-    in_ci = os.environ.get("GITHUB_ACTIONS") == "true"
-    push = None
-    for attempt in range(3):            # the other builder may push in between: look again and retry
-        if in_ci:
-            git("fetch", "-q", "origin", branch)
-            if git("merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD").returncode:
-                print("\nNot pushing: main got newer commits while this rebuilt (a scrape or another merge), and they "
-                      "carry their own build.")
-                return True
-        else:
-            ok, why = _pull_keep_build(git, ours, season)
-            if not ok:
-                print(why)
-                return False
-        push = git("push", "origin", f"HEAD:{branch}")
-        if push.returncode == 0:
-            print(f"\nPushed: {msg}")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # GitHub's rebuild after a merge (.github/workflows/rebuild.yml): if main moved while it built (a scrape or
+        # another merge, each pushing or queuing its own build), pushing this older build would undo theirs
+        fetch = git("fetch", "-q", "origin", branch)
+        if fetch.returncode:
+            print("\nPUSH FAILED: couldn't fetch main:\n" + fetch.stderr)
+            return False
+        anc = git("merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD").returncode
+        if anc == 1:
+            print("\nNot pushing: main got newer commits while this rebuilt; they carry or queue their own build.")
             return True
-        if "rejected" not in push.stderr and "fetch first" not in push.stderr:
-            break
-        time.sleep(20)
-    print("\nPUSH FAILED (committed locally; run `git push`):\n" + (push.stderr if push else ""))
-    return False
-
-
-def _pull_keep_build(git, ours: str, season: str):
-    """Pull GitHub's commits into this run's commit `ours`, keeping this run's built files whole. Returns (ok, message)."""
-    before = git("rev-parse", "HEAD").stdout.strip()
-    pull = git("pull", "--no-rebase", "--no-edit")
-    gen = [g for g in generated_paths(season) if git("cat-file", "-e", f"{ours}:{g}").returncode == 0]
-    is_gen = lambda f: any(f == g or f.startswith(g + "/") for g in generated_paths(season))
-    if pull.returncode:
-        conflicted = [f for f in git("diff", "--name-only", "--diff-filter=U").stdout.splitlines() if f]
-        other = [f for f in conflicted if not is_gen(f)]
-        if not conflicted or other:
-            git("merge", "--abort")
-            return False, ("\nPUSH SKIPPED: pulling GitHub's changes conflicted" + (f" in {', '.join(other[:5])}" if other else "")
-                           + ". Your run is committed locally; run `git pull`, fix the conflict, then `git push`.\n"
-                           + pull.stdout + pull.stderr)
-    if git("rev-parse", "HEAD").stdout.strip() == before and not pull.returncode:
-        return True, ""                  # nothing new on GitHub
-    # this run's build, whole: restore (no overlay) also drops files only the other build wrote
-    if gen and git("restore", f"--source={ours}", "--staged", "--worktree", "--", *gen).returncode:
-        git("merge", "--abort")
-        return False, "\nPUSH SKIPPED: couldn't keep this run's built files; run `git pull`, fix it, then `git push`."
-    if git("diff", "--name-only", "--diff-filter=U").stdout.strip() or \
-            git("grep", "--cached", "-q", "-e", "^<<<<<<< ", "--", *gen).returncode == 0:
-        git("merge", "--abort")
-        return False, "\nPUSH SKIPPED: a conflict was left in the built files; run `git pull`, fix it, then `git push`."
-    if pull.returncode:
-        done = git("commit", "-q", "--no-edit")
-    elif git("diff", "--cached", "--quiet").returncode:
-        done = git("commit", "-q", "-m", "Keep this run's build of the site files")
+        if anc:
+            print("\nPUSH FAILED: couldn't compare with main.")
+            return False
     else:
-        done = None
-    if done is not None and done.returncode:
-        return False, "\nPUSH SKIPPED: couldn't finish the merge; run `git pull`, then `git push`."
-    newer = [f for f in git("diff", "--name-only", ours, "HEAD").stdout.splitlines() if f and not is_gen(f)]
-    if newer:
-        print(f"\nGitHub had {len(newer)} newer file(s) this build didn't use (e.g. {', '.join(newer[:3])}): run "
-              "`python scrape.py rebuild` again so the site is built with them.")
-    return True, ""
+        pull = git("pull", "--no-rebase", "--no-edit")
+        if pull.returncode:
+            git("merge", "--abort")
+            print("\nPUSH SKIPPED: pulling GitHub's changes conflicted. Your run is committed locally; "
+                  "run `git pull`, fix the conflict, then `git push`.\n" + pull.stdout + pull.stderr)
+            return False
+    push = git("push", "origin", f"HEAD:{branch}")
+    print(f"\nPushed: {msg}" if push.returncode == 0 else
+          "\nPUSH FAILED (committed locally; run `git push`):\n" + push.stderr)
+    return push.returncode == 0
 
 
 def build_parser():
@@ -1725,7 +1684,10 @@ def main(argv=None):
         # every team with a box score saved this season, from what's on disk: no request to the site
         teams = {t for k, g in state.games.items() if state.entry(k)["status"] in (COMPLETE, PARTIAL) for t in members_in(g)}
         print(f"Rebuilding from disk (no requests): {len(teams)} teams with box scores")
-        rebuild(args.season, teams)
+        failed = rebuild(args.season, teams)
+        if failed and os.environ.get("GITHUB_ACTIONS") == "true":
+            print("Not pushing a partial build from GitHub.")
+            return 1
         if not args.no_push and not publish(args.season, "scrape.py rebuild"):
             return 1
         return 0

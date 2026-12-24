@@ -805,11 +805,11 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - **Rebuild after merge**: `.github/workflows/rebuild.yml` runs `python scrape.py rebuild` on GitHub when a PR merges
   to main (and by hand from the Actions tab). It reads only the repo: no request to the state site. It pushes the
   built site like the PC does.
-- **publish() and two builders**: the pull before the push keeps this run's copy of every built file whole (GENERATED
-  in scrape.py: index.html, hof.html, season_data, poss/ratings.json, poss/rosters.json, poss/teams, poss/reports,
-  daily_ranks, the season's Team Statistics), so a page is never half one build, half the other. A conflict in
-  anything else (box scores, the ledger, code) stops the push as before. If the pull brought newer pipeline code, it
-  says to run `python scrape.py rebuild` again. `rebuild` exits 1 when nothing could be pushed.
+- **Two builders (the PC and GitHub)**: on the PC, `rebuild` first pulls GitHub's changes (git refuses without harm
+  if they'd touch tonight's unsaved files), so it builds on top of GitHub's last build and the push merges cleanly;
+  any conflict still stops the push as before. On GitHub, publish() doesn't push if main moved during the build (a
+  scrape or another merge pushes or queues its own build), and the job fails if a build step failed or the push or
+  fetch failed. `rebuild` exits 1 when nothing could be pushed. Build caches and __pycache__ are in .gitignore.
 - **Weekly checks** (tools/weekly/, read the repo only): `data_health.py` (next opponents without a report, games
   missing a box, schedule copies that conflict, roster gaps, .bak files) and `south_resume.py` (the South
   non-conference resume check-in: 8 measures ranked within the South, average rank, adjacent head-to-head tiebreak).
