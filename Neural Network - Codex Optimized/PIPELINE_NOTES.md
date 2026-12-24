@@ -796,6 +796,26 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - When adding new teams or seasons, update folder structure accordingly.
 - If you encounter errors, check for missing or malformed JSON files in the schedules/statistics folders.
 
+## Checking, publishing and weekly checks (12/24/2026)
+- **Verify skill** (`.claude/skills/verify/SKILL.md`), run before every PR that changes the site, tracker, reports or
+  pipeline: `generate_leaderboard.py --fast` (about 2 min), `node tools/verify/smoke.js` (leaderboard + tracker in
+  Chromium: every season's conference list, every view and Misc tab, each Team Stats mode's team click, a play, Set
+  score, every tracker tab; fails on any JavaScript error), `python3 tools/verify/report_check.py` (builds reports, checks
+  the Advanced tables sit on one page), then `/code-review`.
+- **Rebuild after merge**: `.github/workflows/rebuild.yml` runs `python scrape.py rebuild` on GitHub when a PR merges
+  to main (and by hand from the Actions tab). It reads only the repo: no request to the state site. It pushes the
+  built site like the PC does.
+- **publish() and two builders**: the pull before the push keeps this run's copy of every built file whole (GENERATED
+  in scrape.py: index.html, hof.html, season_data, poss/ratings.json, poss/rosters.json, poss/teams, poss/reports,
+  daily_ranks, the season's Team Statistics), so a page is never half one build, half the other. A conflict in
+  anything else (box scores, the ledger, code) stops the push as before. If the pull brought newer pipeline code, it
+  says to run `python scrape.py rebuild` again. `rebuild` exits 1 when nothing could be pushed.
+- **Weekly checks** (tools/weekly/, read the repo only): `data_health.py` (next opponents without a report, games
+  missing a box, schedule copies that conflict, roster gaps, .bak files) and `south_resume.py` (the South
+  non-conference resume check-in: 8 measures ranked within the South, average rank, adjacent head-to-head tiebreak).
+- Rules and principles moved out of this file: root CLAUDE.md (index), docs/SECURITY.md, docs/PRODUCT.md,
+  docs/DESIGN.md.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
