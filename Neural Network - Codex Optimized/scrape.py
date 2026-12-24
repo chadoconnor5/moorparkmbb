@@ -1543,6 +1543,8 @@ def rebuild(season: str, teams: set):
     pos = subprocess.run([sys.executable, "compute_positions_from_boxscore.py", "--season", season], check=False)
     if pos.returncode:
         print("  positions not updated (the step needs scikit-learn: pip install scikit-learn); the rest carries on")
+    print("\nProjecting player skills (career, opponent-adjusted)")
+    step("compute_player_projections.py", "--season", season)
     print("\nRebuilding the leaderboard (and the tracker's ratings / team files)")
     step("generate_leaderboard.py", "--cache")
     print("\nUpdating scouting reports for the tracker")

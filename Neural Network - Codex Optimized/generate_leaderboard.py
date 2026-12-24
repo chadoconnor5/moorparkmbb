@@ -1656,6 +1656,36 @@ def _adv_clean_needed(stats_dir, games: int) -> int:
     return min(18, max(1, math.ceil(games * 18 / 28)))
 
 
+# Player skill projections (compute_player_projections.py, 12/24/2026): per skill, the projection vs an average
+# opponent (sp), vs a top-25 defense (s25) and this season's raw rate (sr), in PROJ_SKILLS order; sg = guard / wing /
+# big; sc = earlier seasons' raw rates for a returner. Attached after the (cached) loads so a refit shows at once.
+PROJ_SKILLS = ["pts", "p3", "p2", "ft", "r3", "orb", "drb", "ast", "tov", "stl", "blk", "pf"]
+
+
+def attach_projections(players, season, career=False):
+    path = Path(f"internal_data/player_projections_{season.replace('-', '_')}.json")
+    if not path.exists():
+        return 0
+    data = json.load(open(path, encoding="utf-8"))["players"]
+    key = lambda team, name: (team, re.sub(r"[^a-z0-9]+", "", name.lower()))
+    by = {key(*k.split("|", 1)): v for k, v in data.items()}
+    r1 = lambda v: None if v is None else round(v, 1)
+    n = 0
+    for p in players:
+        rec = by.get(key(p.get("school", ""), re.sub(r"^#\d+\s+", "", p.get("_raw_name") or p.get("name", ""))))
+        if not rec:
+            continue
+        s = rec["s"]
+        p["sg"] = rec["g"]
+        p["sp"] = [r1((s.get(k) or [None])[0]) for k in PROJ_SKILLS]
+        p["s25"] = [r1((s.get(k) or [None, None])[1]) for k in PROJ_SKILLS]
+        p["sr"] = [r1((s.get(k) or [None, None, None])[2]) for k in PROJ_SKILLS]
+        if career and rec.get("c"):
+            p["sc"] = {yr: [r1(v.get(k)) for k in PROJ_SKILLS] for yr, v in rec["c"].items()}
+        n += 1
+    return n
+
+
 def load_players(stats_dir=None):
     """Load all qualified players from all teams."""
     if stats_dir is None:
@@ -7929,6 +7959,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     <select id="ind-mode-select" onchange="onIndModeChange(this.value)">
       <option value="basic" selected>Basic</option>
       <option value="advanced">Advanced</option>
+      <option value="skills">Skills</option>
     </select>
   </div>
 </div>
@@ -8034,6 +8065,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
 </table>
 </div>
 </div>
+<div id="skills-view" style="display:none"></div>
 <div id="adv-view" style="display:none">
 <div style="display:flex;justify-content:center">
 <div class="table-wrap" style="width:auto;min-width:0;border:1px solid #bbb">
@@ -11120,6 +11152,15 @@ function onIndModeChange(mode) {{
   const advTabs = document.getElementById('ind-adv-tabs');
   const basicView = document.getElementById('basic-view');
   const advView = document.getElementById('adv-view');
+  const skView = document.getElementById('skills-view');
+  if (skView) skView.style.display = mode === 'skills' ? '' : 'none';
+  if (mode === 'skills') {{
+    if (advTabs) advTabs.style.display = 'none';
+    basicView.style.display = 'none';
+    advView.style.display = 'none';
+    renderSkills(getFilteredPlayers());
+    return;
+  }}
   if (mode === 'advanced') {{
     if (advTabs) advTabs.style.display = '';
     basicView.style.display = 'none';
@@ -11629,6 +11670,7 @@ function renderAdv(data, catKey) {{
 }}
 
 function refreshIndividual() {{
+  if (indMode === 'skills') {{ renderSkills(getFilteredPlayers()); return; }}
   if (indMode === 'advanced' && indCat !== null) {{
     renderAdv(getFilteredPlayers(), indCat);
   }} else if (indMode !== 'advanced') {{
@@ -14362,6 +14404,7 @@ function __sgPct(sorted, v, low) {{
   return Math.round(100 * (below + 0.5 * eq) / sorted.length);
 }}
 function __ppSkillGrades(p) {{
+  if (p && p.sp) return __ppSkillProj(p);     // the projections; the season-only grades below for seasons without them
   if (!p || (p.gp || 0) < 5) return '';
   const C = __sgCtx(); if (C.n < 50) return '';
   const tiles = C.S.map(({{ s, a, b }}) => {{
@@ -14378,6 +14421,136 @@ function __ppSkillGrades(p) {{
   if (!tiles) return '';
   return '<div class="pp-card" style="width:900px;max-width:100%"><div class="pp-sub">Skill Grades <small>(percentile among ' + C.n + ' qualified players: 5+ games, 10+ MPG · shooting projected · turnovers and fouls as rates)</small></div>'
     + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">' + tiles + '</div></div>';
+}}
+
+// ── Skill projections (12/24/2026, compute_player_projections.py) ─────────────────────────────────────────────────
+// p.sp: each skill projected vs an average opponent (career, recent games weighted, opponent-adjusted, prior by
+// position); p.s25 vs a top-25 defense; p.sr this season's raw rate; p.sg G/W/B; p.sc earlier seasons (returners).
+// Percentiles among players with 5+ games, against his position group (guards / wings / bigs) or everyone.
+const SK = [
+  ['pts', 'Scoring Volume', v => v.toFixed(1) + ' pts/100', 0],
+  ['p3', '3PT Shooting', v => v.toFixed(1) + '%', 0],
+  ['p2', '2PT Shooting', v => v.toFixed(1) + '%', 0],
+  ['ft', 'Free Throws', v => v.toFixed(1) + '%', 0],
+  ['r3', '3PT Volume', v => v.toFixed(1) + ' 3PA/100', 0],
+  ['orb', 'Off Rebounding', v => v.toFixed(1) + '% OR%', 0],
+  ['drb', 'Def Rebounding', v => v.toFixed(1) + '% DR%', 0],
+  ['ast', 'Assists', v => v.toFixed(1) + '% AST%', 0],
+  ['tov', 'Turnovers', v => v.toFixed(1) + '% TO%', 1],
+  ['stl', 'Steals', v => v.toFixed(1) + ' /100 poss', 0],
+  ['blk', 'Blocks', v => v.toFixed(1) + '% BLK%', 0],
+  ['pf', 'Fouls', v => v.toFixed(1) + ' per 40', 1]];
+const SK_EXTRA = [['obpr', 'Offensive Impact', v => (v > 0 ? '+' : '') + v.toFixed(2) + ' OBPR'], ['dbpr', 'Defensive Impact', v => (v > 0 ? '+' : '') + v.toFixed(2) + ' DBPR']];
+const SK_GROUP = {{ G: 'Guards', W: 'Wings', B: 'Bigs' }};
+let skCmp = 'pos', skShow = 'grade', skSortCol = 'pts', skOpen = null;
+let __SK_MEMO = null;
+function __skCtx() {{
+  const all = activeFullPlayerData();
+  if (__SK_MEMO && __SK_MEMO.all === all) return __SK_MEMO;
+  const pool = all.filter(p => p.sp && p.q !== 0 && (p.gp || 0) >= 5);
+  const srt = arr => arr.filter(v => v != null && isFinite(v)).sort((a, b) => a - b);
+  const by = {{}};
+  ['all', 'G', 'W', 'B'].forEach(g => {{
+    const pp = g === 'all' ? pool : pool.filter(p => p.sg === g);
+    by[g] = {{ n: pp.length, sk: SK.map((s, i) => srt(pp.map(p => p.sp[i]))), ex: SK_EXTRA.map(e => srt(pp.map(p => p[e[0]]))) }};
+  }});
+  __SK_MEMO = {{ all, by }};
+  return __SK_MEMO;
+}}
+function __skPool(p) {{ const C = __skCtx(); return skCmp === 'pos' && p.sg && C.by[p.sg].n >= 30 ? C.by[p.sg] : C.by.all; }}
+function __skPcts(p) {{
+  const P = __skPool(p);
+  const rows = SK.map((s, i) => ({{ k: s[0], lab: s[1], fmt: s[2], v: p.sp[i], pc: __sgPct(P.sk[i], p.sp[i], s[3]), i }}));
+  SK_EXTRA.forEach((e, j) => {{ if (p[e[0]] != null) rows.push({{ k: e[0], lab: e[1], fmt: e[2], v: p[e[0]], pc: __sgPct(P.ex[j], p[e[0]], 0), i: -1 }}); }});
+  return rows.filter(r => r.pc != null);
+}}
+const __skHue = pc => pc >= 75 ? '#ea580c' : pc <= 25 ? '#2563eb' : '#94a3b8';
+function __skFind(name, school) {{ return activeFullPlayerData().find(x => x.name === name && x.school === school); }}
+function __skRedraw(name, school) {{
+  const el = document.getElementById('sk-card'); const p = __skFind(name, school);
+  if (el && p) el.outerHTML = __ppSkillProj(p);
+}}
+function __skLolli(rows) {{
+  const s = rows.slice().sort((a, b) => b.pc - a.pc), W = 860, L = 150, R = 70, H = 22;
+  const x = pc => L + (W - L - R) * pc / 100;
+  let g = '<svg viewBox="0 0 ' + W + ' ' + (s.length * H + 26) + '" style="width:100%;max-width:' + W + 'px;display:block;font-family:inherit">';
+  [0, 25, 50, 75, 100].forEach(t => {{ g += '<line x1="' + x(t) + '" x2="' + x(t) + '" y1="4" y2="' + (s.length * H + 6) + '" stroke="#e5e7eb"/><text x="' + x(t) + '" y="' + (s.length * H + 20) + '" font-size="10" fill="#888" text-anchor="middle">' + t + '</text>'; }});
+  s.forEach((r, j) => {{
+    const y = 14 + j * H, c = __skHue(r.pc);
+    g += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" font-size="11.5" text-anchor="end" fill="#222">' + r.lab + '</text>'
+      + '<line x1="' + x(0) + '" x2="' + x(r.pc) + '" y1="' + y + '" y2="' + y + '" stroke="' + c + '" stroke-width="3"/>'
+      + '<circle cx="' + x(r.pc) + '" cy="' + y + '" r="6.5" fill="' + c + '"/>'
+      + '<text x="' + (W - R + 10) + '" y="' + (y + 4) + '" font-size="11.5" font-weight="700" fill="' + __sgCol(__sgGrade(r.pc)) + '">' + __sgGrade(r.pc) + ' <tspan fill="#888" font-weight="400">' + r.pc + '</tspan></text>';
+  }});
+  return g + '</svg>';
+}}
+function __skCareer(p, r) {{
+  // earlier seasons' raw rates, this season's, then the projection
+  const pts = [];
+  Object.keys(p.sc || {{}}).sort().forEach(yr => {{ const v = p.sc[yr][r.i]; if (v != null) pts.push([yr.slice(2, 4) + '-' + yr.slice(5), v, 0]); }});
+  if (!pts.length && p.sr[r.i] != null) pts.push(['This season', p.sr[r.i], 0]);
+  pts.push(['Projection', r.v, 1]);
+  if (pts.length < 2) return '';
+  const W = 420, H = 130, L = 46, B = 24, vs = pts.map(q => q[1]), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * 0.15 || 1;
+  const x = i => L + (W - L - 44) * (pts.length === 1 ? 0.5 : i / (pts.length - 1)), y = v => 8 + (H - B - 8) * (1 - (v - lo + pad) / (hi - lo + 2 * pad));
+  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px">';
+  g += '<polyline fill="none" stroke="#1a1f2e" stroke-width="2" points="' + pts.map((q, i) => x(i) + ',' + y(q[1])).join(' ') + '"/>';
+  pts.forEach((q, i) => {{ g += '<circle cx="' + x(i) + '" cy="' + y(q[1]) + '" r="4.5" fill="' + (q[2] ? '#ea580c' : '#1a1f2e') + '"/><text x="' + x(i) + '" y="' + (y(q[1]) - 8) + '" font-size="10" text-anchor="middle">' + q[1].toFixed(1) + '</text><text x="' + x(i) + '" y="' + (H - 6) + '" font-size="10" text-anchor="middle" fill="#666">' + q[0] + '</text>'; }});
+  return g + '</svg>';
+}}
+function __ppSkillProj(p) {{
+  const rows = __skPcts(p);
+  if (!rows.length) return '';
+  const P = __skPool(p), grpLab = skCmp === 'pos' && P !== __skCtx().by.all ? SK_GROUP[p.sg] : 'all players';
+  const nm = JSON.stringify(p.name).replace(/"/g, '&quot;'), sc = JSON.stringify(p.school).replace(/"/g, '&quot;');
+  const btn = (on, lab, js) => '<button onclick="' + js + ';__skRedraw(' + nm + ',' + sc + ')" style="padding:3px 10px;margin-left:4px;border-radius:5px;cursor:pointer;font-size:0.75rem;border:1px solid #1a1f2e;background:' + (on ? '#1a1f2e' : '#fff') + ';color:' + (on ? '#fff' : '#1a1f2e') + '">' + lab + '</button>';
+  const tiles = rows.map(r => {{
+    const g = __sgGrade(r.pc), open = skOpen === r.k;
+    return '<div onclick="skOpen=' + (open ? 'null' : "'" + r.k + "'") + ';__skRedraw(' + nm + ',' + sc + ')" style="cursor:pointer;border:1px solid ' + (open ? '#1a1f2e' : '#e3e6ee') + ';border-radius:6px;padding:6px 9px;text-align:left;border-left:4px solid ' + __skHue(r.pc) + '">'
+      + '<div style="font-size:0.75rem;font-weight:700">' + r.lab + '</div>'
+      + '<div style="font-size:1.5rem;font-weight:800;line-height:1.15;color:' + __sgCol(g) + '">' + g + '</div>'
+      + '<div style="font-size:0.7rem;color:#444">' + r.fmt(r.v) + ' · ' + __sgOrd(r.pc) + ' pct</div>'
+      + (r.i >= 0 ? '<div style="font-size:0.66rem;color:#889">' + (open ? '▲ close' : '▼ expand') + '</div>' : '') + '</div>';
+  }}).join('');
+  let detail = '';
+  const o = rows.find(r => r.k === skOpen && r.i >= 0);
+  if (o) {{
+    const c = (lab, v) => '<div style="padding:4px 12px;border-right:1px solid #eee"><div style="font-size:0.7rem;color:#666">' + lab + '</div><div style="font-weight:700">' + (v == null ? '—' : o.fmt(v)) + '</div></div>';
+    const yrs = Object.keys(p.sc || {{}}).sort(), car = yrs.length ? yrs.map(y => p.sc[y][o.i]).filter(v => v != null) : [];
+    detail = '<div style="margin-top:10px;border:1px solid #e3e6ee;border-radius:6px;padding:8px"><div style="font-weight:700;margin-bottom:4px">' + o.lab + '</div>'
+      + '<div style="display:flex;flex-wrap:wrap">' + c('Projected vs average opponent', o.v) + c('Projected vs a top-25 defense', p.s25[o.i]) + c('This season (raw)', p.sr[o.i])
+      + (car.length > 1 ? c('Last season (raw)', car[car.length - 2]) : '') + '</div>' + __skCareer(p, o) + '</div>';
+  }}
+  return '<div class="pp-card" id="sk-card" style="width:900px;max-width:100%"><div class="pp-sub" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">Skill Projections'
+    + '<small style="flex:1">(percentile vs ' + grpLab + ' with 5+ games · projected from his career: recent games weighted, adjusted for opponents · OBPR / DBPR as they stand)</small>'
+    + btn(skCmp === 'pos', 'vs ' + (SK_GROUP[p.sg] || 'position'), "skCmp='pos'") + btn(skCmp === 'all', 'vs all', "skCmp='all'") + '</div>'
+    + __skLolli(rows)
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px">' + tiles + '</div>' + detail + '</div>';
+}}
+// Individual Stats -> Mode: Skills. Every filtered player's projected skills as grades, percentiles or values;
+// strengths (75th pct+) orange, weaknesses (25th and below) blue. Click a column to sort.
+function renderSkills(list) {{
+  const el = document.getElementById('skills-view'); if (!el) return;
+  const ps = list.filter(p => p.sp && (p.gp || 0) >= 5);
+  const pc = (p, i) => __sgPct(__skPool(p).sk[i], p.sp[i], SK[i][3]);
+  const si = SK.findIndex(s => s[0] === skSortCol);
+  ps.sort((a, b) => si < 0 ? 0 : skShow === 'value' ? (SK[si][3] ? a.sp[si] - b.sp[si] : b.sp[si] - a.sp[si]) : (pc(b, si) ?? -1) - (pc(a, si) ?? -1));
+  const btn = (cur, k, lab, v) => '<button onclick="' + v + "='" + k + "'" + ';refreshIndividual()" style="padding:4px 12px;margin:0 3px;border-radius:5px;cursor:pointer;font-size:0.8rem;font-weight:' + (cur === k ? 700 : 500) + ';border:1px solid #1a1f2e;background:' + (cur === k ? '#1a1f2e' : '#fff') + ';color:' + (cur === k ? '#fff' : '#1a1f2e') + '">' + lab + '</button>';
+  let h = '<div style="text-align:center;margin:6px 0 4px">' + btn(skShow, 'grade', 'Grades', 'skShow') + btn(skShow, 'pct', 'Percentiles', 'skShow') + btn(skShow, 'value', 'Projected', 'skShow')
+    + '<span style="display:inline-block;width:18px"></span>' + btn(skCmp, 'pos', 'vs position', 'skCmp') + btn(skCmp, 'all', 'vs all', 'skCmp') + '</div>'
+    + '<div style="text-align:center;font-size:0.75rem;color:#666;margin-bottom:6px">Each skill projected from the player\\'s career (recent games weighted, adjusted for opponents, per possession). Orange: 75th percentile or better; blue: 25th or worse. Click a column to sort.</div>'
+    + '<div style="display:flex;justify-content:center"><div class="table-wrap" style="width:auto;min-width:0;border:1px solid #bbb"><table style="width:auto"><thead><tr><th>#</th><th>Name</th><th>School</th><th>Pos</th><th>GP</th>'
+    + SK.map(s => '<th style="cursor:pointer' + (s[0] === skSortCol ? ';background:#1a1f2e;color:#fff' : '') + '" onclick="skSortCol=\\'' + s[0] + '\\';refreshIndividual()">' + s[1].replace(' Shooting', '').replace('Off Rebounding', 'OReb').replace('Def Rebounding', 'DReb').replace('Scoring Volume', 'Scoring') + '</th>').join('') + '</tr></thead><tbody>';
+  ps.slice(0, 400).forEach((p, j) => {{
+    h += '<tr><td>' + (j + 1) + '</td><td' + (p.school === 'Moorpark' ? ' style="background:#ffe599"' : '') + '>' + playerLink(p.name, p.school, null, p.pos) + '</td><td>' + teamPageLink(p.school, 'color:inherit;text-decoration:none', p.school) + '</td><td>' + (p.sg || '') + '</td><td>' + p.gp + '</td>'
+      + SK.map((s, i) => {{
+        const q = pc(p, i); if (q == null) return '<td>—</td>';
+        const bg = q >= 75 ? '#fed7aa' : q <= 25 ? '#bfdbfe' : '';
+        const t = skShow === 'grade' ? __sgGrade(q) : skShow === 'pct' ? q : s[2](p.sp[i]).split(' ')[0];
+        return '<td style="text-align:center;' + (bg ? 'background:' + bg : '') + '">' + t + '</td>';
+      }}).join('') + '</tr>';
+  }});
+  el.innerHTML = h + '</tbody></table></div></div>' + (ps.length > 400 ? '<div style="text-align:center;font-size:0.75rem;color:#666">Top 400 shown: filter by conference or team for the rest.</div>' : '');
 }}
 
 function __ppBoxRates(p) {{
@@ -17580,6 +17753,7 @@ def main():
     print("Loading current-season datasets...")
     players = dataset("2627_players", lambda: load_players())
     print(f"  {len(players)} players qualify (30% minutes threshold)")
+    print(f"  {attach_projections(players, '2026-27', career=True)} players with skill projections")
     teams = dataset("2627_teams", lambda: load_teams())
     log_count("teams", teams)
     height_data = dataset("2627_height", lambda: load_height_data(teams))
@@ -17871,6 +18045,7 @@ def main():
                     "playoff_players": dataset(f"{key}_playoff_players", lambda d=stats_dir: load_subset_players(d, "playoffs")),
                 },
             }
+            attach_projections(loaded[key]["players"], label)
             game_boxes[key] = dataset(f"{key}_boxes", lambda d=stats_dir: build_game_boxes(d))
             team_rosters[key] = dataset(f"{key}_rosters", lambda d=stats_dir: load_full_rosters(d))
             conf_ff[key] = dataset(f"{key}_conf_ff", lambda d=stats_dir: build_conference_four_factors(d))
