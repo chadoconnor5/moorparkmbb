@@ -415,6 +415,13 @@ def ensure_team_index(state: State, fetcher: Fetcher):
     print(f"  {len(state.teams)} teams")
 
 
+# A team page's label for a game that names a tournament, not the opponent: (season, team, date label, page label)
+# -> opponent. Santa Monica's page lists its 12/5/2026 game with Cerritos as "Citrus College Classic".
+PAGE_OPPONENT_FIXES = {
+    ("2026-27", "Santa Monica", "Dec 05", "Citrus College Classic"): "Cerritos",
+}
+
+
 def sync_team(state: State, fetcher: Fetcher, team: str) -> list:
     """Fetch one team's schedule page, merge it into the master schedule, and
     rewrite that team's schedule.json. Returns the keys of the games on the page."""
@@ -428,6 +435,9 @@ def sync_team(state: State, fetcher: Fetcher, team: str) -> list:
     rows = []
     for raw in parser.games:
         row = game_row(raw)
+        fix = PAGE_OPPONENT_FIXES.get((state.season, team, row["date"], row["opponent"].strip()))
+        if fix:
+            row.update(opponent=fix, home_away="neutral", location_tag="vs")
         rows.append(row)
         d = label_to_date(state.season, row["date"])
         if d is None:
@@ -519,6 +529,74 @@ def seed_from_typed(state: State):
             n += 1
         state.teams[team]["synced"] = now_iso()
     print(f"Master schedule from the typed-in schedules: {len(state.games)} games ({n} team rows), no requests")
+
+
+def sync_typed_rows(state: State):
+    """Bring games added to the typed-in schedules ("<season> Schedule Screenshots/...") into the live copies
+    ("<season> Teams Schedules/...", which the stats, tracker and reports read). The live copy is made once from the
+    typed one (seed_from_typed), so games typed in later never reached it: Miramar's 12/21 game with Moorpark and
+    LA Southwest's 11/27 game with Ventura were missing until 12/24/2026. No requests. For each typed game:
+    - the live copy has it that day (same opponent): nothing;
+    - the live copy has nothing that day and the game's box score is saved for this team: the row is added with
+      the box's result and link (then sync_team keeps it even if the site's page leaves it out). A typed game with
+      no saved box is left to the site's page, so a cancelled or moved game doesn't come back;
+    - the live copy has another name that day (a different team, or a placeholder such as a tournament's name):
+      left alone and listed to check (renaming it would split it from its saved box folder and ledger entry)."""
+    from assemble_schedules import canon, is_scrimmage
+    changed, conflicts, added = 0, [], set()
+    for team in sorted(state.teams):
+        src = Path(f"{state.season} Schedule Screenshots") / state.teams[team]["conference"] / team / "schedule.json"
+        path = team_dir(state, team) / "schedule.json"
+        if not src.exists() or not path.exists():
+            continue
+        live = json.load(open(path))
+        rows = live.get("games", [])
+        dirty = False
+        for t in json.load(open(src)).get("games", []):
+            d = label_to_date(state.season, t.get("date", ""))
+            opp = (t.get("opponent") or "").strip()
+            if d is None or not opp or opp.upper() in ("TBA", "TBD") or is_scrimmage(t["date"]):
+                continue
+            day = [r for r in rows if label_to_date(state.season, r.get("date", "")) == d]
+            co = canon(opp)
+            if any((r.get("opponent") or "").strip() == opp or (co and canon(r.get("opponent") or "") == co) for r in day):
+                continue
+            if not day:
+                bdir = box_folder(state, team, t["date"], opp)
+                bfile = bdir / f"{bdir.name}.json"
+                if not bfile.exists():
+                    continue          # not played, or its box isn't saved: the site's page decides (cancelled games stay out)
+                score = json.load(open(bfile)).get("score") or {}
+                mine = score.get(team)
+                theirs = next((v for k, v in score.items() if k != team), None)
+                mine, theirs = (int(x) if str(x).isdigit() else None for x in (mine, theirs))
+                g = next((g for g in state.games.values() if g["date"] == d.isoformat() and team in g["names"]
+                          and any(n != team and (n == opp or canon(n) == co) for n in g["names"])), None)
+                if mine is None or theirs is None or mine == theirs or not g or not g.get("boxscore_url"):
+                    conflicts.append(f"{team} {t['date']}: typed {opp}, box saved but its score or game is missing")
+                    continue
+                row = {k: t.get(k, "") for k in ("date", "opponent", "home_away", "location_tag", "status",
+                                                 "time", "notes", "video_url")}
+                row.update(result=f"{'W' if mine > theirs else 'L'}, {max(mine, theirs)}-{min(mine, theirs)}",
+                           status="Final ~", is_conference=bool(t.get("is_conference")),
+                           boxscore_url=g["boxscore_url"].replace(SITE, ""), has_boxscore=True)
+                set_score_fields(row)
+                at = next((i for i, r in enumerate(rows) if (label_to_date(state.season, r.get("date", "")) or date.max) > d), len(rows))
+                rows.insert(at, row)
+                added.add(team)
+                print(f"  {team} {t['date']}: added {opp} {row['result']} (typed-in schedule, box saved)")
+            else:
+                conflicts.append(f"{team} {t['date']}: typed {opp}, live {', '.join(r.get('opponent', '') for r in day)}")
+                continue
+            dirty = True
+            changed += 1
+        if dirty:
+            with open(path, "w") as f:
+                json.dump(live, f, indent=2)
+    if changed or conflicts:
+        print(f"Typed-in schedules: {changed} game(s) brought into the live schedules"
+              + "".join(f"\n  check: {c}" for c in conflicts))
+    return added
 
 
 def has_tba(state: State, d: date) -> bool:
@@ -1545,6 +1623,8 @@ def rebuild(season: str, teams: set):
                 parts = f[len(sched):].split("/") if f.startswith(sched) else []
                 if len(parts) >= 3:
                     teams = sorted(set(teams) | {parts[1]})
+    added = sync_typed_rows(State(season))   # after the pull, so its edits never block it
+    teams = sorted(set(teams) | set(added))
     failed = []
     step = lambda *cmd: failed.append(cmd[0]) if subprocess.run([sys.executable, *cmd], check=False).returncode else None
     print(f"\nRebuilding stats for {len(teams)} teams: {', '.join(teams)}")
@@ -1711,6 +1791,8 @@ def main(argv=None):
     state = State(args.season)
     if args.cmd == "status":
         return cmd_status(state, args)
+    if args.cmd in ("nightly", "day", "missing", "game") and not getattr(args, "dry_run", False):
+        sync_typed_rows(state)          # games typed in after the live schedules were made (no requests)
     if args.cmd == "rebuild":
         # every team with a box score saved this season, from what's on disk: no request to the site
         teams = {t for k, g in state.games.items() if state.entry(k)["status"] in (COMPLETE, PARTIAL) for t in members_in(g)}

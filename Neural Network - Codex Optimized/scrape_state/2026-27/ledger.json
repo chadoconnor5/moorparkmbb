@@ -9772,19 +9772,6 @@
   ],
   "status": "PARTIAL"
  },
- "20261204|cerritos|santa_monica|1": {
-  "boxscore_url": "",
-  "checks": 5,
-  "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-09T12:36:00",
-  "note": "",
-  "reason": "no result or box score posted",
-  "source_url": [
-   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
-   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
-  ],
-  "status": "NO_BOX"
- },
  "20261204|cerritos|santiago_canyon|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_8ak9.xml",
   "checks": 1,
@@ -9831,18 +9818,6 @@
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
   "status": "COMPLETE"
- },
- "20261204|citrus_college_classic|santa_monica|1": {
-  "boxscore_url": "",
-  "checks": 5,
-  "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-09T12:36:26",
-  "note": "",
-  "reason": "no result or box score posted",
-  "source_url": [
-   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
-  ],
-  "status": "NO_BOX"
  },
  "20261204|citrus|modesto|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_eu7p.xml",
@@ -10540,6 +10515,28 @@
   ],
   "status": "COMPLETE"
  },
+ "20261205|cerritos|santa_monica|1": {
+  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_5scp.xml",
+  "checks": 1,
+  "first_seen": "2026-10-29T10:26:53",
+  "last_checked": "2026-12-05T22:47:49",
+  "minutes": {
+   "Cerritos": {
+    "minutes": "REAL",
+    "total": 201
+   },
+   "Santa Monica": {
+    "minutes": "REAL",
+    "total": 200
+   }
+  },
+  "note": "",
+  "reason": "",
+  "source_url": [
+   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
+  ],
+  "status": "COMPLETE"
+ },
  "20261205|cerro_coso|porterville|1": {
   "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_9hwl.xml",
   "checks": 1,
@@ -10559,28 +10556,6 @@
   "reason": "",
   "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None",
-   "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
-  ],
-  "status": "COMPLETE"
- },
- "20261205|citrus_college_classic|santa_monica|1": {
-  "boxscore_url": "https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_5scp.xml",
-  "checks": 1,
-  "first_seen": "2026-10-29T10:26:53",
-  "last_checked": "2026-12-05T22:47:49",
-  "minutes": {
-   "Cerritos": {
-    "minutes": "REAL",
-    "total": 201
-   },
-   "Santa Monica": {
-    "minutes": "REAL",
-    "total": 200
-   }
-  },
-  "note": "",
-  "reason": "",
-  "source_url": [
    "https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None"
   ],
   "status": "COMPLETE"

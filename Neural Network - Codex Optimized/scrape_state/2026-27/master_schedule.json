@@ -11897,35 +11897,6 @@
     }
    }
   },
-  "20261204|cerritos|santa_monica|1": {
-   "date": "2026-12-04",
-   "date_label": "Dec 04",
-   "key": "20261204|cerritos|santa_monica|1",
-   "names": [
-    "Cerritos",
-    "Santa Monica"
-   ],
-   "sides": {
-    "Cerritos": {
-     "home_away": "neutral",
-     "is_conference": false,
-     "location_tag": "vs",
-     "notes": "Citrus Tournament @ Citrus",
-     "opponent": "Santa Monica",
-     "result": "",
-     "status": "TBA ~"
-    },
-    "Santa Monica": {
-     "home_away": "neutral",
-     "is_conference": false,
-     "location_tag": "vs",
-     "notes": "Citrus Tournament @ Citrus",
-     "opponent": "Cerritos",
-     "result": "",
-     "status": "TBA ~"
-    }
-   }
-  },
   "20261204|cerritos|santiago_canyon|1": {
    "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261204_8ak9.xml",
    "date": "2026-12-04",
@@ -11983,26 +11954,6 @@
      "opponent": "Chabot",
      "result": "",
      "status": "7:00 PM PST ~"
-    }
-   }
-  },
-  "20261204|citrus_college_classic|santa_monica|1": {
-   "date": "2026-12-04",
-   "date_label": "Dec 04",
-   "key": "20261204|citrus_college_classic|santa_monica|1",
-   "names": [
-    "Santa Monica",
-    "Citrus College Classic"
-   ],
-   "sides": {
-    "Santa Monica": {
-     "home_away": "away",
-     "is_conference": false,
-     "location_tag": "at",
-     "notes": "",
-     "opponent": "Citrus College Classic",
-     "result": "",
-     "status": "TBA ~"
     }
    }
   },
@@ -12861,6 +12812,27 @@
     }
    }
   },
+  "20261205|cerritos|santa_monica|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261205_5scp.xml",
+   "date": "2026-12-05",
+   "date_label": "Dec 05",
+   "key": "20261205|cerritos|santa_monica|1",
+   "names": [
+    "Cerritos",
+    "Santa Monica"
+   ],
+   "sides": {
+    "Santa Monica": {
+     "home_away": "neutral",
+     "is_conference": false,
+     "location_tag": "vs",
+     "notes": "",
+     "opponent": "Cerritos",
+     "result": "L, 82-75",
+     "status": "Final ~"
+    }
+   }
+  },
   "20261205|cerro_coso|porterville|1": {
    "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261205_9hwl.xml",
    "date": "2026-12-05",
@@ -12888,27 +12860,6 @@
      "opponent": "Cerro Coso",
      "result": "",
      "status": "2:00 PM PST ~"
-    }
-   }
-  },
-  "20261205|citrus_college_classic|santa_monica|1": {
-   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261205_5scp.xml",
-   "date": "2026-12-05",
-   "date_label": "Dec 05",
-   "key": "20261205|citrus_college_classic|santa_monica|1",
-   "names": [
-    "Santa Monica",
-    "Citrus College Classic"
-   ],
-   "sides": {
-    "Santa Monica": {
-     "home_away": "away",
-     "is_conference": false,
-     "location_tag": "at",
-     "notes": "",
-     "opponent": "Citrus College Classic",
-     "result": "",
-     "status": "TBA ~"
     }
    }
   },
