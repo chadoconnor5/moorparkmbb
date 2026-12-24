@@ -521,6 +521,56 @@ def seed_from_typed(state: State):
     print(f"Master schedule from the typed-in schedules: {len(state.games)} games ({n} team rows), no requests")
 
 
+def sync_typed_rows(state: State):
+    """Bring games added to the typed-in schedules ("<season> Schedule Screenshots/...") into the live copies
+    ("<season> Teams Schedules/...", which the stats, tracker and reports read). The live copy is made once from the
+    typed one (seed_from_typed), so games typed in later never reached it: Miramar's 12/21 game with Moorpark and
+    LA Southwest's 11/27 game with Ventura were missing until 12/24/2026. No requests. For each typed game:
+    - the live copy has it that day (same opponent): nothing;
+    - the live copy has nothing that day: the typed row is added (no result yet: the nightly fills it in);
+    - the live copy has another name that day (a different team, or a placeholder such as a tournament's name):
+      left alone and listed to check (renaming it would split it from its saved box folder and ledger entry)."""
+    from assemble_schedules import canon, is_scrimmage
+    changed, conflicts = 0, []
+    for team in sorted(state.teams):
+        src = Path(f"{state.season} Schedule Screenshots") / state.teams[team]["conference"] / team / "schedule.json"
+        path = team_dir(state, team) / "schedule.json"
+        if not src.exists() or not path.exists():
+            continue
+        live = json.load(open(path))
+        rows = live.get("games", [])
+        dirty = False
+        for t in json.load(open(src)).get("games", []):
+            d = label_to_date(state.season, t.get("date", ""))
+            opp = (t.get("opponent") or "").strip()
+            if d is None or not opp or opp.upper() in ("TBA", "TBD") or is_scrimmage(t["date"]):
+                continue
+            day = [r for r in rows if label_to_date(state.season, r.get("date", "")) == d]
+            co = canon(opp)
+            if any((r.get("opponent") or "").strip() == opp or (co and canon(r.get("opponent") or "") == co) for r in day):
+                continue
+            if not day:
+                row = {k: t.get(k, "") for k in ("date", "opponent", "home_away", "location_tag", "result", "status",
+                                                 "time", "notes", "is_conference", "boxscore_url", "video_url")}
+                row.update(result="", boxscore_url="", has_boxscore=False, is_conference=bool(t.get("is_conference")))
+                set_score_fields(row)
+                at = next((i for i, r in enumerate(rows) if (label_to_date(state.season, r.get("date", "")) or date.max) > d), len(rows))
+                rows.insert(at, row)
+                print(f"  {team} {t['date']}: added {opp} (typed-in schedule)")
+            else:
+                conflicts.append(f"{team} {t['date']}: typed {opp}, live {', '.join(r.get('opponent', '') for r in day)}")
+                continue
+            dirty = True
+            changed += 1
+        if dirty:
+            with open(path, "w") as f:
+                json.dump(live, f, indent=2)
+    if changed or conflicts:
+        print(f"Typed-in schedules: {changed} game(s) brought into the live schedules"
+              + "".join(f"\n  check: {c}" for c in conflicts))
+    return changed
+
+
 def has_tba(state: State, d: date) -> bool:
     """Does any team's schedule have a TBA game (a tournament's later rounds) on date d? Those aren't in the master."""
     for team in state.teams:
@@ -1711,6 +1761,8 @@ def main(argv=None):
     state = State(args.season)
     if args.cmd == "status":
         return cmd_status(state, args)
+    if args.cmd in ("rebuild", "nightly", "day", "missing", "game") and not getattr(args, "dry_run", False):
+        sync_typed_rows(state)          # games typed in after the live schedules were made (no requests)
     if args.cmd == "rebuild":
         # every team with a box score saved this season, from what's on disk: no request to the site
         teams = {t for k, g in state.games.items() if state.entry(k)["status"] in (COMPLETE, PARTIAL) for t in members_in(g)}

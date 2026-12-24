@@ -842,6 +842,21 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   score is saved for that team, unless the page lists any game that day (then the page wins). It prints
   "kept <date> vs <opp>". No change to what is fetched or how often.
 
+## Typed-in games reach the live schedules; three schedule fixes (12/24/2026)
+- The live schedules ("Teams Schedules") are made once from the typed-in ones (seed_from_typed), so a game typed in
+  later never reached them. `sync_typed_rows` (scrape.py; runs before rebuild, nightly, day, missing and game; no
+  requests) now adds a typed game on a day the live copy has nothing. A day where the live copy has another name (a
+  different team, or a placeholder such as "Cabrillo Tournament") is only listed as "check: ...": renaming it would
+  split it from its box folder and ledger entry, which use the old name.
+- LA Southwest: 11/27 vs Ventura (W 87-72, Condor Classic @ Oxnard) added; Ventura's box was already saved for both.
+- Santa Monica / Cerritos: they played 12/5 (Cerritos 82-75), not 12/4. Santa Monica's page had listed the game as
+  "Citrus College Classic", plus two 12/4 placeholders. The 12/4 rows are gone (schedules, ledger, master); the 12/5
+  game is keyed 20261205|cerritos|santa_monica|1, Santa Monica's box folder is 20261205_cerritos, and Cerritos now
+  has its own copy (20261205_santa_monica) and the win.
+- Still placeholders, listed by the check: Columbia 12/4-12/6 and Foothill 12/4-12/5 (Cabrillo tournament).
+- Fresno 12/15 vs Moorpark (both box copies): starters #1, #5, #11, #24, #25 marked; #25 Harveer Singh added with
+  1 minute and no other stats (the user: checked out after a minute, never returned).
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
