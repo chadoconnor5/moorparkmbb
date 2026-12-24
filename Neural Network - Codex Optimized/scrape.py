@@ -1553,7 +1553,9 @@ def publish(season: str, label: str):
     if git("commit", "-q", "-m", msg).returncode:
         print("\nPUSH SKIPPED: the commit failed; commit and push by hand.")
         return
-    pull = git("pull", "--no-rebase", "--no-edit")
+    # -X ours: where both sides rebuilt the same generated file (this run and the GitHub rebuild after a merge,
+    # .github/workflows/rebuild.yml), keep this run's build; the next rebuild brings in anything it lacked
+    pull = git("pull", "--no-rebase", "--no-edit", "-X", "ours")
     if pull.returncode:
         git("merge", "--abort")
         print("\nPUSH SKIPPED: pulling GitHub's changes conflicted. Your run is committed locally; "

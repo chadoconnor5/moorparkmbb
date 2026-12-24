@@ -1,0 +1,41 @@
+# Rebuild the site after a PR merges: `scrape.py rebuild` reads only what's in the repo (no request to the state
+# stats site, ever: docs/SECURITY.md) and pushes the built leaderboard, tracker files and reports.
+# Scraping stays on the user's PC.
+name: Rebuild site after merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install numpy reportlab scikit-learn pypdf
+      - name: Rebuild and push
+        working-directory: "Neural Network - Codex Optimized"
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          git config user.name "site-rebuild"
+          git config user.email "site-rebuild@users.noreply.github.com"
+          python scrape.py rebuild
