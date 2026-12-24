@@ -1513,10 +1513,18 @@ def rebuild(season: str, teams: set):
         # build on top of what GitHub already has (a merged fix, or the rebuild GitHub ran after it), so this run's
         # push doesn't collide with that build. Git refuses without harm if it would touch tonight's unsaved files.
         root = Path(__file__).resolve().parent.parent
-        pull = subprocess.run(["git", "-C", str(root), "pull", "--no-rebase", "--no-edit"], capture_output=True, text=True)
-        if pull.returncode:
-            subprocess.run(["git", "-C", str(root), "merge", "--abort"], capture_output=True)
+        git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
+        before = git("rev-parse", "HEAD").stdout.strip()
+        if git("pull", "--no-rebase", "--no-edit").returncode:
+            git("merge", "--abort")
             print("  (couldn't pull GitHub's changes first; building from what's here)")
+        else:
+            # box scores or schedules that came with the pull: rebuild those teams too
+            sched = f"{Path(__file__).resolve().parent.name}/{season} Teams Schedules/"
+            for f in git("diff", "--name-only", before, "HEAD").stdout.splitlines():
+                parts = f[len(sched):].split("/") if f.startswith(sched) else []
+                if len(parts) >= 3:
+                    teams = sorted(set(teams) | {parts[1]})
     failed = []
     step = lambda *cmd: failed.append(cmd[0]) if subprocess.run([sys.executable, *cmd], check=False).returncode else None
     print(f"\nRebuilding stats for {len(teams)} teams: {', '.join(teams)}")
@@ -1547,10 +1555,11 @@ def rebuild(season: str, teams: set):
 NN_DIR = Path(__file__).resolve().parent.name
 
 
-def publish(season: str, label: str) -> bool:
+def publish(season: str, label: str):
     """Commit and push what the run changed (box scores, stats, the leaderboard, the saved daily ranks, the tracker's
     files), so the site and the iPad pick it up without a manual commit. Pulls first; on a merge conflict it stops
-    and leaves everything committed locally. --no-push skips it. Returns False when nothing could be pushed."""
+    and leaves everything committed locally. --no-push skips it. Returns False when nothing could be pushed; None on
+    GitHub when main moved during the build (the workflow then rebuilds on the new main)."""
     root = Path(__file__).resolve().parent.parent
     paths = [p for p in (NN_DIR, "index.html", "hof.html", "season_data", "team_logos", "poss") if (root / p).exists()]
     git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
@@ -1578,8 +1587,8 @@ def publish(season: str, label: str) -> bool:
             return False
         anc = git("merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD").returncode
         if anc == 1:
-            print("\nNot pushing: main got newer commits while this rebuilt; they carry or queue their own build.")
-            return True
+            print("\nNot pushing: main got newer commits while this rebuilt; the workflow rebuilds on the new main.")
+            return None
         if anc:
             print("\nPUSH FAILED: couldn't compare with main.")
             return False
@@ -1688,9 +1697,10 @@ def main(argv=None):
         if failed and os.environ.get("GITHUB_ACTIONS") == "true":
             print("Not pushing a partial build from GitHub.")
             return 1
-        if not args.no_push and not publish(args.season, "scrape.py rebuild"):
-            return 1
-        return 0
+        if args.no_push:
+            return 0
+        pushed = publish(args.season, "scrape.py rebuild")
+        return 3 if pushed is None else 0 if pushed else 1
 
     fetcher = Fetcher(args.max_requests, browser=args.browser)
     run = Run(state, fetcher, args)

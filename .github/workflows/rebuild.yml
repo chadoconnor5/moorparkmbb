@@ -39,4 +39,11 @@ jobs:
         run: |
           git config user.name "site-rebuild"
           git config user.email "site-rebuild@users.noreply.github.com"
-          python scrape.py rebuild
+          # exit 3 = main got newer commits during the build (a scrape or another merge): rebuild on the new main
+          for try in 1 2 3; do
+            rc=0; python scrape.py rebuild || rc=$?
+            [ "$rc" -eq 3 ] || exit "$rc"
+            echo "main moved during the build: rebuilding on the new main"
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          echo "main kept moving: run this workflow again from the Actions tab"; exit 1
