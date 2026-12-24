@@ -446,6 +446,26 @@ def sync_team(state: State, fetcher: Fetcher, team: str) -> list:
             g["boxscore_url"] = row["boxscore_url"]
         state.entry(key)
 
+    # A played game the page leaves out (12/22/2026: the site's San Diego Miramar page dropped its 12/21 game with
+    # Moorpark, so the rewrite erased it): keep its row from the last schedule.json when the result is in and its box
+    # score is saved for this team, unless the page lists any game that day (then the page wins).
+    old_path = team_dir(state, team) / "schedule.json"
+    if old_path.exists():
+        page_days = {label_to_date(state.season, r["date"]) for r in rows}
+        for old in json.load(open(old_path)).get("games", []):
+            d = label_to_date(state.season, old.get("date", ""))
+            opp = (old.get("opponent") or "").strip()
+            if d is None or d in page_days or not old.get("result") or not opp:
+                continue
+            if not box_folder(state, team, old["date"], opp).exists():
+                continue
+            rows.append(old)
+            pair = "|".join(sorted([slug(team), slug(opp)]))
+            n = seen[(d, pair)] = seen.get((d, pair), 0) + 1
+            keys.append(f"{d:%Y%m%d}|{pair}|{n}")
+            print(f"  kept {old['date']} vs {opp}: not on {team}'s page, but its box score is saved")
+        rows.sort(key=lambda r: label_to_date(state.season, r["date"]) or date.max)
+
     # Games this team no longer lists (moved / cancelled): drop its side.
     for key, g in list(state.games.items()):
         if team in g["sides"] and key not in keys:

@@ -834,6 +834,14 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   all). Individual Stats -> Mode -> Skills: every player's grades / percentiles / projected values, strengths (75th+)
   orange, weaknesses (25th-) blue, sortable, follows the region / conference / team filters.
 
+## Schedule sync keeps played games the site drops (12/24/2026)
+- The state site's San Diego Miramar page stopped listing its 12/21 game with Moorpark, and the 12/22 nightly
+  rewrote Miramar's schedule.json from that page, so the row vanished (stats kept it: they come from box scores, but
+  the team page, the tracker and the game's Neutral location read the schedule; the ratings counted it as a Miramar
+  home game). The row is back, and `sync_team` now keeps a row the page leaves out when it has a result and its box
+  score is saved for that team, unless the page lists any game that day (then the page wins). It prints
+  "kept <date> vs <opp>". No change to what is fetched or how often.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
