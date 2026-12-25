@@ -98,6 +98,88 @@ def _sl_safe_possessions(ts: dict, os_: dict):
     return (tp + op) / 2
 
 
+def _run_counts(events):
+    """10-0 runs ("kill shots") from scoring events in order, [(side, points)]: {side: runs}. A run counts once when it
+    reaches 10 unanswered points, however long it goes."""
+    out, cur, amt, done = {}, None, 0, False
+    for side, pts in events:
+        if pts <= 0:
+            continue
+        if side != cur:
+            cur, amt, done = side, 0, False
+        amt += pts
+        if amt >= 10 and not done:
+            out[side] = out.get(side, 0) + 1
+            done = True
+    return out
+
+
+_KILL_SHOTS = {}
+
+
+def _kill_shots(season):
+    """{(date 'M/D/YYYY', team): (runs for, runs against)} for the True Shot Battle card: from the state play-by-play
+    ("<season> Play by Play/", saved with each box score), and for a Moorpark game without one, from the newest
+    possession-tracker season export (internal_data/tracker/mbb_season_*.json; team "a" is Moorpark). Seasons with no
+    play-by-play get nothing (the card shows "—")."""
+    if season in _KILL_SHOTS:
+        return _KILL_SHOTS[season]
+    out = {}
+    # the play-by-play's own names aren't always the team's ("MTSANANT", "College of Marin"): match on the file name
+    _sl = lambda x: re.sub(r"[^a-z0-9]", "_", x.lower()).strip("_")
+    by_slug = {_sl(p.name): p.name for p in Path(f"{season} Team Statistics").glob("*/*") if p.is_dir()}
+    _cp = lambda x: re.sub(r"[^a-z0-9]", "", x)
+
+    def name_of(x):   # exact, then without "College of (the)", then one team whose letters start with it ("mtsanant")
+        n = by_slug.get(x) or by_slug.get(re.sub(r"^college_of_(the_)?", "", x))
+        if n or len(_cp(x)) < 6:
+            return n
+        hit = [v for k, v in by_slug.items() if _cp(k).startswith(_cp(x))]
+        return hit[0] if len(hit) == 1 else None
+    for f in sorted(Path(f"{season} Play by Play").glob("*.json")):
+        try:
+            d = json.load(open(f))
+            ev, pv, ph = [], 0, 0
+            for r in d.get("plays", []):
+                v, h = r[5] or 0, r[6] or 0
+                if v > pv:
+                    ev.append(("v", v - pv))
+                if h > ph:
+                    ev.append(("h", h - ph))
+                pv, ph = max(v, pv), max(h, ph)
+            if not ev:
+                continue
+            ymd = f.name[:8]
+            key = f"{int(ymd[4:6])}/{int(ymd[6:8])}/{ymd[:4]}"
+            vs, _, hs = f.stem[9:].partition("_at_")
+            vis, home = name_of(vs) or d["visitor"], name_of(hs) or d["home"]
+            rc = _run_counts(ev)
+            out[(key, vis)] = (rc.get("v", 0), rc.get("h", 0))
+            out[(key, home)] = (rc.get("h", 0), rc.get("v", 0))
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            continue
+    exports = sorted(Path("internal_data/tracker").glob("mbb_season_*.json"))
+    if exports:
+        pts = {"2m": 2, "3m": 3, "ftm": 1}
+        try:
+            for g in json.load(open(exports[-1])).get("games", []):
+                y, m, dd = (g.get("date") or "--").split("-")[:3]
+                key = f"{int(m)}/{int(dd)}/{y}" if y.isdigit() and m.isdigit() and dd.isdigit() else None
+                if not key or not g.get("final") or (key, "Moorpark") in out:
+                    continue
+                # as the tracker's killshot count: plays, and technical FTs for the other side (a later technical's
+                # shots are plays already)
+                sc = [(e.get("team"), pts.get(e.get("k"), 0)) if e.get("t") == "play" else
+                      ({"a": "b", "b": "a"}.get(e.get("team")), e.get("ftm") or 0)
+                      for e in g.get("ev", []) if e.get("t") == "play" or (e.get("t") == "tech" and not e.get("ftLater"))]
+                rc = _run_counts([x for x in sc if x[1]])
+                out[(key, "Moorpark")] = (rc.get("a", 0), rc.get("b", 0))
+        except (OSError, ValueError, AttributeError):
+            pass
+    _KILL_SHOTS[season] = out
+    return out
+
+
 def _compute_game_ff(ts: dict, os_: dict, poss: float, game_min: int = 40) -> dict:
     """Compute per-game four-factor stats from box scores."""
     fga = ts.get('FGA', 0)
@@ -2209,6 +2291,7 @@ def load_teams(stats_dir=None):
             enriched_game_ratings = []
             for gr in raw_game_ratings:
                 entry = dict(gr)
+                entry["tsb"] = None
                 raw = gl_by_date.get(gr.get("date", ""))
                 if raw:
                     ts = raw.get("team_stats") or {}
@@ -2233,6 +2316,15 @@ def load_teams(stats_dir=None):
                         entry["g_stl"]      = ts.get("STL", 0)
                         entry["g_opp_fga"]  = os_.get("FGA", 0)
                         entry["g_opp_poss"] = round(_op, 1)
+                        # True Shot Battle card: both teams' box counts, then 10-0 runs for / against (null without
+                        # play-by-play)
+                        _ks = _kill_shots(_STATS_DIR_TO_SEASON.get(str(stats_dir), "")).get((gr.get("date", ""), team))
+                        entry["tsb"] = [ts.get(k, 0) for k in ("FGA", "FTA", "OREB", "DREB", "TO", "PF")] + \
+                                       [os_.get(k, 0) for k in ("FGA", "FTA", "OREB", "DREB", "TO", "PF")] + \
+                                       (list(_ks) if _ks else [None, None])
+                        for _i in (5, 11):   # a box score without fouls (190 of 2026-27's team-games): unknown, not 0
+                            if not entry["tsb"][_i]:
+                                entry["tsb"][_i] = None
                 enriched_game_ratings.append(entry)
 
             _bp = bench_points.get(team, {})
@@ -6601,6 +6693,33 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     margin-bottom: 20px;
     box-shadow: 0 1px 2px rgba(28, 39, 51, 0.05);
   }}
+  .tsb-flex {{ display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }}
+  .tsb-chart {{ display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }}
+  .tsb-col {{ display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 22px; flex: none; }}
+  .tsb-col:hover {{ filter: brightness(1.15); }}
+  .tsb-up, .tsb-dn {{ height: 56px; width: 18px; display: flex; }}
+  .tsb-up {{ align-items: flex-end; border-bottom: 1px solid #9aa5b1; }}
+  .tsb-dn {{ align-items: flex-start; }}
+  .tsb-up > div, .tsb-dn > div {{ width: 100%; border-radius: 2px; }}
+  .tsb-res {{ margin-top: 4px; width: 18px; height: 18px; border-radius: 50%; font-size: 0.6rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }}
+  .tsb-res.w {{ background: #e3f4ea; color: #1e8e4b; }} .tsb-res.l {{ background: #fbe6e3; color: #cf5548; }}
+  .tsb-side {{ min-width: 280px; }}
+  .tsb-t {{ border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; width: 100%; margin-bottom: 8px; }}
+  .tsb-t th {{ background: var(--sidebar); color: #fff; font-weight: 600; padding: 5px 6px; font-size: 0.72rem; text-align: center; }}
+  .tsb-t th.grp {{ background: #334e68; letter-spacing: .04em; font-size: 0.66rem; }}
+  .tsb-t td {{ padding: 5px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }}
+  .tsb-t .l {{ text-align: left; }}
+  .tsb-t td small {{ color: var(--ink-3); }}
+  .tsb-scroll {{ overflow-x: auto; margin-top: 10px; }}
+  .tsb-games {{ min-width: 980px; }}
+  .tsb-gr {{ color: #1e8e4b; font-weight: 600; }} .tsb-rd {{ color: #cf5548; font-weight: 600; }}
+  .tsb-e {{ font-weight: 700; }} .tsb-e.won {{ color: #1e8e4b; }} .tsb-e.lost {{ color: #cf5548; }}
+  .tsb-t td.tsb-hit {{ background: #e3f4ea; color: #17703d; font-weight: 600; }} .tsb-t td.tsb-miss {{ background: #fbe6e3; color: #a3392a; }}
+  .tsb-t td.tsb-better {{ color: #17703d; font-weight: 600; }} .tsb-t td.tsb-worse {{ color: #a3392a; }}
+  .tsb-pill {{ display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.74rem; font-weight: 600; }}
+  .tsb-pill.won {{ background: #d7f0df; color: #17703d; }} .tsb-pill.lost {{ background: #f8dcd7; color: #a3392a; }} .tsb-pill.tie {{ background: #e4e7eb; color: #52606d; }}
+  .tsb-tot td {{ font-weight: 700; background: #f5f7fa; }}
+  .tsb-note {{ font-size: 0.7rem; color: var(--ink-3); margin-top: 8px; line-height: 1.5; }}
   .td-form-head {{ display: flex; align-items: center; justify-content: center; gap: 14px; border-bottom: 2px solid var(--sidebar); padding-bottom: 6px; margin-bottom: 14px; }}
   .td-form-title {{ font-size: 0.95rem; font-weight: 700; color: var(--ink); }}
   .td-form-seg {{ display: inline-flex; }}
@@ -15152,6 +15271,84 @@ function computeRanks(teamName) {{
   }};
 }}
 
+// ── Team page True Shot Battle card: TSA = FGA + FTA; whoever gets more won the battle (goals: Murray State's board) ──
+let tdTsbMode = 'all';
+function tdSetTsb(m) {{
+  tdTsbMode = m;
+  const el = document.getElementById('td-tsb-card');
+  if (el && currentTeam) el.innerHTML = __tdTsbInner(currentTeam);
+}}
+function __tsbGame(g) {{
+  const b = g.tsb; if (!b) return null;
+  const [fga, fta, orb, drb, to, pf, ofga, ofta, oorb, odrb, oto, opf, ksf, ksa] = b;
+  const poss = fga - orb + to + 0.475 * fta, oposs = ofga - oorb + oto + 0.475 * ofta;
+  if (poss <= 0 || oposs <= 0) return null;
+  const tsa = fga + fta, otsa = ofga + ofta;
+  return {{ g, tsa, otsa, edge: tsa - otsa, poss, oposs, to: 100 * to / poss, oto: 100 * oto / oposs,
+    orb: orb + odrb ? 100 * orb / (orb + odrb) : 0, oorb: oorb + drb ? 100 * oorb / (oorb + drb) : 0,
+    drb: drb + oorb ? 100 * drb / (drb + oorb) : 0, ftr: fga ? 100 * fta / fga : 0, oftr: ofga ? 100 * ofta / ofga : 0,
+    ppp: (g.opponent_score || 0) / oposs, pf, ksf, ksa, w: g.result === 'W' || (g.result == null && g.team_score > g.opponent_score),
+    margin: (g.team_score || 0) - (g.opponent_score || 0) }};
+}}
+const TSB_GOALS = [
+  ['TSA battle won', r => r.edge > 0], ['Opp PPP ≤ 1.00', r => r.ppp <= 1.0], ['Forced TO% ≥ 20', r => r.oto >= 20],
+  ['DReb% ≥ 73', r => r.drb >= 73], ['Fouls under 16', r => r.pf < 16, r => r.pf != null]];  // fouls: only games whose box score has them
+function __tsbRec(rs) {{
+  const w = rs.filter(r => r.w).length;
+  const m = rs.length ? rs.reduce((a, r) => a + r.margin, 0) / rs.length : null;
+  return [`${{w}}-${{rs.length - w}}`, m == null ? '—' : (m > 0 ? '+' : '') + m.toFixed(1)];
+}}
+function __tdTsbInner(t) {{
+  let played = (t.game_ratings || []).filter(g => (g.result === 'W' || g.result === 'L' || (g.result == null && g.team_score != null && g.opponent_score != null && g.team_score !== g.opponent_score)) && g.tsb);
+  if (tdTsbMode === 'conf') played = played.filter(g => g.is_conference);
+  if (tdTsbMode === 'last') played = played.slice(-10);
+  const btn = (m, l) => `<button class="td-form-btn${{tdTsbMode === m ? ' active' : ''}}" onclick="tdSetTsb('${{m}}')">${{l}}</button>`;
+  const head = `<div class="td-form-head"><span class="td-form-title">True Shot Battle</span><span class="td-form-seg">${{btn('all', 'All')}}${{btn('last', 'Last 10')}}${{btn('conf', 'Conf')}}</span></div>`;
+  const rs = played.map(__tsbGame).filter(r => r);
+  if (!rs.length) return head + '<div style="text-align:center;color:#8b95a3;font-size:0.82rem;padding:12px 0">No games with box scores yet.</div>';
+  const n = rs.length, f1 = v => v.toFixed(1), sg = v => (v > 0 ? '+' : '') + v;
+  const mx = Math.max(...rs.map(r => Math.abs(r.edge)), 1);
+  const bars = rs.map(r => {{
+    const h = Math.max(2, Math.round(Math.abs(r.edge) / mx * 56));
+    const c = r.edge > 0 ? '#1e8e4b' : r.edge < 0 ? '#cf5548' : '#9aa5b1';
+    const opp = r.g.canonical_opponent || r.g.opponent || '';
+    const tip = `<b>${{r.w ? 'W' : 'L'}}, ${{r.g.team_score}}-${{r.g.opponent_score}} vs ${{opp}}</b><br>${{r.g.date || ''}}<br>TSA ${{r.tsa}}-${{r.otsa}} (${{sg(r.edge)}})<br>Possessions ${{f1(r.poss)}} / ${{f1(r.oposs)}}<br><i>Click for box score</i>`;
+    return `<div class="tsb-col" data-gametip="${{tip.replace(/"/g, '&quot;')}}" onclick="openBoxScore('${{r.g.date || ''}}','${{t.team}}','${{opp}}')"><div class="tsb-up">${{r.edge > 0 ? `<div style="height:${{h}}px;background:${{c}}"></div>` : ''}}</div><div class="tsb-dn">${{r.edge <= 0 ? `<div style="height:${{h}}px;background:${{c}}"></div>` : ''}}</div><div class="tsb-res ${{r.w ? 'w' : 'l'}}">${{r.w ? 'W' : 'L'}}</div></div>`;
+  }}).join('');
+  const won = __tsbRec(rs.filter(r => r.edge > 0)), lost = __tsbRec(rs.filter(r => r.edge < 0)), tied = __tsbRec(rs.filter(r => r.edge === 0));
+  const goals = TSB_GOALS.map(([l, f, has]) => {{
+    const pool = has ? rs.filter(has) : rs, n = pool.length, hit = pool.filter(f), miss = pool.filter(r => !f(r));
+    return `<tr><td class="l">${{l}}</td><td><b>${{hit.length}}/${{n}}</b></td><td class="tsb-gr">${{__tsbRec(hit)[0]}}</td><td class="tsb-rd">${{__tsbRec(miss)[0]}}</td></tr>`;
+  }}).join('');
+  const side = `<div class="tsb-side"><table class="tsb-t"><thead><tr><th class="l">Battle</th><th>Record</th><th>Avg margin</th></tr></thead><tbody>`
+    + `<tr><td class="l">Won</td><td class="tsb-gr">${{won[0]}}</td><td>${{won[1]}}</td></tr><tr><td class="l">Lost</td><td class="tsb-rd">${{lost[0]}}</td><td>${{lost[1]}}</td></tr>`
+    + `<tr><td class="l">Tied</td><td>${{tied[0]}}</td><td>${{tied[1]}}</td></tr></tbody></table>`
+    + `<table class="tsb-t"><thead><tr><th class="l">Goal</th><th>Hit</th><th>Record hit</th><th>Record missed</th></tr></thead><tbody>${{goals}}</tbody></table></div>`;
+  const cmp = (v, o, d, hi) => `<td class="${{(hi ? v > o : v < o) ? 'tsb-better' : v === o ? '' : 'tsb-worse'}}">${{v.toFixed(d)}}<small> / ${{o.toFixed(d)}}</small></td>`;
+  const goal = (v, ok, d) => `<td class="${{ok ? 'tsb-hit' : 'tsb-miss'}}">${{d == null ? v : v.toFixed(d)}}</td>`;
+  const rows = rs.slice().reverse().map(r => {{
+    const cls = r.edge > 0 ? 'won' : r.edge < 0 ? 'lost' : 'tie';
+    const opp = r.g.canonical_opponent || r.g.opponent || '';
+    const winner = r.edge > 0 ? t.team : r.edge < 0 ? opp : 'Tied';
+    const loc = r.g.location === 'Home' ? 'vs' : r.g.location === 'Away' ? 'at' : 'N';
+    const ks = r.ksf == null ? '<td>—</td>' : `<td class="${{r.ksf > r.ksa ? 'tsb-better' : r.ksf < r.ksa ? 'tsb-worse' : ''}}">${{r.ksf}}<small> / ${{r.ksa}}</small></td>`;
+    return `<tr><td>${{(r.g.date || '').replace(/\/\d{{4}}$/, '')}}</td><td class="l">${{loc}} ${{opp}}</td><td><b>${{r.w ? 'W' : 'L'}}</b> ${{r.g.team_score}}-${{r.g.opponent_score}}</td>`
+      + `<td>${{r.tsa}}–${{r.otsa}}</td><td class="tsb-e ${{cls}}">${{sg(r.edge)}}</td><td class="l"><span class="tsb-pill ${{cls}}">${{winner}}</span></td>`
+      + `<td>${{f1(r.poss)}}</td><td>${{f1(r.oposs)}}</td>` + cmp(r.to, r.oto, 1, false) + cmp(r.orb, r.oorb, 1, true) + cmp(r.ftr, r.oftr, 0, true)
+      + goal(r.ppp, r.ppp <= 1.0, 2) + goal(r.oto, r.oto >= 20, 1) + goal(r.drb, r.drb >= 73, 1) + (r.pf == null ? '<td>—</td>' : goal(r.pf, r.pf < 16, null)) + ks + '</tr>';
+  }}).join('');
+  const avg = k => {{ const v = rs.filter(r => r[k] != null); return v.length ? v.reduce((a, r) => a + r[k], 0) / v.length : NaN; }};
+  const kss = rs.filter(r => r.ksf != null);
+  const ksTot = kss.length ? `${{kss.reduce((a, r) => a + r.ksf, 0)}}<small> / ${{kss.reduce((a, r) => a + r.ksa, 0)}}</small>` : '—';
+  const total = `<tr class="tsb-tot"><td colspan="3" class="l">Average (${{n}} games)</td><td>${{f1(avg('tsa'))}}–${{f1(avg('otsa'))}}</td><td>${{sg(+f1(avg('edge')))}}</td><td></td><td>${{f1(avg('poss'))}}</td><td>${{f1(avg('oposs'))}}</td>`
+    + `<td>${{f1(avg('to'))}}<small> / ${{f1(avg('oto'))}}</small></td><td>${{f1(avg('orb'))}}<small> / ${{f1(avg('oorb'))}}</small></td><td>${{avg('ftr').toFixed(0)}}<small> / ${{avg('oftr').toFixed(0)}}</small></td>`
+    + `<td>${{avg('ppp').toFixed(2)}}</td><td>${{f1(avg('oto'))}}</td><td>${{f1(avg('drb'))}}</td><td>${{isNaN(avg('pf')) ? '—' : f1(avg('pf'))}}</td><td>${{ksTot}}</td></tr>`;
+  const table = `<div class="tsb-scroll"><table class="tsb-t tsb-games"><thead><tr><th colspan="3"></th><th colspan="3" class="grp">TSA BATTLE</th><th colspan="2" class="grp">POSSESSIONS</th><th colspan="3" class="grp">OFFENSE (TEAM / OPP)</th><th colspan="4" class="grp">DEFENSIVE GOALS</th><th class="grp">RUNS</th></tr>`
+    + `<tr><th>Date</th><th>Opponent</th><th>Result</th><th>TSA</th><th>Edge</th><th>Winner</th><th>Team</th><th>Opp</th><th>TO%</th><th>OReb%</th><th>FT rate</th><th>Opp PPP<br>≤ 1.00</th><th>Forced TO%<br>≥ 20</th><th>DReb%<br>≥ 73</th><th>Fouls<br>&lt; 16</th><th>Kill shots<br>for / vs</th></tr></thead><tbody>${{rows}}${{total}}</tbody></table></div>`;
+  const note = `<div class="tsb-note">True shot attempts (TSA) = FGA + FTA; whoever gets more won the battle. Goals from Murray State's locker-room board. Possessions = FGA − OREB + TO + 0.475·FTA for each team; TO% = turnovers per 100 possessions (Forced TO% = the opponent's); FT rate = FTA per 100 FGA. Kill shot = a 10-0 run, from the play-by-play (— where a game has none${{activeSeason === '2627' ? '' : ': play-by-play starts in 2026-27'}}).</div>`;
+  return head + `<div class="tsb-flex"><div><div class="tsb-chart">${{bars}}</div><div class="td-spark-note">TSA edge per game · green = won the battle · circle = result · click for the box score</div></div>${{side}}</div>` + table + note;
+}}
+
 // ── Team page Form card: last 5/10 played games as margin bars ──
 let tdFormN = 10;
 function tdSetFormN(n) {{
@@ -15391,6 +15588,7 @@ function buildTeamDetail(t) {{
       ${{dataThruHtml}}
     </div>
     <div class="td-form" id="td-form-card">${{__tdFormInner(t)}}</div>
+    <div class="td-form" id="td-tsb-card">${{__tdTsbInner(t)}}</div>
     <div class="td-content">
       <div class="td-scouting">
         <div class="td-section-title">Scouting Report</div>

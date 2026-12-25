@@ -869,6 +869,26 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Still no BPM: fake-minutes players (no real minutes) and teams with no strict box scores in compute_ccc_bpm.py
   (2026-27: Cuesta, Sacramento City, Diablo Valley, Marin).
 
+## True Shot Battle (12/25/2026)
+- Murray State's locker-room board: true shot attempts TSA = FGA + FTA (whoever gets more won the battle); goals
+  opponent PPP <= 1.00, forced TO% >= 20, DReb% >= 73, fouls under 16; kill shot = a 10-0 run (counted once when a
+  run reaches 10 unanswered points).
+- Leaderboard team page: a True Shot Battle card under Form (All / Last 10 / Conf): TSA edge bars, record when the
+  battle is won / lost / tied, each goal's hit count and records, and a game-by-game table. Data: game_ratings "tsb" =
+  [FGA, FTA, OREB, DREB, TO, PF] for the team, the same for the opponent, then 10-0 runs for / against (null without
+  play-by-play), built in generate_leaderboard (every row has the key). Possessions FGA - OREB + TO + 0.475 FTA.
+- Kill shots: generate_leaderboard._kill_shots(season) from "<season> Play by Play/" (score columns; names matched on
+  the file name, since the play-by-play writes "MTSANANT", "College of Marin"); a Moorpark game without one from the
+  newest tracker season export internal_data/tracker/mbb_season_*.json (team "a" = Moorpark; 12/25 export: Fresno
+  12/15). 2026-27 only (no play-by-play saved before); about half of 2026-27's games (the other files hold only
+  half-by-half boxes). Tracker and state play-by-play agreed on all 14 Moorpark games they share.
+- Possession tracker (v2026.12.25.1): Report -> True Shot Battle card (this game from the tracked plays, the stat
+  sheet's numbers where it has them; the tracker's own possessions; killshotCounts for 10-0 runs). Rosters -> TSA
+  battle tab (the team's season from its leaderboard file: export_ratings.team_schedule adds "tsb" to each game).
+- Rosters picker: a tournament's field shows only while that tournament has a game today or later on our schedule,
+  and "Other saved rosters" only lists the team open, so teams we can't meet anymore (CCSF from the San Bernardino
+  Tournament) are gone from the list. Saved rosters stay on the iPad.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.

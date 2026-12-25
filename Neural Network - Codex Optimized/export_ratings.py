@@ -1012,6 +1012,27 @@ def _pack_box(rec):
     return out
 
 
+def _box_tsb(box, ours, theirs, kill):
+    """True Shot Battle counts for one game from a saved box score: [FGA, FTA, OREB, DREB, TO, PF] for us, the same for
+    them, then 10-0 runs for / against (None without play-by-play), as the leaderboard's game_ratings "tsb"."""
+    def tot(label):
+        t = [0] * 6
+        for r in box["teams"].get(label) or []:
+            st = r.get("stats") or {}
+            try:
+                t[0] += int(str(st.get("FGM-A", "0-0")).split("-")[1]); t[1] += int(str(st.get("FTM-A", "0-0")).split("-")[1])
+                t[2] += int(st.get("OREB") or 0); t[3] += int(st.get("DREB") or 0)
+                t[4] += int(st.get("TO") or 0); t[5] += int(st.get("PF") or 0)
+            except (ValueError, IndexError, TypeError):
+                return None
+        return t
+    a, b = tot(ours), tot(theirs)
+    if not a or not b or not a[0] or not b[0]:
+        return None
+    a[5], b[5] = a[5] or None, b[5] or None   # no fouls in the box: unknown, not 0
+    return a + b + (list(kill) if kill else [None, None])
+
+
 def team_schedule(season, team):
     """The team's season for the tracker (its Rosters screen, Schedule): every game on its typed-in schedule, played ones
     with the result and both box scores from the saved box score files, plus any played game the schedule doesn't list
@@ -1046,8 +1067,11 @@ def team_schedule(season, team):
         rec = _season_boxes(season).get(bkey)
         fm = next((r for r in BOX_CTX.get("fanmatch") or [] if r.get("date") == box.get("date")
                    and sorted(gl._box_norm(x) for x in (r.get("winner"), r.get("loser"))) == sorted(gl._box_norm(x) for x in labels)), None)
+        bd = str(box.get("date") or "")
+        bd = "/".join(str(int(x)) if x.isdigit() else x for x in bd.split("/"))
         games[(key, norm(theirs))] = {
             "bx": _pack_box(rec) if rec else None,
+            "tsb": _box_tsb(box, ours, theirs, gl._kill_shots(season).get((bd, team))),
             "fm": {k: fm.get(k) for k in ("date", "winner", "loser", "pregame_margin_w", "pregame_winner_net", "pregame_loser_net",
                                           "home_team")} if fm else None,
             # the box score chart's attributes with their ranks ([min WP, rank, excitement, rank, dominance, rank,
