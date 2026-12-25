@@ -860,6 +860,15 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Fresno 12/15 vs Moorpark (both box copies): starters #1, #5, #11, #24, #25 marked; #25 Harveer Singh added with
   1 minute and no other stats (the user: checked out after a minute, never returned).
 
+## BPM 2.0 table lists every player with a BPM (12/25/2026)
+- The BPM 2.0 category showed only players over the strict minutes bar (`qualifies_minutes` in
+  internal_data/ccc_bpm_<season>.csv, about 285 of 844 this season). `_load_bpm_rows` now also reads the rest as
+  `bpm_x` = [games, OBPM, DBPM, BPM, VORP] (null for qualifiers, so rows stay packed); only the BPM 2.0 table uses
+  it, listed after the qualifiers with games marked * obpm / dbpm / bpm / vorp
+  stay qualifiers-only, so awards (Engine / Anchor), charts and grades don't change.
+- Still no BPM: fake-minutes players (no real minutes) and teams with no strict box scores in compute_ccc_bpm.py
+  (2026-27: Cuesta, Sacramento City, Diablo Valley, Marin).
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.

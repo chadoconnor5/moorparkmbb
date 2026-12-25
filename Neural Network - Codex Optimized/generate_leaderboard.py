@@ -999,9 +999,19 @@ def _load_bpm_rows(season="2025-26"):
         return bpm_map
     with bpm_csv.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            if str(row.get("qualifies_minutes", "")).lower() != "true":
-                continue
             key = ((row.get("team") or "").strip(), _bpm_player_key(row.get("player") or ""))
+            if str(row.get("qualifies_minutes", "")).lower() != "true":
+                # below the strict minutes bar: shown in the BPM 2.0 table only (awards, charts and grades keep to
+                # qualifiers), as bpm_x = [games, OBPM, DBPM, BPM, VORP]
+                try:
+                    if key in bpm_map:
+                        continue      # never replace a qualifier's row (two rows on one name key)
+                    bpm_map[key] = {"bpm_x": [int(float(row.get("games") or 0)), round(float(row["obpm"]), 2),
+                                              round(float(row["dbpm"]), 2), round(float(row["bpm"]), 2),
+                                              round(float(row.get("vorp_style") or 0), 3)]}
+                except (ValueError, KeyError, TypeError):
+                    pass
+                continue
             try:
                 bpm_map[key] = {
                     "bpm_gp": int(float(row.get("games") or 0)),
@@ -1786,7 +1796,7 @@ def load_players(stats_dir=None):
                     _ftr = round(_fta / _fga * 100, 1) if _fga > 0 else 0.0
                 bpm_row = bpm_map.get((team, _bpm_player_key(clean_name)), {})
                 # BPR for the players BPM qualifies (the same pool)
-                bpr_row = bpr_map.get((team, _bpm_player_key(clean_name)), {}) if bpm_row else {}
+                bpr_row = bpr_map.get((team, _bpm_player_key(clean_name)), {}) if bpm_row.get("bpm") is not None else {}
                 players.append({
                     "name": _display_name(clean_name),
                     "school": team,
@@ -1848,6 +1858,7 @@ def load_players(stats_dir=None):
                     "dbpm": bpm_row.get("dbpm"),
                     "bpm": bpm_row.get("bpm"),
                     "vorp": bpm_row.get("vorp"),
+                    "bpm_x": bpm_row.get("bpm_x"),   # every row has the key (null for qualifiers): keeps the rows packed
                     **{k: bpr_row.get(k) for k in ("obpr", "dbpr", "bpr", "box_bpr", "bpr_poss", "bpr_aem", "bpr_pm")},
                     "bpm_pos": bpm_row.get("bpm_pos"),
                     "bpm_role": bpm_row.get("bpm_role"),
@@ -11517,9 +11528,14 @@ function renderBpm2(data) {{
     statTh.style.cursor = 'pointer';
     statTh.onclick = () => sortBpm2('obpm');
   }}
+  // every leaderboard player with a BPM: qualifiers, then those below the strict minutes bar (bpm_x), marked *
   const pool = data
-    .filter(p => p.bpm != null && p.obpm != null && p.dbpm != null && p.vorp != null)
+    .map(p => p.bpm != null && p.obpm != null && p.dbpm != null && p.vorp != null ? p
+         : p.bpm_x ? Object.assign(Object.create(p), {{ bpm_gp: p.bpm_x[0], obpm: p.bpm_x[1], dbpm: p.bpm_x[2],
+                                                       bpm: p.bpm_x[3], vorp: p.bpm_x[4], bpmLow: true }}) : null)
+    .filter(p => p)
     .sort((a, b) => {{
+      if (!a.bpmLow !== !b.bpmLow) return a.bpmLow ? 1 : -1;   // qualifiers first, whatever the sort column
       let va = a[bpm2SortCol], vb = b[bpm2SortCol];
       if (bpm2SortCol === 'name' || bpm2SortCol === 'school') {{
         va = (va || '').toLowerCase();
@@ -11535,7 +11551,7 @@ function renderBpm2(data) {{
   pool.forEach((p, i) => {{
     const tr = tb.insertRow();
     const schoolDisplay = p.school === 'La Pierce' ? 'LA Pierce' : p.school;
-    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.bpm_gp || p.gp}}</td><td>${{Number(p.obpm).toFixed(2)}}</td><td>${{Number(p.dbpm).toFixed(2)}}</td><td>${{Number(p.bpm).toFixed(2)}}</td><td>${{Number(p.vorp).toFixed(3)}}</td>`;
+    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.bpm_gp || p.gp}}${{p.bpmLow ? '<span title="Below the strict BPM minutes bar: small sample" style="color:#888">*</span>' : ''}}</td><td>${{Number(p.obpm).toFixed(2)}}</td><td>${{Number(p.dbpm).toFixed(2)}}</td><td>${{Number(p.bpm).toFixed(2)}}</td><td>${{Number(p.vorp).toFixed(3)}}</td>`;
     if (p.school === 'Moorpark') tr.querySelectorAll('td').forEach(td => td.style.background = '#ffe599');
   }});
 }}
