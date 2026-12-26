@@ -14558,6 +14558,44 @@ function __ppSkillGrades(p) {{
     + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">' + tiles + '</div></div>';
 }}
 
+// ── Player Overall Grades (12/26/2026): above Skill Projections. Overall / Offense / Defense = BPR / OBPR / DBPR;
+// Scoring Volume = projected points per 100 possessions; Rebounding = projected OR% and DR% averaged; Playmaking =
+// projected AST% minus TO%; Court Impact = adjusted team efficiency margin with him on the floor. Percentile and rank
+// among every player with 5+ games (the Skill Projections pool, all positions), in the state.
+const OG = [
+  ['Overall', p => p.bpr, v => 'BPR: ' + v.toFixed(2), 'Bayesian Performance Rating: points per 100 possessions he adds to his team, offense plus defense, from his box score and the on-court results.'],
+  ['Offense', p => p.obpr, v => 'Offensive BPR: ' + v.toFixed(2), 'The offensive half of BPR: points per 100 possessions he adds on offense.'],
+  ['Defense', p => p.dbpr, v => 'Defensive BPR: ' + v.toFixed(2), 'The defensive half of BPR: points per 100 possessions he saves on defense.'],
+  ['Scoring Volume', p => p.sp && p.sp[0], v => 'Projection: ' + v.toFixed(1) + ' pts/100', 'Projected points per 100 possessions for the rest of the season (Skill Projections).'],
+  ['Rebounding', p => p.sp && p.sp[5] != null && p.sp[6] != null ? (p.sp[5] + p.sp[6]) / 2 : null, v => 'Projection: ' + v.toFixed(1) + '% REB%', 'Projected offensive and defensive rebound rates averaged: the share of missed shots he rebounds.'],
+  ['Playmaking', p => p.sp && p.sp[7] != null && p.sp[8] != null ? p.sp[7] - p.sp[8] : null, v => 'Projection: ' + (v > 0 ? '+' : '') + v.toFixed(1), 'Projected assist rate minus turnover rate (AST% − TO%): creating for others without giving it away.'],
+  // graded on the margin pulled toward 0 by sample size (x poss / (poss + 200)), so 40 possessions can't top the state
+  ['Court Impact', p => p.bpr_poss && p.bpr_aem != null ? p.bpr_aem * p.bpr_poss / (p.bpr_poss + 200) : null, (v, p) => 'Adj EM on court: ' + (p.bpr_aem > 0 ? '+' : '') + p.bpr_aem.toFixed(2) + ' (' + p.bpr_poss + ' poss)', 'His team’s efficiency margin per 100 possessions with him on the floor, adjusted for the opponents on the floor. Graded on that margin pulled toward 0 for small samples (margin × poss / (poss + 200)).']];
+let __OG_MEMO = null;
+function __ogCtx() {{
+  const all = activeFullPlayerData();
+  if (__OG_MEMO && __OG_MEMO.all === all) return __OG_MEMO;
+  const pool = all.filter(p => p.q !== 0 && (p.gp || 0) >= 5);
+  __OG_MEMO = {{ all, V: OG.map(o => pool.map(o[1]).filter(v => v != null && isFinite(v)).sort((a, b) => a - b)) }};
+  return __OG_MEMO;
+}}
+function __ppOverallGrades(p) {{
+  if (!p || (p.gp || 0) < 5 || p.bpr == null) return '';
+  const C = __ogCtx();
+  const tile = (o, i) => {{
+    const v = o[1](p), S = C.V[i];
+    if (v == null || !isFinite(v) || S.length < 50) return '';
+    const pc = Math.min(100, __sgPct(S, v, 0)), g = __sgGrade(pc), rk = S.filter(x => x > v).length + 1;
+    return '<div class="og-t"><div class="og-h"><b>' + o[0] + '</b><span class="og-i" title="' + o[3].replace(/"/g, '&quot;') + '">i</span></div>'
+      + '<div class="og-g" style="color:' + __sgCol(g) + '">' + g + '</div>'
+      + '<div class="og-v">' + o[2](v, p) + '<br><i>(' + __sgOrd(pc) + ' percentile)</i></div>'
+      + '<div class="og-r"><b>' + rk + '<sup>' + __sgOrd(rk).replace(/^\d+/, '') + '</sup></b><span>of ' + S.length + ' in state</span></div></div>';
+  }};
+  const top = OG.slice(0, 3).map((o, i) => tile(o, i)).join(''), bot = OG.slice(3).map((o, i) => tile(o, i + 3)).join('');
+  if (!top && !bot) return '';
+  return '<div class="pp-card og" style="width:900px;max-width:100%"><div class="pp-sub">Player Overall Grades <small>(percentile and rank among every player with 5+ games · hover the i for what each is)</small></div>'
+    + '<div class="og-row og-3">' + top + '</div><div class="og-row og-4">' + bot + '</div></div>';
+}}
 // ── Skill projections (12/24/2026, compute_player_projections.py) ─────────────────────────────────────────────────
 // p.sp: each skill projected vs an average opponent (career, recent games weighted, opponent-adjusted, prior by
 // position); p.s25 vs a top-25 defense; p.sr this season's raw rate; p.sg G/W/B; p.sc earlier seasons (returners).
@@ -14930,6 +14968,16 @@ function renderPlayerProfile() {{
     #player-content .pp-up {{ color: #2e7d32; }}
     #player-content .pp-dn {{ color: #c62828; }}
     #player-content .pp-card {{ background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 16px; overflow-x: auto; max-width: fit-content; margin: 0 auto 16px; }}
+    #player-content .og-row {{ display: grid; gap: 10px; margin-bottom: 10px; }}
+    #player-content .og-3 {{ grid-template-columns: repeat(3, 1fr); }} #player-content .og-4 {{ grid-template-columns: repeat(4, 1fr); margin-bottom: 0; }}
+    #player-content .og-t {{ position: relative; text-align: left; border: 1px solid #e3e6ee; border-radius: 6px; padding: 10px 12px 9px; box-shadow: 0 1px 3px rgba(20,30,50,.08); min-height: 92px; }}
+    #player-content .og-h {{ display: flex; align-items: center; gap: 5px; font-size: 0.82rem; }}
+    #player-content .og-i {{ display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; border-radius: 50%; background: #1a1f2e; color: #fff; font-size: 0.6rem; font-weight: 700; font-style: italic; cursor: help; }}
+    #player-content .og-g {{ font-size: 1.65rem; font-weight: 800; line-height: 1.2; }}
+    #player-content .og-v {{ font-size: 0.72rem; color: #333; line-height: 1.35; padding-right: 64px; }} #player-content .og-v i {{ color: #555; }}
+    #player-content .og-r {{ position: absolute; right: 12px; bottom: 9px; text-align: right; line-height: 1.05; }}
+    #player-content .og-r b {{ font-size: 1.15rem; color: #1a1f2e; }} #player-content .og-r sup {{ font-size: 0.6rem; }} #player-content .og-r span {{ display: block; font-size: 0.6rem; color: #667; }}
+    @media (max-width: 700px) {{ #player-content .og-3, #player-content .og-4 {{ grid-template-columns: repeat(2, 1fr); }} }}
     #player-content .pp-sub {{ font-size: 0.95rem; font-weight: 700; text-align: center; color: #000; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 10px; }}
   </style>
   <div style="background:#242f3c;border:1px solid #1d2733;border-radius:6px;padding:16px 20px;margin-bottom:16px;text-align:center">
@@ -14941,6 +14989,7 @@ function renderPlayerProfile() {{
   </div>
   ${{trendHtml}}
   ${{__ppBoxRates(dRow)}}
+  ${{__ppOverallGrades(dRow)}}
   ${{__ppSkillGrades(dRow)}}
   <div class="pp-card" style="width:900px">
     <div class="pp-sub">Game-by-Game <small>(dots = games · solid = season moving avg · dashed = 5-game avg)</small></div>
