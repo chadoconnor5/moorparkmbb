@@ -938,6 +938,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   OBPR / DBPR / BPR, minutes, Scoring Volume / Rebounding / Playmaking grades from the Overall Grades). No injury
   report. If the FanMatch model changes, change MP_HCA / MP_WPS and the formula there too.
 
+## BPR tab filters (12/26/2026)
+- Above the BPR table: possessions used (TotPoss, 0-500), Position and Offensive Role (two-handle sliders, whole steps
+  1-5; handles may pass each other; a player counts as the whole number below his rating, 1.00-1.99 = 1, 5.0 = 5),
+  Class. TotPoss = Dean Oliver's 100 x PProd / ORtg (attach_win_shares_per, before pprod is dropped); teams without
+  real minutes: FGA + 0.44 FTA + TO (tp_est = 1).
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.

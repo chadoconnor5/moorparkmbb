@@ -3845,6 +3845,14 @@ def attach_win_shares_per(players, teams):
             p["ws"] = round(p["ws"] * ws_factor, 2)
             p["ws40"] = round(p["ws"] / mp * 40.0, 3) if mp > 0 else None
         p.pop("_wsb", None)
+        # TotPoss (the BPR tab's possessions filter): Dean Oliver's possessions used, 100 x PProd / ORtg, where the
+        # box scores have real minutes; otherwise the plain count FGA + 0.44 FTA + TO (tp_est marks it)
+        _pp, _or = p.get("pprod"), p.get("ind_ortg")
+        if _pp is not None and _or:
+            p["totposs"], p["tp_est"] = round(100.0 * _pp / _or), None
+        else:
+            _n = (p.get("fga") or 0) + 0.44 * (p.get("fta") or 0) + (p.get("topg") or 0) * (p.get("gp") or 0)
+            p["totposs"], p["tp_est"] = (round(_n), 1) if _n > 0 else (None, None)
         p.pop("pprod", None)
         p.pop("scposs", None)
 
@@ -6827,6 +6835,20 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   #mp-modal .mp-t tr.mp-fin td {{ font-weight:800; }}
   .mp-note {{ font-size:.74rem; color:#8b95a3; text-align:center; margin-top:6px; }}
   .adv-head-wrap {{ position:relative; }}
+  .bprf {{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin:0 auto 12px; max-width:980px; font-size:.8rem; color:#1f2933; }}
+  .bprf label {{ display:flex; flex-direction:column; gap:4px; font-weight:700; }}
+  .bprf select {{ padding:3px 6px; border:1px solid #c9d1db; border-radius:5px; background:#fff; font-weight:600; }}
+  .bprf input[type=range] {{ width:200px; accent-color:#1a3e8f; }}
+  .bprf .dual {{ position:relative; width:200px; height:22px; }}
+  .bprf .dual::before {{ content:''; position:absolute; left:8px; right:8px; top:9px; height:4px; border-radius:2px; background:#c9d1db; }}
+  .bprf .dual-fill {{ position:absolute; top:9px; height:4px; border-radius:2px; background:#1a3e8f; }}
+  .bprf .dual input[type=range] {{ position:absolute; left:0; top:0; width:100%; height:22px; margin:0; background:none; pointer-events:none; -webkit-appearance:none; appearance:none; }}
+  .bprf .dual input[type=range]::-webkit-slider-runnable-track {{ background:none; }}
+  .bprf .dual input[type=range]::-webkit-slider-thumb {{ pointer-events:auto; -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#1a3e8f; border:2px solid #fff; box-shadow:0 0 0 1px #1a3e8f; cursor:pointer; }}
+  .bprf .dual input[type=range]::-moz-range-thumb {{ pointer-events:auto; width:14px; height:14px; border-radius:50%; background:#1a3e8f; border:2px solid #fff; box-shadow:0 0 0 1px #1a3e8f; cursor:pointer; }}
+  .bprf .dual input[type=range]::-moz-range-track {{ background:none; }}
+  .bprf .dual-ticks {{ display:flex; justify-content:space-between; width:184px; margin:0 8px; font:normal 600 .68rem sans-serif; color:#6b7280; }}
+  .bprf .dual-ticks i {{ font-style:normal; width:0; display:flex; justify-content:center; }}
   #adv-leaderboard th.bx-div, #adv-leaderboard td.bx-div {{ border-left:3px solid #9aa5b1; padding-left:14px; }}   /* Box ratings | Indispensability, MVP | Pos, Role */
   .adv-info {{ position:absolute; z-index:60; top:calc(100% - 2px); left:50%; transform:translateX(-50%); width:min(560px, calc(100vw - 24px)); background:#fff; border:1px solid #c9d1db; border-radius:10px; box-shadow:0 10px 30px rgba(16,42,67,.22); padding:12px 36px 12px 16px; font-size:.86rem; line-height:1.45; color:#1f2933; text-align:left; }}
   .adv-info-x {{ position:absolute; top:6px; right:8px; border:0; background:none; font-size:1.3rem; line-height:1; color:#6b7280; cursor:pointer; padding:2px 6px; }}
@@ -8303,6 +8325,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
 <div id="adv-view" style="display:none">
 <div class="adv-head-wrap"><div id="adv-head" class="adv-head"><span id="adv-head-name" class="adv-head-name"></span><span id="adv-head-short" class="adv-head-short"></span><button type="button" id="adv-head-i" class="adv-head-i" aria-expanded="false" aria-controls="adv-info" title="What this stat is" onclick="toggleAdvInfo()">i</button></div>
 <div id="adv-info" class="adv-info" role="dialog" aria-label="About this stat" hidden></div></div>
+<div id="bpr-filters" class="bprf" style="display:none">
+  <label><span>Only players with <b id="bprf-poss-v">0</b>+ possessions used</span><input type="range" id="bprf-poss" min="0" max="500" step="25" value="0" oninput="bprFilt()"></label>
+  <label><span>Position (1 = PG, 5 = C): <b id="bprf-pos-v">1 – 5</b></span><div class="dual" id="bprf-pos"><div class="dual-fill"></div><input type="range" id="bprf-pos-lo" min="1" max="5" step="1" value="1" oninput="bprFilt()" aria-label="Position (1 = PG, 5 = C) from"><input type="range" id="bprf-pos-hi" min="1" max="5" step="1" value="5" oninput="bprFilt()" aria-label="Position (1 = PG, 5 = C) to"></div><div class="dual-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></label>
+  <label><span>Offensive Role (1 = Creator, 5 = Receiver): <b id="bprf-role-v">1 – 5</b></span><div class="dual" id="bprf-role"><div class="dual-fill"></div><input type="range" id="bprf-role-lo" min="1" max="5" step="1" value="1" oninput="bprFilt()" aria-label="Offensive Role (1 = Creator, 5 = Receiver) from"><input type="range" id="bprf-role-hi" min="1" max="5" step="1" value="5" oninput="bprFilt()" aria-label="Offensive Role (1 = Creator, 5 = Receiver) to"></div><div class="dual-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></label>
+  <label>Class<select id="bprf-cls" onchange="bprFilt()"><option value="">All</option><option>Fr</option><option>So</option></select></label>
+</div>
 <div style="display:flex;justify-content:center">
 <div class="table-wrap" style="width:auto;min-width:0;border:1px solid #bbb">
 <table id="adv-leaderboard" style="width:auto">
@@ -11733,7 +11761,31 @@ function sortBpr(col) {{
 
 // BPR tab: box ratings only (compute_bpr.py's Box BPR: box stats weighted by what they say about on-court results; no
 // play-by-play needed, so every player with box scores), plus Indispensability and MVP Score (_load_box_value).
+// the BPR tab's filters (EvanMiya's): possessions used (TotPoss), position and role ranges (BPM 2.0 estimates), class
+function bprFilt() {{
+  if (indCat === 'bpr') renderAdv(getFilteredPlayers(), 'bpr');
+}}
+function __bprFilterPass() {{
+  const g = id => document.getElementById(id);
+  // the labels and the slider fills follow the handles
+  const v = document.getElementById('bprf-poss').value;
+  document.getElementById('bprf-poss-v').textContent = v;
+  ['pos', 'role'].forEach(k => {{   // two handles that may pass each other: the range runs from the lower to the higher
+    const a = +document.getElementById('bprf-' + k + '-lo').value, b = +document.getElementById('bprf-' + k + '-hi').value;
+    const lo = Math.min(a, b), hi = Math.max(a, b), fill = document.querySelector('#bprf-' + k + ' .dual-fill');
+    document.getElementById('bprf-' + k + '-v').textContent = lo === hi ? String(lo) : lo + ' \u2013 ' + hi;
+    if (fill) {{ fill.style.left = 'calc(8px + ' + (lo - 1) / 4 + ' * (100% - 16px))'; fill.style.width = 'calc(' + (hi - lo) / 4 + ' * (100% - 16px))'; }}
+  }});
+  const poss = +g('bprf-poss').value, pl = +g('bprf-pos-lo').value, ph = +g('bprf-pos-hi').value,
+        rl = +g('bprf-role-lo').value, rh = +g('bprf-role-hi').value, cls = g('bprf-cls').value;
+  // whole steps only: a player counts as the whole number below his rating (1.00-1.99 = 1, ... 5.0 = 5)
+  const inR = (v, lo, hi) => {{ const a = Math.min(lo, hi), b = Math.max(lo, hi), r = v == null ? null : Math.min(5, Math.floor(v));
+    return a <= 1 && b >= 5 ? true : r != null && r >= a && r <= b; }};
+  return p => (!poss || (p.totposs || 0) >= poss) && inR(p.bx_pos, pl, ph) && inR(p.bx_role, rl, rh) && (!cls || p.cls === cls);
+}}
 function renderBpr(data) {{
+  {{ const bf = document.getElementById('bpr-filters'); if (bf) bf.style.display = ''; }}
+  const keep = __bprFilterPass();
   const tb = document.getElementById('adv-tbody');
   if (!tb) return;
   tb.innerHTML = '';
@@ -11751,7 +11803,7 @@ function renderBpr(data) {{
   const sg = (v, d) => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(d);
   const col = v => v == null ? '' : v > 0 ? 'color:#15803d' : v < 0 ? 'color:#b91c1c' : '';
   const pool = data
-    .filter(p => p.box_bpr != null && p.mvp != null)
+    .filter(p => p.box_bpr != null && p.mvp != null && keep(p))
     .sort((a, b) => {{
       const va = Number(a[bprSortCol] ?? -Infinity), vb = Number(b[bprSortCol] ?? -Infinity);
       return bprSortDir === 'asc' ? va - vb : vb - va;
@@ -11762,6 +11814,7 @@ function renderBpr(data) {{
     tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{sg(p.box_obpr, 2)}}</td><td>${{sg(p.box_dbpr, 2)}}</td><td><b>${{sg(p.box_bpr, 2)}}</b></td><td class="bx-div" style="${{col(p.indisp)}}"><b>${{f(p.indisp, 2)}}</b></td><td style="${{col(p.mvp)}}"><b>${{f(p.mvp, 2)}}</b></td><td class="bx-div">${{f(p.bx_pos, 1)}}</td><td>${{f(p.bx_role, 1)}}</td>`;
     if (p.school === 'Moorpark') tr.querySelectorAll('td').forEach(td => td.style.background = '#ffe599');
   }});
+  if (!pool.length) {{ const c = tb.insertRow().insertCell(); c.colSpan = 11; c.style.cssText = 'text-align:center;color:#6b7280;padding:16px'; c.textContent = 'No players match these filters.'; }}
 }}
 
 function renderBpm2(data) {{
@@ -11816,6 +11869,7 @@ function renderAdv(data, catKey) {{
   document.querySelectorAll('.bpm2-th').forEach(th => th.style.display = 'none');
   document.querySelectorAll('.ws-th').forEach(th => th.style.display = 'none');
   document.querySelectorAll('.bpr-th').forEach(th => th.style.display = 'none');
+  {{ const bf = document.getElementById('bpr-filters'); if (bf) bf.style.display = 'none'; }}
   const statTh = document.getElementById('adv-stat-th');
   const volumeTh = document.getElementById('adv-volume-th');
   const showMakeAttempt = ADV_MAKE_ATTEMPT_CAT_KEYS.has(catKey);
