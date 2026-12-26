@@ -193,8 +193,9 @@ def determine_bubble_rating(ratings: Dict[str, Dict], min_games: int = 10) -> Di
 
 
 def calculate_wab_for_team(team_name: str, team_data: Dict, team_ratings: Dict[str, Dict], bubble: Dict[str, float],
-                           hca: float = 2.2) -> float:
-    """Calculate WAB for a single team."""
+                           hca: float = 2.2, detail: list = None) -> float:
+    """Calculate WAB for a single team. detail, when given, gets one row per rated game: [date, opponent, location,
+    result, the game's WAB (win: 1 - bubble's chance; loss: - bubble's chance), the bubble team's chance to win it]."""
     if team_name not in team_ratings:
         return 0.0
     
@@ -253,6 +254,8 @@ def calculate_wab_for_team(team_name: str, team_data: Dict, team_ratings: Dict[s
             game_wab = 0 - bubble_beats_opp  # Actual loss - expected bubble win probability
         
         total_wab += game_wab
+        if detail is not None:
+            detail.append([game.get('date', ''), opponent, location, result, round(game_wab, 3), round(bubble_beats_opp, 3)])
     
     return total_wab
 
