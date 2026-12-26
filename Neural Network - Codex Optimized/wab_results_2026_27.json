@@ -20,7 +20,7 @@
   {
     "team": "San Bernardino Valley",
     "conference": "Inland Empire Athletic",
-    "wab": 5.4197751968527275,
+    "wab": 5.417120279826623,
     "net": 30.39999999999999,
     "games": 14,
     "ortg": 112.6,
@@ -29,7 +29,7 @@
   {
     "team": "Santiago Canyon",
     "conference": "Orange Empire Athletic",
-    "wab": 5.174345404895131,
+    "wab": 5.176441011695784,
     "net": 25.39999999999999,
     "games": 14,
     "ortg": 119.6,
@@ -83,7 +83,7 @@
   {
     "team": "East Los Angeles",
     "conference": "South Coast-North",
-    "wab": 4.174612623000471,
+    "wab": 4.176708229801125,
     "net": 13.799999999999997,
     "games": 13,
     "ortg": 108.0,
@@ -110,7 +110,7 @@
   {
     "team": "Santa Rosa",
     "conference": "Big Eight",
-    "wab": 3.714487934036056,
+    "wab": 3.7175012601670487,
     "net": 10.100000000000009,
     "games": 12,
     "ortg": 111.4,
@@ -137,7 +137,7 @@
   {
     "team": "Foothill",
     "conference": "Coast-South",
-    "wab": 3.480749680617578,
+    "wab": 3.4837630067485708,
     "net": 10.299999999999997,
     "games": 13,
     "ortg": 105.6,
@@ -182,7 +182,7 @@
   {
     "team": "Riverside",
     "conference": "Orange Empire Athletic",
-    "wab": 2.310079193443724,
+    "wab": 2.3125481125868217,
     "net": 12.600000000000009,
     "games": 14,
     "ortg": 99.9,
@@ -191,10 +191,10 @@
   {
     "team": "Long Beach",
     "conference": "South Coast-South",
-    "wab": 2.2898555533748617,
-    "net": 6.900000000000006,
+    "wab": 2.2923062620504924,
+    "net": 7.0,
     "games": 14,
-    "ortg": 116.5,
+    "ortg": 116.6,
     "drtg": 109.6
   },
   {
@@ -209,7 +209,7 @@
   {
     "team": "Irvine Valley",
     "conference": "Orange Empire Athletic",
-    "wab": 2.122234975688473,
+    "wab": 2.125248301819466,
     "net": 3.299999999999997,
     "games": 13,
     "ortg": 96.8,
@@ -227,11 +227,11 @@
   {
     "team": "Canyons",
     "conference": "WSC South",
-    "wab": 1.694054657042382,
-    "net": 7.400000000000006,
+    "wab": 1.6965235761854796,
+    "net": 7.5,
     "games": 9,
     "ortg": 99.9,
-    "drtg": 92.5
+    "drtg": 92.4
   },
   {
     "team": "LA Harbor",
@@ -245,7 +245,7 @@
   {
     "team": "Cerritos",
     "conference": "South Coast-South",
-    "wab": 1.6460288676447004,
+    "wab": 1.6488232564429985,
     "net": 13.0,
     "games": 13,
     "ortg": 104.9,
@@ -272,7 +272,7 @@
   {
     "team": "Cypress",
     "conference": "Orange Empire Athletic",
-    "wab": 1.1914449799326756,
+    "wab": 1.1965539128643217,
     "net": 5.099999999999994,
     "games": 14,
     "ortg": 105.0,
@@ -308,7 +308,7 @@
   {
     "team": "LA Valley",
     "conference": "WSC South",
-    "wab": 0.7057121614440378,
+    "wab": 0.7054959010885242,
     "net": 3.299999999999997,
     "games": 13,
     "ortg": 102.6,
@@ -326,7 +326,7 @@
   {
     "team": "Rio Hondo",
     "conference": "South Coast-North",
-    "wab": 0.5662386726658706,
+    "wab": 0.5667857066871842,
     "net": 0.5,
     "games": 15,
     "ortg": 101.6,
@@ -335,11 +335,20 @@
   {
     "team": "West LA",
     "conference": "WSC South",
-    "wab": 0.5082723920921923,
+    "wab": 0.5063505069704085,
     "net": 7.599999999999994,
     "games": 13,
     "ortg": 105.0,
     "drtg": 97.4
+  },
+  {
+    "team": "Barstow",
+    "conference": "Inland Empire Athletic",
+    "wab": 0.40181540501712265,
+    "net": 3.8000000000000114,
+    "games": 14,
+    "ortg": 101.9,
+    "drtg": 98.1
   },
   {
     "team": "Santa Barbara",
@@ -348,15 +357,6 @@
     "net": 4.5,
     "games": 14,
     "ortg": 102.6,
-    "drtg": 98.1
-  },
-  {
-    "team": "Barstow",
-    "conference": "Inland Empire Athletic",
-    "wab": 0.3993464858740253,
-    "net": 3.8000000000000114,
-    "games": 14,
-    "ortg": 101.9,
     "drtg": 98.1
   },
   {
@@ -371,7 +371,7 @@
   {
     "team": "Santa Monica",
     "conference": "WSC South",
-    "wab": 0.35979097701426366,
+    "wab": 0.35786909189247973,
     "net": -0.6000000000000085,
     "games": 14,
     "ortg": 96.3,
@@ -407,7 +407,7 @@
   {
     "team": "Cosumnes River",
     "conference": "Big Eight",
-    "wab": -0.054198001612531965,
+    "wab": -0.05650986876869901,
     "net": 9.700000000000003,
     "games": 12,
     "ortg": 100.9,
@@ -425,7 +425,7 @@
   {
     "team": "Cerro Coso",
     "conference": "Inland Empire Athletic",
-    "wab": -0.09879856791146363,
+    "wab": -0.10072045303324745,
     "net": -0.5999999999999943,
     "games": 14,
     "ortg": 99.7,
@@ -479,7 +479,7 @@
   {
     "team": "Santa Ana",
     "conference": "Orange Empire Athletic",
-    "wab": -0.5636738137479913,
+    "wab": -0.5612048946048938,
     "net": 2.4000000000000057,
     "games": 12,
     "ortg": 101.9,
@@ -488,7 +488,7 @@
   {
     "team": "Fresno",
     "conference": "Central Valley",
-    "wab": -0.6723024076670483,
+    "wab": -0.6746142748232155,
     "net": -3.299999999999997,
     "games": 13,
     "ortg": 98.9,
@@ -506,7 +506,7 @@
   {
     "team": "Diablo Valley",
     "conference": "Big Eight",
-    "wab": -0.969674325352152,
+    "wab": -0.9715962104739357,
     "net": 0.4000000000000057,
     "games": 12,
     "ortg": 101.4,
@@ -524,7 +524,7 @@
   {
     "team": "LA Trade Tech",
     "conference": "South Coast-North",
-    "wab": -1.2174688192327165,
+    "wab": -1.2197806863888836,
     "net": -3.6999999999999886,
     "games": 12,
     "ortg": 96.9,
@@ -578,7 +578,7 @@
   {
     "team": "Chaffey",
     "conference": "Inland Empire Athletic",
-    "wab": -1.8520856621149124,
+    "wab": -1.8540075472366961,
     "net": -3.9000000000000057,
     "games": 14,
     "ortg": 99.1,
@@ -614,7 +614,7 @@
   {
     "team": "LA Pierce",
     "conference": "WSC North",
-    "wab": -2.0476896009602905,
+    "wab": -2.0446762748292975,
     "net": -1.5,
     "games": 16,
     "ortg": 98.4,
@@ -660,9 +660,9 @@
     "team": "Palo Verde",
     "conference": "Inland Empire Athletic",
     "wab": -2.6605668781695404,
-    "net": -7.099999999999994,
+    "net": -7.200000000000003,
     "games": 13,
-    "ortg": 94.7,
+    "ortg": 94.6,
     "drtg": 101.8
   },
   {
@@ -704,7 +704,7 @@
   {
     "team": "Desert",
     "conference": "Inland Empire Athletic",
-    "wab": -3.2801838821079268,
+    "wab": -3.2756375666316426,
     "net": -15.199999999999989,
     "games": 13,
     "ortg": 89.9,
@@ -713,7 +713,7 @@
   {
     "team": "Orange Coast",
     "conference": "Orange Empire Athletic",
-    "wab": -3.3622310839643528,
+    "wab": -3.360135477163699,
     "net": -23.700000000000003,
     "games": 11,
     "ortg": 90.8,
@@ -731,7 +731,7 @@
   {
     "team": "Merritt",
     "conference": "Bay Valley",
-    "wab": -3.5460949169029345,
+    "wab": -3.5433005281046364,
     "net": -4.800000000000011,
     "games": 12,
     "ortg": 97.6,
@@ -758,7 +758,7 @@
   {
     "team": "Oxnard",
     "conference": "WSC North",
-    "wab": -4.176220903904815,
+    "wab": -4.176082062385351,
     "net": -11.100000000000009,
     "games": 15,
     "ortg": 96.3,
@@ -767,7 +767,7 @@
   {
     "team": "Glendale",
     "conference": "WSC South",
-    "wab": -4.6465632711913445,
+    "wab": -4.6444676643906915,
     "net": -11.599999999999994,
     "games": 13,
     "ortg": 91.7,
@@ -821,7 +821,7 @@
   {
     "team": "Cuyamaca",
     "conference": "Pacific Coast Athletic",
-    "wab": -5.712256032779718,
+    "wab": -5.70733640496099,
     "net": -18.400000000000006,
     "games": 12,
     "ortg": 88.3,
@@ -857,7 +857,7 @@
   {
     "team": "Imperial Valley",
     "conference": "Pacific Coast Athletic",
-    "wab": -6.73219768092218,
+    "wab": -6.734119566043964,
     "net": -45.5,
     "games": 10,
     "ortg": 76.1,
@@ -884,7 +884,7 @@
   {
     "team": "Porterville",
     "conference": "Central Valley",
-    "wab": -7.783562870289932,
+    "wab": -7.7814672634892785,
     "net": -41.099999999999994,
     "games": 11,
     "ortg": 76.7,
