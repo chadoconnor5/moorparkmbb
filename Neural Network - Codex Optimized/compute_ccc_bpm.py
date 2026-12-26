@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent
 SEASON = "2025-26"
 STATS_DIR = ROOT / "2025-26 Team Statistics"
 SCHEDULES_DIR = ROOT / "2025-26 Teams Schedules"
+SEASON_GAMES = 28.0   # a California community college regular season (VORP's season length)
 POSITIONS_CSV = ROOT / "internal_data" / "player_positions_2025_26.csv"
 OUT_DIR = ROOT / "internal_data"
 
@@ -492,7 +493,9 @@ def calculate_bpm(
             bpm = calc["raw_bpm"] + team_bpm_adjust
             obpm = calc["raw_obpm"] + team_obpm_adjust
             dbpm = bpm - obpm
-            vorp = (bpm - (-2.0)) * (calc["poss_played"] / team_poss) * (sample.games_used / 82.0)
+            # value over a replacement player (-2.0 BPM), per a full 28-game regular season (playoff games add to it;
+            # was the NBA's 82 until 12/26/2026)
+            vorp = (bpm - (-2.0)) * (calc["poss_played"] / team_poss) * (sample.games_used / SEASON_GAMES)
             rows.append({
                 "conference": sample.conference,
                 "team": team,
