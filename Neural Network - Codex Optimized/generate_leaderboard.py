@@ -6694,10 +6694,19 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     box-shadow: 0 1px 2px rgba(28, 39, 51, 0.05);
   }}
   .tsb-flex {{ display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }}
-  .tsb-chart {{ display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }}
-  .tsb-col {{ display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 22px; flex: none; }}
+  .tsb-flex > * {{ max-width: 100%; min-width: 0; }}   /* the bar chart scrolls inside the card on a phone, never the page */
+  .tsb-main {{ flex: 1 1 440px; }}
+  .tsb-chart {{ display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-top: 4px; }}
+  .tsb-col:first-child {{ margin-left: auto; }} .tsb-col:last-child {{ margin-right: auto; }}   /* centered, but scrollable from the first game when it overflows */
+  .tsb-col {{ display: flex; flex-direction: column; align-items: center; cursor: pointer; flex: 1 1 0; min-width: 20px; max-width: 42px; }}
   .tsb-col:hover {{ filter: brightness(1.15); }}
-  .tsb-up, .tsb-dn {{ height: 56px; width: 18px; display: flex; }}
+  .tsb-up, .tsb-dn {{ height: 78px; width: 72%; min-width: 14px; display: flex; }}
+  .tsb-kpis {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }}
+  .tsb-kpi {{ border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; text-align: center; background: #fafbfc; }}
+  .tsb-kpi b {{ display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }} .tsb-kpi b small {{ font-size: 0.72rem; color: #8b95a3; font-weight: 600; }}
+  .tsb-kpi span {{ display: block; font-size: 0.68rem; color: #6b7684; text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }}
+  .tsb-kpi.good b {{ color: #1e8e4b; }} .tsb-kpi.bad b {{ color: #cf5548; }}
+  @media (max-width: 600px) {{ .tsb-kpis {{ grid-template-columns: repeat(2, 1fr); }} }}
   .tsb-up {{ align-items: flex-end; border-bottom: 1px solid #9aa5b1; }}
   .tsb-dn {{ align-items: flex-start; }}
   .tsb-up > div, .tsb-dn > div {{ width: 100%; border-radius: 2px; }}
@@ -15358,7 +15367,7 @@ function __tdTsbInner(t) {{
   const n = rs.length, f1 = v => v.toFixed(1), sg = v => (v > 0 ? '+' : '') + v;
   const mx = Math.max(...rs.map(r => Math.abs(r.edge)), 1);
   const bars = rs.map(r => {{
-    const h = Math.max(2, Math.round(Math.abs(r.edge) / mx * 56));
+    const h = Math.max(2, Math.round(Math.abs(r.edge) / mx * 78));
     const c = r.edge > 0 ? '#1e8e4b' : r.edge < 0 ? '#cf5548' : '#9aa5b1';
     const opp = r.g.canonical_opponent || r.g.opponent || '';
     const tip = `<b>${{r.w ? 'W' : 'L'}}, ${{r.g.team_score}}-${{r.g.opponent_score}} vs ${{opp}}</b><br>${{r.g.date || ''}}<br>TSA ${{r.tsa}}-${{r.otsa}} (${{sg(r.edge)}})<br>Possessions ${{f1(r.poss)}} / ${{f1(r.oposs)}}<br><i>Click for box score</i>`;
@@ -15395,7 +15404,13 @@ function __tdTsbInner(t) {{
   const table = `<div class="tsb-scroll"><table class="tsb-t tsb-games"><thead><tr><th colspan="3"></th><th colspan="3" class="grp">TSA BATTLE</th><th colspan="2" class="grp">POSSESSIONS</th><th colspan="3" class="grp">OFFENSE (TEAM / OPP)</th><th colspan="4" class="grp">DEFENSIVE GOALS</th><th class="grp">RUNS</th></tr>`
     + `<tr><th>Date</th><th>Opponent</th><th>Result</th><th>TSA</th><th>Edge</th><th>Winner</th><th>Team</th><th>Opp</th><th>TO%</th><th>OReb%</th><th>FT rate</th><th>Opp PPP<br>≤ 1.00</th><th>Forced TO%<br>≥ 20</th><th>DReb%<br>≥ 73</th><th>Fouls<br>&lt; 16</th><th>Kill shots<br>for / vs</th></tr></thead><tbody>${{rows}}${{total}}</tbody></table></div>`;
   const note = `<div class="tsb-note">True shot attempts (TSA) = FGA + FTA; whoever gets more won the battle. Goals from Murray State's locker-room board. Possessions = FGA − OREB + TO + 0.475·FTA for each team; TO% = turnovers per 100 possessions (Forced TO% = the opponent's); FT rate = FTA per 100 FGA. Kill shot = a 10-0 run, from the play-by-play (— where a game has none${{activeSeason === '2627' ? '' : ': play-by-play starts in 2026-27'}}).</div>`;
-  return head + `<div class="tsb-flex"><div><div class="tsb-chart">${{bars}}</div><div class="td-spark-note">TSA edge per game · green = won the battle · circle = result · click for the box score</div></div>${{side}}</div>` + table + note;
+  const e = avg('edge'), wn = rs.filter(r => r.edge > 0).length, kt = kss.length ? [kss.reduce((a, r) => a + r.ksf, 0), kss.reduce((a, r) => a + r.ksa, 0)] : null;
+  const kpi = (cls, v, l) => `<div class="tsb-kpi ${{cls}}"><b>${{v}}</b><span>${{l}}</span></div>`;
+  const kpis = `<div class="tsb-kpis">${{kpi(e > 0 ? 'good' : e < 0 ? 'bad' : '', `${{sg(+f1(e))}} <small>${{f1(avg('tsa'))}}–${{f1(avg('otsa'))}}</small>`, 'TSA edge per game')}}`
+    + `${{kpi(2 * wn > n ? 'good' : 2 * wn < n ? 'bad' : '', `${{wn}} <small>of ${{n}}</small>`, 'Battles won')}}`
+    + `${{kpi('', `${{f1(avg('poss'))}} <small>/ ${{f1(avg('oposs'))}}</small>`, 'Poss per game (opp)')}}`
+    + `${{kpi(kt ? (kt[0] > kt[1] ? 'good' : kt[0] < kt[1] ? 'bad' : '') : '', kt ? `${{kt[0]}} <small>/ ${{kt[1]}}</small>` : '—', '10-0 runs for / vs')}}</div>`;
+  return head + `<div class="tsb-flex"><div class="tsb-main"><div class="tsb-chart">${{bars}}</div><div class="td-spark-note">TSA edge per game · green = won the battle · circle = result · click for the box score</div>${{kpis}}</div>${{side}}</div>` + table + note;
 }}
 
 // ── Team page Form card: last 5/10 played games as margin bars ──
@@ -15637,7 +15652,6 @@ function buildTeamDetail(t) {{
       ${{dataThruHtml}}
     </div>
     <div class="td-form" id="td-form-card">${{__tdFormInner(t)}}</div>
-    <div class="td-form" id="td-tsb-card">${{__tdTsbInner(t)}}</div>
     <div class="td-content">
       <div class="td-scouting">
         <div class="td-section-title">Scouting Report</div>
@@ -15702,6 +15716,7 @@ function buildTeamDetail(t) {{
         </div>
       </div>
     </div>
+    <div class="td-form" id="td-tsb-card">${{__tdTsbInner(t)}}</div>
   `;
 }}
 
