@@ -231,8 +231,8 @@
     "possessions": 73.1,
     "tempo": 72.5,
     "ortg": 104.9,
-    "drtg": 91.9,
-    "net_rtg": 13.0,
+    "drtg": 91.8,
+    "net_rtg": 13.1,
     "game_ratings": [
       {
         "date": "10/30/2026",
@@ -374,7 +374,7 @@
         "opponent": "East Los Angeles",
         "canonical_opponent": "East Los Angeles",
         "in_system": true,
-        "is_conference": true,
+        "is_conference": false,
         "location": "Away",
         "team_score": 64,
         "opponent_score": 69,
@@ -437,7 +437,7 @@
     "opp_ortg": 104.0,
     "opp_drtg": 97.0,
     "sos": 7.0,
-    "ncsos": 6.4,
+    "ncsos": 7.0,
     "opp_adjust": 0.173,
     "pace_adjust": -0.045,
     "adj_ff": {
