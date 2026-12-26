@@ -906,6 +906,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Past seasons: filled only where a fresh run gives the saved WAB exactly (2016-17, 2017-18). 2023-24, 2024-25 and
   2025-26's saved WAB no longer matches a fresh run, so they stay as they were and show "—" for the split.
 
+## VORP per a 28-game season (12/26/2026)
+- compute_ccc_bpm.py: VORP = (BPM + 2.0) x share of team possessions x team games / 28 (SEASON_GAMES, our regular
+  season; was the NBA's 82). A full regular season = 1, playoff games add to it (34 games at most without a bye).
+- Every season's saved vorp_style (internal_data/ccc_bpm_<season>.json / .csv) rescaled by 82/28; nothing else in the
+  files changed, and a fresh 2026-27 run matches. 2025-26's #1 is 11.45 (NBA 2025-26 #1: Jokic 9.19).
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
