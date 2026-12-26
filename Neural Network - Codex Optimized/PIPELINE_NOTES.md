@@ -950,6 +950,16 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   box-score game (split 'full'), so GP is counted the same way on both sides; the roster's own full-season row counts
   GP differently and must not be the baseline. No change for a percentage with no attempts in the split.
 
+## Conference flags audit (12/26/2026)
+- South Coast crossover games (North vs South division) are NOT conference games: is_conference false for all of
+  them (the site starred a few). Each division plays a 10-game double round robin.
+- Games the site left without its conference star but that complete a double round robin are flagged true
+  (San Diego Mesa, Glendale, Antelope Valley, Santa Monica and their opponents). Long Beach vs LA Valley (12/18)
+  unflagged (LA Valley is WSC South).
+- Left as is: Sierra plays Diablo Valley and Modesto once; Imperial Valley and San Diego Miramar play once (both
+  files agree). San Diego Mesa (1/7, 2/5) and Southwestern (1/29) also carry a duplicate "Miramar" row next to the
+  "San Diego Miramar" row.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
