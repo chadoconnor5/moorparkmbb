@@ -1265,6 +1265,32 @@ def _compute_win50(opp_ratings, c=18.0):
     return (lo + hi) / 2.0
 
 
+def _remaining_opponents(team_ratings, season=DEFAULT_SEASON):
+    """{team: [opponent, ...]} for the games not played yet (no result, dated today or later), in-system only."""
+    from assemble_schedules import canon, is_scrimmage
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    today = datetime.now().date()
+    out = {}
+    for f in sorted(Path(f"{season} Teams Schedules").glob("*/*/schedule.json")):
+        d = json.load(open(f))
+        team = canon(d.get("team_name")) or f.parent.name
+        if team not in team_ratings:
+            team = f.parent.name
+        for g in d.get("games", []):
+            if g.get("result") or g.get("win_loss") or is_scrimmage(g.get("date", "")):
+                continue
+            m, _, day = str(g.get("date", "")).partition(" ")
+            if m not in months or not day.isdigit():
+                continue
+            y = int(season[:4]) + (0 if months.index(m) >= 6 else 1)
+            if datetime(y, months.index(m) + 1, int(day)).date() < today:
+                continue
+            opp = canon(g.get("opponent"))
+            if opp and opp in team_ratings and opp != team:
+                out.setdefault(team, []).append(opp)
+    return out
+
+
 def compute_sos(teams, ratings_override=None, kenpom=False):
     """Pass 2: compute Opp ORTG, Opp DRTG, SOS for each team using opponents' current ratings.
     kenpom (2026-27 on): SOS / NCSOS are KenPom's - the plain average of the opponents' net ratings over the games
@@ -1302,6 +1328,10 @@ def compute_sos(teams, ratings_override=None, kenpom=False):
                 "drtg": drtg,
                 "net_rtg": r.get("net_rtg", ortg - drtg),
             }
+
+    # RSOS (2026-27 on): the games still to play - every in-system opponent on the team's schedule
+    # ("<season> Teams Schedules") with no result yet, dated today or later; same measure as SOS
+    remaining = _remaining_opponents(team_ratings) if kenpom else {}
 
     # For each requested team, compute SOS from in-system opponents
     for team_name in teams:
@@ -1347,6 +1377,10 @@ def compute_sos(teams, ratings_override=None, kenpom=False):
                 if canonical and canonical in team_ratings:
                     nc_nets.append(team_ratings[canonical]["net_rtg"])
         adv["team"]["ncsos"] = round(sos_of(nc_nets), 1) if nc_nets else 0.0
+        if kenpom:
+            r_nets = [team_ratings[o]["net_rtg"] for o in remaining.get(team_name, [])]
+            adv["team"]["rsos"] = round(sos_of(r_nets), 1) if r_nets else None   # None: no games left
+            adv["team"]["rsos_games"] = len(r_nets)
 
         # Opponent Adjust: regression slope of residuals vs opponent quality
         # Positive = plays UP to competition; Negative = crushes weak, disappoints vs strong

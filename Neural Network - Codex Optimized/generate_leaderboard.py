@@ -2457,6 +2457,9 @@ def load_teams(stats_dir=None):
                 "opp_drtg_sos": ta.get("opp_drtg", 0),
                 "sos": ta.get("sos", 0),
                 "ncsos": ta.get("ncsos", 0),
+                # RSOS (2026-27 on): SOS of the games still to play; None = none left (update_advanced_analytics.py)
+                "rsos": ta.get("rsos"),
+                "rsos_games": ta.get("rsos_games", 0),
                 # Defensive stats
                 "opp_efg_pct": ta.get("opp_efg_pct", 0),
                 "dreb_pct": ta.get("dreb_pct", 0),
@@ -8485,6 +8488,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th data-col="opp_ortg" data-type="num" data-table="team">Opp ORTG</th>
   <th data-col="opp_drtg_sos" data-type="num" data-table="team">Opp DRTG</th>
   <th data-col="sos" data-type="num" data-table="team">SOS</th>
+  <th data-col="rsos" data-type="num" data-table="team" title="Remaining Strength of Schedule: the average current net rating of the in-state opponents still to play">RSOS</th>
   <th data-col="ncsos" data-type="num" data-table="team">NCSOS</th>
   <th data-col="luck" data-type="num" data-table="team" title="Luck: Actual W% minus Pythagorean expected W% — positive means won more games than expected, negative means fewer">Luck</th>
 </tr>
@@ -12152,6 +12156,7 @@ function buildColRanks() {{
     opp_drtg_sos: rankCol(fsValid, 'opp_drtg_sos', true),
     sos: rankCol(fsValid, 'sos', false),
     ncsos: rankCol(fsValid, 'ncsos', false),
+    rsos: rankCol(fsValid, 'rsos', false),
     opp_efg_pct: rankCol(valid, 'opp_efg_pct', true),
     dreb_pct: rankCol(valid, 'dreb_pct', false),
     opp_tov_pct: rankCol(valid, 'opp_tov_pct', false),
@@ -12212,6 +12217,7 @@ function renderTeams(data) {{
       <td>${{Number(fs.opp_ortg).toFixed(1)}}${{rk('opp_ortg',t.team)}}</td>
       <td>${{Number(fs.opp_drtg_sos).toFixed(1)}}${{rk('opp_drtg_sos',t.team)}}</td>
       <td>${{Number(fs.sos).toFixed(1)}}${{rk('sos',t.team)}}</td>
+      <td title="${{fs.rsos != null ? fs.rsos_games + ' game' + (fs.rsos_games === 1 ? '' : 's') + ' left' : ''}}">${{fs.rsos != null ? Number(fs.rsos).toFixed(1) + rk('rsos',t.team) : '\u2014'}}</td>
       <td>${{Number(fs.ncsos).toFixed(1)}}${{rk('ncsos',t.team)}}</td>
       <td>${{t.luck != null ? (t.luck >= 0 ? '+' : '') + t.luck.toFixed(2) : '—'}}${{rk('luck',t.team)}}</td>
     `;
@@ -12333,7 +12339,7 @@ function doTeamSort(col, type) {{
     teamSortDir = type === 'str' ? 'asc' : bd;
     teamSortBest = type === 'str' ? 'asc' : bd;
   }}
-  const FS_COLS = new Set(['gp','record','conf','opp_ortg','opp_drtg_sos','sos','ncsos','team']);
+  const FS_COLS = new Set(['gp','record','conf','opp_ortg','opp_drtg_sos','sos','ncsos','rsos','team']);
   const _fsSortPool = activeSeason === '1617' ? TEAM_DATA_1617 : activeSeason === '1718' ? TEAM_DATA_1718 : activeSeason === '1819' ? TEAM_DATA_1819 : activeSeason === '1920' ? TEAM_DATA_1920 : activeSeason === '2122' ? TEAM_DATA_2021 : activeSeason === '2223' ? TEAM_DATA_2022 : activeSeason === '2425' ? TEAM_DATA_2024 : activeSeason === '2526' ? TEAM_DATA_2025 : TEAM_DATA;
   activeTeamData.sort((a, b) => {{
     let sa = a, sb = b;
@@ -12342,6 +12348,7 @@ function doTeamSort(col, type) {{
       sb = _fsSortPool.find(d => d.team === b.team) || b;
     }}
     let va = sa[col], vb = sb[col];
+    if (col === 'rsos' && (va == null || vb == null)) return (va == null) - (vb == null);   // no games left: last
     if (type === 'rec') {{
       va = parseWins(va); vb = parseWins(vb);
       return teamSortDir === 'asc' ? va - vb : vb - va;
@@ -15420,6 +15427,7 @@ function computeRanks(teamName) {{
     opp_ts_pct: rankFor('opp_ts_pct', true),
     sos: rankForFS('sos', false),
     ncsos: rankForFS('ncsos', false),
+    rsos: (() => {{ const p = fsValid.filter(d => d.rsos != null).sort((a, b) => b.rsos - a.rsos); const i = p.findIndex(d => d.team === teamName); return i >= 0 ? i + 1 : null; }})(),
     fg_pct: rankShoot('FGM', 'FGA', 'team', false),
     opp_fg_pct: rankShoot('FGM', 'FGA', 'opp', true),
     two_pct: rankFor('twop', false),
@@ -15899,6 +15907,7 @@ function buildTeamDetail(t) {{
           ${{srRow('Opp. DRTG', fs.opp_drtg_sos, '', activeLeagueAvg.drtg, ranks.opp_drtg_sos, null, '', '', false, false)}}
           ${{srRow('Overall', fs.sos, '', activeLeagueAvg.sos, ranks.sos, null, '', '', false, false)}}
           ${{srRow('Non-Conference', fs.ncsos, '', activeLeagueAvg.ncsos, ranks.ncsos, null, '', '', false, false)}}
+          ${{'rsos' in fs ? srRow('Remaining', fs.rsos != null ? fs.rsos : '\u2014', '', null, fs.rsos != null ? ranks.rsos : null, null, fs.rsos != null ? fs.rsos_games + ' left' : 'none left', '', false, false) : ''}}
         </tbody></table>
       </div>
       <div class="td-schedule">

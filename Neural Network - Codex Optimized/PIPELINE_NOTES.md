@@ -961,6 +961,13 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Removed duplicate "Miramar" rows (San Diego Mesa 1/7 and 2/5, Southwestern 1/29) that sat next to the real
   "San Diego Miramar" row on the same day. If a nightly scrape brings them back, remove them again.
 
+## RSOS: Remaining Strength of Schedule (12/26/2026)
+- update_advanced_analytics.py compute_sos (2026-27 on): team.rsos = SOS (average current opponent net) over the games
+  still to play: every in-system opponent in "<season> Teams Schedules" with no result, dated today or later
+  (_remaining_opponents). rsos_games = how many. None when no games are left.
+- Leaderboard: RSOS column left of NCSOS on Team Stats (no games left = "-", sorted last); team page Strength of
+  Schedule card gets a "Remaining" row with the games left. Past seasons: no row, column shows "-".
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
