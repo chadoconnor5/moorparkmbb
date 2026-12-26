@@ -918,6 +918,17 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   ADV_CATS stat needs an ADV_INFO entry (fillAdvHead hides the i without one). Closes on x, outside click, Esc or a
   stat switch.
 
+## BPR tab: Box ratings, Indispensability, MVP Score (12/26/2026)
+- Individual Stats > Advanced > BPR now shows only box-score numbers: Box OBPR, Box DBPR, Box BPR, Indispensability,
+  MVP Score, then Pos / Role. OBPR / DBPR / BPR, on-court possessions, Adj EM and +/- (play-by-play) are off the tab;
+  the fields stay on player rows (the player page's Overall Grades use them).
+- generate_leaderboard._load_box_value: every player in ccc_bpr_<season>.csv with box ratings (not only BPM
+  qualifiers), joined to ccc_bpm_<season>.csv for min_pct (his minutes / his team's over all strict games, so missed
+  games count as zero) and Pos / Role.
+  Indispensability = (Box BPR + 2.0) x min_pct / 100, / the state's top (5+ games) -> top 1.00, below replacement < 0.
+  MVP Score = (Indispensability + Box BPR / the state's best Box BPR) / 2, / its top -> top 1.00.
+  Listed: 5+ games (and the leaderboard's usual 30%-minutes rule). Default sort MVP.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
