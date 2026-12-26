@@ -8942,13 +8942,16 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
           <label>Season</label>
           <select class="trends-team-sel" id="trends-year-sel" onchange="slTrendsSetYear(this.value)">
             <option value="all">All Seasons</option>
-            <option value="2627">2026-27</option>
+            <option value="2627">2026-27 (so far)</option>
             <option value="2526">2025-26</option>
             <option value="2425">2024-25</option>
             <option value="2324">2023-24</option>
             <option value="2223">2022-23</option>
             <option value="2122">2021-22</option>
             <option value="1920">2019-20</option>
+            <option value="1819">2018-19</option>
+            <option value="1718">2017-18</option>
+            <option value="1617">2016-17</option>
           </select>
         </div>
         <div class="trends-ctl-group">
@@ -17457,12 +17460,16 @@ function slNetStr(n) {{
 // ─── Trends Tab ───────────────────────────────────────────────────
 const TREND_MONTHS = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
 const TREND_SEASON_CFG = [
+  {{ key: '2627', label: '2026-27 (so far)', color: '#1f3a5f' }},
   {{ key: '2526', label: '2025-26', color: '#d97706' }},
   {{ key: '2425', label: '2024-25', color: '#0891b2' }},
   {{ key: '2324', label: '2023-24', color: '#8b5cf6' }},
   {{ key: '2223', label: '2022-23', color: '#16a34a' }},
   {{ key: '2122', label: '2021-22', color: '#7c3aed' }},
   {{ key: '1920', label: '2019-20', color: '#dc2626' }},
+  {{ key: '1819', label: '2018-19', color: '#db2777' }},
+  {{ key: '1718', label: '2017-18', color: '#65a30d' }},
+  {{ key: '1617', label: '2016-17', color: '#78716c' }},
 ];
 const TREND_COLS = [
   {{ key: 'ortg',     label: 'AdjOE',    hb: true,  sign: false }},
@@ -17507,6 +17514,9 @@ function trendGetSrc(key) {{
   if (key === '2223') return TEAM_DATA_2022;
   if (key === '2122') return TEAM_DATA_2021;
   if (key === '1920') return TEAM_DATA_1920;
+  if (key === '1819') return TEAM_DATA_1819;
+  if (key === '1718') return TEAM_DATA_1718;
+  if (key === '1617') return TEAM_DATA_1617;
   return [];
 }}
 
