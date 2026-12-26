@@ -912,6 +912,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Every season's saved vorp_style (internal_data/ccc_bpm_<season>.json / .csv) rescaled by 82/28; nothing else in the
   files changed, and a fresh 2026-27 run matches. 2025-26's #1 is 11.45 (NBA 2025-26 #1: Jokic 9.19).
 
+## Stat explainers on Individual Stats > Advanced (12/26/2026)
+- Each stat's view has a header (full name, short label) and an i button that opens a pop-up: What it is / Where it
+  comes from / What it measures. Text lives in ADV_INFO (generate_leaderboard.py, next to ADV_CATS); a new
+  ADV_CATS stat needs an ADV_INFO entry (fillAdvHead hides the i without one). Closes on x, outside click, Esc or a
+  stat switch.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
