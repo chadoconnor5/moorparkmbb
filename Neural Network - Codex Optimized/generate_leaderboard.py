@@ -1109,6 +1109,65 @@ def _load_bpm_rows(season="2025-26"):
     return bpm_map
 
 
+REPLACEMENT_BOX_BPR = -2.0   # a replacement-level player (the same level as VORP)
+INDISP_MIN_GAMES = 5
+
+
+def _load_box_value(season="2025-26"):
+    """Box BPR for every player with box scores (compute_bpr.py's box prior; no play-by-play needed), with
+    Indispensability and MVP Score, by (team, player key). {} without the BPR file.
+    Indispensability: (Box BPR - replacement) x his share of his team's minutes over all its strict games (missed
+    games count as zero), the points per 100 possessions his team loses without him; scaled so the state's top
+    (5+ games) = 1.00, negative below replacement. MVP Score: the average of Indispensability and Box BPR / the
+    state's best Box BPR, scaled so the top = 1.00. Pos / Role from BPM 2.0 for every player (not only qualifiers)."""
+    sy = season.replace("-", "_")
+    bpr_csv, bpm_csv = Path(f"internal_data/ccc_bpr_{sy}.csv"), Path(f"internal_data/ccc_bpm_{sy}.csv")
+    if not bpr_csv.exists() or not bpm_csv.exists():
+        return {}
+    num = lambda v: float(v) if v not in (None, "") else None
+    bpm = {}
+    with bpm_csv.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            k = ((r.get("team") or "").strip(), _bpm_player_key(r.get("player") or ""))
+            try:
+                row = (int(float(r.get("games") or 0)), num(r.get("min_pct")), num(r.get("position_scale")),
+                       num(r.get("creation_role")))
+            except ValueError:
+                continue
+            if k not in bpm or (row[1] or 0) > (bpm[k][1] or 0):
+                bpm[k] = row
+    out = {}
+    with bpr_csv.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            k = ((r.get("team") or "").strip(), _bpm_player_key(r.get("player") or ""))
+            try:
+                bo, bd, bb = num(r.get("box_obpr")), num(r.get("box_dbpr")), num(r.get("box_bpr"))
+            except ValueError:
+                continue
+            if bb is None or k not in bpm or (k in out and out[k]["_mp"] >= (bpm[k][1] or 0)):
+                continue
+            g, mp, pos, role = bpm[k]
+            out[k] = {"box_obpr": bo, "box_dbpr": bd, "box_bpr": bb,
+                      "bx_pos": round(pos, 1) if pos is not None else None,
+                      "bx_role": round(role, 1) if role is not None else None,
+                      "_g": g, "_mp": mp or 0.0, "indisp": None, "mvp": None}
+    pool = [v for v in out.values() if v["_g"] >= INDISP_MIN_GAMES]
+    if pool:
+        raw = lambda v: (v["box_bpr"] - REPLACEMENT_BOX_BPR) * v["_mp"] / 100
+        top_raw, top_box = max(raw(v) for v in pool), max(v["box_bpr"] for v in pool)
+        if top_raw > 0 and top_box > 0:
+            for v in pool:
+                v["indisp"] = raw(v) / top_raw
+                v["mvp"] = (v["indisp"] + v["box_bpr"] / top_box) / 2
+            top_mvp = max(v["mvp"] for v in pool)
+            for v in pool:
+                v["indisp"] = round(v["indisp"], 2)
+                v["mvp"] = round(v["mvp"] / top_mvp, 2) if top_mvp > 0 else None
+    for v in out.values():
+        del v["_g"], v["_mp"]
+    return out
+
+
 def _load_bpr_rows(season="2025-26"):
     """CCC BPR rows (compute_bpr.py -> internal_data/ccc_bpr_<season>.csv) by (team, player key); {} without the
     file (seasons with no play-by-play stints)."""
@@ -1785,6 +1844,7 @@ def load_players(stats_dir=None):
     pos_map = _load_player_positions(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     bpm_map = _load_bpm_rows(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     bpr_map = _load_bpr_rows(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
+    box_map = _load_box_value(_STATS_DIR_TO_SEASON.get(str(stats_dir), "2025-26"))
     # Roster class (Fr/So) is current-season only (scraped 2025-26 rosters).
     class_map = _load_player_class() if Path(stats_dir) == Path(STATS_DIR) else {}
     players = []
@@ -1879,6 +1939,7 @@ def load_players(stats_dir=None):
                 bpm_row = bpm_map.get((team, _bpm_player_key(clean_name)), {})
                 # BPR for the players BPM qualifies (the same pool)
                 bpr_row = bpr_map.get((team, _bpm_player_key(clean_name)), {}) if bpm_row.get("bpm") is not None else {}
+                box_row = box_map.get((team, _bpm_player_key(clean_name)), {})
                 players.append({
                     "name": _display_name(clean_name),
                     "school": team,
@@ -1941,7 +2002,9 @@ def load_players(stats_dir=None):
                     "bpm": bpm_row.get("bpm"),
                     "vorp": bpm_row.get("vorp"),
                     "bpm_x": bpm_row.get("bpm_x"),   # every row has the key (null for qualifiers): keeps the rows packed
-                    **{k: bpr_row.get(k) for k in ("obpr", "dbpr", "bpr", "box_bpr", "bpr_poss", "bpr_aem", "bpr_pm")},
+                    **{k: bpr_row.get(k) for k in ("obpr", "dbpr", "bpr", "bpr_poss", "bpr_aem", "bpr_pm")},
+                    # Box BPR, Indispensability, MVP Score for every player with box scores (the BPR tab)
+                    **{k: box_row.get(k) for k in ("box_obpr", "box_dbpr", "box_bpr", "bx_pos", "bx_role", "indisp", "mvp")},
                     "bpm_pos": bpm_row.get("bpm_pos"),
                     "bpm_role": bpm_row.get("bpm_role"),
                     "pprod": _adv.get("pprod"), "scposs": _adv.get("scposs"),
@@ -6746,6 +6809,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .adv-head-i {{ width:24px; height:24px; border-radius:50%; border:2px solid #1a1f2e; background:#fff; color:#1a1f2e; font:italic 800 .85rem Georgia,serif; cursor:pointer; padding:0; line-height:1; }}
   .adv-head-i[aria-expanded="true"] {{ background:#1a1f2e; color:#fff; }}
   .adv-head-wrap {{ position:relative; }}
+  #adv-leaderboard th.bx-div, #adv-leaderboard td.bx-div {{ border-left:3px solid #9aa5b1; padding-left:14px; }}   /* Box ratings | Indispensability, MVP | Pos, Role */
   .adv-info {{ position:absolute; z-index:60; top:calc(100% - 2px); left:50%; transform:translateX(-50%); width:min(560px, calc(100vw - 24px)); background:#fff; border:1px solid #c9d1db; border-radius:10px; box-shadow:0 10px 30px rgba(16,42,67,.22); padding:12px 36px 12px 16px; font-size:.86rem; line-height:1.45; color:#1f2933; text-align:left; }}
   .adv-info-x {{ position:absolute; top:6px; right:8px; border:0; background:none; font-size:1.3rem; line-height:1; color:#6b7280; cursor:pointer; padding:2px 6px; }}
   .adv-info-x:hover {{ color:#1a1f2e; }}
@@ -8234,14 +8298,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('dbpm')">DBPM</th>
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('bpm')">BPM</th>
   <th class="bpm2-th" style="display:none;min-width:74px;cursor:pointer" onclick="sortBpm2('vorp')">VORP</th>
-  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('dbpr')" title="Defensive BPR: points per 100 possessions fewer allowed than CCC average, with nine average players">DBPR</th>
-  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr')" title="BPR = OBPR + DBPR: points per 100 possessions better than the opponent with nine average players">BPR</th>
-  <th class="bpr-th" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('box_bpr')" title="Box BPR: his box stats alone, weighted by what each stat says about on-court results (the starting point for BPR)">Box BPR</th>
-  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpm_pos')" title="Position (BPM 2.0): 1 = point guard, 5 = center">Pos</th>
-  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpm_role')" title="Offensive role (BPM 2.0): 1 = creator, 5 = receiver">Role</th>
-  <th class="bpr-th" style="display:none;min-width:58px;cursor:pointer" onclick="sortBpr('bpr_poss')" title="Offensive possessions in clean play-by-play stretches (garbage time out)">Poss</th>
-  <th class="bpr-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortBpr('bpr_aem')" title="Adj. team efficiency margin with him on the floor (opponents on the floor adjusted for)">Adj EM</th>
-  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bpr_pm')" title="Points for minus points against with him on the floor (clean play-by-play stretches)">+/-</th>
+  <th class="bpr-th" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('box_dbpr')" title="Box DBPR: points per 100 possessions fewer allowed than CCC average, with nine average players, from his box stats alone">Box DBPR</th>
+  <th class="bpr-th" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('box_bpr')" title="Box BPR = Box OBPR + Box DBPR: his overall value per 100 possessions from his box stats alone">Box BPR</th>
+  <th class="bpr-th bx-div" style="display:none;min-width:70px;cursor:pointer" onclick="sortBpr('indisp')" title="Indispensability: how much worse his team would be without him (Box BPR over a replacement player x his share of the team&#39;s minutes). State&#39;s top = 1.00; below 0 = below replacement">Indisp.</th>
+  <th class="bpr-th" style="display:none;min-width:58px;cursor:pointer" onclick="sortBpr('mvp')" title="MVP Score: Indispensability and Box BPR combined (half each). State&#39;s top = 1.00">MVP</th>
+  <th class="bpr-th bx-div" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bx_pos')" title="Position (BPM 2.0): 1 = point guard, 5 = center">Pos</th>
+  <th class="bpr-th" style="display:none;min-width:48px;cursor:pointer" onclick="sortBpr('bx_role')" title="Offensive role (BPM 2.0): 1 = creator, 5 = receiver">Role</th>
   <th class="ws-th" style="display:none;min-width:60px;cursor:pointer" onclick="sortWs('dws')">DWS</th>
   <th class="ws-th" style="display:none;min-width:60px;cursor:pointer" onclick="sortWs('ws')">WS</th>
   <th class="ws-th" style="display:none;min-width:64px;cursor:pointer" onclick="sortWs('ws40')">WS/40</th>
@@ -11363,14 +11425,14 @@ const ADV_CATS = [
   {{key:'tpr',       label:'3PR',    desc:'Three-point rate — 3PA / FGA, the share of his shots that are threes', asc:false}},
   {{key:'ftp',       label:'FT%',    desc:'Free throw percentage',                                 asc:false}},
   {{key:'bpm2',      label:'OBPM',   desc:'In-house strict box-score BPM 2.0',                      asc:false}},
-  {{key:'bpr',       label:'OBPR',   desc:'Bayesian Performance Rating (EvanMiya method, fitted to CCC play-by-play)', asc:false}},
+  {{key:'bpr',       label:'Box OBPR', desc:'Box Bayesian Performance Rating (EvanMiya method, fitted to CCC data), with Indispensability and MVP Score', asc:false}},
   {{key:'per',       label:'PER',    desc:'Player Efficiency Rating (Hollinger; league average = 15)', asc:false}},
   {{key:'ws',        label:'OWS',    desc:'Win Shares — OWS, DWS, WS and WS/40 (Dean Oliver box-score method, normalized so league total = total wins)', asc:false}},
 ];
 let bpm2SortCol = 'bpm';
 let bpm2SortDir = 'desc';
 let wsSortCol = 'ws';
-let bprSortCol = 'bpr';
+let bprSortCol = 'mvp';
 let bprSortDir = 'desc';
 let wsSortDir = 'desc';
 let ortgView = 'kenpom';   // the ORtg leaderboard: 'kenpom' (six %Poss bands) or 'tiers' (three, every team, est marked)
@@ -11552,7 +11614,7 @@ function advCatQualifies(p, catKey) {{
   return advCatStandardQualifies(p, catKey);
 }}
 
-const ADV_INFO = {{"ind_ortg": ["Individual Offensive Rating", "Dean Oliver’s individual offensive rating: the points he produces (his scoring, plus his share of the points from his assists and offensive rebounds) per 100 possessions he uses.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How efficient his offense is for the possessions he ends. Read it with %Poss: a high rating on heavy usage is worth more than the same rating on light usage, so the table groups players by usage."], "ind_drtg": ["Individual Defensive Rating", "Dean Oliver’s individual defensive rating: his team’s points allowed per 100 possessions, moved 20% toward what his own stops (steals, blocks, defensive rebounds and forced misses) say.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "Points per 100 possessions the opponent scores with him defending. Lower is better. Box scores see little of a player’s defense, so it leans heavily on his team’s defense."], "porp": ["PORPAGATU! (Points Over Replacement Per Adjusted Game At That Usage)", "Bart Torvik’s 2019 formula: his offensive rating and usage compared with a replacement-level player taking the same share of possessions, per game, adjusted for the strength of schedule.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many points a game he adds on offense over a replacement player. Offense only."], "pir": ["Performance Index Rating", "The EuroLeague formula, per game: (points + rebounds + assists + steals + blocks + fouls drawn) − (missed field goals + missed free throws + turnovers + fouls committed). Fouls drawn are estimated, since box scores don’t record them.", "Every game’s box score (state stats site).", "A simple all-around box-score total per game. It rewards volume and isn’t adjusted for pace or minutes."], "efg_pct": ["Effective Field Goal %", "(FGM + 0.5 × 3PM) ÷ FGA: field goal % with a made three worth 1.5 makes.", "Every game’s box score (state stats site).", "Shooting efficiency on field goals, counting the extra point of a three. Free throws are left out (see TS%)."], "ts_pct": ["True Shooting %", "Points ÷ (2 × (FGA + 0.475 × FTA)): points per shot attempt, counting free throws.", "Every game’s box score (state stats site).", "Overall scoring efficiency: twos, threes and free throws in one number."], "rts": ["Relative True Shooting %", "His TS% minus the state’s average TS% this season, in percentage points.", "Every game’s box score (state stats site).", "How much more (or less) efficient he is than an average shooter in this league. 0 = average."], "tsadd": ["True Shooting Added per 100 possessions", "His points minus what an average shooter in this league would score on the same true shot attempts (FGA + 0.44 × FTA), per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Points his shooting adds over an average shooter. It combines efficiency and volume: an efficient high-volume scorer adds the most."], "shots100": ["True Shot Attempts per 100 possessions", "FGA + 0.44 × FTA, per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Shot volume while he’s on the court, independent of how many minutes he plays."], "min_pct": ["Minutes %", "His minutes ÷ (40 × games played).", "Every game’s box score (state stats site).", "How much of each game he plays."], "usage_pct": ["Possessions % (Usage)", "The share of his team’s possessions he ends (with a shot, a trip to the line or a turnover, Dean Oliver’s version) while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How much of the offense runs through him. 20% is an equal share of five players."], "shot_pct": ["Shots %", "His FGA ÷ his team’s FGA while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How much of his team’s shooting he takes. 20% is an equal share."], "oreb_pct": ["Offensive Rebound %", "His offensive rebounds ÷ the offensive rebounds available (his team’s plus the opponents’ defensive rebounds) while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of his team’s misses he gets back."], "dreb_pct": ["Defensive Rebound %", "His defensive rebounds ÷ the defensive rebounds available (his team’s plus the opponents’ offensive rebounds) while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of the opponents’ misses he secures."], "tov_pct": ["Turnover %", "Turnovers ÷ (FGA − OREB + TO + 0.475 × FTA): turnovers per possession he uses.", "Every game’s box score (state stats site).", "How often his possessions end in a turnover. Lower is better."], "ast_rate": ["Assist Rate", "His assists ÷ his teammates’ made field goals while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of his teammates’ baskets he sets up."], "blk_pct": ["Block %", "His blocks ÷ the opponents’ two-point attempts while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How often he blocks a two-point shot."], "stl_pct": ["Steal %", "His steals ÷ the opponents’ possessions while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How often he ends an opponent’s possession with a steal."], "stl100": ["Steals per 100 possessions", "Steals per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Steal volume while he’s on the court, independent of minutes."], "blk100": ["Blocks per 100 possessions", "Blocks per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Block volume while he’s on the court, independent of minutes."], "ft_rate": ["Free Throw Rate", "FTA ÷ FGA.", "Every game’s box score (state stats site).", "How often he gets to the line for each shot he takes."], "fc_per_40": ["Fouls Committed per 40 minutes", "Personal fouls × 40 ÷ minutes.", "Every game’s box score (state stats site).", "How often he fouls. Lower is better."], "fd_per_40": ["Fouls Drawn per 40 minutes", "An estimate: box scores don’t record fouls drawn, so it’s his free throw trips (FTA ÷ 1.8) plus his share of the opponents’ fouls that didn’t lead to free throws, per 40 minutes.", "Every game’s box score (state stats site).", "How often he draws fouls. An estimate, so treat small gaps as noise."], "twop": ["2-Point %", "Made twos ÷ attempted twos.", "Every game’s box score (state stats site).", "Finishing inside the arc."], "tpp": ["3-Point %", "Made threes ÷ attempted threes.", "Every game’s box score (state stats site).", "Three-point accuracy."], "tp_rts": ["3-Point Relative True Shooting %", "1.5 × his 3P% minus the state’s average, in percentage points. Free throws from fouls on threes aren’t in box scores, so they’re left out.", "Every game’s box score (state stats site).", "How much better (or worse) a three-point shooter he is than average. 0 = average."], "tpr": ["3-Point Rate", "3PA ÷ FGA.", "Every game’s box score (state stats site).", "How much of his shooting comes from three."], "ftp": ["Free Throw %", "Made free throws ÷ attempted free throws.", "Every game’s box score (state stats site).", "Free throw accuracy."], "bpm2": ["Box Plus/Minus 2.0 (BPM, OBPM, DBPM, VORP)", "Daniel Myers’ BPM 2.0, built in-house from strict box scores (only games whose box scores pass every check), with position and offensive role estimated from his stats and adjusted to his team’s rating. VORP = (BPM + 2.0) × his share of team possessions × team games ÷ 28.", "Box scores (strict games only) and team ratings.", "BPM: points per 100 possessions better than an average player (OBPM offense, DBPM defense). VORP: total value over a replacement player (−2.0) across the season; a full 28-game season at a given level = that level."], "bpr": ["Bayesian Performance Rating (OBPR, DBPR, BPR)", "EvanMiya’s method fitted to this state: a box-score prior (Box BPR, the value of each stat learned from the state’s play-by-play), updated with the scoring margin of every stretch he played, adjusted for the other nine on the floor.", "Box scores and the play-by-play of the games that have it.", "Points per 100 possessions above average his team would be with him and four average teammates, against five average opponents. BPR = OBPR + DBPR."], "per": ["Player Efficiency Rating", "John Hollinger’s formula: every box-score stat weighted by its value, per minute, adjusted for pace and scaled so the league average is 15.", "Every game’s box score (state stats site).", "Per-minute all-around production. 15 = average. Favors scorers and rebounders; sees little defense."], "ws": ["Win Shares (OWS, DWS, WS, WS/40)", "Dean Oliver’s method: his points produced and defensive stops turned into wins, scaled so the league’s win shares add up to its total wins.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of his team’s wins he accounts for (OWS offense, DWS defense). WS/40 is per 40 minutes."]}};
+const ADV_INFO = {{"ind_ortg": ["Individual Offensive Rating", "Dean Oliver’s individual offensive rating: the points he produces (his scoring, plus his share of the points from his assists and offensive rebounds) per 100 possessions he uses.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How efficient his offense is for the possessions he ends. Read it with %Poss: a high rating on heavy usage is worth more than the same rating on light usage, so the table groups players by usage."], "ind_drtg": ["Individual Defensive Rating", "Dean Oliver’s individual defensive rating: his team’s points allowed per 100 possessions, moved 20% toward what his own stops (steals, blocks, defensive rebounds and forced misses) say.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "Points per 100 possessions the opponent scores with him defending. Lower is better. Box scores see little of a player’s defense, so it leans heavily on his team’s defense."], "porp": ["PORPAGATU! (Points Over Replacement Per Adjusted Game At That Usage)", "Bart Torvik’s 2019 formula: his offensive rating and usage compared with a replacement-level player taking the same share of possessions, per game, adjusted for the strength of schedule.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many points a game he adds on offense over a replacement player. Offense only."], "pir": ["Performance Index Rating", "The EuroLeague formula, per game: (points + rebounds + assists + steals + blocks + fouls drawn) − (missed field goals + missed free throws + turnovers + fouls committed). Fouls drawn are estimated, since box scores don’t record them.", "Every game’s box score (state stats site).", "A simple all-around box-score total per game. It rewards volume and isn’t adjusted for pace or minutes."], "efg_pct": ["Effective Field Goal %", "(FGM + 0.5 × 3PM) ÷ FGA: field goal % with a made three worth 1.5 makes.", "Every game’s box score (state stats site).", "Shooting efficiency on field goals, counting the extra point of a three. Free throws are left out (see TS%)."], "ts_pct": ["True Shooting %", "Points ÷ (2 × (FGA + 0.475 × FTA)): points per shot attempt, counting free throws.", "Every game’s box score (state stats site).", "Overall scoring efficiency: twos, threes and free throws in one number."], "rts": ["Relative True Shooting %", "His TS% minus the state’s average TS% this season, in percentage points.", "Every game’s box score (state stats site).", "How much more (or less) efficient he is than an average shooter in this league. 0 = average."], "tsadd": ["True Shooting Added per 100 possessions", "His points minus what an average shooter in this league would score on the same true shot attempts (FGA + 0.44 × FTA), per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Points his shooting adds over an average shooter. It combines efficiency and volume: an efficient high-volume scorer adds the most."], "shots100": ["True Shot Attempts per 100 possessions", "FGA + 0.44 × FTA, per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Shot volume while he’s on the court, independent of how many minutes he plays."], "min_pct": ["Minutes %", "His minutes ÷ (40 × games played).", "Every game’s box score (state stats site).", "How much of each game he plays."], "usage_pct": ["Possessions % (Usage)", "The share of his team’s possessions he ends (with a shot, a trip to the line or a turnover, Dean Oliver’s version) while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How much of the offense runs through him. 20% is an equal share of five players."], "shot_pct": ["Shots %", "His FGA ÷ his team’s FGA while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How much of his team’s shooting he takes. 20% is an equal share."], "oreb_pct": ["Offensive Rebound %", "His offensive rebounds ÷ the offensive rebounds available (his team’s plus the opponents’ defensive rebounds) while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of his team’s misses he gets back."], "dreb_pct": ["Defensive Rebound %", "His defensive rebounds ÷ the defensive rebounds available (his team’s plus the opponents’ offensive rebounds) while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of the opponents’ misses he secures."], "tov_pct": ["Turnover %", "Turnovers ÷ (FGA − OREB + TO + 0.475 × FTA): turnovers per possession he uses.", "Every game’s box score (state stats site).", "How often his possessions end in a turnover. Lower is better."], "ast_rate": ["Assist Rate", "His assists ÷ his teammates’ made field goals while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of his teammates’ baskets he sets up."], "blk_pct": ["Block %", "His blocks ÷ the opponents’ two-point attempts while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How often he blocks a two-point shot."], "stl_pct": ["Steal %", "His steals ÷ the opponents’ possessions while he’s on the floor.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How often he ends an opponent’s possession with a steal."], "stl100": ["Steals per 100 possessions", "Steals per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Steal volume while he’s on the court, independent of minutes."], "blk100": ["Blocks per 100 possessions", "Blocks per 100 possessions he’s on the floor.", "Box scores, with his possessions on the floor estimated from his minutes and his team’s pace. Teams without real minutes are left out.", "Block volume while he’s on the court, independent of minutes."], "ft_rate": ["Free Throw Rate", "FTA ÷ FGA.", "Every game’s box score (state stats site).", "How often he gets to the line for each shot he takes."], "fc_per_40": ["Fouls Committed per 40 minutes", "Personal fouls × 40 ÷ minutes.", "Every game’s box score (state stats site).", "How often he fouls. Lower is better."], "fd_per_40": ["Fouls Drawn per 40 minutes", "An estimate: box scores don’t record fouls drawn, so it’s his free throw trips (FTA ÷ 1.8) plus his share of the opponents’ fouls that didn’t lead to free throws, per 40 minutes.", "Every game’s box score (state stats site).", "How often he draws fouls. An estimate, so treat small gaps as noise."], "twop": ["2-Point %", "Made twos ÷ attempted twos.", "Every game’s box score (state stats site).", "Finishing inside the arc."], "tpp": ["3-Point %", "Made threes ÷ attempted threes.", "Every game’s box score (state stats site).", "Three-point accuracy."], "tp_rts": ["3-Point Relative True Shooting %", "1.5 × his 3P% minus the state’s average, in percentage points. Free throws from fouls on threes aren’t in box scores, so they’re left out.", "Every game’s box score (state stats site).", "How much better (or worse) a three-point shooter he is than average. 0 = average."], "tpr": ["3-Point Rate", "3PA ÷ FGA.", "Every game’s box score (state stats site).", "How much of his shooting comes from three."], "ftp": ["Free Throw %", "Made free throws ÷ attempted free throws.", "Every game’s box score (state stats site).", "Free throw accuracy."], "bpm2": ["Box Plus/Minus 2.0 (BPM, OBPM, DBPM, VORP)", "Daniel Myers’ BPM 2.0, built in-house from strict box scores (only games whose box scores pass every check), with position and offensive role estimated from his stats and adjusted to his team’s rating. VORP = (BPM + 2.0) × his share of team possessions × team games ÷ 28.", "Box scores (strict games only) and team ratings.", "BPM: points per 100 possessions better than an average player (OBPM offense, DBPM defense). VORP: total value over a replacement player (−2.0) across the season; a full 28-game season at a given level = that level."], "bpr": ["Box BPR, Indispensability and MVP Score", "Box BPR (Bayesian Performance Rating from box stats; Box OBPR + Box DBPR): his box stats per 100 possessions, each weighted by what that stat says about the points his team scores and allows with him on the floor (EvanMiya’s method, the weights learned from the state’s play-by-play). Indispensability: (Box BPR + 2.0, over a replacement player) × his share of his team’s minutes, missed games counting as zero, scaled so the state’s top = 1.00. MVP Score: half Indispensability, half Box BPR against the state’s best, scaled so the top = 1.00.", "Box scores (each player’s own; only the stat weights come from play-by-play). 5+ games to be listed.", "Box BPR: points per 100 possessions better than average he’d make his team with four average teammates. Indispensability: how much worse his team is without him, not biased toward players on better teams. Below 0 = below a replacement player. MVP Score: who is most worthy of being called the most valuable player."], "per": ["Player Efficiency Rating", "John Hollinger’s formula: every box-score stat weighted by its value, per minute, adjusted for pace and scaled so the league average is 15.", "Every game’s box score (state stats site).", "Per-minute all-around production. 15 = average. Favors scorers and rebounders; sees little defense."], "ws": ["Win Shares (OWS, DWS, WS, WS/40)", "Dean Oliver’s method: his points produced and defensive stops turned into wins, scaled so the league’s win shares add up to its total wins.", "Box scores: his totals against his team’s and the opponents’, scaled by his share of the team’s minutes.", "How many of his team’s wins he accounts for (OWS offense, DWS defense). WS/40 is per 40 minutes."]}};
 function fillAdvHead(key) {{
   const inf = ADV_INFO[key], btn = document.querySelector('.adv-cat-btn[data-cat="' + key + '"]');
   const nm = document.getElementById('adv-head-name'), sh = document.getElementById('adv-head-short'), box = document.getElementById('adv-info');
@@ -11648,8 +11710,8 @@ function sortBpr(col) {{
   if (indCat === 'bpr') renderAdv(getFilteredPlayers(), 'bpr');
 }}
 
-// BPR (compute_bpr.py): box stats weighted by what they say about on-court results, then the play-by-play stints
-// (teammates and opponents on the floor adjusted for), shrunk toward that box prior. CCC average = 0.
+// BPR tab: box ratings only (compute_bpr.py's Box BPR: box stats weighted by what they say about on-court results; no
+// play-by-play needed, so every player with box scores), plus Indispensability and MVP Score (_load_box_value).
 function renderBpr(data) {{
   const tb = document.getElementById('adv-tbody');
   if (!tb) return;
@@ -11659,15 +11721,16 @@ function renderBpr(data) {{
   if (volumeTh) volumeTh.style.display = 'none';
   const statTh = document.getElementById('adv-stat-th');
   if (statTh) {{
-    statTh.textContent = 'OBPR';
-    statTh.title = 'Offensive BPR: points per 100 possessions above CCC average, with nine average players';
+    statTh.textContent = 'Box OBPR';
+    statTh.title = 'Box OBPR: points per 100 possessions above CCC average, with nine average players, from his box stats alone';
     statTh.style.cursor = 'pointer';
-    statTh.onclick = () => sortBpr('obpr');
+    statTh.onclick = () => sortBpr('box_obpr');
   }}
   const f = (v, d) => v == null ? '—' : Number(v).toFixed(d);
-  const sg = v => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(1);
+  const sg = (v, d) => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(d);
+  const col = v => v == null ? '' : v > 0 ? 'color:#15803d' : v < 0 ? 'color:#b91c1c' : '';
   const pool = data
-    .filter(p => p.bpr != null)
+    .filter(p => p.box_bpr != null && p.mvp != null)
     .sort((a, b) => {{
       const va = Number(a[bprSortCol] ?? -Infinity), vb = Number(b[bprSortCol] ?? -Infinity);
       return bprSortDir === 'asc' ? va - vb : vb - va;
@@ -11675,7 +11738,7 @@ function renderBpr(data) {{
   pool.forEach((p, i) => {{
     const tr = tb.insertRow();
     const schoolDisplay = p.school === 'La Pierce' ? 'LA Pierce' : p.school;
-    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{f(p.obpr, 2)}}</td><td>${{f(p.dbpr, 2)}}</td><td><b>${{f(p.bpr, 2)}}</b></td><td>${{f(p.box_bpr, 2)}}</td><td>${{f(p.bpm_pos, 1)}}</td><td>${{f(p.bpm_role, 1)}}</td><td>${{p.bpr_poss || '—'}}</td><td>${{p.bpr_poss ? sg(p.bpr_aem) : '—'}}</td><td>${{p.bpr_poss ? (p.bpr_pm > 0 ? '+' : '') + p.bpr_pm : '—'}}</td>`;
+    tr.innerHTML = `<td>${{i+1}}</td><td>${{playerLink(p.name, p.school, null, p.pos)}}</td><td>${{teamPageLink(p.school,'color:inherit;text-decoration:none',schoolDisplay)}}</td><td>${{p.gp}}</td><td>${{sg(p.box_obpr, 2)}}</td><td>${{sg(p.box_dbpr, 2)}}</td><td><b>${{sg(p.box_bpr, 2)}}</b></td><td class="bx-div" style="${{col(p.indisp)}}"><b>${{f(p.indisp, 2)}}</b></td><td style="${{col(p.mvp)}}"><b>${{f(p.mvp, 2)}}</b></td><td class="bx-div">${{f(p.bx_pos, 1)}}</td><td>${{f(p.bx_role, 1)}}</td>`;
     if (p.school === 'Moorpark') tr.querySelectorAll('td').forEach(td => td.style.background = '#ffe599');
   }});
 }}
