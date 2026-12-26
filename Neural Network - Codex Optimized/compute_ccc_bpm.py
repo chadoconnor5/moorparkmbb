@@ -321,7 +321,10 @@ def collect_strict_samples() -> dict[str, TeamSample]:
                 sample.games_rejected += 1
                 sample.reject_reasons["incomplete_player_box"] += 1
                 continue
-            if team_totals["MIN"] < 190 or opp_totals["MIN"] < 190 or abs(team_totals["MIN"] - opp_totals["MIN"]) > 15:
+            # The team's own minutes must be real (they split its possessions among its players). The opponent's
+            # line is used only for possessions and points allowed (no minutes), so placeholder opponent minutes
+            # don't drop the game; when both sides have real minutes they must still agree within 15.
+            if team_totals["MIN"] < 190 or (opp_totals["MIN"] >= 190 and abs(team_totals["MIN"] - opp_totals["MIN"]) > 15):
                 sample.games_rejected += 1
                 sample.reject_reasons["incomplete_minutes_total"] += 1
                 continue
