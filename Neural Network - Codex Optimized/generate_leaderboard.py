@@ -13321,7 +13321,22 @@ const TS_BASIC_COLS = [
   ['ftm', 'FTM-A'], ['ftp', 'FT%'], ['ts_pct', 'TS%'],
 ];
 
-function __tsBasicTable(rows) {{
+// fullRows (a split picked): under each per-game number and percentage, its change from the Full Season (green =
+// better, red = worse; turnovers: fewer is better). No change for a percentage with no attempts in the split.
+const TS_DIFF_ATT = {{ fgp: 'fga', twop: 'twoa', tpp: 'tpa', ftp: 'fta', efg_pct: 'fga', ts_pct: ['fga', 'fta'] }};
+function __tsDiff(r, full, k) {{
+  if (!full) return '';
+  const f = full[r.name]; if (!f) return '';
+  const att = TS_DIFF_ATT[k];
+  if (att && !([].concat(att).some(a => (+r[a] || 0) > 0))) return '';
+  const v = Number(r[k]), fv = Number(f[k]);
+  if (r[k] == null || f[k] == null || !isFinite(v) || !isFinite(fv)) return '';
+  const d = Math.round((v - fv) * 10) / 10, good = k === 'topg' ? d < 0 : d > 0;
+  const col = d === 0 ? '#9aa5b1' : good ? '#15803d' : '#b91c1c';
+  return '<div class="ts-diff" style="color:' + col + '">' + (d > 0 ? '+' : d < 0 ? '\u2212' : '\u00b1') + Math.abs(d).toFixed(1) + '</div>';
+}}
+function __tsBasicTable(rows, fullRows) {{
+  const full = fullRows ? Object.fromEntries(fullRows.map(r => [r.name, r])) : null, D = k => r => __tsDiff(r, full, k);
   const sorted = rows.slice().sort((a, b) => {{
     const av = a[tsSortCol], bv = b[tsSortCol];
     if (tsSortCol === 'name') {{
@@ -13335,16 +13350,16 @@ function __tsBasicTable(rows) {{
     return '<th class="' + cls.trim() + '" onclick="tsSort(\\'' + key + '\\')">' + label + '</th>';
   }}).join('');
   const cells = r =>
-    '<td class="ts-l">' + playerLink(r.name, teamStatsReturnTeam) + '</td><td>' + r.gp + '</td><td>' + __tsF(r.mpg) + '</td>'
-    + '<td><b>' + __tsF(r.ppg) + '</b></td><td>' + __tsF(r.orpg) + '</td><td>' + __tsF(r.drpg) + '</td>'
-    + '<td>' + __tsF(r.rpg) + '</td><td>' + __tsF(r.apg) + '</td><td>' + __tsF(r.spg) + '</td>'
-    + '<td>' + __tsF(r.bpg) + '</td><td>' + __tsF(r.topg) + '</td>'
-    + '<td>' + r.fgm + '-' + r.fga + '</td><td>' + __tsF(r.fgp) + '</td>'
-    + '<td>' + r.twom + '-' + r.twoa + '</td><td>' + __tsF(r.twop) + '</td>'
-    + '<td>' + r.tpm + '-' + r.tpa + '</td><td>' + __tsF(r.tpp) + '</td>'
-    + '<td>' + __tsF(r.efg_pct) + '</td>'
-    + '<td>' + r.ftm + '-' + r.fta + '</td><td>' + __tsF(r.ftp) + '</td>'
-    + '<td>' + __tsF(r.ts_pct) + '</td>';
+    '<td class="ts-l">' + playerLink(r.name, teamStatsReturnTeam) + '</td><td>' + r.gp + '</td><td>' + __tsF(r.mpg) + D('mpg')(r) + '</td>'
+    + '<td><b>' + __tsF(r.ppg) + '</b>' + D('ppg')(r) + '</td><td>' + __tsF(r.orpg) + D('orpg')(r) + '</td><td>' + __tsF(r.drpg) + D('drpg')(r) + '</td>'
+    + '<td>' + __tsF(r.rpg) + D('rpg')(r) + '</td><td>' + __tsF(r.apg) + D('apg')(r) + '</td><td>' + __tsF(r.spg) + D('spg')(r) + '</td>'
+    + '<td>' + __tsF(r.bpg) + D('bpg')(r) + '</td><td>' + __tsF(r.topg) + D('topg')(r) + '</td>'
+    + '<td>' + r.fgm + '-' + r.fga + '</td><td>' + __tsF(r.fgp) + D('fgp')(r) + '</td>'
+    + '<td>' + r.twom + '-' + r.twoa + '</td><td>' + __tsF(r.twop) + D('twop')(r) + '</td>'
+    + '<td>' + r.tpm + '-' + r.tpa + '</td><td>' + __tsF(r.tpp) + D('tpp')(r) + '</td>'
+    + '<td>' + __tsF(r.efg_pct) + D('efg_pct')(r) + '</td>'
+    + '<td>' + r.ftm + '-' + r.fta + '</td><td>' + __tsF(r.ftp) + D('ftp')(r) + '</td>'
+    + '<td>' + __tsF(r.ts_pct) + D('ts_pct')(r) + '</td>';
   return '<table class="ts-table ts-basic"><thead><tr>' + header + '</tr></thead><tbody>'
     + sorted.map(r => '<tr>' + cells(r) + '</tr>').join('')
     + '</tbody></table>';
@@ -13478,12 +13493,15 @@ function renderTeamStats(teamName) {{
   if (!t || !roster) {{ alert('No roster data for this team.'); return; }}
   let rows = roster.players || [];
   const advOk = roster.adv === 1;
-  let splitNote = '';
+  let splitNote = '', fullBase = null;
   if (teamStatsMode === 'basic' && teamStatsSplit !== 'full') {{
     if (!__loadedBoxes.has(activeSeason)) {{ ensureBoxes(activeSeason, () => renderTeamStats(teamName)); return; }}
     const games = __splitTeamGames(teamName, teamStatsSplit);
     const names = [...new Set([].concat(...games.map(g => g.rows.map(r => r.n))))];
     rows = names.map(n => __splitBasicRow(n, games)).filter(Boolean);
+    // the change figures' baseline: every box-score game, counted the same way as the split (GP = games played)
+    const allG = __splitTeamGames(teamName, 'full');
+    fullBase = [...new Set([].concat(...allG.map(g => g.rows.map(r => r.n))))].map(n => __splitBasicRow(n, allG)).filter(Boolean);
     const w = games.filter(g => g.gr.result === 'W').length;
     splitNote = games.length ? `${{__splitLabel(teamStatsSplit)}}: ${{games.length}} game${{games.length === 1 ? '' : 's'}} (${{w}}-${{games.length - w}}) with box scores`
                              : `${{__splitLabel(teamStatsSplit)}}: no games with box scores`;
@@ -13517,6 +13535,7 @@ function renderTeamStats(teamName) {{
     #teamstats-content .ts-table.ts-basic {{ font-size: 0.92rem; }}
     #teamstats-content .ts-table.ts-basic th {{ font-size: 0.82rem; padding: 7px 10px; cursor: pointer; }}
     #teamstats-content .ts-table.ts-basic td {{ padding: 6px 10px; }}
+    #teamstats-content .ts-diff {{ font-size: 0.68rem; font-weight: 700; line-height: 1.1; }}
     #teamstats-content .ts-table tbody tr.ts-hasrank td {{ border-bottom: none; padding-bottom: 1px; }}
     #teamstats-content .ts-table tbody tr.ts-rankrow td {{
       color: #c62828; font-size: 0.64rem; font-weight: 700;
@@ -13540,10 +13559,10 @@ function renderTeamStats(teamName) {{
     <button class="ts-mode${{teamStatsMode === 'advanced' ? ' active' : ''}}" onclick="setTeamStatsMode('advanced')">Advanced</button>
     ${{teamStatsMode === 'basic' ? `<select class="ts-split" onchange="setTeamStatsSplit(this.value)" title="Games">${{GAME_SPLITS.map(([k, l]) => `<option value="${{k}}"${{k === teamStatsSplit ? ' selected' : ''}}>${{l}}</option>`).join('')}}</select>` : ''}}
   </div>
-  ${{splitNote ? `<div style="text-align:center;font-size:0.8rem;color:#4f5a67;margin:-4px 0 10px">${{splitNote}}</div>` : ''}}
+  ${{splitNote ? `<div style="text-align:center;font-size:0.8rem;color:#4f5a67;margin:-4px 0 10px">${{splitNote}}<br><span style="font-size:0.74rem;color:#6b7684">Small numbers: change from the Full Season (green = better, red = worse; turnovers: fewer is better)</span></div>` : ''}}
   ${{advNote}}
   <div style="background:#fff;border-radius:8px;padding:16px;border:1px solid #ccc;overflow-x:auto;max-width:fit-content;margin:0 auto">
-    ${{teamStatsMode === 'basic' ? __tsBasicTable(rows) : __tsAdvTable(rows, advOk, teamName, advOk ? __tsRankMaps() : {{}})}}
+    ${{teamStatsMode === 'basic' ? __tsBasicTable(rows, fullBase) : __tsAdvTable(rows, advOk, teamName, advOk ? __tsRankMaps() : {{}})}}
     <div style="font-size:0.72rem;color:#888;margin-top:8px">
       All players, no minutes qualification · ${{teamStatsMode === 'advanced' ? 'Layout follows KenPom team player stats; bands by %Poss used · ' : ''}}Season: ${{activeSeason === '2627' ? '2026-27' : activeSeason === '2526' ? '2025-26' : activeSeason}}
     </div>

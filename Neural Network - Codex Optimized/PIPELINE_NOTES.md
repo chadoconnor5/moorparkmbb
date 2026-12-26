@@ -944,6 +944,12 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   Class. TotPoss = Dean Oliver's 100 x PProd / ORtg (attach_win_shares_per, before pprod is dropped); teams without
   real minutes: FGA + 0.44 FTA + TO (tp_est = 1).
 
+## Team Stats split changes (12/26/2026)
+- Team Stats (Basic) with any split but Full Season: under each per-game number and percentage, its change from the
+  full season (green = better, red = worse; TO: fewer is better). The baseline is __splitBasicRow over every
+  box-score game (split 'full'), so GP is counted the same way on both sides; the roster's own full-season row counts
+  GP differently and must not be the baseline. No change for a percentage with no attempts in the split.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
