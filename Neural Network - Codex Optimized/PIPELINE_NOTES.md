@@ -929,6 +929,15 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   MVP Score = (Indispensability + Box BPR / the state's best Box BPR) / 2, / its top -> top 1.00.
   Listed: 5+ games (and the leaderboard's usual 30%-minutes rule). Default sort MVP.
 
+## FanMatch matchup Preview (12/26/2026)
+- FanMatch rows get a Preview link (both teams rated) opening an EvanMiya-style pop-up (openMatchup in
+  generate_leaderboard.py): score / win prob / points per poss / line / O/U / possessions (FanMatch's own
+  projection, _sl_upcoming, from the ratings now: HCA 3.0, logistic scale 10), Score Calculation (baseline, home
+  court), Tale of the Tape (rank, offense, defense, tempo, schedule, momentum = last 5 game nets vs season,
+  consistency = spread of game nets, kill shots for / against per game), and each team's 8 most-played players (Box
+  OBPR / DBPR / BPR, minutes, Scoring Volume / Rebounding / Playmaking grades from the Overall Grades). No injury
+  report. If the FanMatch model changes, change MP_HCA / MP_WPS and the formula there too.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
