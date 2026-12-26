@@ -14969,6 +14969,14 @@ function __ppBoxRates(p) {{
   return cells ? '<div class="pp-card"><div class="pp-sub">Shooting &amp; Defense Rates <small>(vs the league · ranks among qualified players)</small></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">' + cells + '</div></div>' : '';
 }}
 
+var ppSplitMode = 'advanced';
+function ppSetSplitMode(m) {{
+  ppSplitMode = m;
+  const b = document.getElementById('pp-split-basic'), a = document.getElementById('pp-split-adv');
+  if (b) b.style.display = m === 'basic' ? '' : 'none';
+  if (a) a.style.display = m === 'advanced' ? '' : 'none';
+  document.querySelectorAll('#player-content .pp-swb').forEach(x => x.classList.toggle('on', x.textContent.toLowerCase() === m));
+}}
 function renderPlayerProfile() {{
   const {{ name, school }} = playerProfileCtx || {{}};
   if (!name) return;
@@ -15044,7 +15052,7 @@ function renderPlayerProfile() {{
   }}
 
   // ── tier table
-  let tierTable;
+  let tierTable, basicTable;
   if (advOk) {{
     tierTable = '<table class="pp-table"><thead><tr>'
       + '<th class="pp-l">Split</th><th>G</th><th>%Min</th><th>ORtg</th><th>%Poss</th><th>%Shots</th>'
@@ -15053,14 +15061,21 @@ function renderPlayerProfile() {{
       + '<th>FTM-A</th><th>Pct</th><th>2PM-A</th><th>Pct</th><th>3PM-A</th><th>Pct</th></tr></thead><tbody>'
       + lines.map(l => l.band ? '<tr class="pp-band"><td colspan="23">' + l.band + '</td></tr>' : __ppAdvRow(l, l.label === 'Season' ? 'pp-season' : '')).join('')
       + '</tbody></table>';
-  }} else {{
-    tierTable = '<table class="pp-table"><thead><tr>'
+  }}
+  {{
+    basicTable = '<table class="pp-table"><thead><tr>'
       + '<th class="pp-l">Split</th><th>G</th><th>PPG</th><th>RPG</th><th>APG</th><th>SPG</th><th>BPG</th><th>TO</th>'
       + '<th>FGM-A</th><th>FG%</th><th>2PM-A</th><th>2P%</th><th>3PM-A</th><th>3P%</th><th>eFG%</th>'
       + '<th>FTM-A</th><th>FT%</th><th>TS%</th></tr></thead><tbody>'
       + lines.map(l => l.band ? '<tr class="pp-band"><td colspan="18">' + l.band + '</td></tr>' : __ppBasicRow(l)).join('')
       + '</tbody></table>';
   }}
+  // Season & Split Stats: Basic / Advanced switch (Advanced only when the minutes are reliable); the pick is kept
+  const splitMode = advOk ? ppSplitMode : 'basic';
+  const splitSwitch = advOk ? '<div class="pp-sw"><button class="pp-swb' + (splitMode === 'basic' ? ' on' : '') + '" onclick="ppSetSplitMode(\\'basic\\')">Basic</button>'
+    + '<button class="pp-swb' + (splitMode === 'advanced' ? ' on' : '') + '" onclick="ppSetSplitMode(\\'advanced\\')">Advanced</button></div>' : '';
+  const splitBody = '<div id="pp-split-basic"' + (splitMode === 'basic' ? '' : ' style="display:none"') + '>' + basicTable + '</div>'
+    + (advOk ? '<div id="pp-split-adv"' + (splitMode === 'advanced' ? '' : ' style="display:none"') + '>' + tierTable + '</div>' : '');
 
   // ── Torvik chart series
   const g3p = r => r.tpa ? Math.round(1000 * r.tpm / r.tpa) / 10 : null;
@@ -15201,6 +15216,9 @@ function renderPlayerProfile() {{
     #player-content .og-r {{ position: absolute; right: 12px; bottom: 9px; text-align: right; line-height: 1.05; }}
     #player-content .og-r b {{ font-size: 1.15rem; color: #1a1f2e; }} #player-content .og-r sup {{ font-size: 0.6rem; }} #player-content .og-r span {{ display: block; font-size: 0.6rem; color: #667; }}
     @media (max-width: 700px) {{ #player-content .og-3, #player-content .og-4 {{ grid-template-columns: repeat(2, 1fr); }} }}
+    #player-content .pp-sw {{ display: flex; justify-content: center; gap: 8px; margin: -2px 0 10px; }}
+    #player-content .pp-swb {{ background: #fff; border: 1px solid #ced4da; color: #4f5a67; font-weight: 600; padding: 3px 14px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }}
+    #player-content .pp-swb.on {{ background: #1f3a5f; border-color: #1f3a5f; color: #fff; }}
     #player-content .pp-sub {{ font-size: 0.95rem; font-weight: 700; text-align: center; color: #000; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 10px; }}
   </style>
   <div style="background:#242f3c;border:1px solid #1d2733;border-radius:6px;padding:16px 20px;margin-bottom:16px;text-align:center">
@@ -15221,7 +15239,8 @@ function renderPlayerProfile() {{
   </div>
   <div class="pp-card">
     <div class="pp-sub">Season &amp; Split Stats${{advOk ? '' : ' <span style="color:#b71c1c;font-size:0.75rem">(basic only — minutes not reliably tracked)</span>'}}</div>
-    ${{tierTable}}
+    ${{splitSwitch}}
+    ${{splitBody}}
     <div style="font-size:0.7rem;color:#888;margin-top:6px">Tier A/B per the schedule rule (opponent NET rank, location-adjusted) · splits aggregated from box scores with the same formulas as season stats</div>
   </div>
   ${{simHtml}}
