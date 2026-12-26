@@ -6739,7 +6739,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .td-form-btn.active {{ background: var(--navy); border-color: var(--navy); color: #fff; position: relative; z-index: 1; }}
   .td-form-flex {{ display: flex; gap: 34px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }}
   .td-spark {{ display: flex; align-items: flex-end; gap: 6px; height: 96px; }}
-  .td-bar-wrap.rq-tip {{ display: inline; }}   /* Resume Quality hover numbers reuse the game tooltip */
+  .td-bar-wrap.rq-tip {{ display: inline; }}
+  .sl-table th.rq-div, .sl-table td.rq-div {{ border-left: 3px solid #9aa5b1; padding-left: 16px; }}   /* WAB | its breakdown */   /* Resume Quality hover numbers reuse the game tooltip */
   .td-bar-wrap {{ display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }}
   .td-bar-wrap:hover .td-bar {{ filter: brightness(1.15); }}
   .td-bar {{ width: 22px; border-radius: 2px 2px 0 0; }}
@@ -8686,7 +8687,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         <button class="sl-wab-btn" onclick="slWabFilter('South')">South</button>
       </div>
       <div class="sl-table-outer"><div class="sl-table-wrap"><table class="sl-table"><thead><tr>
-        <th class="sl-th-r">#</th><th>Team</th><th>Conference</th><th class="sl-th-r">NET</th><th class="sl-th-r">Record</th><th title="Resume Quality (Wins Above Bubble): wins above what a team right on the playoff cutline (#24 in the region) would be expected to get against this schedule. Above 0 = a playoff resume. Win Quality + Loss Quality.">Resume Quality (WAB)</th><th class="sl-th-r" title="How good the wins are: each win is worth 1 minus the bubble team's chance to win that game. Hover a number for each win.">Win Quality</th><th class="sl-th-r" title="How bad the losses are: each loss costs the bubble team's chance to win that game. The more negative, the worse. Hover a number for each loss.">Loss Quality</th><th class="sl-th-r" title="Wins a team right on the cutline would be expected to get against this schedule. Actual wins minus this = Resume Quality.">Exp. Bubble Wins</th>
+        <th class="sl-th-r">#</th><th>Team</th><th>Conference</th><th class="sl-th-r">NET</th><th class="sl-th-r" title="Record in the games that count toward WAB: against rated California teams (out-of-state opponents left out). Seasons without the breakdown: games played.">Record</th><th title="Resume Quality (Wins Above Bubble): wins above what a team right on the playoff cutline (#24 in the region) would be expected to get against this schedule. Above 0 = a playoff resume. Win Quality + Loss Quality.">Resume Quality (WAB)</th><th class="sl-th-r rq-div" title="How good the wins are: each win is worth 1 minus the bubble team's chance to win that game. Hover a number for each win.">Win Quality</th><th class="sl-th-r" title="How bad the losses are: each loss costs the bubble team's chance to win that game. The more negative, the worse. Hover a number for each loss.">Loss Quality</th><th class="sl-th-r" title="Wins a team right on the cutline would be expected to get against this schedule. Actual wins minus this = Resume Quality.">Exp. Bubble Wins</th>
       </tr></thead><tbody id="sl-body-wab"></tbody></table></div></div>
     </div>
     <div id="sl-tab-rate" class="sl-tab-content" style="display:none">
@@ -17058,8 +17059,8 @@ function slRenderWab(region) {{
     const netStr = (netVal >= 0 ? '+' : '') + netVal.toFixed(1);
     const teamLink = teamPageLink(r.team);
     const goldCls = r.team === 'Moorpark' ? ' class="mp-gold-row"' : '';
-    html += `<tr${{goldCls}}><td class="sl-rank">${{i + 1}}</td><td style="font-weight:600">${{teamLink}}</td><td style="color:#555;font-size:12px">${{r.conference}}</td><td class="sl-val-cell">${{netStr}}</td><td class="sl-val-cell">${{r.w != null ? r.w + '-' + r.l : r.games}}</td><td class="sl-val-cell" style="text-align:left"><span class="${{wabCls}}">${{wabVal}}</span> <span class="sl-wab-bar-wrap">${{bar}}</span></td>`
-      + (r.gd ? `<td class="sl-val-cell">${{__rqCell(r, 'W')}}</td><td class="sl-val-cell">${{__rqCell(r, 'L')}}</td><td class="sl-val-cell">${{r.ebw.toFixed(2)}}</td>` : '<td class="sl-val-cell">—</td><td class="sl-val-cell">—</td><td class="sl-val-cell">—</td>') + '</tr>';
+    html += `<tr${{goldCls}}><td class="sl-rank">${{i + 1}}</td><td style="font-weight:600">${{teamLink}}</td><td style="color:#555;font-size:12px">${{r.conference}}</td><td class="sl-val-cell">${{netStr}}</td><td class="sl-val-cell">${{r.w != null ? r.w + '-' + r.l : r.games + ' g'}}</td><td class="sl-val-cell" style="text-align:left"><span class="${{wabCls}}">${{wabVal}}</span> <span class="sl-wab-bar-wrap">${{bar}}</span></td>`
+      + (r.gd ? `<td class="sl-val-cell rq-div">${{__rqCell(r, 'W')}}</td><td class="sl-val-cell">${{__rqCell(r, 'L')}}</td><td class="sl-val-cell">${{r.ebw.toFixed(2)}}</td>` : '<td class="sl-val-cell rq-div">—</td><td class="sl-val-cell">—</td><td class="sl-val-cell">—</td>') + '</tr>';
     if (useSplit && i + 1 === BUBBLE_RANK) {{
       html += '<tr class="sl-wab-bubble-line"><td colspan="9">— Bubble Line (#24) —</td></tr>';
     }}
