@@ -968,6 +968,13 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Leaderboard: RSOS column left of NCSOS on Team Stats (no games left = "-", sorted last); team page Strength of
   Schedule card gets a "Remaining" row with the games left. Past seasons: no row, column shows "-".
 
+## BPM strict games: own minutes only; team page Projections (12/26/2026)
+- compute_ccc_bpm.py and compute_bpr.py (box prior) accept a game when the TEAM's own minutes are real (190+); the
+  opponent's minutes are checked (within 15) only when they are real too. The opponent line feeds possessions and
+  points allowed only, never minutes. Before: 78 teams with BPM; after: 81 (Cuesta, Sacramento City, San Joaquin Delta).
+- Team page: a "Projections" card under the header (current season, projected games left): Projected Record and
+  Projected Conf Record = record now + the expected wins (FanMatch win odds summed, rounded); SOS and RSOS ranks.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.

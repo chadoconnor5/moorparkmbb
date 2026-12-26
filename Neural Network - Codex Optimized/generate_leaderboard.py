@@ -7346,6 +7346,17 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .td-header .td-rank {{ color: var(--sidebar-accent); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }}
   .td-header .td-meta {{ color: var(--sidebar-ink); font-size: 0.9rem; }}
   .td-header .td-record {{ color: #fff; font-size: 1.2rem; font-weight: 700; margin-top: 6px; }}
+  .pj-wrap {{ background:#fff; border:1px solid #d9dee5; border-radius:8px; margin:0 0 16px; }}
+  .pj-title {{ font-weight:700; color:#1f3a5f; padding:10px 16px; border-bottom:1px solid #e6e9ee; font-size:.95rem; }}
+  .pj-row {{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:14px 16px; }}
+  .pj-card {{ border:1px solid #e3e7ec; border-radius:6px; padding:10px 14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }}
+  .pj-lab {{ font-weight:700; font-size:.82rem; color:#242f3c; }}
+  .pj-i {{ display:inline-block; width:13px; height:13px; border-radius:50%; background:#242f3c; color:#fff; font:700 9px/13px serif; text-align:center; cursor:help; }}
+  .pj-val {{ font-size:1.6rem; font-weight:800; color:#1c2733; margin-top:4px; }}
+  .pj-now {{ color:#8a96a3; font-weight:700; }}
+  .pj-arr {{ color:#4f5a67; margin:0 6px; font-weight:600; }}
+  .pj-val sub {{ font-size:.95rem; vertical-align:baseline; font-weight:700; }}
+  @media (max-width:700px) {{ .pj-row {{ grid-template-columns:1fr 1fr; }} .pj-val {{ font-size:1.25rem; }} }}
   .td-header .td-coach {{ color: #93a0ad; font-size: 0.88rem; margin-top: 4px; }}
   .td-content {{
     display: flex;
@@ -15855,6 +15866,7 @@ function buildTeamDetail(t) {{
       ${{fs.coach ? `<div class="td-coach">HC: ${{fs.coach}}</div>` : ''}}
       ${{dataThruHtml}}
     </div>
+    ${{__tdProjHtml(t, fs, ranks)}}
     <div class="td-form" id="td-form-card">${{__tdFormInner(t)}}</div>
     <div class="td-content">
       <div class="td-scouting">
@@ -16303,6 +16315,29 @@ let slActiveTab = 'dominance';
 let slFanmatchDates = [];
 let slFanmatchIdx = 0;
 
+// Team page Projections (EvanMiya-style): the record now -> plus the expected wins (sum of FanMatch win odds) over the
+// projected games left, rounded; conference the same; SOS and RSOS ranks. Only for a season with games left to play.
+function __tdProjHtml(t, fs, ranks) {{
+  if (!('rsos' in fs)) return '';
+  const T = t.team, fm = ((activeStorylines() || {{}}).fanmatch_games || [])
+    .filter(g => g.upcoming && g.projected && g.pregame_model_wp_winner != null && (g.winner === T || g.loser === T));
+  if (!fm.length) return '';
+  const rec = s => {{ const m = /^(\d+)-(\d+)/.exec(s || ''); return m ? [+m[1], +m[2]] : [0, 0]; }};
+  const [w, l] = rec(fs.record), [cw, cl] = rec(fs.conf);
+  let ew = 0, ecw = 0, cg = 0;
+  fm.forEach(g => {{ const p = g.winner === T ? g.pregame_model_wp_winner : 1 - g.pregame_model_wp_winner; ew += p; if (g.conference) {{ ecw += p; cg++; }} }});
+  const pw = Math.round(ew), pcw = Math.round(ecw);
+  const sfx = n => ['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10];
+  const ord = n => n ? n + '<sub>' + sfx(n) + '</sub>' : '\u2014';
+  const card = (lab, tip, html) => '<div class="pj-card"><div class="pj-lab">' + lab + ' <span class="pj-i" title="' + tip + '">i</span></div><div class="pj-val">' + html + '</div></div>';
+  const arrow = (a, b, c, d) => '<span class="pj-now">' + a + '-' + b + '</span><span class="pj-arr">\u2192</span>' + c + '-' + d;
+  return '<div class="pj-wrap"><div class="pj-title">' + T + ' Projections</div><div class="pj-row">'
+    + card('Projected Record', 'The record now plus the expected wins (FanMatch win odds added up) over the ' + fm.length + ' projected games left', arrow(w, l, w + pw, l + fm.length - pw))
+    + card('Projected Conf Record', 'Conference games only (' + cg + ' left)', arrow(cw, cl, cw + pcw, cl + cg - pcw))
+    + card('Strength of Schedule', 'State rank of the average net rating of the opponents played', ord(ranks.sos))
+    + card('Remaining SOS', 'State rank of the average net rating of the opponents still to play', ord(ranks.rsos))
+    + '</div></div>';
+}}
 function activeStorylines() {{
   if (activeSeason === '1617') return STORYLINES_1617;
   if (activeSeason === '1718') return STORYLINES_1718;
