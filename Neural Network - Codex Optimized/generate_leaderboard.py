@@ -18050,11 +18050,11 @@ function slRenderFanmatch(dateStr) {{
   }}, true);
 }})();
 
-// --- Floating game tooltip for the team-page Form card bars ---
+// --- Floating game tooltip for the team-page Form card and True Shot Battle bars ---
 (function() {{
   const tip = document.getElementById('td-form-tip');
   document.addEventListener('mouseenter', function(e) {{
-    const wrap = __closest(e.target, '.td-bar-wrap');
+    const wrap = __closest(e.target, '.td-bar-wrap, .tsb-col');
     if (!wrap || !tip) return;
     const msg = wrap.dataset.gametip;
     if (!msg) return;
@@ -18079,13 +18079,13 @@ function slRenderFanmatch(dateStr) {{
     }}
   }}, true);
   document.addEventListener('mouseleave', function(e) {{
-    const wrap = __closest(e.target, '.td-bar-wrap');
+    const wrap = __closest(e.target, '.td-bar-wrap, .tsb-col');
     if (!wrap || !tip) return;
     tip.style.display = 'none';
   }}, true);
   // Hide the tip when a bar is clicked — the box score modal opens on top
   document.addEventListener('click', function(e) {{
-    if (tip && __closest(e.target, '.td-bar-wrap')) tip.style.display = 'none';
+    if (tip && __closest(e.target, '.td-bar-wrap, .tsb-col')) tip.style.display = 'none';
   }}, true);
 }})();
 </script>
