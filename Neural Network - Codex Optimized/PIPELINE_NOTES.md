@@ -889,6 +889,13 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   and "Other saved rosters" only lists the team open, so teams we can't meet anymore (CCSF from the San Bernardino
   Tournament) are gone from the list. Saved rosters stay on the iPad.
 
+## Player Overall Grades (12/26/2026)
+- Player page, above Skill Projections: Overall / Offense / Defense (BPR / OBPR / DBPR), then Scoring Volume (projected
+  pts/100), Rebounding (projected OR% and DR% averaged), Playmaking (projected AST% minus TO%) and Court Impact
+  (adjusted team efficiency margin on the floor, bpr_aem). Grade, percentile and rank in the state among every player
+  with 5+ games that has the number (BPR only exists where play-by-play does, so its pool is smaller). Seasons without
+  BPR show no card. __ppOverallGrades in generate_leaderboard.py.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
