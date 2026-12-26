@@ -31,12 +31,18 @@ def sim_wab(ratings, teams, bubble_rank=24, region_filter=None, bubble_min=10, l
             continue
         if region_filter and CONF_REGION.get(r['conference']) != region_filter:
             continue
-        wab = calculate_wab_for_team(name, td, ratings, bubble, hca)
+        gd = []
+        wab = calculate_wab_for_team(name, td, ratings, bubble, hca, detail=gd)
+        # Resume Quality (= WAB) split: Win Quality (sum over wins), Loss Quality (sum over losses), Expected Bubble
+        # Wins (the bubble team's expected wins on this schedule; actual wins minus it = WAB); gd = each game
         results.append({
             'team': name, 'conference': r['conference'],
             'region': CONF_REGION.get(r['conference'], ''),
             'wab': round(wab, 4), 'net': round(r['net'], 2),
-            'games': r['games']
+            'games': r['games'],
+            'wq': round(sum(g[4] for g in gd if g[3] == 'W'), 3), 'lq': round(sum(g[4] for g in gd if g[3] != 'W'), 3),
+            'ebw': round(sum(g[5] for g in gd), 3), 'w': sum(1 for g in gd if g[3] == 'W'), 'l': sum(1 for g in gd if g[3] != 'W'),
+            'gd': [[g[0], g[1], g[2][:1], g[3], g[4]] for g in gd],
         })
     results.sort(key=lambda x: -x['wab'])
     return results

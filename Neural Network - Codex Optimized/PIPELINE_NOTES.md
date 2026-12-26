@@ -896,6 +896,16 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   with 5+ games that has the number (BPR only exists where play-by-play does, so its pool is smaller). Seasons without
   BPR show no card. __ppOverallGrades in generate_leaderboard.py.
 
+## Resume Quality split on the WAB table (12/26/2026)
+- WAB = Resume Quality (wins above a team on the at-large cutline, #24 in the region, against the schedule). The WAB
+  table adds Record, Win Quality (sum over wins of 1 - the bubble team's chance), Loss Quality (sum over losses of -
+  its chance) and Expected Bubble Wins (sum of its chances; wins - this = WAB), divided from WAB by a rule; hovering
+  Win / Loss Quality lists each game's value.
+- calculate_wab.calculate_wab_for_team(detail=list) fills one row per rated game; compute_wab_sim.py saves wq, lq, ebw,
+  w, l and gd ([date, opponent, H/A/N, W/L, value]) in wab_sim_split24_<season>.json (nightly for the season).
+- Past seasons: filled only where a fresh run gives the saved WAB exactly (2016-17, 2017-18). 2023-24, 2024-25 and
+  2025-26's saved WAB no longer matches a fresh run, so they stay as they were and show "—" for the split.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
