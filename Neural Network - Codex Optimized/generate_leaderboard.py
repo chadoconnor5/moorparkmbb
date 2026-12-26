@@ -6808,6 +6808,24 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .adv-head-short {{ font-size:.8rem; font-weight:700; color:#6b7280; letter-spacing:.03em; }}
   .adv-head-i {{ width:24px; height:24px; border-radius:50%; border:2px solid #1a1f2e; background:#fff; color:#1a1f2e; font:italic 800 .85rem Georgia,serif; cursor:pointer; padding:0; line-height:1; }}
   .adv-head-i[aria-expanded="true"] {{ background:#1a1f2e; color:#fff; }}
+  .mp-card {{ position:relative; max-width:1180px; margin:28px auto; background:#fff; border-radius:8px; padding:16px 20px 20px; box-shadow:0 8px 40px rgba(0,0,0,.5); color:#1f2933; }}
+  .mp-x {{ position:absolute; top:8px; right:12px; border:0; background:none; font-size:1.6rem; line-height:1; color:#6b7280; cursor:pointer; }}
+  .mp-title {{ font-size:1.25rem; font-weight:800; color:#1a3e8f; text-align:center; margin:0 28px 2px; }}
+  .mp-sub {{ text-align:center; font-size:.82rem; color:#6b7280; margin-bottom:12px; }}
+  .mp-h {{ font-size:1.05rem; font-weight:800; text-align:center; margin:16px 0 6px; color:#1a1f2e; }}
+  .mp-row {{ display:flex; flex-wrap:wrap; gap:18px; }}
+  .mp-row > * {{ flex:1 1 420px; min-width:0; }}
+  .mp-wrap {{ overflow-x:auto; }}
+  .mp-t {{ width:100%; border-collapse:collapse; font-size:.8rem; white-space:nowrap; }}
+  .mp-t th {{ font-weight:700; border-bottom:1px solid #d9dee5; padding:5px 8px; text-align:center; }}
+  #mp-modal .mp-t td {{ padding:5px 8px; text-align:center; border-bottom:1px solid #eef1f4; color:#1f2933; font-weight:600; }}
+  #mp-modal .mp-t td:first-child {{ color:#1f2933; }}
+  .mp-pl {{ display:flex; flex-direction:column; gap:4px; }}
+  .mp-t tr:nth-child(even) td {{ background:#f7f9fb; }}
+  #mp-modal .mp-t td.l, #mp-modal .mp-t th.l {{ text-align:left; }}
+  #mp-modal .mp-t td.r {{ text-align:right; }}
+  #mp-modal .mp-t tr.mp-fin td {{ font-weight:800; }}
+  .mp-note {{ font-size:.74rem; color:#8b95a3; text-align:center; margin-top:6px; }}
   .adv-head-wrap {{ position:relative; }}
   #adv-leaderboard th.bx-div, #adv-leaderboard td.bx-div {{ border-left:3px solid #9aa5b1; padding-left:14px; }}   /* Box ratings | Indispensability, MVP | Pos, Role */
   .adv-info {{ position:absolute; z-index:60; top:calc(100% - 2px); left:50%; transform:translateX(-50%); width:min(560px, calc(100vw - 24px)); background:#fff; border:1px solid #c9d1db; border-radius:10px; box-shadow:0 10px 30px rgba(16,42,67,.22); padding:12px 36px 12px 16px; font-size:.86rem; line-height:1.45; color:#1f2933; text-align:left; }}
@@ -8980,11 +8998,14 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   </div>
   <div id="sl-archive" style="display:none"></div>
   <div class="sl-table-outer" id="sl-fm-table"><div class="sl-table-wrap"><table class="sl-table"><thead><tr>
-    <th class="sl-th-r">#</th><th>Date</th><th>Game</th><th>Box</th><th>Location</th><th class="sl-th-r">Win Prob</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('fanmatch')">FanMatch</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('upset')" title="Upset score: reward for win probability gap (#: rank on the Upsets tab)">Upset</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('dom')" title="Dominance, as on the Dominance tab (#: its rank there)">Dom.</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('tension')" title="Tension, as on the Tension tab (#: its rank there)">Tension</th>
+    <th class="sl-th-r">#</th><th>Date</th><th>Game</th><th>Box</th><th>Preview</th><th>Location</th><th class="sl-th-r">Win Prob</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('fanmatch')">FanMatch</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('upset')" title="Upset score: reward for win probability gap (#: rank on the Upsets tab)">Upset</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('dom')" title="Dominance, as on the Dominance tab (#: its rank there)">Dom.</th><th class="sl-th-r" style="cursor:pointer" onclick="slFmSortBy('tension')" title="Tension, as on the Tension tab (#: its rank there)">Tension</th>
   </tr></thead><tbody id="sl-body-fanmatch"></tbody></table></div></div>
   <div id="sl-lotn"></div>
 </div>
 
+<div id="mp-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;overflow-y:auto" onclick="if(event.target===this)closeMatchup()">
+  <div class="mp-card"><button type="button" class="mp-x" aria-label="Close" onclick="closeMatchup()">×</button><div id="mp-content"></div></div>
+</div>
 <div id="boxscore-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;overflow-y:auto" onclick="if(event.target===this)closeBoxScore()">
   <style>
     .bx-card {{ max-width:1180px;margin:28px auto;background:#fff;border-radius:8px;padding:16px 20px 20px;box-shadow:0 8px 40px rgba(0,0,0,0.5); }}
@@ -17650,6 +17671,103 @@ function slMvpLine(g) {{
   return '<div class="sl-mvp" style="font-weight:400">MVP: <span style="color:var(--ink-2,#333)">' + m.name + '</span> (' + st + ')</div>';
 }}
 
+// ── Matchup preview (FanMatch > Preview, 12/26/2026): EvanMiya-style, no injury report (we don't have one). The
+// projection is FanMatch's own (_sl_upcoming): each side's points = (its ORtg + the other's DRtg - league ORtg ± half
+// the 3.0-point home edge) x possessions / 100, possessions = the two tempos multiplied / the league tempo; win
+// probability = logistic((net gap + home edge) / 10). From the ratings now, for a played game too.
+const MP_HCA = 3.0, MP_WPS = 10.0;
+function __mpTeam(n) {{ const t = (activeFullTeamData() || []).find(x => x.team === n); return t && t.ortg && t.drtg ? t : null; }}
+let __MP_MEMO = null;
+function __mpCtx() {{
+  const T = (activeFullTeamData() || []).filter(t => t.ortg && t.drtg);
+  if (__MP_MEMO && __MP_MEMO.src === activeFullTeamData()) return __MP_MEMO;
+  const lgO = T.reduce((s, t) => s + t.ortg, 0) / T.length;
+  const tt = T.map(t => t.tempo || t.possessions).filter(x => x), lgT = tt.length ? tt.reduce((a, b) => a + b, 0) / tt.length : 72;
+  const gn = t => (t.game_ratings || []).filter(g => g.ortg != null && g.drtg != null).map(g => g.ortg - g.drtg);
+  const sd = a => {{ if (a.length < 3) return null; const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) * (y - m), 0) / a.length); }};
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const ks = (t, i) => {{ const v = (t.game_ratings || []).map(g => g.tsb && g.tsb[i]).filter(x => x != null); return v.length ? avg(v) : null; }};
+  const S = {{}};
+  T.forEach(t => {{ const n = gn(t); S[t.team] = {{
+    net: t.ortg - t.drtg, o: t.ortg, d: t.drtg, tempo: t.tempo || t.possessions, sos: t.sos,
+    mom: n.length >= 6 ? avg(n.slice(-5)) - avg(n) : null, cons: sd(n), ksf: ks(t, 12), ksa: ks(t, 13) }}; }});
+  const rank = (k, asc) => {{ const v = T.map(t => S[t.team][k]).filter(x => x != null);
+    return x => x == null ? null : 1 + v.filter(y => asc ? y < x : y > x).length; }};
+  __MP_MEMO = {{ src: activeFullTeamData(), T, S, lgO, lgT, n: T.length,
+    rk: {{ net: rank('net'), o: rank('o'), d: rank('d', true), tempo: rank('tempo'), sos: rank('sos'), mom: rank('mom'), cons: rank('cons', true) }} }};
+  return __MP_MEMO;
+}}
+function openMatchupFrom(el) {{ const d = el.dataset; openMatchup(d.d, d.a, d.b, d.h, d.t, d.s); }}
+function closeMatchup() {{ document.getElementById('mp-modal').style.display = 'none'; document.body.style.overflow = ''; }}
+document.addEventListener('keydown', e => {{ if (e.key === 'Escape' && document.getElementById('mp-modal') && document.getElementById('mp-modal').style.display === 'block') closeMatchup(); }});
+function openMatchup(date, x, y, home, time, score) {{
+  const ta = __mpTeam(x), tb = __mpTeam(y);
+  if (!ta || !tb) return;
+  // away first, home second (neutral: as listed)
+  const [A, B] = home === x ? [tb, ta] : [ta, tb];
+  const C = __mpCtx(), eA = home === A.team ? MP_HCA : home === B.team ? -MP_HCA : 0;
+  const tA = A.tempo || A.possessions || C.lgT, tB = B.tempo || B.possessions || C.lgT, poss = tA * tB / C.lgT;
+  const pA = (A.ortg + B.drtg - C.lgO + eA / 2) * poss / 100, pB = (B.ortg + A.drtg - C.lgO - eA / 2) * poss / 100;
+  const wpA = 1 / (1 + Math.exp(-((A.ortg - A.drtg) - (B.ortg - B.drtg) + eA) / MP_WPS));
+  const fav = pA >= pB ? A : B, sp = Math.abs(pA - pB);
+  const base = ((A.ortg - A.drtg) - (B.ortg - B.drtg)) * poss / 100, hc = eA * poss / 100;   // A's margin, neutral / home court
+  const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+  const link = t => teamPageLink(t.team, 'color:#0d47a1;font-weight:700', t.team);
+  const RA = C.rk, SA = C.S[A.team], SB = C.S[B.team];
+  const head = '<div class="mp-title">' + __ppEsc(A.team) + (home === B.team ? ' @ ' : ' vs ') + __ppEsc(B.team) + '</div>'
+    + '<div class="mp-sub">' + __ppEsc(date) + (time ? ' \u00b7 ' + __ppEsc(time) : '') + ' \u00b7 ' + (home ? __ppEsc(home) + ' home' : 'neutral site')
+    + (score ? ' \u00b7 <b>Final: ' + __ppEsc(score) + '</b>' : '') + '</div>';
+  const top = '<div class="mp-row"><div class="mp-wrap"><table class="mp-t"><tr><th class="l">Team</th><th>Rank</th><th>Score</th><th>Win Prob</th><th>Points Per Poss</th></tr>'
+    + [[A, pA, wpA], [B, pB, 1 - wpA]].map(([t, p, w]) => '<tr><td class="l">' + link(t) + '</td><td>' + RA.net(C.S[t.team].net) + '</td><td>' + f1(p) + '</td><td>' + f1(100 * w) + '%</td><td>' + f2(p / poss) + '</td></tr>').join('')
+    + '</table></div><div class="mp-wrap"><table class="mp-t"><tr><th>Line</th><th>O/U</th><th>Predicted Possessions</th><th>Date</th><th>Time</th></tr><tr><td>'
+    + __ppEsc(fav.team) + ' \u2212' + f1(sp) + '</td><td>' + f1(pA + pB) + '</td><td>' + f1(poss) + '</td><td>' + __ppEsc(date) + '</td><td>' + (__ppEsc(time) || '\u2014') + '</td></tr></table></div></div>';
+  const lead = v => (v >= 0 ? A.team : B.team) + ' ' + (v === 0 ? '0' : '\u2212' + Math.abs(v).toFixed(2));
+  const calc = '<div><div class="mp-h">Score Calculation</div><table class="mp-t">'
+    + '<tr><td class="l" title="Both teams\u2019 adjusted ratings at a neutral site, at the predicted possessions">Baseline Prediction</td><td class="r">' + __ppEsc(lead(base)) + '</td></tr>'
+    + '<tr><td class="l" title="3.0 points per 100 possessions for the home team (FanMatch\u2019s home edge); 0 at a neutral site">Home Court Adjust</td><td class="r">' + (eA ? __ppEsc(lead(hc)) : '0') + '</td></tr>'
+    + '<tr class="mp-fin"><td class="l">Final Prediction</td><td class="r">' + __ppEsc(fav.team) + ' \u2212' + f2(sp) + '</td></tr></table>'
+    + '<div class="mp-note">From the ratings now' + (score ? ' (not the ones before this game)' : '') + ' \u00b7 the same projection as FanMatch</div></div>';
+  const rr = (lab, a, b, tip) => '<tr><td>' + (a == null ? '\u2014' : a) + '</td><td' + (tip ? ' title="' + tip + '"' : '') + '>' + lab + '</td><td>' + (b == null ? '\u2014' : b) + '</td></tr>';
+  const k2 = v => v == null ? null : v.toFixed(2);
+  const tape = '<div><div class="mp-h">Tale Of The Tape</div><table class="mp-t"><tr><th>' + __ppEsc(A.team) + '</th><th></th><th>' + __ppEsc(B.team) + '</th></tr>'
+    + rr('Record', __ppEsc(A.record || ''), __ppEsc(B.record || ''))
+    + rr('Team Rank', RA.net(SA.net), RA.net(SB.net), 'Adjusted net rating rank, of ' + C.n)
+    + rr('Offense Rank', RA.o(SA.o), RA.o(SB.o), 'Adjusted offensive rating rank')
+    + rr('Defense Rank', RA.d(SA.d), RA.d(SB.d), 'Adjusted defensive rating rank (fewest allowed = 1)')
+    + rr('Tempo Rank', RA.tempo(SA.tempo), RA.tempo(SB.tempo), 'Possessions per 40 minutes (fastest = 1)')
+    + rr('Schedule Rank', RA.sos(SA.sos), RA.sos(SB.sos), 'Strength of schedule: average opponent net rating (hardest = 1)')
+    + rr('Momentum Rank', RA.mom(SA.mom), RA.mom(SB.mom), 'Last 5 games\u2019 net rating against the season\u2019s (6+ games)')
+    + rr('Consistency Rank', RA.cons(SA.cons), RA.cons(SB.cons), 'Game-to-game spread of net rating (steadiest = 1)')
+    + rr('Kill Shots / Game', k2(SA.ksf), k2(SB.ksf), '10-0 runs per game (games with play-by-play)')
+    + rr('Kill Shots Conceded / Game', k2(SA.ksa), k2(SB.ksa), '10-0 runs against per game (games with play-by-play)')
+    + '</table></div>';
+  // top players: the 8 who play the most (minutes a game; teams without real minutes: games, then points)
+  const OGC = __ogCtx();
+  const grade = (i, p) => {{ const v = OG[i][1](p), S = OGC.V[i]; if (v == null || !isFinite(v) || S.length < 50) return '<td>\u2014</td>';
+    const pc = Math.min(100, __sgPct(S, v, 0)), g = __sgGrade(pc); return '<td style="font-weight:800;color:' + __sgCol(g) + '">' + g + '</td>'; }};
+  const shade = (v, m) => {{ if (v == null) return ''; const a = Math.min(1, Math.abs(v) / m); return 'background:' + (v > 0 ? 'rgba(246,166,80,' : 'rgba(120,170,220,') + (0.12 + 0.6 * a).toFixed(2) + ')'; }};
+  const players = t => {{
+    const P = activeFullPlayerData().filter(p => p.school === t.team && (p.gp || 0) > 0);
+    const key = p => p.fm ? (p.gp || 0) * 1000 + (p.ppg || 0) : (p.mpg || 0) * 1000 + (p.gp || 0);
+    const rows = P.sort((a, b) => key(b) - key(a)).slice(0, 8).map(p => '<tr><td class="l">' + playerLink(p.name, p.school, null, p.pos) + '</td>'
+      + '<td style="' + shade(p.box_obpr, 6) + '">' + (p.box_obpr == null ? '\u2014' : f2(p.box_obpr)) + '</td>'
+      + '<td style="' + shade(p.box_dbpr, 3) + '">' + (p.box_dbpr == null ? '\u2014' : f2(p.box_dbpr)) + '</td>'
+      + '<td style="font-weight:800;' + shade(p.box_bpr, 8) + '">' + (p.box_bpr == null ? '\u2014' : f2(p.box_bpr)) + '</td>'
+      + '<td>' + (p.fm || !p.mpg ? '\u2014' : f1(p.mpg)) + '</td>' + grade(3, p) + grade(4, p) + grade(5, p) + '</tr>').join('');
+    return '<div><div class="mp-h">' + __ppEsc(t.team) + ' Top Players</div><div class="mp-wrap"><table class="mp-t"><tr><th class="l">Name</th>'
+      + '<th title="Box Offensive BPR">Box OBPR</th><th title="Box Defensive BPR">Box DBPR</th><th title="Box BPR = Box OBPR + Box DBPR">Box BPR</th><th>Min / Game</th>'
+      + '<th title="Projected points per 100 possessions (grade among players with 5+ games)">Scoring Volume</th><th title="Projected OR% and DR% averaged">Rebs</th><th title="Projected AST% minus TO%">Play-making</th></tr>'
+      + (rows || '<tr><td colspan="8">No players</td></tr>') + '</table></div></div>';
+  }};
+  document.getElementById('mp-content').innerHTML = head + top + '<div class="mp-row">' + calc + tape + '</div>'
+    + '<div class="mp-pl">' + players(A) + players(B) + '</div>'
+    + '<div class="mp-note">Box ratings and grades: box scores only. Players: the 8 with the most minutes a game. No injury report (not available).</div>';
+  // a team or player link opens its page: close the preview so the page isn't hidden behind it
+  document.getElementById('mp-content').onclick = e => {{ if (e.target.closest && e.target.closest('a')) setTimeout(closeMatchup, 0); }};
+  document.getElementById('mp-modal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}}
+
 function slGameRow(g, idx, cols) {{
   const wpW = Math.round((g.pregame_model_wp_winner || 0) * 100);
   const wpL = 100 - wpW;
@@ -17716,10 +17834,14 @@ function slGameRow(g, idx, cols) {{
     : cols === 'fanmatch'
     ? `<td style="text-align:center"><a href="#" onclick="openBoxScore('${{g.date}}','${{g.winner}}','${{g.loser}}');return false" style="color:#0d47a1;font-weight:700;text-decoration:none">Box</a></td>`
     : '';
+  // Matchup preview (both teams rated): the FanMatch projection broken down, the tale of the tape, the top players
+  const pvTd = cols !== 'fanmatch' ? '' : __mpTeam(g.winner) && __mpTeam(g.loser)
+    ? `<td style="text-align:center"><a href="#" class="box-link" data-d="${{__ppEsc(g.date)}}" data-a="${{__ppEsc(g.winner)}}" data-b="${{__ppEsc(g.loser)}}" data-h="${{__ppEsc(g.home_team || '')}}" data-t="${{__ppEsc(g.time || '')}}" data-s="${{g.upcoming ? '' : __ppEsc(g.score || '')}}" onclick="openMatchupFrom(this);return false" style="color:#0d47a1;font-weight:700;text-decoration:none">Preview</a></td>`
+    : '<td style="text-align:center;color:var(--ink-3)">\u2014</td>';
   return `<tr${{gameGoldCls}}><td class="sl-rank">${{idx + 1}}</td>` +
          `<td class="sl-date-cell">${{g.upcoming && g.time ? g.time : g.date}}</td>` +
          slGameCell(g, cols === 'fanmatch') +
-         boxTd +
+         boxTd + pvTd +
          `<td class="sl-loc-cell">${{site}}</td>` +
          detail + value + '</tr>';
 }}
@@ -17921,7 +18043,7 @@ function slRenderFanmatch(dateStr) {{
     ? (slFmSort ? fm.slice().sort((a, b) => {{ const va = slFmVal(a, slFmSort[0]), vb = slFmVal(b, slFmSort[0]);
         if (va == null || vb == null) return (va == null) - (vb == null);   // games without one last
         return slFmSort[1] ? va - vb : vb - va; }}) : fm).map((g, i) => slGameRow(g, i, 'fanmatch')).join('')
-    : '<tr><td colspan="10" style="text-align:center;color:#555;padding:24px">No games on this date</td></tr>';
+    : '<tr><td colspan="11" style="text-align:center;color:#555;padding:24px">No games on this date</td></tr>';
 
   // Daily summary stats
   const summaryEl = document.getElementById('sl-lotn');
