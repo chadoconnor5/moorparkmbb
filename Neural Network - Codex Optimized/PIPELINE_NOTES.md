@@ -957,8 +957,9 @@ itself cannot bust its own cache and will trail a push by a few minutes.
   (San Diego Mesa, Glendale, Antelope Valley, Santa Monica and their opponents). Long Beach vs LA Valley (12/18)
   unflagged (LA Valley is WSC South).
 - Left as is: Sierra plays Diablo Valley and Modesto once; Imperial Valley and San Diego Miramar play once (both
-  files agree). San Diego Mesa (1/7, 2/5) and Southwestern (1/29) also carry a duplicate "Miramar" row next to the
-  "San Diego Miramar" row.
+  files agree).
+- Removed duplicate "Miramar" rows (San Diego Mesa 1/7 and 2/5, Southwestern 1/29) that sat next to the real
+  "San Diego Miramar" row on the same day. If a nightly scrape brings them back, remove them again.
 
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
