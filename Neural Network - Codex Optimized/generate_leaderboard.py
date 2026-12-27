@@ -7544,11 +7544,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .gx-hint {{ font-size:.8rem; color:#64748b; align-self:center; }}
   .gx-scroll {{ display:inline-block; max-width:100%; overflow-x:auto; background:#fff; border:1px solid #d9dee5; border-radius:6px; vertical-align:top; }}
   .gx-table {{ width:auto; border-collapse:collapse; font-size:.84rem; white-space:nowrap; }}
-  .gx-table th {{ background:#fff; color:#1f2937; font-weight:700; padding:6px 7px 4px; text-align:right; cursor:pointer; vertical-align:bottom; border-bottom:2px solid #232d3b; }}
+  .gx-table th {{ background:#fff; color:#1f2937; font-weight:700; padding:6px 10px 4px; text-align:right; cursor:pointer; vertical-align:bottom; border-bottom:2px solid #232d3b; }}
   .gx-table th.gx-sorted {{ box-shadow:inset 0 -3px 0 #2563eb; }}
   .gx-table tr.gx-grp-row th {{ border-bottom:0; cursor:default; padding:6px 7px 0; }}
   .gx-table th.gx-grp-h {{ text-align:center; color:#1f3a5f; }}
-  .gx-table td {{ padding:4px 7px; text-align:right; border-bottom:1px solid #eef2f6; color:#1f2937; }}
+  .gx-table td {{ padding:4px 10px; text-align:right; border-bottom:1px solid #eef2f6; color:#1f2937; }}
   .gx-table td.gx-n {{ color:#64748b; }}
   .gx-table th.l, .gx-table td.l {{ text-align:left; }}
   .gx-table tr:nth-child(even) td {{ background:#f7f9fb; }}
