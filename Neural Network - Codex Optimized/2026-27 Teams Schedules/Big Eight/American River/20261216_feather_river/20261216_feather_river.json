@@ -7,7 +7,188 @@
     "Feather River": 62
   },
   "teams": {
-    "American River": [],
+    "American River": [
+      {
+        "name": "#0 Daniel Powers",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-11",
+          "3PM-A": "0-4",
+          "FTM-A": "4-4",
+          "OREB": "1",
+          "DREB": "7",
+          "REB": "8",
+          "AST": "4",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "2",
+          "PF": "2",
+          "PTS": "10"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#1 Mason Adimora",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "7-13",
+          "3PM-A": "1-2",
+          "FTM-A": "0-1",
+          "OREB": "3",
+          "DREB": "4",
+          "REB": "7",
+          "AST": "3",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "5",
+          "PF": "2",
+          "PTS": "15"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#12 Matt Wright",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "3-6",
+          "3PM-A": "0-0",
+          "FTM-A": "3-3",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "2",
+          "STL": "0",
+          "BLK": "4",
+          "TO": "0",
+          "PF": "4",
+          "PTS": "9"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#15 Canyon Moore",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-4",
+          "3PM-A": "0-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "1",
+          "PTS": "2"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#33 Lucas Willrich",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "2-5",
+          "3PM-A": "0-1",
+          "FTM-A": "1-2",
+          "OREB": "3",
+          "DREB": "5",
+          "REB": "8",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "1",
+          "PTS": "5"
+        },
+        "role": "starter",
+        "is_starter": true
+      },
+      {
+        "name": "#2 Jah'Morris Shakur",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "5-10",
+          "3PM-A": "4-7",
+          "FTM-A": "0-0",
+          "OREB": "1",
+          "DREB": "3",
+          "REB": "4",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "1",
+          "PTS": "14"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#3 Khamanni Martin",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-5",
+          "3PM-A": "0-3",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "0",
+          "REB": "0",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "0",
+          "PF": "2",
+          "PTS": "2"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#4 JoJo Rapolla",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "0-3",
+          "3PM-A": "0-0",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "2",
+          "REB": "2",
+          "AST": "1",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "3",
+          "PF": "1",
+          "PTS": "0"
+        },
+        "role": "reserve",
+        "is_starter": false
+      },
+      {
+        "name": "#10 Isaiah Elston",
+        "stats": {
+          "MIN": "1",
+          "FGM-A": "1-2",
+          "3PM-A": "1-2",
+          "FTM-A": "0-0",
+          "OREB": "0",
+          "DREB": "3",
+          "REB": "3",
+          "AST": "0",
+          "STL": "0",
+          "BLK": "0",
+          "TO": "1",
+          "PF": "4",
+          "PTS": "3"
+        },
+        "role": "reserve",
+        "is_starter": false
+      }
+    ],
     "Feather River": [
       {
         "name": "#1 Zacarrion Jackson",
@@ -212,6 +393,10 @@
     ]
   },
   "minutes_quality": {
+    "American River": {
+      "minutes": "PLACEHOLDER",
+      "total": 9
+    },
     "Feather River": {
       "minutes": "PLACEHOLDER",
       "total": 10
