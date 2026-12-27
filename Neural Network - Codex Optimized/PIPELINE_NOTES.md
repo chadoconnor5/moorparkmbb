@@ -975,6 +975,33 @@ itself cannot bust its own cache and will trail a push by a few minutes.
 - Team page: a "Projections" card under the header (current season, projected games left): Projected Record and
   Projected Conf Record = record now + the expected wins (FanMatch win odds summed, rounded); SOS and RSOS ranks.
 
+## Team Identity card (2026-12-27)
+
+The team page shows "<Team> Identity" under the True Shot Battle card, current season only (hidden for past
+seasons). team_identity.py builds it at build time (`build_identity(players, teams)`, called in generate_html; a
+failure prints "Team Identity skipped" and drops the card) and the page draws it with `__tdIdentityHtml`.
+- Offense / defense identity: two-stat styles (e.g. Three-Point Shooters = many threes + makes them). Offense needs
+  both stats at the 50th percentile or better; defense needs both in the top third. Otherwise the best single trait,
+  or "No Standout" below the 50th. Strong 0.8+, Leans 0.65+, else Slight. Grade from the ortg / drtg rank (Elite 1-10,
+  Very good 11-25, Good 26-40, Average 41-60, Below average 61-80, Poor). Opponent 3P% is pulled halfway to the state
+  average (it behaves like luck).
+- Strengths (top 20%) and weaknesses (bottom 20%), ordered by how much each separates the bottom quarter of the state.
+  "Fouls a lot" is a grey style note: fouling is not linked to losing.
+- Iso: bottom 30% in assisted baskets and a regular at 24%+ Poss who takes 25%+ of the team's free throws or points
+  ("Iso: X goes at defenders"). With no such creator: bottom 20% in assists and the top two regulars both at 21%+
+  Poss = "Iso by committee".
+- Approach (Go-To Guy + Sidekick / Efficient Cast, Big Two / Three, Balanced, Top-Heavy, ...) from the regulars' %Poss,
+  ORtg and PRPG!, with Top-heavy / Spread from the top two's share of team possessions. It names the regulars at 20%+
+  Poss.
+- Roles use the user's possession tiers and colours (small square next to the label): Go-to-guys >28%, Major
+  Contributor 24-28, Significant Contributor 20-24, Role Players 16-20, Limited Roles 12-16, Nearly Invisible <12,
+  Benchwarmer under 10% of minutes. Fake-minutes teams use the estimated %Poss / ORtg / PRPG!.
+- Size: frontcourt = the 3 tallest of the top 8 by minutes (roster height_in + height_adjustment_in). "Below its
+  size" when a rebounding / blocking stat is 1 SD under what its height predicts.
+- Trend: opponent-adjusted margin, last 10 vs the rest (second half under 14 games): Hot +8, Cooling -8. Consistency:
+  detrended SD, bottom / top quarter. vs. Talent: talent (average height, FT%, top-3 adj_pts_per100 from ccc_bpm) vs
+  effort (rebounding vs size, steals, opponent assist rate); Overachiever / Underachiever at +-5 net vs talent.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.

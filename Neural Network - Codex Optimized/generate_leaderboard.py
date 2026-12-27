@@ -5766,6 +5766,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     storylines_1617_json = _embed(storylines_1617)
     players_json = _embed(players)
     teams_json = _embed(_slim_games(teams))
+    try:   # Team Identity card (team page, under True Shot Battle); a failure only drops the card
+        from team_identity import build_identity
+        identity_json = json.dumps(build_identity(players, teams), separators=(',', ':')).replace('</', '<\\/')
+    except Exception as e:
+        print(f"  Team Identity skipped: {e}")
+        identity_json = '{}'
     # the seasons each team has no data for (no team that year): its team page hides those season links
     _st = {"2627": teams, "2526": teams_2025, "2425": teams_2024, "2324": teams_2023, "2223": teams_2022,
            "2122": teams_2021, "1920": teams_2019, "1819": teams_1819, "1718": teams_1718, "1617": teams_1617}
@@ -7346,6 +7352,62 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .td-header .td-rank {{ color: var(--sidebar-accent); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }}
   .td-header .td-meta {{ color: var(--sidebar-ink); font-size: 0.9rem; }}
   .td-header .td-record {{ color: #fff; font-size: 1.2rem; font-weight: 700; margin-top: 6px; }}
+  .ti-wrap {{ margin:16px 0; border-radius:8px; background:#fff; overflow:hidden; box-shadow:0 1px 3px rgba(15,23,42,.12); }}
+  .ti-title {{ background:#232d3b; color:#fff; font-weight:700; font-size:1rem; padding:11px 16px; }}
+  .ti-body {{ background:#eef2f6; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding:12px; }}
+  .ti-strip {{ grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }}
+  .ti-foot {{ grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }}
+  .ti-lab {{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#64748b; }}
+  .ti-mini {{ background:#fff; border-top:4px solid #232d3b; border-radius:6px; padding:10px 12px; min-width:0; }}
+  .ti-strip .ti-mini:nth-child(1) {{ border-top-color:#ea580c; }} .ti-strip .ti-mini:nth-child(2) {{ border-top-color:#64748b; }}
+  .ti-strip .ti-mini:nth-child(3) {{ border-top-color:#2563eb; }} .ti-strip .ti-mini:nth-child(4) {{ border-top-color:#7c3aed; }}
+  .ti-mini .v {{ font-weight:800; font-size:1.05rem; color:#1f3a5f; margin-top:3px; }}
+  .ti-mini .d {{ font-size:12px; color:#64748b; line-height:1.4; }}
+  .ti-mini .x {{ font-size:12px; margin-top:4px; line-height:1.4; }}
+  .ti-mini .v.hot {{ color:#ea580c; }} .ti-mini .v.cool {{ color:#2563eb; }} .ti-mini .v.over {{ color:#15803d; }} .ti-mini .v.under {{ color:#dc2626; }}
+  .ti-up {{ color:#15803d; }} .ti-dn {{ color:#dc2626; }} .ti-nt {{ color:#475569; }}
+  .ti-pill {{ display:inline-block; background:#232d3b; color:#fff; border-radius:3px; padding:1px 7px; font-size:11px; font-weight:700; margin-left:6px; vertical-align:2px; }}
+  .ti-pill.mod {{ background:#2563eb; }} .ti-pill.lazy {{ background:#dc2626; }} .ti-pill.scrap {{ background:#15803d; }}
+  .ti-side {{ background:#fff; border-radius:6px; overflow:hidden; min-width:0; padding-bottom:12px; }}
+  .ti-head {{ background:#232d3b; padding:8px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }}
+  .ti-head .ti-lab {{ color:#cbd5e1; font-weight:700; }}
+  .ti-grade {{ color:#fff; border-radius:4px; padding:3px 9px; font-size:12px; font-weight:700; white-space:nowrap; }}
+  .ti-g-Elite, .ti-g-Verygood {{ background:#15803d; }} .ti-g-Good {{ background:#65a30d; }} .ti-g-Average {{ background:#64748b; }}
+  .ti-g-Belowaverage {{ background:#ea580c; }} .ti-g-Poor {{ background:#dc2626; }}
+  .ti-word, .ti-main, .ti-why, .ti-drv, .ti-iso {{ padding:0 14px; }}
+  .ti-word {{ font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#64748b; margin-top:9px; min-height:13px; }}
+  .ti-main {{ font-size:1.3rem; font-weight:800; color:#1f3a5f; margin:1px 0 2px; }}
+  .ti-main.none {{ color:#94a3b8; }}
+  .ti-why {{ font-size:12.5px; color:#475569; line-height:1.45; }}
+  .ti-drv {{ font-size:12px; color:#1f3a5f; margin-top:4px; }} .ti-drv b {{ font-weight:600; }}
+  .ti-iso {{ font-size:12px; color:#1f3a5f; margin-top:6px; }} .ti-iso b {{ font-weight:700; }} .ti-iso span {{ color:#64748b; }}
+  .ti-tags {{ padding:8px 14px 0; display:flex; flex-direction:column; }}
+  .ti-tag {{ font-size:12.5px; color:#1f3a5f; border-left:4px solid #15803d; padding:6px 10px; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; gap:10px; }}
+  .ti-tag.w {{ border-left-color:#dc2626; }} .ti-tag.g {{ border-left-color:#94a3b8; }}
+  .ti-tag b {{ font-weight:600; }} .ti-tag span {{ color:#64748b; text-align:right; }}
+  .ti-who {{ display:flex; flex-direction:column; color:#1f3a5f; font-size:12.5px; padding:3px 0; border-bottom:1px solid #f1f5f9; }}
+  .ti-who span {{ color:#64748b; font-size:12px; }}
+  .ti-who em {{ font-style:normal; font-weight:600; color:#1f3a5f; margin-right:4px; }}
+  .ti-roles {{ grid-column:1/-1; background:#fff; border-radius:6px; padding:10px 12px; min-width:0; }}
+  .ti-roles table {{ width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }}
+  .ti-roles th {{ background:#232d3b; color:#fff; font-size:11.5px; font-weight:600; text-align:right; padding:5px 6px; }}
+  .ti-roles td {{ padding:5px 6px; text-align:right; border-bottom:1px solid #f1f5f9; color:#1f3a5f; }}
+  .ti-roles th:nth-child(-n+2), .ti-roles td:nth-child(-n+2) {{ text-align:left; }}
+  .ti-roles tr:nth-child(even) td {{ background:#f8fafc; }}
+  .ti-roles td.tr {{ font-weight:600; white-space:nowrap; }}
+  .ti-sq::before {{ content:''; display:inline-block; width:11px; height:11px; background:var(--tc); margin-right:7px; vertical-align:-1px; border:1px solid rgba(0,0,0,.15); }}
+  .ti-t-Gotoguys {{ --tc:#ffe03a; }} .ti-t-MajorContributor {{ --tc:#4caf50; }} .ti-t-SignificantContributor {{ --tc:#f4a23c; }}
+  .ti-t-RolePlayers {{ --tc:#5b8def; }} .ti-t-LimitedRoles {{ --tc:#ff3fd5; }} .ti-t-NearlyInvisible {{ --tc:#c4c4c4; }} .ti-t-Benchwarmer {{ --tc:#a238f0; }}
+  @media (max-width:760px) {{
+    .ti-body {{ grid-template-columns:minmax(0,1fr); padding:10px; gap:10px; }}
+    .ti-strip {{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }} .ti-foot {{ grid-template-columns:minmax(0,1fr); gap:10px; }}
+    .ti-tag {{ flex-direction:column; gap:0; }} .ti-tag span {{ text-align:left; }}
+    .ti-roles table {{ font-size:11px; }} .ti-roles th, .ti-roles td {{ padding:4px 3px; }}
+    .ti-roles td.tr {{ white-space:normal; }}
+  }}
+  @media (max-width:480px) {{ .ti-roles th:nth-child(n+5), .ti-roles td:nth-child(n+5) {{ display:none; }}
+    .ti-roles table {{ table-layout:fixed; }} .ti-roles td {{ overflow-wrap:anywhere; white-space:normal !important; }}
+    .ti-roles th:nth-child(1) {{ width:36%; }} .ti-roles th:nth-child(2) {{ width:34%; }} }}
   .pj-wrap {{ background:#fff; border:1px solid #d9dee5; border-radius:8px; margin:0 0 16px; }}
   .pj-title {{ font-weight:700; color:#1f3a5f; padding:10px 16px; border-bottom:1px solid #e6e9ee; font-size:.95rem; }}
   .pj-row {{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:14px 16px; }}
@@ -9790,6 +9852,7 @@ function renderBoxScore(g, keepPeriod) {{
 // Current-season + shared data (inline)
 const DATA = __unpack({players_json});
 const TEAM_DATA = __fixGames(__unpack({teams_json}));
+const TEAM_IDENTITY = {identity_json};
 const LEAGUE_AVG = __unpack({league_avg_json});
 __lazyData('DAILY_RANKS');  // deferred: parsed on first access
 __lazyData('RATINGS_ARCHIVE');  // deferred: parsed on first access
@@ -15956,6 +16019,7 @@ function buildTeamDetail(t) {{
       </div>
     </div>
     <div class="td-form" id="td-tsb-card">${{__tdTsbInner(t)}}</div>
+    ${{__tdIdentityHtml(t)}}
   `;
 }}
 
@@ -16336,6 +16400,49 @@ let slInitialized = false;
 let slActiveTab = 'dominance';
 let slFanmatchDates = [];
 let slFanmatchIdx = 0;
+
+// Team page Identity card (current season, under True Shot Battle): built at build time by team_identity.py
+// (offense / defense identities, strengths and weaknesses, trend, talent vs effort, approach, size, roles by the
+// user's possession tiers). See PIPELINE_NOTES "Team Identity".
+function __tdIdentityHtml(t) {{
+  if (activeSeason !== '2627' || typeof TEAM_IDENTITY === 'undefined') return '';
+  const a = TEAM_IDENTITY[t.team]; if (!a) return '';
+  const e = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const tc = r => 'ti-t-' + String(r).replace(/[^A-Za-z]/g, '');
+  const mini = (lab, v, cls, d, x) => '<div class="ti-mini"><div class="ti-lab">' + lab + '</div><div class="v ' + (cls || '') + '">' + v + '</div><div class="d">' + d + '</div>' + (x ? '<div class="x">' + x + '</div>' : '') + '</div>';
+  const side = (lab, o) => '<div class="ti-side"><div class="ti-head"><span class="ti-lab">' + lab + '</span><span class="ti-grade ti-g-' + o.grade.replace(/ /g, '') + '">' + o.grade + ' · ' + o.rank + '</span></div>'
+    + '<div class="ti-word">' + (o.word || '') + '</div>'
+    + '<div class="ti-main' + (o.name === 'No Standout' ? ' none' : '') + '">' + e(o.name) + '</div>'
+    + '<div class="ti-why">' + o.why.map(e).join(' · ') + '</div>'
+    + (o.driver ? '<div class="ti-drv">Driven by <b>' + e(o.driver[0]) + ': ' + e(o.driver[1]) + '</b></div>' : '')
+    + (o.iso ? '<div class="ti-iso"><b>' + e(o.iso.word) + ':</b> ' + e(o.iso.who) + (o.iso.word === 'Iso' ? ' goes' : ' go') + ' at defenders<br><span>' + e(o.iso.txt) + '</span></div>' : '')
+    + '<div class="ti-tags">'
+    + o.good.map(x => '<div class="ti-tag"><b>▲ ' + e(x[0]) + '</b><span>' + e(x[1]) + '</span></div>').join('')
+    + o.bad.map(x => '<div class="ti-tag w"><b>▼ ' + e(x[0]) + '</b><span>' + e(x[1]) + '</span></div>').join('')
+    + (o.style || []).map(x => '<div class="ti-tag g"><b>● ' + e(x[0]) + '</b><span>' + e(x[1]) + ' · not linked to losing</span></div>').join('')
+    + '</div></div>';
+  const tr = a.trend, tl = a.tal, sz = a.size, ap = a.appr;
+  const strip = '<div class="ti-strip">'
+    + (tr ? mini('Trend', tr.word, tr.word === 'Hot' ? 'hot' : tr.word === 'Cooling' ? 'cool' : '', tr.txt,
+        tr.ch.map(c => {{ const b = c[3] === 0 ? null : (c[2] - c[1]) * c[3] > 0; return '<span class="' + (b === null ? 'ti-nt' : b ? 'ti-up' : 'ti-dn') + '">' + (b === null ? '●' : b ? '▲' : '▼') + ' ' + c[0] + ' ' + c[1] + ' → ' + c[2] + '</span>'; }}).join('<br>'))
+        : mini('Trend', '—', '', 'fewer than 8 games', ''))
+    + (tl ? mini('vs. Talent', tl.word + (tl.tag ? '<span class="ti-pill ' + (tl.tag === 'Scrappy' ? 'scrap' : 'lazy') + '">' + tl.tag + '</span>' : ''),
+        tl.word === 'Overachiever' ? 'over' : tl.word === 'Underachiever' ? 'under' : '', tl.txt, '')
+        : mini('vs. Talent', '—', '', 'needs real minutes and roster heights', ''))
+    + (ap ? mini('Approach', e(ap.name) + (ap.mod ? '<span class="ti-pill mod">' + ap.mod + '</span>' : ''), '',
+        ap.who.map(w => '<div class="ti-who"><b>' + e(w[1]) + '</b><span><em class="ti-sq ' + tc(w[0]) + '">' + w[0] + '</em> ' + w[2].toFixed(1) + '% Poss · ' + w[3].toFixed(0) + ' ORtg</span></div>').join(''), ap.modtxt || '')
+        : mini('Approach', '—', '', 'not enough player data', ''))
+    + (sz ? mini('Size', sz.word, '', e(sz.txt), sz.notes.map(n => '<span class="' + (n[0] === 'bad' ? 'ti-dn' : 'ti-up') + '">' + (n[0] === 'bad' ? '▼ ' : '▲ ') + n[1] + '</span><br><span class="ti-nt">' + n[2] + '</span>').join('<br>'))
+        : mini('Size', '—', '', 'no roster heights', ''))
+    + '</div>';
+  const f = (v, d) => v == null ? '—' : (+v).toFixed(d);
+  const roles = ap && ap.roster.length ? '<div class="ti-roles"><div class="ti-lab">Roles' + (ap.est ? ' (estimated minutes)' : '') + '</div><table><thead><tr><th>Player</th><th>Role</th><th>%Poss</th><th>ORtg</th><th>PRPG!</th><th>%Min</th></tr></thead><tbody>'
+    + ap.roster.map(r => '<tr><td>' + e(r[0]) + '</td><td class="tr ti-sq ' + tc(r[1]) + '">' + r[1] + '</td><td><b>' + f(r[2], 1) + '</b></td><td>' + f(r[3], 1) + '</td><td>' + f(r[4], 2) + '</td><td>' + f(r[5], 1) + '</td></tr>').join('')
+    + '</tbody></table></div>' : '';
+  return '<div class="ti-wrap"><div class="ti-title">' + e(t.team) + ' Identity</div><div class="ti-body">' + strip + side('Offense', a.off) + side('Defense', a.def) + roles
+    + '<div class="ti-foot">' + mini('Pace', a.pace[0], '', a.pace[1]) + mini('Rotation', a.rot[0], '', a.rot[1])
+    + mini('Consistency', tr ? tr.cons : '—', '', tr ? 'game-to-game swings after the trend' : '') + '</div></div></div>';
+}}
 
 // Team page Projections (EvanMiya-style): the record now -> plus the expected wins (sum of FanMatch win odds) over the
 // projected games left, rounded; conference the same; SOS and RSOS ranks. Only for a season with games left to play.
