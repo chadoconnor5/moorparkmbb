@@ -1,18 +1,18 @@
 {
  "composites_read": {
-  "2026-11-17": "2026-12-20T10:34:02",
-  "2026-11-21": "2026-12-20T10:33:31",
-  "2026-11-24": "2026-12-20T10:32:47",
-  "2026-12-04": "2026-12-20T10:32:13",
-  "2026-12-15": "2026-12-23T10:24:12",
-  "2026-12-16": "2026-12-20T10:30:50",
-  "2026-12-17": "2026-12-20T10:30:15",
-  "2026-12-18": "2026-12-20T10:29:49",
-  "2026-12-19": "2026-12-20T21:50:46",
-  "2026-12-20": "2026-12-21T22:12:29",
-  "2026-12-21": "2026-12-22T23:34:16",
-  "2026-12-22": "2026-12-24T00:09:16",
-  "2026-12-23": "2026-12-24T00:07:31"
+  "2026-11-17": "2026-12-26T15:47:33",
+  "2026-11-21": "2026-12-26T15:47:07",
+  "2026-11-24": "2026-12-26T15:46:30",
+  "2026-12-04": "2026-12-26T15:45:57",
+  "2026-12-15": "2026-12-26T15:48:06",
+  "2026-12-16": "2026-12-26T15:44:45",
+  "2026-12-17": "2026-12-26T15:42:21",
+  "2026-12-18": "2026-12-26T15:36:40",
+  "2026-12-19": "2026-12-26T15:32:42",
+  "2026-12-20": "2026-12-26T15:31:59",
+  "2026-12-21": "2026-12-26T15:30:58",
+  "2026-12-22": "2026-12-26T15:29:38",
+  "2026-12-23": "2026-12-26T15:28:32"
  },
  "games": {
   "20261029|butte|yuba|1": {
@@ -16137,6 +16137,7 @@
    }
   },
   "20261215|contra_costa|marin|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261215_287y.xml",
    "date": "2026-12-15",
    "date_label": "Dec 15",
    "key": "20261215|contra_costa|marin|1",
@@ -16545,6 +16546,7 @@
    }
   },
   "20261216|copper_mountain|desert|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261216_ge11.xml",
    "date": "2026-12-16",
    "date_label": "Dec 16",
    "key": "20261216|copper_mountain|desert|1",
@@ -16903,6 +16905,17 @@
     }
    }
   },
+  "20261217|contra_costa|cuesta|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261217_psfl.xml",
+   "date": "2026-12-17",
+   "date_label": "Dec 17",
+   "key": "20261217|contra_costa|cuesta|1",
+   "names": [
+    "Contra Costa",
+    "Cuesta"
+   ],
+   "sides": {}
+  },
   "20261217|lemoore|skyline|1": {
    "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261217_gkc4.xml",
    "date": "2026-12-17",
@@ -16934,6 +16947,7 @@
    }
   },
   "20261217|marin|napa_valley|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261217_h3m0.xml",
    "date": "2026-12-17",
    "date_label": "Dec 17",
    "key": "20261217|marin|napa_valley|1",
@@ -17004,6 +17018,7 @@
    "sides": {}
   },
   "20261217|san_mateo|west_valley|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261217_w9xz.xml",
    "date": "2026-12-17",
    "date_label": "Dec 17",
    "key": "20261217|san_mateo|west_valley|1",
@@ -17063,6 +17078,7 @@
    }
   },
   "20261218|cabrillo|merced|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_pvht.xml",
    "date": "2026-12-18",
    "date_label": "Dec 18",
    "key": "20261218|cabrillo|merced|1",
@@ -17090,6 +17106,17 @@
      "status": "5:00 PM PST ~"
     }
    }
+  },
+  "20261218|chabot|modesto|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_wddi.xml",
+   "date": "2026-12-18",
+   "date_label": "Dec 18",
+   "key": "20261218|chabot|modesto|1",
+   "names": [
+    "Modesto",
+    "Chabot"
+   ],
+   "sides": {}
   },
   "20261218|citrus|moorpark|1": {
    "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_wluq.xml",
@@ -17181,7 +17208,19 @@
     }
    }
   },
+  "20261218|contra_costa|sierra|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_amqs.xml",
+   "date": "2026-12-18",
+   "date_label": "Dec 18",
+   "key": "20261218|contra_costa|sierra|1",
+   "names": [
+    "Sierra",
+    "Contra Costa"
+   ],
+   "sides": {}
+  },
   "20261218|cuesta|san_joaquin_delta_tournament|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_muan.xml",
    "date": "2026-12-18",
    "date_label": "Dec 18",
    "key": "20261218|cuesta|san_joaquin_delta_tournament|1",
@@ -17322,6 +17361,7 @@
    }
   },
   "20261218|grossmont|san_diego_mesa|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_m0zm.xml",
    "date": "2026-12-18",
    "date_label": "Dec 18",
    "key": "20261218|grossmont|san_diego_mesa|1",
@@ -17411,6 +17451,7 @@
    }
   },
   "20261218|las_positas|san_jose|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_a9xo.xml",
    "date": "2026-12-18",
    "date_label": "Dec 18",
    "key": "20261218|las_positas|san_jose|1",
@@ -17530,6 +17571,7 @@
    }
   },
   "20261218|san_diego_miramar|southwestern|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_u2ob.xml",
    "date": "2026-12-18",
    "date_label": "Dec 18",
    "key": "20261218|san_diego_miramar|southwestern|1",
@@ -17557,6 +17599,28 @@
      "status": "6:00 PM PST * ~"
     }
    }
+  },
+  "20261218|san_joaquin_delta|west_valley|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_pgn7.xml",
+   "date": "2026-12-18",
+   "date_label": "Dec 18",
+   "key": "20261218|san_joaquin_delta|west_valley|1",
+   "names": [
+    "West Valley",
+    "San Joaquin Delta"
+   ],
+   "sides": {}
+  },
+  "20261218|san_mateo|shasta|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261218_n0cu.xml",
+   "date": "2026-12-18",
+   "date_label": "Dec 18",
+   "key": "20261218|san_mateo|shasta|1",
+   "names": [
+    "San Mateo",
+    "Shasta"
+   ],
+   "sides": {}
   },
   "20261219|antelope_valley|rio_hondo|1": {
    "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_aiyu.xml",
@@ -17738,6 +17802,17 @@
     }
    }
   },
+  "20261219|contra_costa|san_mateo|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_3dhb.xml",
+   "date": "2026-12-19",
+   "date_label": "Dec 19",
+   "key": "20261219|contra_costa|san_mateo|1",
+   "names": [
+    "Contra Costa",
+    "San Mateo"
+   ],
+   "sides": {}
+  },
   "20261219|copper_mountain|mt__san_jacinto|1": {
    "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_2ca0.xml",
    "date": "2026-12-19",
@@ -17880,6 +17955,7 @@
    }
   },
   "20261219|gavilan|merced|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_11gf.xml",
    "date": "2026-12-19",
    "date_label": "Dec 19",
    "key": "20261219|gavilan|merced|1",
@@ -18027,7 +18103,30 @@
     }
    }
   },
+  "20261219|san_francisco|west_valley|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_uzh7.xml",
+   "date": "2026-12-19",
+   "date_label": "Dec 19",
+   "key": "20261219|san_francisco|west_valley|1",
+   "names": [
+    "San Francisco",
+    "West Valley"
+   ],
+   "sides": {}
+  },
+  "20261219|shasta|sierra|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_j6bm.xml",
+   "date": "2026-12-19",
+   "date_label": "Dec 19",
+   "key": "20261219|shasta|sierra|1",
+   "names": [
+    "Sierra",
+    "Shasta"
+   ],
+   "sides": {}
+  },
   "20261219|skyline|solano|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261219_2rnr.xml",
    "date": "2026-12-19",
    "date_label": "Dec 19",
    "key": "20261219|skyline|solano|1",
@@ -18107,6 +18206,7 @@
    }
   },
   "20261221|contra_costa|los_medanos|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261221_dl72.xml",
    "date": "2026-12-21",
    "date_label": "Dec 21",
    "key": "20261221|contra_costa|los_medanos|1",
@@ -18297,6 +18397,7 @@
    }
   },
   "20261222|de_anza|foothill|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261222_u917.xml",
    "date": "2026-12-22",
    "date_label": "Dec 22",
    "key": "20261222|de_anza|foothill|1",
@@ -18504,6 +18605,7 @@
    }
   },
   "20261223|diablo_valley|folsom_lake|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261223_zs20.xml",
    "date": "2026-12-23",
    "date_label": "Dec 23",
    "key": "20261223|diablo_valley|folsom_lake|1",
@@ -39248,5 +39350,5 @@
    "synced": "2026-10-29T10:26:53"
   }
  },
- "updated": "2026-12-24T00:10:21"
+ "updated": "2026-12-26T15:51:05"
 }

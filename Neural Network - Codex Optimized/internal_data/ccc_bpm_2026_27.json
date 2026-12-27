@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T23:26:10",
+  "generated": "2026-12-26T15:51:33",
   "season": "2026-27",
   "metric_name": "CCC BPM experimental",
   "strict_box_score_policy": {
@@ -28190,11 +28190,12 @@
     {
       "conference": "Pacific Coast Athletic",
       "team": "Grossmont",
-      "games_checked": 11,
+      "games_checked": 12,
       "games_used": 10,
-      "games_rejected": 1,
+      "games_rejected": 2,
       "reject_reasons": {
-        "incomplete_minutes_total": 1
+        "incomplete_minutes_total": 1,
+        "incomplete_player_box": 1
       },
       "strict_possessions": 790.0,
       "strict_ortg": 92.3,
@@ -28208,11 +28209,11 @@
     {
       "conference": "Pacific Coast Athletic",
       "team": "Southwestern",
-      "games_checked": 11,
+      "games_checked": 12,
       "games_used": 10,
-      "games_rejected": 1,
+      "games_rejected": 2,
       "reject_reasons": {
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 758.7,
       "strict_ortg": 99.4,
@@ -28320,11 +28321,11 @@
     {
       "conference": "Inland Empire Athletic",
       "team": "Copper Mountain",
-      "games_checked": 14,
+      "games_checked": 15,
       "games_used": 9,
-      "games_rejected": 5,
+      "games_rejected": 6,
       "reject_reasons": {
-        "incomplete_player_box": 2,
+        "incomplete_player_box": 3,
         "incomplete_minutes_total": 2,
         "score_total_mismatch": 1
       },
@@ -28340,13 +28341,13 @@
     {
       "conference": "Inland Empire Athletic",
       "team": "Desert",
-      "games_checked": 13,
+      "games_checked": 14,
       "games_used": 9,
-      "games_rejected": 4,
+      "games_rejected": 5,
       "reject_reasons": {
         "incomplete_minutes_total": 2,
         "score_total_mismatch": 1,
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 716.2,
       "strict_ortg": 91.5,
@@ -28567,12 +28568,12 @@
     {
       "conference": "Bay Valley",
       "team": "Napa Valley",
-      "games_checked": 14,
+      "games_checked": 15,
       "games_used": 6,
-      "games_rejected": 8,
+      "games_rejected": 9,
       "reject_reasons": {
         "incomplete_minutes_total": 5,
-        "incomplete_player_box": 3
+        "incomplete_player_box": 4
       },
       "strict_possessions": 449.1,
       "strict_ortg": 83.9,
@@ -28625,12 +28626,12 @@
     {
       "conference": "Pacific Coast Athletic",
       "team": "San Diego Mesa",
-      "games_checked": 10,
+      "games_checked": 11,
       "games_used": 5,
-      "games_rejected": 5,
+      "games_rejected": 6,
       "reject_reasons": {
         "incomplete_minutes_total": 3,
-        "incomplete_player_box": 2
+        "incomplete_player_box": 3
       },
       "strict_possessions": 357.3,
       "strict_ortg": 97.1,
@@ -28644,12 +28645,12 @@
     {
       "conference": "Pacific Coast Athletic",
       "team": "San Diego Miramar",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 5,
-      "games_rejected": 7,
+      "games_rejected": 8,
       "reject_reasons": {
         "incomplete_minutes_total": 5,
-        "incomplete_player_box": 1,
+        "incomplete_player_box": 2,
         "score_total_mismatch": 1
       },
       "strict_possessions": 374.7,
@@ -28664,11 +28665,11 @@
     {
       "conference": "Coast-North",
       "team": "San Francisco",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 4,
-      "games_rejected": 8,
+      "games_rejected": 9,
       "reject_reasons": {
-        "incomplete_minutes_total": 7,
+        "incomplete_minutes_total": 8,
         "incomplete_player_box": 1
       },
       "strict_possessions": 299.7,
@@ -28683,13 +28684,13 @@
     {
       "conference": "Coast-South",
       "team": "San Jose",
-      "games_checked": 15,
+      "games_checked": 16,
       "games_used": 4,
-      "games_rejected": 11,
+      "games_rejected": 12,
       "reject_reasons": {
         "incomplete_minutes_total": 7,
         "score_total_mismatch": 1,
-        "incomplete_player_box": 3
+        "incomplete_player_box": 4
       },
       "strict_possessions": 287.4,
       "strict_ortg": 112.4,
@@ -28722,12 +28723,12 @@
     {
       "conference": "Bay Valley",
       "team": "Solano",
-      "games_checked": 14,
+      "games_checked": 15,
       "games_used": 3,
-      "games_rejected": 11,
+      "games_rejected": 12,
       "reject_reasons": {
         "incomplete_minutes_total": 10,
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 243.1,
       "strict_ortg": 103.2,
@@ -28745,8 +28746,8 @@
       "games_used": 3,
       "games_rejected": 9,
       "reject_reasons": {
-        "incomplete_minutes_total": 7,
-        "incomplete_player_box": 2
+        "incomplete_minutes_total": 8,
+        "incomplete_player_box": 1
       },
       "strict_possessions": 225.2,
       "strict_ortg": 94.6,
@@ -28760,11 +28761,11 @@
     {
       "conference": "Big Eight",
       "team": "Modesto",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 3,
-      "games_rejected": 9,
+      "games_rejected": 10,
       "reject_reasons": {
-        "incomplete_minutes_total": 5,
+        "incomplete_minutes_total": 6,
         "incomplete_player_box": 4
       },
       "strict_possessions": 231.8,
@@ -28798,11 +28799,11 @@
     {
       "conference": "Coast-South",
       "team": "West Valley",
-      "games_checked": 11,
+      "games_checked": 14,
       "games_used": 3,
-      "games_rejected": 8,
+      "games_rejected": 11,
       "reject_reasons": {
-        "incomplete_minutes_total": 7,
+        "incomplete_minutes_total": 10,
         "incomplete_player_box": 1
       },
       "strict_possessions": 227.5,
@@ -28836,12 +28837,12 @@
     {
       "conference": "Big Eight",
       "team": "Folsom Lake",
-      "games_checked": 11,
+      "games_checked": 12,
       "games_used": 2,
-      "games_rejected": 9,
+      "games_rejected": 10,
       "reject_reasons": {
         "incomplete_minutes_total": 8,
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 158.9,
       "strict_ortg": 99.5,
@@ -28874,11 +28875,11 @@
     {
       "conference": "Coast-North",
       "team": "De Anza",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 2,
-      "games_rejected": 10,
+      "games_rejected": 11,
       "reject_reasons": {
-        "incomplete_minutes_total": 7,
+        "incomplete_minutes_total": 8,
         "score_total_mismatch": 1,
         "incomplete_player_box": 2
       },
@@ -28894,13 +28895,13 @@
     {
       "conference": "Coast-North",
       "team": "Las Positas",
-      "games_checked": 13,
+      "games_checked": 14,
       "games_used": 2,
-      "games_rejected": 11,
+      "games_rejected": 12,
       "reject_reasons": {
         "incomplete_minutes_total": 9,
         "score_total_mismatch": 1,
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 158.4,
       "strict_ortg": 92.1,
@@ -28914,11 +28915,11 @@
     {
       "conference": "Coast-South",
       "team": "Gavilan",
-      "games_checked": 14,
+      "games_checked": 15,
       "games_used": 2,
-      "games_rejected": 12,
+      "games_rejected": 13,
       "reject_reasons": {
-        "incomplete_minutes_total": 10,
+        "incomplete_minutes_total": 11,
         "incomplete_player_box": 2
       },
       "strict_possessions": 162.9,
@@ -28956,8 +28957,8 @@
       "games_used": 2,
       "games_rejected": 15,
       "reject_reasons": {
-        "incomplete_minutes_total": 12,
-        "incomplete_player_box": 3
+        "incomplete_minutes_total": 13,
+        "incomplete_player_box": 2
       },
       "strict_possessions": 160.3,
       "strict_ortg": 86.1,
@@ -28990,13 +28991,13 @@
     {
       "conference": "Bay Valley",
       "team": "Marin",
-      "games_checked": 11,
+      "games_checked": 13,
       "games_used": 1,
-      "games_rejected": 10,
+      "games_rejected": 12,
       "reject_reasons": {
         "team_missing_from_box": 1,
         "incomplete_minutes_total": 7,
-        "incomplete_player_box": 1,
+        "incomplete_player_box": 3,
         "score_total_mismatch": 1
       },
       "strict_possessions": 71.7,
@@ -29011,12 +29012,12 @@
     {
       "conference": "Big Eight",
       "team": "Diablo Valley",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 1,
-      "games_rejected": 11,
+      "games_rejected": 12,
       "reject_reasons": {
         "incomplete_minutes_total": 9,
-        "incomplete_player_box": 2
+        "incomplete_player_box": 3
       },
       "strict_possessions": 71.7,
       "strict_ortg": 85.1,
@@ -29088,12 +29089,13 @@
     {
       "conference": "Golden Valley",
       "team": "Shasta",
-      "games_checked": 15,
+      "games_checked": 17,
       "games_used": 1,
-      "games_rejected": 14,
+      "games_rejected": 16,
       "reject_reasons": {
         "incomplete_minutes_total": 13,
-        "team_missing_from_box": 1
+        "team_missing_from_box": 1,
+        "incomplete_player_box": 2
       },
       "strict_possessions": 68.9,
       "strict_ortg": 95.8,
