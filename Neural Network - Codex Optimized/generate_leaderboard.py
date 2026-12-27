@@ -16697,8 +16697,8 @@ function gxRender() {{
     + '<div class="gx-chips">' + cols.map(k => '<span class="gx-chip">' + lab(k) + ' <button onclick="gxDropCol(\\'' + k + '\\')" title="Remove">&times;</button></span>').join('') + '</div></div>';
   const arrow = k => gxSort && gxSort[0] === k ? ' gx-sorted' : '';
   const th = (k, l, cls) => '<th class="' + (cls || '') + arrow(k) + '" onclick="gxSortBy(\\'' + k + '\\')">' + l + '</th>';
-  const fin = (key, ph) => '<input class="gx-fin" placeholder="' + ph + '" value="' + __gxEsc(gxF[key] || '') + '" oninput="gxF[\\'' + key + '\\']=this.value;gxBody()">';
-  const fmin = k => '<input class="gx-fmin" type="number" step="any" placeholder="Min" value="' + (gxF['n_' + k] == null ? '' : gxF['n_' + k]) + '" oninput="gxF[\\'n_' + k + '\\']=this.value===\\'\\'?null:+this.value;gxBody()">';
+  const fin = (key, ph) => '<input onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" class="gx-fin" placeholder="' + ph + '" value="' + __gxEsc(gxF[key] || '') + '" oninput="gxF[\\'' + key + '\\']=this.value;gxBody()">';
+  const fmin = k => '<input onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" class="gx-fmin" type="number" step="any" placeholder="Min" value="' + (gxF['n_' + k] == null ? '' : gxF['n_' + k]) + '" oninput="gxF[\\'n_' + k + '\\']=this.value===\\'\\'?null:+this.value;gxBody()">';
   const pl = gxMode === 'player';
   window.__gxCols = cols; window.__gxAll = rows;
   html += '<div class="gx-scroll"><table class="gx-table"><thead>'
