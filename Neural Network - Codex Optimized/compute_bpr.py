@@ -50,7 +50,8 @@ def box_lines():
             sc = g.get("score") or {}
             tt, tp = cb.parse_team_box(T[team])
             ot, _ = cb.parse_team_box(T[opp])
-            if tt is None or ot is None or tt["MIN"] < 190 or ot["MIN"] < 190 or abs(tt["MIN"] - ot["MIN"]) > 15:
+            # same rule as compute_ccc_bpm.py: the team's own minutes must be real; the opponent's only when present
+            if tt is None or ot is None or tt["MIN"] < 190 or (ot["MIN"] >= 190 and abs(tt["MIN"] - ot["MIN"]) > 15):
                 continue
             if cb.parse_int(sc.get(team)) != tt["PTS"] or cb.parse_int(sc.get(opp)) != ot["PTS"]:
                 continue

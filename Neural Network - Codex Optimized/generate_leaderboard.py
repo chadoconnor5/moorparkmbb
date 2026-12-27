@@ -7346,6 +7346,17 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .td-header .td-rank {{ color: var(--sidebar-accent); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }}
   .td-header .td-meta {{ color: var(--sidebar-ink); font-size: 0.9rem; }}
   .td-header .td-record {{ color: #fff; font-size: 1.2rem; font-weight: 700; margin-top: 6px; }}
+  .pj-wrap {{ background:#fff; border:1px solid #d9dee5; border-radius:8px; margin:0 0 16px; }}
+  .pj-title {{ font-weight:700; color:#1f3a5f; padding:10px 16px; border-bottom:1px solid #e6e9ee; font-size:.95rem; }}
+  .pj-row {{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:14px 16px; }}
+  .pj-card {{ border:1px solid #e3e7ec; border-radius:6px; padding:10px 14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }}
+  .pj-lab {{ font-weight:700; font-size:.82rem; color:#242f3c; }}
+  .pj-i {{ display:inline-block; width:13px; height:13px; border-radius:50%; background:#242f3c; color:#fff; font:700 9px/13px serif; text-align:center; cursor:help; }}
+  .pj-val {{ font-size:1.6rem; font-weight:800; color:#1c2733; margin-top:4px; }}
+  .pj-now {{ color:#8a96a3; font-weight:700; }}
+  .pj-arr {{ color:#4f5a67; margin:0 6px; font-weight:600; }}
+  .pj-val sub {{ font-size:.95rem; vertical-align:baseline; font-weight:700; }}
+  @media (max-width:700px) {{ .pj-row {{ grid-template-columns:1fr 1fr; }} .pj-val {{ font-size:1.25rem; }} }}
   .td-header .td-coach {{ color: #93a0ad; font-size: 0.88rem; margin-top: 4px; }}
   .td-content {{
     display: flex;
@@ -8931,13 +8942,16 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
           <label>Season</label>
           <select class="trends-team-sel" id="trends-year-sel" onchange="slTrendsSetYear(this.value)">
             <option value="all">All Seasons</option>
-            <option value="2627">2026-27</option>
+            <option value="2627">2026-27 (so far)</option>
             <option value="2526">2025-26</option>
             <option value="2425">2024-25</option>
             <option value="2324">2023-24</option>
             <option value="2223">2022-23</option>
             <option value="2122">2021-22</option>
             <option value="1920">2019-20</option>
+            <option value="1819">2018-19</option>
+            <option value="1718">2017-18</option>
+            <option value="1617">2016-17</option>
           </select>
         </div>
         <div class="trends-ctl-group">
@@ -14958,6 +14972,14 @@ function __ppBoxRates(p) {{
   return cells ? '<div class="pp-card"><div class="pp-sub">Shooting &amp; Defense Rates <small>(vs the league · ranks among qualified players)</small></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">' + cells + '</div></div>' : '';
 }}
 
+var ppSplitMode = 'advanced';
+function ppSetSplitMode(m) {{
+  ppSplitMode = m;
+  const b = document.getElementById('pp-split-basic'), a = document.getElementById('pp-split-adv');
+  if (b) b.style.display = m === 'basic' ? '' : 'none';
+  if (a) a.style.display = m === 'advanced' ? '' : 'none';
+  document.querySelectorAll('#player-content .pp-swb').forEach(x => x.classList.toggle('on', x.textContent.toLowerCase() === m));
+}}
 function renderPlayerProfile() {{
   const {{ name, school }} = playerProfileCtx || {{}};
   if (!name) return;
@@ -15033,7 +15055,7 @@ function renderPlayerProfile() {{
   }}
 
   // ── tier table
-  let tierTable;
+  let tierTable, basicTable;
   if (advOk) {{
     tierTable = '<table class="pp-table"><thead><tr>'
       + '<th class="pp-l">Split</th><th>G</th><th>%Min</th><th>ORtg</th><th>%Poss</th><th>%Shots</th>'
@@ -15042,14 +15064,21 @@ function renderPlayerProfile() {{
       + '<th>FTM-A</th><th>Pct</th><th>2PM-A</th><th>Pct</th><th>3PM-A</th><th>Pct</th></tr></thead><tbody>'
       + lines.map(l => l.band ? '<tr class="pp-band"><td colspan="23">' + l.band + '</td></tr>' : __ppAdvRow(l, l.label === 'Season' ? 'pp-season' : '')).join('')
       + '</tbody></table>';
-  }} else {{
-    tierTable = '<table class="pp-table"><thead><tr>'
+  }}
+  {{
+    basicTable = '<table class="pp-table"><thead><tr>'
       + '<th class="pp-l">Split</th><th>G</th><th>PPG</th><th>RPG</th><th>APG</th><th>SPG</th><th>BPG</th><th>TO</th>'
       + '<th>FGM-A</th><th>FG%</th><th>2PM-A</th><th>2P%</th><th>3PM-A</th><th>3P%</th><th>eFG%</th>'
       + '<th>FTM-A</th><th>FT%</th><th>TS%</th></tr></thead><tbody>'
       + lines.map(l => l.band ? '<tr class="pp-band"><td colspan="18">' + l.band + '</td></tr>' : __ppBasicRow(l)).join('')
       + '</tbody></table>';
   }}
+  // Season & Split Stats: Basic / Advanced switch (Advanced only when the minutes are reliable); the pick is kept
+  const splitMode = advOk ? ppSplitMode : 'basic';
+  const splitSwitch = advOk ? '<div class="pp-sw"><button class="pp-swb' + (splitMode === 'basic' ? ' on' : '') + '" onclick="ppSetSplitMode(\\'basic\\')">Basic</button>'
+    + '<button class="pp-swb' + (splitMode === 'advanced' ? ' on' : '') + '" onclick="ppSetSplitMode(\\'advanced\\')">Advanced</button></div>' : '';
+  const splitBody = '<div id="pp-split-basic"' + (splitMode === 'basic' ? '' : ' style="display:none"') + '>' + basicTable + '</div>'
+    + (advOk ? '<div id="pp-split-adv"' + (splitMode === 'advanced' ? '' : ' style="display:none"') + '>' + tierTable + '</div>' : '');
 
   // ── Torvik chart series
   const g3p = r => r.tpa ? Math.round(1000 * r.tpm / r.tpa) / 10 : null;
@@ -15190,6 +15219,9 @@ function renderPlayerProfile() {{
     #player-content .og-r {{ position: absolute; right: 12px; bottom: 9px; text-align: right; line-height: 1.05; }}
     #player-content .og-r b {{ font-size: 1.15rem; color: #1a1f2e; }} #player-content .og-r sup {{ font-size: 0.6rem; }} #player-content .og-r span {{ display: block; font-size: 0.6rem; color: #667; }}
     @media (max-width: 700px) {{ #player-content .og-3, #player-content .og-4 {{ grid-template-columns: repeat(2, 1fr); }} }}
+    #player-content .pp-sw {{ display: flex; justify-content: center; gap: 8px; margin: -2px 0 10px; }}
+    #player-content .pp-swb {{ background: #fff; border: 1px solid #ced4da; color: #4f5a67; font-weight: 600; padding: 3px 14px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }}
+    #player-content .pp-swb.on {{ background: #1f3a5f; border-color: #1f3a5f; color: #fff; }}
     #player-content .pp-sub {{ font-size: 0.95rem; font-weight: 700; text-align: center; color: #000; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 10px; }}
   </style>
   <div style="background:#242f3c;border:1px solid #1d2733;border-radius:6px;padding:16px 20px;margin-bottom:16px;text-align:center">
@@ -15210,7 +15242,8 @@ function renderPlayerProfile() {{
   </div>
   <div class="pp-card">
     <div class="pp-sub">Season &amp; Split Stats${{advOk ? '' : ' <span style="color:#b71c1c;font-size:0.75rem">(basic only — minutes not reliably tracked)</span>'}}</div>
-    ${{tierTable}}
+    ${{splitSwitch}}
+    ${{splitBody}}
     <div style="font-size:0.7rem;color:#888;margin-top:6px">Tier A/B per the schedule rule (opponent NET rank, location-adjusted) · splits aggregated from box scores with the same formulas as season stats</div>
   </div>
   ${{simHtml}}
@@ -15855,6 +15888,7 @@ function buildTeamDetail(t) {{
       ${{fs.coach ? `<div class="td-coach">HC: ${{fs.coach}}</div>` : ''}}
       ${{dataThruHtml}}
     </div>
+    ${{__tdProjHtml(t, fs, ranks)}}
     <div class="td-form" id="td-form-card">${{__tdFormInner(t)}}</div>
     <div class="td-content">
       <div class="td-scouting">
@@ -16303,6 +16337,29 @@ let slActiveTab = 'dominance';
 let slFanmatchDates = [];
 let slFanmatchIdx = 0;
 
+// Team page Projections (EvanMiya-style): the record now -> plus the expected wins (sum of FanMatch win odds) over the
+// projected games left, rounded; conference the same; SOS and RSOS ranks. Only for a season with games left to play.
+function __tdProjHtml(t, fs, ranks) {{
+  if (!('rsos' in fs)) return '';
+  const T = t.team, fm = ((activeStorylines() || {{}}).fanmatch_games || [])
+    .filter(g => g.upcoming && g.projected && g.pregame_model_wp_winner != null && (g.winner === T || g.loser === T));
+  if (!fm.length) return '';
+  const rec = s => {{ const m = /^(\d+)-(\d+)/.exec(s || ''); return m ? [+m[1], +m[2]] : [0, 0]; }};
+  const [w, l] = rec(fs.record), [cw, cl] = rec(fs.conf);
+  let ew = 0, ecw = 0, cg = 0;
+  fm.forEach(g => {{ const p = g.winner === T ? g.pregame_model_wp_winner : 1 - g.pregame_model_wp_winner; ew += p; if (g.conference) {{ ecw += p; cg++; }} }});
+  const pw = Math.round(ew), pcw = Math.round(ecw);
+  const sfx = n => ['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10];
+  const ord = n => n ? n + '<sub>' + sfx(n) + '</sub>' : '\u2014';
+  const card = (lab, tip, html) => '<div class="pj-card"><div class="pj-lab">' + lab + ' <span class="pj-i" title="' + tip + '">i</span></div><div class="pj-val">' + html + '</div></div>';
+  const arrow = (a, b, c, d) => '<span class="pj-now">' + a + '-' + b + '</span><span class="pj-arr">\u2192</span>' + c + '-' + d;
+  return '<div class="pj-wrap"><div class="pj-title">' + T + ' Projections</div><div class="pj-row">'
+    + card('Projected Record', 'The record now plus the expected wins (FanMatch win odds added up) over the ' + fm.length + ' projected games left', arrow(w, l, w + pw, l + fm.length - pw))
+    + card('Projected Conf Record', 'Conference games only (' + cg + ' left)', arrow(cw, cl, cw + pcw, cl + cg - pcw))
+    + card('Strength of Schedule', 'State rank of the average net rating of the opponents played', ord(ranks.sos))
+    + card('Remaining SOS', 'State rank of the average net rating of the opponents still to play', ord(ranks.rsos))
+    + '</div></div>';
+}}
 function activeStorylines() {{
   if (activeSeason === '1617') return STORYLINES_1617;
   if (activeSeason === '1718') return STORYLINES_1718;
@@ -17403,12 +17460,16 @@ function slNetStr(n) {{
 // ─── Trends Tab ───────────────────────────────────────────────────
 const TREND_MONTHS = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
 const TREND_SEASON_CFG = [
+  {{ key: '2627', label: '2026-27 (so far)', color: '#1f3a5f' }},
   {{ key: '2526', label: '2025-26', color: '#d97706' }},
   {{ key: '2425', label: '2024-25', color: '#0891b2' }},
   {{ key: '2324', label: '2023-24', color: '#8b5cf6' }},
   {{ key: '2223', label: '2022-23', color: '#16a34a' }},
   {{ key: '2122', label: '2021-22', color: '#7c3aed' }},
   {{ key: '1920', label: '2019-20', color: '#dc2626' }},
+  {{ key: '1819', label: '2018-19', color: '#db2777' }},
+  {{ key: '1718', label: '2017-18', color: '#65a30d' }},
+  {{ key: '1617', label: '2016-17', color: '#78716c' }},
 ];
 const TREND_COLS = [
   {{ key: 'ortg',     label: 'AdjOE',    hb: true,  sign: false }},
@@ -17453,6 +17514,9 @@ function trendGetSrc(key) {{
   if (key === '2223') return TEAM_DATA_2022;
   if (key === '2122') return TEAM_DATA_2021;
   if (key === '1920') return TEAM_DATA_1920;
+  if (key === '1819') return TEAM_DATA_1819;
+  if (key === '1718') return TEAM_DATA_1718;
+  if (key === '1617') return TEAM_DATA_1617;
   return [];
 }}
 
