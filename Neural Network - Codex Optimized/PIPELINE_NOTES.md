@@ -1021,6 +1021,12 @@ Runs in the browser from the season box files (season_data/boxes_<key>.js via en
 - Not in the box data, so not offered: points in the paint, fast-break and second-chance points, fouls drawn, plus-minus,
   technicals, height.
 
+## Score fix: San Mateo 90, Shasta 52 (12/18/2026) (2026-12-27)
+The state site posted this Tristan Hill tournament game as 90-0 with only San Mateo's box (ledger: PARTIAL, missing
+Shasta). The user gave the real score, 90-52. Fixed by hand in both team schedules (2026-27 Teams Schedules) and both box
+score copies (score only; Shasta's players are still missing). The Schedule Screenshots copies still list the game as TBA.
+A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back: check it after the next scrape.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
