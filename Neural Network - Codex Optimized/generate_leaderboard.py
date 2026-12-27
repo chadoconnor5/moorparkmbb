@@ -7558,6 +7558,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .gx-table a:hover {{ color:#2563eb; }}
   .gx-table sup {{ font-size:.62rem; color:#64748b; margin-left:2px; }}
   .gx-at {{ color:#64748b; }}
+  .gx-logo {{ display:inline-block; width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:5px; }}
   .gx-fin {{ display:block; width:110px; margin-top:3px; font:400 .72rem inherit; padding:2px 5px; border:1px solid #cbd5e1; border-radius:3px; }}
   .gx-fmin {{ display:block; width:42px; margin:3px 0 0 auto; font:400 .72rem inherit; padding:2px 4px; border:1px solid #cbd5e1; border-radius:3px; }}
   .gx-w {{ color:#15803d; font-weight:700; }} .gx-l {{ color:#dc2626; font-weight:700; }}
@@ -16727,8 +16728,8 @@ function gxRender() {{
 let gxF = {{}};
 function __gxIso(d) {{ const m = /^(\\d+)\\/(\\d+)\\/(\\d+)/.exec(d || ''); return m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : (d || ''); }}
 function __gxTeamLink(t) {{
-  const e = __gxEsc(t);
-  return __gxConf(t) !== 'Out of state' ? '<a class="gx-tl" href="javascript:void(0)" onclick="showTeamDetail(\\'' + e.replace(/'/g, "\\\\'") + '\\')">' + e + '</a>' : e;
+  const e = __gxEsc(t), lg = TEAM_LOGOS[t] ? '<img class="gx-logo" src="' + TEAM_LOGOS[t] + '" alt="" loading="lazy" onerror="this.style.visibility=\\'hidden\\'">' : '<span class="gx-logo"></span>';
+  return lg + (__gxConf(t) !== 'Out of state' ? '<a class="gx-tl" href="javascript:void(0)" onclick="showTeamDetail(\\'' + e.replace(/'/g, "\\\\'") + '\\')">' + e + '</a>' : e);
 }}
 function gxBody() {{
   const tb = document.getElementById('gx-tbody'); if (!tb) return;
