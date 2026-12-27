@@ -789,6 +789,22 @@ def classify_box(bs: dict, g: dict):
     return PARTIAL, f"only {', '.join(present)} posted stats; missing {', '.join(missing)}", note
 
 
+def box_result_line(bs: dict, status: str, reason: str) -> str:
+    """The log line under "Box score:": the teams and score, full or partial (and who is missing), and each side's
+    minutes. Printing only: nothing here reads the site."""
+    v, h, sc = bs.get("visitor") or "?", bs.get("home") or "?", bs.get("score") or {}
+    pts = lambda t: f" {sc[t]}" if sc.get(t) is not None else ""
+    if status == COMPLETE:
+        res = "FULL"
+    elif status == PARTIAL:
+        res = "PARTIAL — " + (reason.split("; ")[-1] if reason else "a side is missing")
+    else:
+        res = f"NO STATS — {reason}" if reason else "NO STATS"
+    mq = bs.get("minutes_quality") or {}
+    mins = ", ".join(f"{t} {str((mq.get(t) or {}).get('minutes', '?')).lower().replace('_', ' ')}" for t in (v, h) if t in mq)
+    return f"    {v}{pts(v)} at {h}{pts(h)}: {res}" + (f" (minutes: {mins})" if mins and status != NO_BOX else "")
+
+
 def is_member_label(box_name: str, bs: dict, g: dict) -> bool:
     """Is this box-score team one of the game's member teams?"""
     _, pairing = assign([bs.get("visitor"), bs.get("home")], g["names"])
@@ -1206,6 +1222,7 @@ class Run:
                 self.record(e, g, NO_BOX, f"box score link returned {err.code}", "")
                 return
         status, reason, note = classify_box(bs, g)
+        print(box_result_line(bs, status, reason))
         fx = self.facts.get(url) or {}
         self.events.append(f"{label}: {status}{' — ' + reason if reason else ''}{' (second try at the end of the run)' if retry else ''}"
                            + (f"\n    {SITE + url if not url.startswith('http') else url}"
