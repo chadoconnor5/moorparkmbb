@@ -1002,6 +1002,21 @@ failure prints "Team Identity skipped" and drops the card) and the page draws it
   detrended SD, bottom / top quarter. vs. Talent: talent (average height, FT%, top-3 adj_pts_per100 from ccc_bpm) vs
   effort (rebounding vs size, steals, opponent assist rate); Overachiever / Underachiever at +-5 net vs talent.
 
+## Game Explorer tab (2026-12-27)
+Sidebar tab between Universe and Miscellaneous (generate_leaderboard.py: `#explorer-view`, the `gx*` functions, `.gx-*` CSS).
+Runs in the browser from the season box files (season_data/boxes_<key>.js via ensureBoxes); nothing new is built.
+- Teams or Players; Filter By Criteria (stat ≥/≤ value rows, plus shortcuts) or Highest By Stat (Highest/Lowest, N up to 500,
+  plus optional filter rows such as minutes ≥ 20). Season select (one season or All).
+- Narrow by conference, opponent conference, team, opponent, player name, wins/losses. Conference comes from TEAM_DATA;
+  teams not in it read "Out of state".
+- Results: Year, Box (opens renderBoxScore), Date, Team, Opp (@ = away), Tm/Op score, Player, MINS, then the searched stats;
+  "Add a column" adds any stat. Under it a Grouped table (Player/Team/Season: games, W, L, Win%).
+- Percent stats are typed as whole numbers (40 = 40%). Player rate stats in Highest By Stat skip cameo games
+  (under 5 FGA+FTA and under 15 minutes). Minutes show "—" for teams whose box minutes total under 150 (fake minutes).
+- Skipped rows: team-total rows listed as players ("TM TEAM", "Team", the team's own name) and boxes with under 5 player rows.
+- Not in the box data, so not offered: points in the paint, fast-break and second-chance points, fouls drawn, plus-minus,
+  technicals, height.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
