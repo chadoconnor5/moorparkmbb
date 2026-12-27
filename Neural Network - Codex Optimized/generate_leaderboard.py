@@ -7542,14 +7542,24 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .gx-btn {{ background:#232d3b; color:#fff; border:0; border-radius:6px; padding:8px 18px; font-weight:700; cursor:pointer; }}
   .gx-btn2 {{ background:#fff; color:#1f3a5f; border:1px solid #cbd5e1; border-radius:6px; padding:7px 14px; font-weight:600; cursor:pointer; }}
   .gx-hint {{ font-size:.8rem; color:#64748b; align-self:center; }}
-  .gx-scroll {{ overflow-x:auto; background:#fff; border:1px solid #d9dee5; border-radius:8px; }}
-  .gx-table {{ width:100%; border-collapse:collapse; font-size:.82rem; white-space:nowrap; }}
-  .gx-table th {{ background:#232d3b; color:#fff; font-weight:600; padding:6px 7px; text-align:right; cursor:pointer; position:sticky; top:0; }}
-  .gx-table td {{ padding:5px 7px; text-align:right; border-bottom:1px solid #eef2f6; color:#1f3a5f; }}
+  .gx-scroll {{ display:inline-block; max-width:100%; overflow-x:auto; background:#fff; border:1px solid #d9dee5; border-radius:6px; vertical-align:top; }}
+  .gx-table {{ width:auto; border-collapse:collapse; font-size:.84rem; white-space:nowrap; }}
+  .gx-table th {{ background:#fff; color:#1f2937; font-weight:700; padding:6px 7px 4px; text-align:right; cursor:pointer; vertical-align:bottom; border-bottom:2px solid #232d3b; }}
+  .gx-table th.gx-sorted {{ box-shadow:inset 0 -3px 0 #2563eb; }}
+  .gx-table tr.gx-grp-row th {{ border-bottom:0; cursor:default; padding:6px 7px 0; }}
+  .gx-table th.gx-grp-h {{ text-align:center; color:#1f3a5f; }}
+  .gx-table td {{ padding:4px 7px; text-align:right; border-bottom:1px solid #eef2f6; color:#1f2937; }}
+  .gx-table td.gx-n {{ color:#64748b; }}
   .gx-table th.l, .gx-table td.l {{ text-align:left; }}
-  .gx-table tr:nth-child(even) td {{ background:#f8fafc; }}
+  .gx-table tr:nth-child(even) td {{ background:#f7f9fb; }}
   .gx-table td.gx-hit {{ font-weight:700; }}
-  .gx-table a {{ color:#2563eb; }}
+  .gx-table th.gx-sep, .gx-table td.gx-sep {{ border-left:2px solid #cbd5e1; }}
+  .gx-table a {{ color:#1f2937; text-decoration:underline; text-decoration-color:#94a3b8; }}
+  .gx-table a:hover {{ color:#2563eb; }}
+  .gx-table sup {{ font-size:.62rem; color:#64748b; margin-left:2px; }}
+  .gx-at {{ color:#64748b; }}
+  .gx-fin {{ display:block; width:110px; margin-top:3px; font:400 .72rem inherit; padding:2px 5px; border:1px solid #cbd5e1; border-radius:3px; }}
+  .gx-fmin {{ display:block; width:42px; margin:3px 0 0 auto; font:400 .72rem inherit; padding:2px 4px; border:1px solid #cbd5e1; border-radius:3px; }}
   .gx-w {{ color:#15803d; font-weight:700; }} .gx-l {{ color:#dc2626; font-weight:700; }}
   @media (max-width:600px) {{ .gx-crit select:first-child {{ min-width:0; flex:1 1 100%; }} .gx-row label {{ flex:1 1 45%; }} .gx-row select {{ width:100%; }} }}
   .gx-top {{ display:flex; flex-wrap:wrap; gap:12px 22px; margin-bottom:10px; }}
@@ -7565,8 +7575,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .gx-chips {{ display:flex; flex-wrap:wrap; gap:6px; align-self:flex-end; }}
   .gx-chip {{ background:#eef2f6; border:1px solid #cbd5e1; border-radius:4px; padding:3px 4px 3px 8px; font-size:.8rem; color:#1f3a5f; }}
   .gx-chip button {{ border:0; background:none; color:#64748b; cursor:pointer; font-size:.95rem; }}
-  .gx-table th.gx-sep, .gx-table td.gx-sep {{ border-right:2px solid #cbd5e1; }}
-  .gx-narrow {{ max-width:620px; }} .gx-empty {{ color:#64748b; padding:8px 0; }}
+  .gx-narrow {{ max-width:min(620px, 100%); }} .gx-empty {{ color:#64748b; padding:8px 0; }}
   @media (max-width:600px) {{ .gx-filters {{ grid-template-columns:minmax(0,1fr); }} .gx-tg {{ min-width:0; flex:1; }} .gx-grp {{ flex:1 1 100%; }} }}
   /* --- Miscellaneous (Game Attribute Rankings) --- */
   .sl-nav {{
@@ -13120,11 +13129,14 @@ function renderUniverse() {{
     const showLabel = highlighted && (uniLabelTeams.has(p.team) || uniHighlightConfs.size > 0 || uniHighlightRegion);
     if (showLabel) {{
       const label = document.createElementNS(ns, 'text');
-      label.setAttribute('x', px); label.setAttribute('y', py - R - 4);
+      label.setAttribute('x', px); label.setAttribute('y', py - R - 2);
       label.setAttribute('text-anchor', 'middle');
-      label.setAttribute('font-size', '11');
-      label.setAttribute('font-weight', '700');
-      label.setAttribute('fill', '#000');
+      label.setAttribute('font-size', '9.5');
+      label.setAttribute('font-weight', '400');
+      label.setAttribute('fill', '#1f2937');
+      label.setAttribute('stroke', '#fff');
+      label.setAttribute('stroke-width', '2.5');
+      label.setAttribute('paint-order', 'stroke');
       label.setAttribute('style', 'cursor:pointer');
       label.textContent = p.team;
       label.addEventListener('click', (e) => {{
@@ -16476,22 +16488,24 @@ const GX_TEAM_STATS = [
 const GX_SHORTCUTS = {{
   player: [
     ['Triple Doubles', [['dd', '>=', 3]]], ['20 Points, 18 Rebounds', [['pts', '>=', 20], ['reb', '>=', 18]]],
-    ['20 Points, 10 Assists', [['pts', '>=', 20], ['ast', '>=', 10]]], ['40 Points on 60% FG', [['pts', '>=', 40], ['fgp', '>=', 60]]],
+    ['20 Points, 10 Assists', [['pts', '>=', 20], ['ast', '>=', 10]]], ['40 Points on 60% FG', [['pts', '>=', 40], ['fgp', '>=', 0.6]]],
     ['10 Assists, 0-1 TOV', [['ast', '>=', 10], ['to', '<=', 1]]], ['4 Blocks, 4 Steals', [['blk', '>=', 4], ['stl', '>=', 4]]],
-    ['8 3PM on 60% 3P%', [['tpm', '>=', 8], ['tpp', '>=', 60]]],
+    ['8 3PM on 60% 3P%', [['tpm', '>=', 8], ['tpp', '>=', 0.6]]],
     ['5x5 (Pts, Reb, Ast, Stl, Blk)', [['pts', '>=', 5], ['reb', '>=', 5], ['ast', '>=', 5], ['stl', '>=', 5], ['blk', '>=', 5]]],
     ['4x4 (Pts, Reb, Ast, Stl, Blk)', [['pts', '>=', 4], ['reb', '>=', 4], ['ast', '>=', 4], ['stl', '>=', 4], ['blk', '>=', 4]]],
     ['Interior (Reb, Blk, 2s)', [['reb', '>=', 12], ['blk', '>=', 3], ['m2', '>=', 7]]]],
   team: [
-    ['110 Points Scored', [['pts', '>=', 110]]], ['50% FG, 40% 3P, 90% FT', [['fgp', '>=', 50], ['tpp', '>=', 40], ['ftp', '>=', 90]]],
-    ['60% 2P, 40% 3P, 90% FT', [['p2', '>=', 60], ['tpp', '>=', 40], ['ftp', '>=', 90]]],
-    ['16 3s Made at 50% 3P%', [['tpm', '>=', 16], ['tpp', '>=', 50]]], ['25 FT Made at 90% FT%', [['ftm', '>=', 25], ['ftp', '>=', 90]]],
-    ['25 Assists at 80% AST%', [['ast', '>=', 25], ['ap', '>=', 80]]], ['Held Under 50 Points', [['opts', '<=', 49]]],
+    ['110 Points Scored', [['pts', '>=', 110]]], ['50% FG, 40% 3P, 90% FT', [['fgp', '>=', 0.5], ['tpp', '>=', 0.4], ['ftp', '>=', 0.9]]],
+    ['60% 2P, 40% 3P, 90% FT', [['p2', '>=', 0.6], ['tpp', '>=', 0.4], ['ftp', '>=', 0.9]]],
+    ['16 3s Made at 50% 3P%', [['tpm', '>=', 16], ['tpp', '>=', 0.5]]], ['25 FT Made at 90% FT%', [['ftm', '>=', 25], ['ftp', '>=', 0.9]]],
+    ['25 Assists at 80% AST%', [['ast', '>=', 25], ['ap', '>=', 0.8]]], ['Held Under 50 Points', [['opts', '<=', 49]]],
     ['Won by 40+', [['mar', '>=', 40]]], ['20+ Steals', [['stl', '>=', 20]]], ['Net Rating +60', [['net', '>=', 60]]]]
 }};
 let gxMode = 'player', gxType = 'rank', gxCrit = [], gxRows = [], gxSort = null, gxShow = [], gxExtra = [], gxBusy = false, gxTitle = '', gxGroup = 'player';
 const __gxStats = () => gxMode === 'player' ? GX_PLAYER_STATS : GX_TEAM_STATS;
 const __gxStat = k => __gxStats().find(s => s[0] === k);
+const GX_PCT = new Set(['fgp', 'p2', 'tpp', 'ftp', 'tpr', 'efg', 'ts', 'ftr', 'usg', 'orp', 'drp', 'ap', 'stp', 'blp', 'p2s', 'p3s', 'pfs', 'tov', 'oefg', 'otov', 'otpp']);
+const __gxThr = c => GX_PCT.has(c[0]) ? c[2] * 100 : c[2];   // percent stats are typed as decimals (0.60 = 60%)
 function __gxEsc(s) {{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }}
 function __gxStatOptions(sel, blank) {{
   let html = blank ? '<option value="">' + blank + '</option>' : '', grp = '';
@@ -16566,9 +16580,9 @@ function __gxBuild(season, mode) {{
   return out;
 }}
 function __gxCritHtml() {{
-  return gxCrit.map((c, i) => '<div class="gx-crit"><select onchange="gxCrit[' + i + '][0]=this.value">' + __gxStatOptions(c[0]) + '</select>'
+  return gxCrit.map((c, i) => '<div class="gx-crit"><select onchange="gxCrit[' + i + '][0]=this.value;gxDraw()">' + __gxStatOptions(c[0]) + '</select>'
     + '<select class="gx-op" onchange="gxCrit[' + i + '][1]=this.value"><option value=">="' + (c[1] === '>=' ? ' selected' : '') + '>&ge;</option><option value="<="' + (c[1] === '<=' ? ' selected' : '') + '>&le;</option></select>'
-    + '<input type="number" step="any" value="' + (c[2] == null ? '' : c[2]) + '" oninput="gxCrit[' + i + '][2]=this.value===\\'\\'?null:+this.value">'
+    + '<input type="number" step="any" value="' + (c[2] == null ? '' : c[2]) + '" oninput="gxCrit[' + i + '][2]=this.value===\\'\\'?null:+this.value"' + (GX_PCT.has(c[0]) ? ' placeholder="0.50" title="Decimal: 0.53 for 53%"' : '') + '>'
     + '<button class="gx-x" title="Remove" onclick="gxCrit.splice(' + i + ',1);gxDraw()">&times;</button></div>').join('');
 }}
 function __gxKeep(id, d) {{ const e = document.getElementById(id); return e ? e.value : d; }}
@@ -16582,7 +16596,7 @@ function gxDraw() {{
   el.innerHTML = '<div class="gx-top"><div class="gx-grp"><div class="gx-cap">Search method</div>' + tg(gxType === 'filter', "gxSetType('filter')", 'Filter By Criteria') + tg(gxType === 'rank', "gxSetType('rank')", 'Highest By Stat') + '</div>'
     + '<div class="gx-grp"><div class="gx-cap">Teams or players</div>' + tg(gxMode === 'team', "gxSetMode('team')", 'Teams') + tg(gxMode === 'player', "gxSetMode('player')", 'Players') + '</div>'
     + '<div class="gx-grp"><div class="gx-cap">Season</div><select id="gx-season" onchange="gxFillTeams()">' + GX_SEASONS.map(s => '<option value="' + s[0] + '"' + (s[0] === k.season ? ' selected' : '') + '>' + s[1] + '</option>').join('') + '<option value="all"' + (k.season === 'all' ? ' selected' : '') + '>All seasons</option></select></div></div>'
-    + '<div class="gx-note">' + (gxType === 'filter' ? '<b>Filter By Criteria</b>: set stat criteria and see every ' + what + ' that meets all of them.' : '<b>Highest By Stat</b>: the top ' + what + ' ranked by one stat; add criteria below to narrow them (for example minutes &ge; 20).') + ' Percent stats are typed as whole numbers (40 = 40%).</div>'
+    + '<div class="gx-note">' + (gxType === 'filter' ? '<b>Filter By Criteria</b>: set stat criteria and see every ' + what + ' that meets all of them.' : '<b>Highest By Stat</b>: the top ' + what + ' ranked by one stat; add criteria below to narrow them (for example minutes &ge; 20).') + ' Type percent stats as decimals (0.53 for 53%).</div>'
     + '<div class="gx-row">'
     + (gxType === 'filter'
       ? '<label>Shortcuts<select onchange="gxShortcut(this.value)"><option value="">Choose a shortcut…</option>' + sc.map((s, i) => '<option value="' + i + '">' + s[0] + '</option>').join('') + '</select></label>'
@@ -16629,10 +16643,10 @@ function gxSubmit() {{
     keys.forEach(s => {{ rows = rows.concat(__gxBuild(s, gxMode)); }});
     rows = rows.filter(r => (!team || r.team === team) && (!opp || r.opp === opp) && (!conf || __gxConf(r.team) === conf)
       && (!oconf || __gxConf(r.opp) === oconf) && (!res || (res === 'W' ? r.w : !r.w)) && (!pl || (r.player || '').toLowerCase().includes(pl)));
-    rows = rows.filter(r => crit.every(c => r[c[0]] != null && (c[1] === '>=' ? r[c[0]] >= c[2] : r[c[0]] <= c[2])));
+    rows = rows.filter(r => crit.every(c => r[c[0]] != null && (c[1] === '>=' ? r[c[0]] >= __gxThr(c) - 1e-9 : r[c[0]] <= __gxThr(c) + 1e-9)));
     const statName = kk => (__gxStat(kk) || [kk, kk])[1].toLowerCase();
     const what = gxMode === 'player' ? 'player-games' : 'team-games';
-    const critTxt = crit.map(c => statName(c[0]) + ' ' + (c[1] === '>=' ? '≥' : '≤') + ' ' + c[2]).join(', ');
+    const critTxt = crit.map(c => statName(c[0]) + ' ' + (c[1] === '>=' ? '≥' : '≤') + ' ' + (GX_PCT.has(c[0]) ? (c[2] * 100).toFixed(1) + '%' : c[2])).join(', ');
     if (gxType === 'filter') {{
       gxShow = crit.map(c => c[0]).filter((x, i, a) => a.indexOf(x) === i);
       gxSort = [gxShow[0], crit[0][1] === '<=' ? 1 : -1];
@@ -16649,7 +16663,7 @@ function gxSubmit() {{
       gxSort = [kk, lo ? 1 : -1];
       gxTitle = (lo ? 'Lowest ' : 'Highest ') + n + ' ' + what + ' by ' + statName(kk); window.__gxSub = critTxt;
     }}
-    gxRows = rows; gxRender();
+    gxRows = rows; gxF = {{}}; gxRender();
   }};
   keys.forEach(s => ensureBoxes(s, () => {{ if (--left === 0) done(); }}));
 }}
@@ -16680,20 +16694,19 @@ function gxRender() {{
   if (!gxRows.length) {{ box.innerHTML = html + '<div class="gx-empty">No games match.</div>'; return; }}
   html += '<div class="gx-row gx-colsel"><label>Add a column<select onchange="gxAddCol(this.value)">' + __gxStatOptions('', 'Choose a stat…') + '</select></label>'
     + '<div class="gx-chips">' + cols.map(k => '<span class="gx-chip">' + lab(k) + ' <button onclick="gxDropCol(\\'' + k + '\\')" title="Remove">&times;</button></span>').join('') + '</div></div>';
-  const arrow = k => gxSort && gxSort[0] === k ? (gxSort[1] < 0 ? ' ▼' : ' ▲') : '';
-  const th = (k, l, cls) => '<th class="' + (cls || '') + '" onclick="gxSortBy(\\'' + k + '\\')">' + l + arrow(k) + '</th>';
-  const f = (k, v) => {{ if (v == null) return '—'; const s = __gxStat(k); return (+v).toFixed(s ? s[2] : 0); }};
-  html += '<div class="gx-scroll"><table class="gx-table"><thead><tr><th>#</th>' + th('season', 'Year') + '<th>Box</th>' + th('date', 'Date')
-    + th('team', 'Team', 'l') + th('opp', 'Opp', 'l') + th('pts_t', 'Tm') + th('pts_o', 'Op')
-    + (gxMode === 'player' ? th('player', 'Player', 'l') + th('min', 'MINS', 'gx-sep') : '')
-    + cols.map((k, i) => th(k, lab(k), 'gx-hit' + (i === 0 && gxMode === 'team' ? ' gx-sep' : ''))).join('') + '</tr></thead><tbody>'
-    + shown.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + __gxLabel(r.season) + '</td>'
-      + '<td><a href="javascript:void(0)" onclick="gxBox(\\'' + r.season + '\\',\\'' + __gxEsc(r.key).replace(/'/g, "\\\\'") + '\\')">Box</a></td><td>' + __gxEsc(r.date) + '</td>'
-      + '<td class="l">' + __gxEsc(r.team) + '</td><td class="l">' + (r.loc === 'at' ? '@ ' : '') + __gxEsc(r.opp) + '</td>'
-      + '<td class="' + (r.w ? 'gx-w' : '') + '">' + r.pts_t + '</td><td class="' + (r.w ? '' : 'gx-l') + '">' + r.pts_o + '</td>'
-      + (gxMode === 'player' ? '<td class="l"><b>' + __gxEsc(r.player) + '</b></td><td class="gx-sep">' + (r.min == null ? '—' : r.min) + '</td>' : '')
-      + cols.map((k, j) => '<td class="gx-hit' + (j === 0 && gxMode === 'team' ? ' gx-sep' : '') + '">' + f(k, r[k]) + '</td>').join('') + '</tr>').join('')
-    + '</tbody></table></div>' + (gxRows.length > 500 ? '<div class="gx-hint">First 500 of ' + gxRows.length + ' shown.</div>' : '');
+  const arrow = k => gxSort && gxSort[0] === k ? ' gx-sorted' : '';
+  const th = (k, l, cls) => '<th class="' + (cls || '') + arrow(k) + '" onclick="gxSortBy(\\'' + k + '\\')">' + l + '</th>';
+  const fin = (key, ph) => '<input class="gx-fin" placeholder="' + ph + '" value="' + __gxEsc(gxF[key] || '') + '" oninput="gxF[\\'' + key + '\\']=this.value;gxBody()">';
+  const fmin = k => '<input class="gx-fmin" type="number" step="any" placeholder="Min" value="' + (gxF['n_' + k] == null ? '' : gxF['n_' + k]) + '" oninput="gxF[\\'n_' + k + '\\']=this.value===\\'\\'?null:+this.value;gxBody()">';
+  const pl = gxMode === 'player';
+  window.__gxCols = cols; window.__gxAll = rows;
+  html += '<div class="gx-scroll"><table class="gx-table"><thead>'
+    + '<tr class="gx-grp-row"><th colspan="' + (pl ? 10 : 8) + '"></th><th class="gx-sep gx-grp-h" colspan="' + cols.length + '">' + (pl ? 'Player Stats' : 'Team Stats') + '</th></tr>'
+    + '<tr><th></th>' + th('season', 'Year') + '<th></th>' + th('date', 'Date')
+    + th('team', 'Team<br>' + fin('team', 'Search…'), 'l') + th('opp', 'Opp<br>' + fin('opp', 'Search…'), 'l') + th('pts_t', 'Tm') + th('pts_o', 'Op')
+    + (pl ? th('player', 'Player<br>' + fin('player', 'Search…'), 'l') + th('min', 'MINS<br>' + fmin('min')) : '')
+    + cols.map((k, i) => th(k, lab(k) + '<br>' + fmin(k), i === 0 ? 'gx-sep' : '')).join('') + '</tr></thead><tbody id="gx-tbody"></tbody></table></div>'
+    + '<div class="gx-hint" id="gx-count"></div>';
   // group summary: games, wins, losses
   const gk = gxGroup === 'player' && gxMode === 'player' ? r => r.player + '|' + r.team : gxGroup === 'season' ? r => r.season : r => r.team;
   const grp = {{}};
@@ -16709,6 +16722,33 @@ function gxRender() {{
       + '<td><b>' + g.n + '</b></td><td>' + g.w + '</td><td>' + (g.n - g.w) + '</td><td>' + (100 * g.w / g.n).toFixed(1) + '%</td></tr>').join('')
     + '</tbody></table></div>';
   box.innerHTML = html;
+  gxBody();
+}}
+let gxF = {{}};
+function __gxIso(d) {{ const m = /^(\\d+)\\/(\\d+)\\/(\\d+)/.exec(d || ''); return m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : (d || ''); }}
+function __gxTeamLink(t) {{
+  const e = __gxEsc(t);
+  return __gxConf(t) !== 'Out of state' ? '<a class="gx-tl" href="javascript:void(0)" onclick="showTeamDetail(\\'' + e.replace(/'/g, "\\\\'") + '\\')">' + e + '</a>' : e;
+}}
+function gxBody() {{
+  const tb = document.getElementById('gx-tbody'); if (!tb) return;
+  const cols = window.__gxCols || [], pl = gxMode === 'player', q = k => (gxF[k] || '').trim().toLowerCase();
+  const qt = q('team'), qo = q('opp'), qp = q('player');
+  const nums = Object.keys(gxF).filter(k => k.startsWith('n_') && gxF[k] != null).map(k => [k.slice(2), gxF[k]]);
+  const rows = (window.__gxAll || []).filter(r => (!qt || r.team.toLowerCase().includes(qt)) && (!qo || r.opp.toLowerCase().includes(qo))
+    && (!qp || (r.player || '').toLowerCase().includes(qp))
+    && nums.every(([k, v]) => r[k] != null && r[k] >= (GX_PCT.has(k) ? v * 100 : v) - 1e-9));
+  const f = (k, v) => {{ if (v == null) return '—'; const s = __gxStat(k); return GX_PCT.has(k) ? (+v).toFixed(1) + '%' : (+v).toFixed(s ? s[2] : 0); }};
+  tb.innerHTML = rows.slice(0, 500).map((r, i) => '<tr><td class="gx-n">' + (i + 1) + '</td><td>' + __gxLabel(r.season) + '</td>'
+    + '<td><a href="javascript:void(0)" onclick="gxBox(\\'' + r.season + '\\',\\'' + __gxEsc(r.key).replace(/'/g, "\\\\'") + '\\')">Box</a></td><td>' + __gxIso(r.date) + '</td>'
+    + '<td class="l">' + __gxTeamLink(r.team) + '</td><td class="l">' + (r.loc === 'at' ? '<span class="gx-at">@</span> ' : '') + __gxTeamLink(r.opp) + '</td>'
+    + '<td' + (r.w ? ' class="gx-w"' : '') + '>' + r.pts_t + '</td><td' + (r.w ? '' : ' class="gx-l"') + '>' + r.pts_o + '</td>'
+    + (pl ? '<td class="l gx-pl">' + (r.season === activeSeason
+        ? '<a href="javascript:void(0)" onclick="showPlayerProfile(\\'' + __gxEsc(r.player).replace(/'/g, "\\\\'") + '\\',\\'' + __gxEsc(r.team).replace(/'/g, "\\\\'") + '\\')">' + __gxEsc(r.player) + '</a>'
+        : __gxEsc(r.player)) + (r.st ? '<sup>(S)</sup>' : '') + '</td><td>' + (r.min == null ? '—' : r.min) + '</td>' : '')
+    + cols.map((k, j) => '<td class="' + (j === 0 ? 'gx-sep ' : '') + (gxSort && gxSort[0] === k ? 'gx-hit' : '') + '">' + f(k, r[k]) + '</td>').join('') + '</tr>').join('');
+  const c = document.getElementById('gx-count');
+  if (c) c.textContent = rows.length > 500 ? 'First 500 of ' + rows.length + ' shown.' : (rows.length !== (window.__gxAll || []).length ? rows.length + ' of ' + window.__gxAll.length + ' shown.' : '');
 }}
 function gxBox(season, key) {{ ensureBoxes(season, () => {{ const g = (GAME_BOXES[season] || {{}})[key]; if (g) renderBoxScore(g); }}); }}
 function gxInit() {{
