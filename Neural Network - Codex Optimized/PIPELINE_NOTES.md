@@ -1011,8 +1011,12 @@ Runs in the browser from the season box files (season_data/boxes_<key>.js via en
   teams not in it read "Out of state".
 - Results: Year, Box (opens renderBoxScore), Date, Team, Opp (@ = away), Tm/Op score, Player, MINS, then the searched stats;
   "Add a column" adds any stat. Under it a Grouped table (Player/Team/Season: games, W, L, Win%).
-- Percent stats are typed as whole numbers (40 = 40%). Player rate stats in Highest By Stat skip cameo games
+- Percent stats are typed as decimals like the reference site (0.60 = 60%; GX_PCT lists them; __gxThr scales to the 0-100 values). Player rate stats in Highest By Stat skip cameo games
   (under 5 FGA+FTA and under 15 minutes). Minutes show "—" for teams whose box minutes total under 150 (fake minutes).
+- The table sizes to its content (not full width). Under the headers: search boxes for Team/Opp/Player and a Min box per stat
+  column (gxF; gxBody re-renders only the rows). (S) marks starters. Team names link to the team page; players link to
+  the player page for the active season.
+- Universe chart: clicked team names are 9.5px, normal weight (were 11px bold).
 - Skipped rows: team-total rows listed as players ("TM TEAM", "Team", the team's own name) and boxes with under 5 player rows.
 - Not in the box data, so not offered: points in the paint, fast-break and second-chance points, fouls drawn, plus-minus,
   technicals, height.
