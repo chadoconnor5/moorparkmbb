@@ -1433,7 +1433,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.28.2';
+const VERSION = 'v2026.12.28.3';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7792,7 +7792,7 @@ const LABEL_GUIDE = [
     ['From stats', 'From his season numbers on the leaderboard, judged against every qualified player in the state. Roles blend several related stats (and Synergy shot data when we have it) into one score; the label goes to roughly the top 20% (bottom 20% for a weakness) unless noted. Only players with 30%+ of their team\'s minutes. ✕ in the roster editor turns one off for a player.'],
     ['Low-info teams', 'Teams whose box scores don\'t have reliable minutes get the scoring labels from rates that need no minutes (TS%, FT rate, shot diet, 3P%) and the rebounding, steal, block and assist labels from per-game numbers, judged against the same state cuts.']]],
   ['X Factor', [
-    ['X Factor', 'Not one of his team\'s top 3 scorers, but had a standout game against a top-75 team by net rating: 15+ points and 7+ over his average, or Game Score 14+ and 8+ over his average. The one who can hurt us if we take away their main guys.']]],
+    ['X Factor', 'Can legit go off: not one of his team\'s top 3 scorers, but has scored 15+ (and 6+ over his average) against a top-25 team by net rating, or against top-50 teams twice (top 51-75 count a little), and shoots TS 52%+ over 5+ games, so it wasn\'t a fluke. Minutes don\'t matter: bench guys who went off on us count.']]],
   ['Role', [
     ['Star', 'The state\'s top 20, North and South together: PORPAGATU! (points over replacement per adjusted game), or for teams without reliable minutes, Game Score per game placed on the same list. Always shown first.'],
     ['Scorer', 'Top 10% on points produced a game, points a game, usage and shot volume (SHOTS/100) plus TSAdd/100 together: the volume scoring threat, whatever his style. Not shown with Star.'],
