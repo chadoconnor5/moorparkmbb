@@ -8483,7 +8483,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
 <div id="bpr-filters" class="bprf" style="display:none">
   <label><span>Only players with <b id="bprf-poss-v">0</b>+ possessions used</span><input type="range" id="bprf-poss" min="0" max="500" step="25" value="0" oninput="bprFilt()"></label>
   <label><span>Position (1 = PG, 5 = C): <b id="bprf-pos-v">1 – 5</b></span><div class="dual" id="bprf-pos"><div class="dual-fill"></div><input type="range" id="bprf-pos-lo" min="1" max="5" step="1" value="1" oninput="bprFilt()" aria-label="Position (1 = PG, 5 = C) from"><input type="range" id="bprf-pos-hi" min="1" max="5" step="1" value="5" oninput="bprFilt()" aria-label="Position (1 = PG, 5 = C) to"></div><div class="dual-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></label>
-  <label><span>Offensive Role (1 = Creator, 5 = Receiver): <b id="bprf-role-v">1 – 5</b></span><div class="dual" id="bprf-role"><div class="dual-fill"></div><input type="range" id="bprf-role-lo" min="1" max="5" step="1" value="1" oninput="bprFilt()" aria-label="Offensive Role (1 = Creator, 5 = Receiver) from"><input type="range" id="bprf-role-hi" min="1" max="5" step="1" value="5" oninput="bprFilt()" aria-label="Offensive Role (1 = Creator, 5 = Receiver) to"></div><div class="dual-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></label>
+  <label><span title="Fifths of the state: 1 = the fifth of players who create the most, 5 = the fifth who create the least">Offensive Role (1 = Creator, 5 = Receiver; fifths): <b id="bprf-role-v">1 – 5</b></span><div class="dual" id="bprf-role"><div class="dual-fill"></div><input type="range" id="bprf-role-lo" min="1" max="5" step="1" value="1" oninput="bprFilt()" aria-label="Offensive Role (1 = Creator, 5 = Receiver) from"><input type="range" id="bprf-role-hi" min="1" max="5" step="1" value="5" oninput="bprFilt()" aria-label="Offensive Role (1 = Creator, 5 = Receiver) to"></div><div class="dual-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></label>
   <label>Class<select id="bprf-cls" onchange="bprFilt()"><option value="">All</option><option>Fr</option><option>So</option></select></label>
 </div>
 <div style="display:flex;justify-content:center">
@@ -11950,6 +11950,21 @@ function sortBpr(col) {{
 function bprFilt() {{
   if (indCat === 'bpr') renderAdv(getFilteredPlayers(), 'bpr');
 }}
+var __bprFifthCache = null;
+function __bprFifths() {{
+  const pool = activeFullPlayerData() || [];
+  __bprFifthCache = __bprFifthCache || new WeakMap();
+  let cuts = __bprFifthCache.get(pool);
+  if (!cuts) {{
+    cuts = {{}};
+    ['bx_role'].forEach(k => {{
+      const v = pool.filter(p => p.box_bpr != null && p[k] != null).map(p => +p[k]).sort((a, b) => a - b);
+      cuts[k] = v.length ? [1, 2, 3, 4].map(i => v[Math.floor(v.length * i / 5)]) : [];
+    }});
+    __bprFifthCache.set(pool, cuts);
+  }}
+  return (k, v) => v == null ? null : 1 + (cuts[k] || []).filter(c => +v >= c).length;
+}}
 function __bprFilterPass() {{
   const g = id => document.getElementById(id);
   // the labels and the slider fills follow the handles
@@ -11963,10 +11978,13 @@ function __bprFilterPass() {{
   }});
   const poss = +g('bprf-poss').value, pl = +g('bprf-pos-lo').value, ph = +g('bprf-pos-hi').value,
         rl = +g('bprf-role-lo').value, rh = +g('bprf-role-hi').value, cls = g('bprf-cls').value;
-  // whole steps only: a player counts as the whole number below his rating (1.00-1.99 = 1, ... 5.0 = 5)
-  const inR = (v, lo, hi) => {{ const a = Math.min(lo, hi), b = Math.max(lo, hi), r = v == null ? null : Math.min(5, Math.floor(v));
+  // Position: whole steps, the whole number below his estimate (1.00-1.99 = 1, ... 5.0 = 5). Role: fifths of the state,
+  // each step a fifth of the season's players with a box BPR (1 = the most creating, 5 = the least): BPM 2.0's Role
+  // bunches near 3 (each team averages 3; small samples pulled toward 4), so whole numbers left 5 empty (top 4.6 on 12/28).
+  const fifth = __bprFifths();
+  const inR = (k, v, lo, hi) => {{ const a = Math.min(lo, hi), b = Math.max(lo, hi), r = k === 'bx_role' ? fifth(k, v) : v == null ? null : Math.min(5, Math.floor(v));
     return a <= 1 && b >= 5 ? true : r != null && r >= a && r <= b; }};
-  return p => (!poss || (p.totposs || 0) >= poss) && inR(p.bx_pos, pl, ph) && inR(p.bx_role, rl, rh) && (!cls || p.cls === cls);
+  return p => (!poss || (p.totposs || 0) >= poss) && inR('bx_pos', p.bx_pos, pl, ph) && inR('bx_role', p.bx_role, rl, rh) && (!cls || p.cls === cls);
 }}
 function renderBpr(data) {{
   {{ const bf = document.getElementById('bpr-filters'); if (bf) bf.style.display = ''; }}
