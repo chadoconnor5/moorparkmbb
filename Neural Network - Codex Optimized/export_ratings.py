@@ -1276,10 +1276,10 @@ def team_file(season, ratings, team):
                              "rows": [dict(p, rank=ranks.get((p["name"], team), {})) for p in r["players"]]}
             for row in body["table"]["rows"]:   # the labels, decided once here (auto_labels): the tracker and the reports
                 row["labels"] = auto_labels(row, body["table"])
-            try:   # O / Q / X Factor first (status_labels)
+            try:   # X Factor first (status_labels); O / Q are the leaderboard's icons, not tracker labels
                 stl = status_labels(season, ratings, team, body["table"]["rows"])
                 for row in body["table"]["rows"]:
-                    row["labels"] = stl.get(row.get("name"), []) + row["labels"]
+                    row["labels"] = [{"l": x["l"], "why": x["why"]} for x in stl.get(row.get("name"), []) if not x.get("st")] + row["labels"]
             except Exception as ex:
                 print(f"export_ratings: no status labels for {team}: {ex}")
     except Exception as ex:   # the table is extra: never lose the rest of the file over it

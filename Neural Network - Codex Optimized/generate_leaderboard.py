@@ -5714,6 +5714,29 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         if _pl:
             attach_badges(_pl, [x[0] for x in _seasons if x[0] is not _pl and x[0]], _tm, _cp, _ct,
                           prev=_seasons[_i + 1][0] if _i + 1 < len(_seasons) else None)
+    # O / Q availability (export_ratings.status_labels; X Factor is a tracker label), current season: p["st"] =
+    # [["O" or "Q", why]], the first icons after the name (__bdgIcons); decided again every build, so they clear once he plays
+    try:
+        import export_ratings as _er2, adjust_lineups as _al2
+        from ccc_config import DEFAULT_SEASON as _ds
+        _rt = _al2.load_ratings(_ds)
+        _by = {}
+        for _p in players:
+            _by.setdefault(_p.get("school"), []).append(_p)
+        for _sch, _ps in _by.items():
+            if not _sch:
+                continue
+            _rows = [dict(name=_p.get("name"), gp=_p.get("gp") or _p.get("games") or 0, ppg=_p.get("ppg") or 0,
+                          mpg=_p.get("mpg") or 0) for _p in _ps]
+            _st = _er2.status_labels(_ds, _rt, _sch, _rows)
+            for _p in _ps:
+                _L = _st.get(_p.get("name"))
+                if _L:
+                    _L = [[x["st"], x["l"].replace(" · ", ", ").replace("O, since", "Out: hasn't played since").replace("Q, missed", "Questionable: missed") + (" games" if x["st"] == "Q" else "") + ". " + x["why"]] for x in _L if x.get("st")]
+                    if _L:
+                        _p["st"] = _L
+    except Exception as _err:
+        print(f"  status labels skipped: {_err}")
     attach_similar_players(
         {"2627": players, "2526": players_2025, "2425": players_2024, "2324": players_2023,
          "2223": players_2022, "2122": players_2021, "1920": players_2019,
@@ -9192,6 +9215,9 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     .bx-table tbody tr:nth-child(odd):hover td, .bx-table tbody tr:nth-child(even):hover td {{ background:#eaf1fb; }}
   .bdg-row {{ white-space: nowrap; margin-left: 2px; }}
   .bdg-e {{ font-size: 0.85em; cursor: help; margin-left: 1px; }}
+  .st-ic {{ display: inline-block; font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: 1.05em; line-height: 1; cursor: help; margin: 0 3px 0 2px; vertical-align: -1px; }}
+  .st-ic.st-o {{ color: #d94141; }}
+  .st-ic.st-q {{ color: #c99700; }}
   .bdg-hex {{ display: inline-flex; width: 30px; height: 34px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); align-items: center; justify-content: center; cursor: help; vertical-align: middle; }}
   .bdg-hex.big {{ width: 40px; height: 46px; }}
   .bdg-hex.gold {{ background: linear-gradient(160deg, #f5d77a, #b8860b); }}
@@ -10087,9 +10113,25 @@ function __bdgOf(name, school) {{
   if (!m) {{ m = new Map(); pool.forEach(p => {{ if (p.bdg) m.set(p.name + '|' + p.school, p.bdg); }}); __bdgCache.set(pool, m); }}
   return m.get(name + '|' + school) || null;
 }}
+// O (red) / Q (gold) availability icons (export_ratings.status_labels via p.st), current season only, always first
+var __stCache = null;
+function __stOf(name, school) {{
+  const pool = activeFullPlayerData();
+  if (!pool) return null;
+  __stCache = __stCache || new WeakMap();
+  let m = __stCache.get(pool);
+  if (!m) {{ m = new Map(); pool.forEach(p => {{ if (p.st) m.set(p.name + '|' + p.school, p.st); }}); __stCache.set(pool, m); }}
+  return m.get(name + '|' + school) || null;
+}}
+function __stIcons(name, school) {{
+  const st = __stOf(name, school) || [];
+  return st.map(([c, why]) => '<span class="st-ic st-' + c.toLowerCase() + '" title="' + __ppEsc(why) + '">' + c + '</span>').join('');
+}}
 function __bdgIcons(name, school) {{
   const bs = (__bdgOf(name, school) || []).filter(b => b[1] >= 3);   // tables: Gold and Hall of Fame only
-  return bs.length ? ' <span class="bdg-row">' + bs.map(([c, t, e, a]) => '<span class="bdg-e" title="' + __ppEsc(__bdgText(c, t, e, a)) + '">' + BADGES[c][0] + '</span>').join('') + '</span>' : '';
+  const st = __stIcons(name, school);
+  if (st && !bs.length) return ' <span class="bdg-row">' + st + '</span>';
+  return bs.length ? ' <span class="bdg-row">' + st + bs.map(([c, t, e, a]) => '<span class="bdg-e" title="' + __ppEsc(__bdgText(c, t, e, a)) + '">' + BADGES[c][0] + '</span>').join('') + '</span>' : '';
 }}
 function __bdgHex(code, tier, big, est, abbr) {{
   return '<span class="bdg-hex ' + ({{ 4: 'hof', 3: 'gold', 2: 'silver', 1: 'bronze' }})[tier] + (big ? ' big' : '') + '" title="' + __ppEsc(__bdgText(code, tier, est, abbr)) + '"><span>' + BADGES[code][0] + '</span></span>';
