@@ -1058,6 +1058,12 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   ratings) of 15+ pts and 7+ over his average, or Game Score 14+ and 8+ over his average. A regular tracker label
   (team files' row["labels"], first; plain gold like the rest) and in the scouting reports; in the Labels guide.
 
+## BPR Role filter in fifths (12/28/2026)
+- The BPR tab's Offensive Role slider (__bprFifths) steps through fifths of the season's players with a box BPR,
+  ranked on bx_role (1 = the most creating fifth, 5 = the least). BPM 2.0's Role bunches near 3 (each team averages 3,
+  small samples pulled toward 4): with whole numbers, 5 was empty (top Role 4.6). Ties on the one-decimal values make
+  the fifths uneven (133/115/87/160/161 on 12/28). Position keeps whole numbers. The Role column shows the BPM value.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
