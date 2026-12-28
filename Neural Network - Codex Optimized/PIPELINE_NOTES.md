@@ -1016,6 +1016,17 @@ Runs in the browser from the season box files (season_data/boxes_<key>.js via en
 - The table sizes to its content (not full width). Under the headers: search boxes for Team/Opp/Player and a Min box per stat
   column (gxF; gxBody re-renders only the rows). (S) marks starters. Team names link to the team page; players link to
   the player page for the active season.
+- Single Game / Season switch (gxScope): Season rolls each team's or player's games into one row (__gxSeasonAgg):
+  counting stats per game, percentages from season totals, rate stats weighted by possessions (teams) or minutes
+  (players); GP and W-L columns; Highest By Stat in Season needs 5+ games unless a Games Played filter is set.
+  Season-mode "Categories in Double Figures" counts double-doubles; "Started" counts games started.
+- Only games between California community colleges (that season's leaderboard team list, TEAM_DATA / TEAM_DATA_<yr>):
+  4-year JV and out-of-state games are left out.
+- Outlier check, every season (__gxBadBox): a game is left out when either team has under 50 possessions, a rating
+  over 300, or made shots + free throws that miss its final score by more than 3. About 4-6% of games per season
+  (12/28 counts: 1617 71, 1718 79, 1819 45, 1920 62, 2122 89, 2223 53, 2324 58, 2425 37, 2526 55, 2627 93).
+  Example: Merced at Coalinga 2/11/2026, Merced's box has 36 FGA, 24 OREB, 0 fouls (Synergy: 58 FGA, 14 OREB,
+  14 fouls) = ~22 possessions, ORtg 315.
 - Universe chart: clicked team names are 9.5px, normal weight (were 11px bold).
 - Skipped rows: team-total rows listed as players ("TM TEAM", "Team", the team's own name) and boxes with under 5 player rows.
 - Not in the box data, so not offered: points in the paint, fast-break and second-chance points, fouls drawn, plus-minus,
