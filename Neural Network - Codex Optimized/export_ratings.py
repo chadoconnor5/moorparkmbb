@@ -1151,6 +1151,7 @@ def team_records(team):
 #        points and 7+ over his average, or Game Score 14+ and 8+ over his average. A hidden option if we take away
 #        their main guys. Not given to a player who's O.
 STATUS_Q, STATUS_O, XF_TOP_NET = 2, 5, 75
+XF_PTS, XF_OVER, XF_W, XF_TS = 15, 6, 2.0, 52
 
 
 def _gmsc(st):
@@ -1228,24 +1229,32 @@ def status_labels(season, ratings, team, rows):
                           "why": f"Missed the team's last {miss} games (last game {last}). From box scores only: verify independently before the game."})
         if key not in top3 and not (L and L[0]["st"] == "O"):
             mine = [(games[i], next(v for n, v in games[i][2].items() if low(n) == key)) for i in idx]
-            avg_g = sum(_gmsc(st) for _, st in mine) / len(mine)
-            best = []
+            n_ = lambda st, k: int(st.get(k) or 0) if str(st.get(k) or "0").lstrip("-").isdigit() else 0
+            sh = lambda st, k: tuple(int(x) for x in (st.get(k) or "0-0").split("-")) if re.fullmatch(r"\d+-\d+", st.get(k) or "") else (0, 0)
+            tp = sum(n_(st, "PTS") for _, st in mine)
+            tsa = sum(sh(st, "FGM-A")[1] + 0.44 * sh(st, "FTM-A")[1] for _, st in mine)
+            mins = sum(n_(st, "MIN") for _, st in mine)
+            ts = 100 * tp / (2 * tsa) if tsa else 0
+            p40 = 40 * tp / mins if mins >= 60 and mpg >= 5 else None   # boxes with real minutes only
+            # He has to be able to do it: 5+ games and TS 52%+ over the season (a hot night from a 40% shooter is luck).
+            # Minutes aren't required: bench players who went off on us (Ngono 7 mpg, Aweyso 11) are the point.
+            able = ts >= XF_TS and len(idx) >= 5
+            best, w = [], 0.0
             for (d8, opp, _), st in mine:
                 rk = rank.get(opp)
                 if not rk or rk > XF_TOP_NET:
                     continue
-                try:
-                    pts = int(st.get("PTS") or 0)
-                except ValueError:
-                    pts = 0
-                gs = _gmsc(st)
-                if (pts >= 15 and pts >= ppg + 7) or (gs >= 14 and gs >= avg_g + 8):
-                    best.append((gs, pts, d8, opp, rk, st))
-            if best:
-                best.sort(reverse=True)
-                gs, pts, d8, opp, rk, st = best[0]
-                more = f" ({len(best)} such games)" if len(best) > 1 else ""
-                L.append({"l": "X Factor", "why": f"{pts} pts ({st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT), {int(st.get('DREB') or 0) + int(st.get('OREB') or 0)} reb, {st.get('AST') or 0} ast vs {opp} (#{rk} net) {md(d8)}{more}; averages {_fx(float(ppg), 1)} pts. Not one of their top 3 scorers: an option if we take away their main guys."})
+                pts = n_(st, "PTS")
+                if pts >= max(XF_PTS, ppg + XF_OVER):
+                    best.append((pts, d8, opp, rk, st))
+                    w += 1.5 if rk <= 25 else 1.0 if rk <= 50 else 0.6   # the better the defense, the more it counts
+            # ...and has done it against a top-25 team, or against good teams more than once (weight 2: two games vs
+            # the top 50; top 51-75 count 0.6)
+            if able and best and (w >= XF_W or any(b[3] <= 25 for b in best)):
+                best.sort(key=lambda b: (b[3] <= 25, b[0]), reverse=True)
+                pts, d8, opp, rk, st = best[0]
+                more = f"; {len(best)} games of {XF_PTS}+ vs the top {XF_TOP_NET}" if len(best) > 1 else ""
+                L.append({"l": "X Factor", "why": f"{pts} pts ({st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT) vs {opp} (#{rk} net) {md(d8)}{more}. Averages {_fx(float(ppg), 1)} pts" + (f", {_fx(p40, 1)} per 40" if p40 else "") + f", TS {_fx(ts, 1)}%. Not one of their top 3 scorers, but has gone off against good teams: an option if we take away their main guys."})
         if L:
             out[R["name"]] = L
     return out
