@@ -1142,6 +1142,115 @@ def team_records(team):
     return out
 
 
+# Status and X Factor labels (tracker roster cards, scouting reports), from the team's box scores, decided again on
+# every build so they clear the night a player comes back:
+#   O  = hasn't played in the team's last 5+ games with a box score; Q = the last 2-4. Only players with a real role
+#        (12+ minutes or 5+ points a game when he plays). Box scores can't tell injury from a coach's decision, so the
+#        label always says to verify it independently.
+#   X Factor = not one of the team's top 3 scorers, with a standout game against a top-75 team by net rating: 15+
+#        points and 7+ over his average, or Game Score 14+ and 8+ over his average. A hidden option if we take away
+#        their main guys. Not given to a player who's O.
+STATUS_Q, STATUS_O, XF_TOP_NET = 2, 5, 75
+
+
+def _gmsc(st):
+    def n(k):
+        try:
+            return int(st.get(k) or 0)
+        except ValueError:
+            return 0
+    try:
+        fgm, fga = map(int, st.get("FGM-A", "0-0").split("-"))
+        ftm, fta = map(int, st.get("FTM-A", "0-0").split("-"))
+    except ValueError:
+        fgm = fga = ftm = fta = 0
+    return (n("PTS") + 0.4 * fgm - 0.7 * fga - 0.4 * (fta - ftm) + 0.7 * n("OREB") + 0.3 * n("DREB") + n("STL")
+            + 0.7 * n("AST") + 0.7 * n("BLK") - 0.4 * n("PF") - n("TO"))
+
+
+def status_labels(season, ratings, team, rows):
+    """{player name: [labels]} for O / Q / X Factor (rules above)."""
+    import generate_team_stats as gts
+    d = uaa.find_team_stats(team)
+    sched = Path(str(d).replace(" Team Statistics", " Teams Schedules")) if d else None
+    if not sched or not sched.exists():
+        return {}
+    net = sorted(((r[0] - r[1], t) for t, r in (ratings or {}).items() if r and r[0] is not None and r[1] is not None),
+                 reverse=True)
+    rank = {t: i + 1 for i, (_, t) in enumerate(net)}
+    games = []   # (date, opponent, {player: stats}) for each game whose box has this team's players
+    for gd in sorted(x for x in sched.iterdir() if x.is_dir() and x.name[:8].isdigit()):
+        f = next(iter(sorted(gd.glob("*.json"))), None)
+        if not f:
+            continue
+        try:
+            bs = json.loads(f.read_text())
+        except ValueError:
+            continue
+        k = gts._find_team_key(team, bs)
+        pl = {}
+        for r in (bs.get("teams") or {}).get(k) or []:
+            st = r.get("stats") or {}
+            nm = re.sub(r"^#\S*\s+", "", r.get("name") or "").strip()
+            if not nm or nm.upper().startswith("TM") or nm.lower() in ("team", "m team", team.lower()):
+                continue
+            mn = st.get("MIN")
+            played = (mn not in (None, "", "0", "-", "--")) or any(st.get(x) not in (None, "", "0", "0-0") for x in ("FGM-A", "FTM-A", "PTS", "DREB", "OREB", "AST", "PF"))
+            if played:
+                pl[nm] = st
+        if len(pl) < 5:          # no usable box for us: doesn't count either way (like a game with no box)
+            continue
+        opp = next((gts._resolve_team_name(t) for t in (bs.get("teams") or {}) if t != k), "")
+        games.append((gd.name[:8], opp, pl))
+    if not games:
+        return {}
+    low = lambda x: x.lower().strip()
+    rowby = {low(r["name"]): r for r in rows if r.get("name")}
+    md = lambda d8: f"{int(d8[4:6])}/{int(d8[6:8])}"
+    out = {}
+    top3 = {low(r["name"]) for r in sorted([r for r in rows if (r.get("gp") or 0) >= max(1, len(games) // 2)],
+                                          key=lambda r: -(r.get("ppg") or 0))[:3]}
+    for key, R in rowby.items():
+        idx = [i for i, g in enumerate(games) if any(low(n) == key for n in g[2])]
+        if not idx:
+            continue
+        miss = len(games) - 1 - idx[-1]
+        mpg, ppg = R.get("mpg") or 0, R.get("ppg") or 0
+        role = (mpg >= 12) or (not mpg and ppg >= 5) or ppg >= 5
+        L = []
+        if role and miss >= STATUS_Q:
+            last = md(games[idx[-1]][0])
+            if miss >= STATUS_O:
+                L.append({"l": f"O · since {last}", "st": "O",
+                          "why": f"Hasn't played in the team's last {miss} games (last game {last}). From box scores only: verify independently (injury, suspension, left the team) before counting him out."})
+            else:
+                L.append({"l": f"Q · missed {miss}", "st": "Q",
+                          "why": f"Missed the team's last {miss} games (last game {last}). From box scores only: verify independently before the game."})
+        if key not in top3 and not (L and L[0]["st"] == "O"):
+            mine = [(games[i], next(v for n, v in games[i][2].items() if low(n) == key)) for i in idx]
+            avg_g = sum(_gmsc(st) for _, st in mine) / len(mine)
+            best = []
+            for (d8, opp, _), st in mine:
+                rk = rank.get(opp)
+                if not rk or rk > XF_TOP_NET:
+                    continue
+                try:
+                    pts = int(st.get("PTS") or 0)
+                except ValueError:
+                    pts = 0
+                gs = _gmsc(st)
+                if (pts >= 15 and pts >= ppg + 7) or (gs >= 14 and gs >= avg_g + 8):
+                    best.append((gs, pts, d8, opp, rk, st))
+            if best:
+                best.sort(reverse=True)
+                gs, pts, d8, opp, rk, st = best[0]
+                more = f" ({len(best)} such games)" if len(best) > 1 else ""
+                L.append({"l": "X Factor", "why": f"{pts} pts ({st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT), {int(st.get('DREB') or 0) + int(st.get('OREB') or 0)} reb, {st.get('AST') or 0} ast vs {opp} (#{rk} net) {md(d8)}{more}; averages {_fx(float(ppg), 1)} pts. Not one of their top 3 scorers: an option if we take away their main guys."})
+        if L:
+            out[R["name"]] = L
+    return out
+
+
 def team_file(season, ratings, team):
     """One team's season stats and every player's lines, for the tracker."""
     d = uaa.find_team_stats(team)
@@ -1167,6 +1276,12 @@ def team_file(season, ratings, team):
                              "rows": [dict(p, rank=ranks.get((p["name"], team), {})) for p in r["players"]]}
             for row in body["table"]["rows"]:   # the labels, decided once here (auto_labels): the tracker and the reports
                 row["labels"] = auto_labels(row, body["table"])
+            try:   # O / Q / X Factor first (status_labels)
+                stl = status_labels(season, ratings, team, body["table"]["rows"])
+                for row in body["table"]["rows"]:
+                    row["labels"] = stl.get(row.get("name"), []) + row["labels"]
+            except Exception as ex:
+                print(f"export_ratings: no status labels for {team}: {ex}")
     except Exception as ex:   # the table is extra: never lose the rest of the file over it
         print(f"export_ratings: no Team Stats table for {team}: {ex}")
     try:

@@ -1047,6 +1047,18 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
 - Both copies of each box changed; 2025-26 team stats and advanced analytics rebuilt.
 - Still open: Moorpark at Oxnard 2/18/2026, final 80-54 but Moorpark's box (and Synergy) add to 74.
 
+## O / Q availability and X Factor labels (12/28/2026)
+- export_ratings.status_labels, from the team's box scores on every build (tracker team files: row["labels"], first,
+  with "st": "O" / "Q"; scouting reports: header line and profile text via generate_opponent_report.load_labels).
+- O · since <last game> = missed the team's last 5+ games that have a box; Q · missed N = the last 2-4. Only players
+  with 12+ min or 5+ pts a game. Games with no usable box (fewer than 5 player rows for the team) don't count either way.
+  Box scores can't tell injury from a coach's decision: the why line says to verify independently. Clears on the first
+  build after he plays.
+- X Factor = not a top-3 scorer (players with half the team's games), with a game vs a top-75 net team (current
+  ratings) of 15+ pts and 7+ over his average, or Game Score 14+ and 8+ over his average. Not given with O.
+- Tracker: O red, Q dark gold, X Factor violet; shown first on the player cards (stc in poss/index.html); Labels guide
+  has both sections.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.

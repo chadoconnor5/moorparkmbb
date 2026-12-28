@@ -948,10 +948,13 @@ def header_labels(c, name):
     spots (red, Attackable first).
     The full list stays in the profile text."""
     lab = c.labels.get(name) or []
+    st = [x for x in (getattr(c, 'status', None) or {}).get(name, [])]
+    stc = lambda x: '#ff6b6b' if x.get('st') == 'O' else '#f5c542' if x.get('st') == 'Q' else '#9ecbff'
+    pre = [f'<font color="{stc(x)}"><b>{x_(x["l"])}</b></font>' for x in st]
     good = [l for l in lab if l not in WEAK_LABELS]
     good = good[:3] if 'Lockdown' in good[:3] or 'Lockdown' not in good else good[:2] + ['Lockdown']   # Lockdown always shows
     weak = sorted([l for l in lab if l in WEAK_LABELS], key=lambda l: l != 'Attackable')[:2]
-    return ' · '.join([f'<font color="#7ee2a8"><b>{x_(l)}</b></font>' for l in good]
+    return ' · '.join(pre + [f'<font color="#7ee2a8"><b>{x_(l)}</b></font>' for l in good]
                       + [f'<font color="#ff8a80"><b>{x_(l)}</b></font>' for l in weak])
 
 
@@ -968,6 +971,9 @@ def load_labels(c, team, season):
             return
         table = {"adv": r["adv"], "rankOf": totals, "rows": [dict(p, rank=ranks.get((p["name"], team), {})) for p in r["players"]]}
         c.labels = {row["name"]: [x["l"] for x in er.auto_labels(row, table)] for row in table["rows"]}
+        # O / Q availability and X Factor (export_ratings.status_labels), with their why lines, kept apart
+        import adjust_lineups as al
+        c.status = er.status_labels(season, al.load_ratings(season), team, table["rows"])
     except Exception as err:
         print(f'  note: no player labels ({err})')
 
@@ -1531,6 +1537,8 @@ def narrative(c, p, idx):
     if lab:
         s.append('; '.join(filter(None, ['Labels: ' + ', '.join(f'<b>{l}</b>' for l in good) if good else '',
                                          ('weak spots: ' if good else 'Weak-spot labels: ') + ', '.join(f'<b>{l}</b>' for l in weak) if weak else ''])) + '.')
+    for x in (getattr(c, 'status', None) or {}).get(name, []):
+        s.append(f'<b>{x["l"]}</b>: {x["why"]}')
     rpg, apg = avg.get('REB', 0), avg.get('AST', 0)
     if not c.min_ok:   # no rates on these teams: the per-game lines and their state ranks stand in
         rr, rn = pool_rank(c.all_players, 'rpg', rpg); ar_, an = pool_rank(c.all_players, 'apg', apg)
