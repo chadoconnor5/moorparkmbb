@@ -1055,9 +1055,10 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   p["st"] on the current season's players (generate_leaderboard.py, after attach_badges), shown as the first icon after
   the name (__stIcons in __bdgIcons), with a hover note that says to verify independently. Not on the tracker or reports.
 - X Factor (weighted, 12/28): not a top-3 scorer (players with half the team's games); TS 52%+ over 5+ games; and
-  15+ pts (6+ over his average) against a top-25 net team, or games like that worth 2+ (top 25 = 1.5, 26-50 = 1,
-  51-75 = 0.6). No minutes rule: the bench players who went off on Moorpark (Ngono, Coleman, MJ Smith, Aweyso, Darion
-  Mitchell) are the test cases. 34 players on 12/28 (was 195). Constants XF_* in export_ratings.py. A regular tracker
+  15+ pts (6+ over his average) against a top-25 net team or one of the 3 best teams his team has played (not every
+  team plays a top-25 team), or games like that worth 2+ (top 25 / 3 toughest = 1.5, top 50 or better than his own
+  team = 1, the rest of the top 75 = 0.6). No minutes rule: the bench players who went off on Moorpark (Ngono, Coleman, MJ Smith, Aweyso, Darion
+  Mitchell) are the test cases. 41 players on 12/28 (was 195; 34 before the 3-toughest rule). Constants XF_* in export_ratings.py. A regular tracker
   label (team files' row["labels"], first; plain gold like the rest) and in the scouting reports; in the Labels guide.
 
 ## BPR Role filter in fifths (12/28/2026)

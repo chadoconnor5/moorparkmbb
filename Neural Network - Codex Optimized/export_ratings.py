@@ -1207,6 +1207,8 @@ def status_labels(season, ratings, team, rows):
         return {}
     low = lambda x: x.lower().strip()
     rowby = {low(r["name"]): r for r in rows if r.get("name")}
+    own = rank.get(gts._resolve_team_name(team)) or rank.get(team)
+    tough = set(sorted({rank[g[1]] for g in games if rank.get(g[1])})[:3])   # the 3 best teams this team has played
     md = lambda d8: f"{int(d8[4:6])}/{int(d8[6:8])}"
     out = {}
     top3 = {low(r["name"]) for r in sorted([r for r in rows if (r.get("gp") or 0) >= max(1, len(games) // 2)],
@@ -1242,19 +1244,22 @@ def status_labels(season, ratings, team, rows):
             best, w = [], 0.0
             for (d8, opp, _), st in mine:
                 rk = rank.get(opp)
-                if not rk or rk > XF_TOP_NET:
+                if not rk or (rk > XF_TOP_NET and not (own and rk < own)):
                     continue
                 pts = n_(st, "PTS")
                 if pts >= max(XF_PTS, ppg + XF_OVER):
-                    best.append((pts, d8, opp, rk, st))
-                    w += 1.5 if rk <= 25 else 1.0 if rk <= 50 else 0.6   # the better the defense, the more it counts
-            # ...and has done it against a top-25 team, or against good teams more than once (weight 2: two games vs
-            # the top 50; top 51-75 count 0.6)
-            if able and best and (w >= XF_W or any(b[3] <= 25 for b in best)):
-                best.sort(key=lambda b: (b[3] <= 25, b[0]), reverse=True)
-                pts, d8, opp, rk, st = best[0]
+                    big = rk <= 25 or rk in tough      # a top-25 team, or one of the 3 best his team has played
+                    best.append((pts, d8, opp, rk, st, big))
+                    # the better the defense, the more it counts: top 25 / his team's 3 toughest 1.5, top 50 or better
+                    # than his own team 1.0, the rest of the top 75 0.6
+                    w += 1.5 if big else 1.0 if rk <= 50 or (own and rk < own) else 0.6
+            # ...and has done it against a top-25 team or one of his team's 3 toughest opponents (not every team plays
+            # a top-25 team), or against good teams more than once (weight 2)
+            if able and best and (w >= XF_W or any(b[5] for b in best)):
+                best.sort(key=lambda b: (b[5], b[0]), reverse=True)
+                pts, d8, opp, rk, st, _ = best[0]
                 more = f"; {len(best)} games of {XF_PTS}+ vs the top {XF_TOP_NET}" if len(best) > 1 else ""
-                L.append({"l": "X Factor", "why": f"{pts} pts ({st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT) vs {opp} (#{rk} net) {md(d8)}{more}. Averages {_fx(float(ppg), 1)} pts" + (f", {_fx(p40, 1)} per 40" if p40 else "") + f", TS {_fx(ts, 1)}%. Not one of their top 3 scorers, but has gone off against good teams: an option if we take away their main guys."})
+                L.append({"l": "X Factor", "why": f"{pts} pts ({st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT) vs {opp} (#{rk} net{", one of their 3 toughest opponents" if rk > 25 and rk in tough else ""}) {md(d8)}{more}. Averages {_fx(float(ppg), 1)} pts" + (f", {_fx(p40, 1)} per 40" if p40 else "") + f", TS {_fx(ts, 1)}%. Not one of their top 3 scorers, but has gone off against good teams: an option if we take away their main guys."})
         if L:
             out[R["name"]] = L
     return out
