@@ -1038,6 +1038,15 @@ Shasta). The user gave the real score, 90-52. Fixed by hand in both team schedul
 score copies (score only; Shasta's players are still missing). The Schedule Screenshots copies still list the game as TBA.
 A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back: check it after the next scrape.
 
+## Box fixes from Synergy (12/28/2026)
+- 2025-26 Merced at Coalinga 2/11/2026: Merced's side of the stored box (36 FGA, 24 OREB, 0 PF, MIN 1) replaced with
+  Synergy's (27-58 FG, 5-20 3P, 11-18 FT, 14 OREB, 17 TO, 14 PF = 70). Coalinga's side and 62 were right (Synergy is
+  2 short: the camera missed Alvez's 18:44 layup).
+- 2025-26 Moorpark vs Hartnell 1/2/2026: Hartnell's side (10 TO against Moorpark's 14 steals, 0 PF) replaced with
+  Synergy's (22-49 FG, 3-15 3P, 13-19 FT, 3 OREB, 20 TO, 15 PF = 60). Moorpark's side kept (the official box).
+- Both copies of each box changed; 2025-26 team stats and advanced analytics rebuilt.
+- Still open: Moorpark at Oxnard 2/18/2026, final 80-54 but Moorpark's box (and Synergy) add to 74.
+
 ## Updating This File
 - Update this CLAUDE.md whenever you add scripts, change folder structure, or update workflows.
 - Keep instructions concise and actionable.
