@@ -7561,7 +7561,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .gx-fmin::-webkit-outer-spin-button, .gx-fmin::-webkit-inner-spin-button {{ -webkit-appearance:none; margin:0; }}
   .gx-logo {{ display:inline-block; width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:5px; }}
   .gx-fin {{ display:block; width:110px; margin-top:3px; font:400 .72rem inherit; padding:2px 5px; border:1px solid #cbd5e1; border-radius:3px; }}
-  .gx-fmin {{ display:block; width:54px; -moz-appearance:textfield; margin:3px 0 0 auto; font:400 .72rem inherit; padding:2px 4px; border:1px solid #cbd5e1; border-radius:3px; }}
+  .gx-fmin {{ display:block; width:60px; box-sizing:border-box; -moz-appearance:textfield; margin:3px 0 0 auto; font:400 .72rem inherit; padding:2px 4px; border:1px solid #cbd5e1; border-radius:3px; }}
   .gx-w {{ color:#15803d; font-weight:700; }} .gx-l {{ color:#dc2626; font-weight:700; }}
   @media (max-width:600px) {{ .gx-crit select:first-child {{ min-width:0; flex:1 1 100%; }} .gx-row label {{ flex:1 1 45%; }} .gx-row select {{ width:100%; }} }}
   .gx-top {{ display:flex; flex-wrap:wrap; gap:12px 22px; margin-bottom:10px; }}
@@ -16775,25 +16775,28 @@ function gxRender() {{
     + cols.map((k, i) => th(k, lab(k) + '<br>' + fmin(k), i === 0 ? 'gx-sep' : '')).join('') + '</tr></thead><tbody id="gx-tbody"></tbody></table></div>'
     + '<div class="gx-hint" id="gx-count"></div>';
   if (gxScope !== 'season') {{
-  // group summary: games, wins, losses
-  const gk = gxGroup === 'player' && gxMode === 'player' ? r => r.player + '|' + r.team : gxGroup === 'season' ? r => r.season : r => r.team;
-  const grp = {{}};
-  gxRows.forEach(r => {{ const k = gk(r); const g = grp[k] || (grp[k] = {{ r, n: 0, w: 0, seasons: new Set() }}); g.n++; if (r.w) g.w++; g.seasons.add(r.season); }});
-  const gl = Object.values(grp).sort((a, b) => b.n - a.n || b.w - a.w).slice(0, 200);
-  html += '<div class="gx-rhead" style="margin-top:18px"><h3>Grouped</h3></div><div class="gx-row"><label>Group by<select onchange="gxGroup=this.value;gxRender()">'
+  html += '<div class="gx-rhead" style="margin-top:18px"><h3>Grouped</h3></div><div class="gx-row"><label>Group by<select onchange="gxGroup=this.value;gxBody()">'
     + (gxMode === 'player' ? '<option value="player"' + (gxGroup === 'player' ? ' selected' : '') + '>Player</option>' : '')
     + '<option value="team"' + (gxGroup === 'team' ? ' selected' : '') + '>Team</option><option value="season"' + (gxGroup === 'season' ? ' selected' : '') + '>Season</option></select></label></div>'
-    + '<div class="gx-scroll gx-narrow"><table class="gx-table"><thead><tr><th>#</th>'
-    + (gxGroup === 'season' ? '<th>Year</th>' : '<th class="l">Team</th>' + (gxGroup === 'player' && gxMode === 'player' ? '<th class="l">Player</th>' : ''))
-    + '<th>Games</th><th>W</th><th>L</th><th>Win%</th></tr></thead><tbody>'
-    + gl.map((g, i) => '<tr><td>' + (i + 1) + '</td>' + (gxGroup === 'season' ? '<td>' + __gxLabel(g.r.season) + '</td>' : '<td class="l">' + __gxEsc(g.r.team) + '</td>' + (gxGroup === 'player' && gxMode === 'player' ? '<td class="l"><b>' + __gxEsc(g.r.player) + '</b></td>' : ''))
-      + '<td><b>' + g.n + '</b></td><td>' + g.w + '</td><td>' + (g.n - g.w) + '</td><td>' + (100 * g.w / g.n).toFixed(1) + '%</td></tr>').join('')
-    + '</tbody></table></div>';
+    + '<div id="gx-grouptbl"></div>';
   }}
   box.innerHTML = html;
   gxBody();
 }}
 let gxF = {{}};
+// Grouped table (games, W, L, Win%) from the rows the results table shows, search boxes and Min filters included
+function __gxGroupTable(rows) {{
+  const gk = gxGroup === 'player' && gxMode === 'player' ? r => r.player + '|' + r.team : gxGroup === 'season' ? r => r.season : r => r.team;
+  const grp = {{}};
+  rows.forEach(r => {{ const k = gk(r); const g = grp[k] || (grp[k] = {{ r, n: 0, w: 0 }}); g.n++; if (r.w) g.w++; }});
+  const gl = Object.values(grp).sort((a, b) => b.n - a.n || b.w - a.w).slice(0, 200);
+  return '<div class="gx-scroll gx-narrow"><table class="gx-table"><thead><tr><th>#</th>'
+    + (gxGroup === 'season' ? '<th>Year</th>' : '<th class="l">Team</th>' + (gxGroup === 'player' && gxMode === 'player' ? '<th class="l">Player</th>' : ''))
+    + '<th>Games</th><th>W</th><th>L</th><th>Win%</th></tr></thead><tbody>'
+    + gl.map((g, i) => '<tr><td>' + (i + 1) + '</td>' + (gxGroup === 'season' ? '<td>' + __gxLabel(g.r.season) + '</td>' : '<td class="l">' + __gxEsc(g.r.team) + '</td>' + (gxGroup === 'player' && gxMode === 'player' ? '<td class="l"><b>' + __gxEsc(g.r.player) + '</b></td>' : ''))
+      + '<td><b>' + g.n + '</b></td><td>' + g.w + '</td><td>' + (g.n - g.w) + '</td><td>' + (100 * g.w / g.n).toFixed(1) + '%</td></tr>').join('')
+    + '</tbody></table></div>';
+}}
 function __gxIso(d) {{ const m = /^(\\d+)\\/(\\d+)\\/(\\d+)/.exec(d || ''); return m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : (d || ''); }}
 function __gxTeamLink(t) {{
   const e = __gxEsc(t), lg = TEAM_LOGOS[t] ? '<img class="gx-logo" src="' + TEAM_LOGOS[t] + '" alt="" loading="lazy" onerror="this.style.visibility=\\'hidden\\'">' : '<span class="gx-logo"></span>';
@@ -16824,6 +16827,7 @@ function gxBody() {{
         ? '<a href="javascript:void(0)" onclick="showPlayerProfile(\\'' + __gxEsc(r.player).replace(/'/g, "\\\\'") + '\\',\\'' + __gxEsc(r.team).replace(/'/g, "\\\\'") + '\\')">' + __gxEsc(r.player) + '</a>'
         : __gxEsc(r.player)) + (r.st ? '<sup>(S)</sup>' : '') + '</td><td>' + (r.min == null ? '—' : r.min) + '</td>' : '')
     + cols.map((k, j) => '<td class="' + (j === 0 ? 'gx-sep ' : '') + (gxSort && gxSort[0] === k ? 'gx-hit' : '') + '">' + f(k, r[k]) + '</td>').join('') + '</tr>').join('');
+  const ge = document.getElementById('gx-grouptbl'); if (ge) ge.innerHTML = rows.length ? __gxGroupTable(rows) : '';
   const c = document.getElementById('gx-count');
   if (c) c.textContent = rows.length > 500 ? 'First 500 of ' + rows.length + ' shown.' : (rows.length !== (window.__gxAll || []).length ? rows.length + ' of ' + window.__gxAll.length + ' shown.' : '');
 }}
