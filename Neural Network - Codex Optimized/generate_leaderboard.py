@@ -16697,10 +16697,22 @@ function __gxSeasonAgg(rows, mode) {{
   }});
 }}
 function gxSetScope(s) {{ gxScope = s; gxCrit = []; gxRows = []; gxSort = null; gxExtra = []; gxDraw(); document.getElementById('gx-results').innerHTML = ''; }}
+// A new criterion starts at the stat's typical (median) game in the loaded season(s), so it means something until
+// you change it (was an empty box with a grey 0.50 placeholder, which read as a value but did nothing)
+function __gxTypical(c) {{
+  const s = __gxKeep('gx-season', '2627'), v = [];
+  if (s !== 'all' && !__gxCache[s + gxMode] && typeof GAME_BOXES !== 'undefined' && GAME_BOXES[s]) __gxBuild(s, gxMode);   // loaded but not built yet
+  Object.keys(__gxCache).filter(k => k.endsWith(gxMode) && (s === 'all' || k === s + gxMode))
+    .forEach(k => __gxCache[k].forEach(r => {{ const x = r[c]; if (x != null && isFinite(x)) v.push(+x); }}));
+  if (!v.length) return null;
+  v.sort((a, b) => a - b);
+  const m = v[Math.floor(v.length / 2)];
+  return GX_PCT.has(c) ? Math.round(m) / 100 : Math.abs(m) >= 10 ? Math.round(m) : Math.round(m * 10) / 10;
+}}
 function __gxCritHtml() {{
-  return gxCrit.map((c, i) => '<div class="gx-crit"><select onchange="gxCrit[' + i + '][0]=this.value;gxDraw()">' + __gxStatOptions(c[0]) + '</select>'
+  return gxCrit.map((c, i) => '<div class="gx-crit"><select onchange="gxCrit[' + i + '][0]=this.value;gxCrit[' + i + '][2]=__gxTypical(this.value);gxDraw()">' + __gxStatOptions(c[0]) + '</select>'
     + '<select class="gx-op" onchange="gxCrit[' + i + '][1]=this.value"><option value=">="' + (c[1] === '>=' ? ' selected' : '') + '>&ge;</option><option value="<="' + (c[1] === '<=' ? ' selected' : '') + '>&le;</option></select>'
-    + '<input type="number" step="any" value="' + (c[2] == null ? '' : c[2]) + '" oninput="gxCrit[' + i + '][2]=this.value===\\'\\'?null:+this.value"' + (GX_PCT.has(c[0]) ? ' placeholder="0.50" title="Decimal: 0.53 for 53%"' : '') + '>'
+    + '<input type="number" step="any" value="' + (c[2] == null ? '' : c[2]) + '" oninput="gxCrit[' + i + '][2]=this.value===\\'\\'?null:+this.value"' + ' placeholder="value"' + (GX_PCT.has(c[0]) ? ' title="Decimal: 0.53 for 53%"' : '') + '>'
     + '<button class="gx-x" title="Remove" onclick="gxCrit.splice(' + i + ',1);gxDraw()">&times;</button></div>').join('');
 }}
 function __gxKeep(id, d) {{ const e = document.getElementById(id); return e ? e.value : d; }}
@@ -16721,7 +16733,7 @@ function gxDraw() {{
       ? (gxScope === 'season' ? '' : '<label>Shortcuts<select onchange="gxShortcut(this.value)"><option value="">Choose a shortcut…</option>' + sc.map((s, i) => '<option value="' + i + '">' + s[0] + '</option>').join('') + '</select></label>')
       : '<label>Rank by<select id="gx-rank-stat">' + __gxStatOptions(k.rank) + '</select></label><label>Order<select id="gx-rank-dir"><option value="high"' + (k.dir === 'high' ? ' selected' : '') + '>Highest</option><option value="low"' + (k.dir === 'low' ? ' selected' : '') + '>Lowest</option></select></label><label>How many<input id="gx-rank-n" type="number" min="1" max="500" value="' + k.n + '"></label>')
     + '</div><div class="gx-crits">' + __gxCritHtml() + '</div>'
-    + '<div class="gx-row"><button class="gx-btn2" onclick="gxCrit.push([\\'' + (gxType === 'rank' ? 'min' : 'pts') + '\\',\\'>=\\',null]);gxDraw()">+ Add ' + (gxType === 'rank' ? 'filter' : 'criterion') + '</button></div>'
+    + '<div class="gx-row"><button class="gx-btn2" onclick="gxCrit.push([\\'' + (gxType === 'rank' && gxMode === 'player' ? 'min' : 'pts') + '\\',\\'>=\\',__gxTypical(\\'' + (gxType === 'rank' && gxMode === 'player' ? 'min' : 'pts') + '\\')]);gxDraw()">+ Add ' + (gxType === 'rank' ? 'filter' : 'criterion') + '</button></div>'
     + '<div class="gx-filters"><select id="gx-conf" onchange="gxFillTeams()"><option value="">Games by conference</option></select><select id="gx-oconf" onchange="gxFillTeams()"><option value="">Games by opponent conference</option></select>'
     + '<select id="gx-team"><option value="">Games by team</option></select><select id="gx-opp"><option value="">Games by opponent</option></select>'
     + (gxMode === 'player' ? '<input id="gx-player" type="search" placeholder="Games by player (name)" value="' + __gxEsc(k.player) + '">' : '')
