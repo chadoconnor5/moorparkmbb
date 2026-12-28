@@ -949,8 +949,7 @@ def header_labels(c, name):
     The full list stays in the profile text."""
     lab = c.labels.get(name) or []
     st = [x for x in (getattr(c, 'status', None) or {}).get(name, [])]
-    stc = lambda x: '#ff6b6b' if x.get('st') == 'O' else '#f5c542' if x.get('st') == 'Q' else '#9ecbff'
-    pre = [f'<font color="{stc(x)}"><b>{x_(x["l"])}</b></font>' for x in st]
+    pre = [f'<font color="#7ee2a8"><b>{x_(x["l"])}</b></font>' for x in st]
     good = [l for l in lab if l not in WEAK_LABELS]
     good = good[:3] if 'Lockdown' in good[:3] or 'Lockdown' not in good else good[:2] + ['Lockdown']   # Lockdown always shows
     weak = sorted([l for l in lab if l in WEAK_LABELS], key=lambda l: l != 'Attackable')[:2]
@@ -971,9 +970,9 @@ def load_labels(c, team, season):
             return
         table = {"adv": r["adv"], "rankOf": totals, "rows": [dict(p, rank=ranks.get((p["name"], team), {})) for p in r["players"]]}
         c.labels = {row["name"]: [x["l"] for x in er.auto_labels(row, table)] for row in table["rows"]}
-        # O / Q availability and X Factor (export_ratings.status_labels), with their why lines, kept apart
+        # X Factor (export_ratings.status_labels), with its why line, kept apart (O / Q are leaderboard-only)
         import adjust_lineups as al
-        c.status = er.status_labels(season, al.load_ratings(season), team, table["rows"])
+        c.status = {n: [x for x in L if not x.get("st")] for n, L in er.status_labels(season, al.load_ratings(season), team, table["rows"]).items()}
     except Exception as err:
         print(f'  note: no player labels ({err})')
 
