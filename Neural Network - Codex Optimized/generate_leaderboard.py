@@ -16111,7 +16111,7 @@ function buildTeamDetail(t) {{
           ${{srRow('2P%', parseFloat(twoPct), parseFloat(oTwoPct), activeLeagueAvg['2p_pct'], ranks.two_pct, ranks.opp_two_pct, `${{tot.FGM-tot['3PM']}} ${{tot.FGA-tot['3PA']}}`, `${{oTot.FGM-oTot['3PM']}} ${{oTot.FGA-oTot['3PA']}}`, false, true)}}
           ${{srRow('3P%', parseFloat(tpPct), parseFloat(oTpPct), activeLeagueAvg['3p_pct'], ranks.three_pct, ranks.opp_three_pct, `${{tot['3PM']}} ${{tot['3PA']}}`, `${{oTot['3PM']}} ${{oTot['3PA']}}`, false, true)}}
           ${{srRow('FT%', parseFloat(ftPct), parseFloat(oFtPct), activeLeagueAvg.ft_pct, ranks.ft_pct, ranks.opp_ft_pct, `${{tot.FTM}} ${{tot.FTA}}`, `${{oTot.FTM}} ${{oTot.FTA}}`, false, true)}}
-          ${{srRow('TS%', t.ts_pct, t.opp_ts_pct, activeLeagueAvg.ts_pct, ranks.ts_pct, ranks.opp_ts_pct, '', '', false, true)}}
+          ${{srRow('TS%', t.ts_pct, t.opp_ts_pct, activeLeagueAvg.ts_pct, ranks.ts_pct, ranks.opp_ts_pct, `${{2*tot.FGM + tot['3PM'] + tot.FTM}} ${{Math.round(tot.FGA + 0.475*tot.FTA)}}`, `${{2*oTot.FGM + oTot['3PM'] + oTot.FTM}} ${{Math.round(oTot.FGA + 0.475*oTot.FTA)}}`, false, true)}}
         </tbody></table>
         <div class="td-sub-title">Style</div>
         <table><thead><tr>
