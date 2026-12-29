@@ -1066,6 +1066,14 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   matter (1 prior 15+ game vs good/middle/weak: 20.6/20.6/20.5%); adding a TS bar only trades size for accuracy.
   Held out, star sat: flagged 24% burn vs 10% average (old weighted rule 19%); stars played: 51% vs 27% (old 42%).
   The old rule (one big game vs a top-25 / 3-toughest team, TS 52%+) is gone.
+- Gone Off / Shot Hunter (12/29): two more role-player labels under X Factor (same role-player rule, 5+ games, not O).
+  Gone Off = has scored 15+ but isn't X Factor. Shot Hunter = no 15+ yet but 5+ FGA a game or 6+ over his last 3,
+  never on a Help off player (XF_FGA, XF_FGA3). Backtest, role players on star-out / extra-shot nights, 2022-27:
+  burned 34% (X Factor) / 22% (Gone Off) / 17% (Shot Hunter) / 8% (none); together 82% of burns. Hole checks: same
+  player as "G 22 Name" in some boxes (2-18% of box files a season; 524 in 2025-26) split his games: status_labels
+  now strips it (also fixed O/Q); the backtest rerun on merged names didn't change any result. Blowout 15+ games
+  predict like close ones; early season (games 6-10) is weaker; vs Moorpark flagged 46% vs 18% (35 nights); the 4th
+  scorer burns 25% and is mostly covered by Gone Off.
 
 ## BPR Role filter in fifths (12/28/2026)
 - The BPR tab's Offensive Role slider (__bprFifths) steps through fifths of the season's players with a box BPR,
