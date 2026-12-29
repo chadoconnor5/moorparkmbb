@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-28T22:59:29
+Updated 2026-12-28T23:04:28
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
