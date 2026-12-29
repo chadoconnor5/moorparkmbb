@@ -754,7 +754,10 @@ def auto_labels(R, table):
     # Plays: 30%+ of the minutes (reliable minutes), or 4+ points / 3+ rebounds a game over half the team's games (any
     # team: 11/11 Saddleback's Dylan Gomez, 6.4 pts/g at 29.0% of the minutes, shot 50% from three and had no labels)
     produces = (R.get("gp") or 0) >= minG and ((R.get("ppg") or 0) >= 4 or (R.get("rpg") or 0) >= 3)
-    plays = produces or (adv and (R.get("min_pct") or 0) >= 30)
+    # ...or a chucker when he's in (Inefficient volume below; 12/29 Luca Anzaldu-Bertholdo, 3.6 pts/g on 33% usage)
+    chuck = ((R.get("gp") or 0) >= minG and (R.get("usage_pct") or 0) >= 24 and R.get("ts_pct") is not None
+             and R["ts_pct"] < IV_LOW_TS and (R.get("fga") or 0) + 0.44 * (R.get("fta") or 0) >= IV_LOW_TSA)
+    plays = produces or chuck or (adv and (R.get("min_pct") or 0) >= 30)
     if not plays:
         return out
     tpa, fga = R.get("tpa") or 0, R.get("fga") or 0
@@ -810,6 +813,12 @@ def auto_labels(R, table):
     if cut("ineff_vol") if hasC else usg is not None and usg >= 24 and bot("ts_pct", 0.30):
         add("Inefficient volume", f"TS {f1(R.get('ts_pct'))}% on {f1(usg)}% of possessions"
             + (f" · ORtg {f1(R['ind_ortg'])}" if R.get("ind_ortg") is not None else "") + br("tsadd100", "TSAdd/100", True))
+    elif (C or {}).get("ineff_vol") is None and usg is not None and usg >= 24 and R.get("ts_pct") is not None \
+            and R["ts_pct"] < IV_LOW_TS and (R.get("gp") or 0) >= 5 and (R.get("fga") or 0) + 0.44 * (R.get("fta") or 0) >= IV_LOW_TSA:
+        # Too few minutes to be ranked, but a chucker when he's in (12/29: San Diego Miramar's Luca Anzaldu-Bertholdo, 33%
+        # usage at 37% TS in 6 minutes a game). Backtest: role players under 45% TS shoot ~49-50% on 5+ shot nights and
+        # give back ~0.8 points per 10 shots; half as likely to score 15+.
+        add("Inefficient volume", f"TS {f1(R['ts_pct'])}% on {f1(usg)}% of possessions in {f1(R.get('mpg'))} min a game")
     twoA = (R.get("twoa") or 0) / R["gp"] if R.get("gp") else 0
     interior = cut("interior") if hasC else top("twop", 0.20) and twoA >= 4 and rate is not None and rate < 25
     if interior:
@@ -1157,13 +1166,24 @@ STATUS_Q, STATUS_O = 2, 5
 XF_PTS, XF_SHARE, XF_PRIOR, XF_K, XF_MIN_GP, XF_FGA, XF_FGA3 = 15, 0.15, 0.069, 4, 5, 5, 6
 
 
-NOT_HELP_OFF = {"X Factor", "Gone Off", "Shot Hunter", "Efficient role player"}
+NOT_HELP_OFF = {"X Factor", "Efficient role player"}
+IV_LOW_TS, IV_LOW_TSA = 45, 25   # Inefficient volume for players with too few minutes to be ranked (auto_labels)
 
 
 def no_help_off(labels):
-    """Never sag off a player who could hurt us: Help off goes when he also has a threat label."""
-    names = {x["l"] if isinstance(x, dict) else x for x in labels}
-    return [x for x in labels if (x["l"] if isinstance(x, dict) else x) != "Help off"] if names & NOT_HELP_OFF else labels
+    """Labels that disagree (12/29): never sag off an X Factor or Efficient role player (Help off goes); a Help off
+    starter isn't a Gone Off / Shot Hunter threat (under-5-point starters with those burned 12-13%, near the 8% of no
+    label); an Inefficient volume player isn't a Shot Hunter (we want him shooting)."""
+    lab = lambda x: x["l"] if isinstance(x, dict) else x
+    names = {lab(x) for x in labels}
+    drop = set()
+    if names & NOT_HELP_OFF:
+        drop.add("Help off")
+    elif "Help off" in names:
+        drop |= {"Gone Off", "Shot Hunter"}
+    if "Inefficient volume" in names:
+        drop.add("Shot Hunter")
+    return [x for x in labels if lab(x) not in drop]
 
 
 def status_labels(season, ratings, team, rows):
