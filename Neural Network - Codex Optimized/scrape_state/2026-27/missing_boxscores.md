@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-28T17:16:33
+Updated 2026-12-28T17:21:53
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -20,8 +20,8 @@ Updated 2026-12-28T17:16:33
 | 2026-11-24 | Riverside vs San Bernardino Valley | PARTIAL | only San Bernardino Valley posted stats; missing Riverside | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261124_c0nq.xml | 11 | 2026-12-28T16:40 |
 | 2026-11-28 | Los Medanos vs San Joaquin Delta | PARTIAL | only San Joaquin Delta posted stats; missing Los Medanos | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261128_zigc.xml | 10 | 2026-12-28T16:48 |
 | 2026-11-29 | Cerro Coso vs Southwestern | PARTIAL | only Cerro Coso posted stats; missing Southwestern | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261129_qssn.xml | 9 | 2026-12-28T16:42 |
-| 2026-12-04 | American River vs Contra Costa | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 8 | 2026-12-28T17:16 |
-| 2026-12-04 | Antelope Valley vs Arizona Paragon Christian | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 8 | 2026-12-28T17:16 |
+| 2026-12-04 | American River vs Contra Costa | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 9 | 2026-12-28T17:21 |
+| 2026-12-04 | Antelope Valley vs Arizona Paragon Christian | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 9 | 2026-12-28T17:21 |
 | 2026-12-04 | Irvine Valley vs Solano | PARTIAL | only Solano posted stats; missing Irvine Valley | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_o8ph.xml | 7 | 2026-12-28T16:46 |
 | 2026-12-06 | Sacramento City vs Merritt | PARTIAL | only Sacramento City posted stats; missing Merritt | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261206_b07j.xml | 2 | 2026-12-28T16:41 |
 | 2026-12-08 | Bakersfield vs Lemoore | PARTIAL | only Lemoore posted stats; missing Bakersfield | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261208_qbnl.xml | 5 | 2026-12-28T16:51 |
@@ -39,10 +39,10 @@ Updated 2026-12-28T17:16:33
 | 2026-12-12 | Irvine Valley vs San Diego Miramar | PARTIAL | only San Diego Miramar posted stats; missing Irvine Valley | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_wszz.xml | 6 | 2026-12-28T17:07 |
 | 2026-12-12 | Los Medanos vs LA Southwest | PARTIAL | only LA Southwest posted stats; missing Los Medanos | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_tdzl.xml | 5 | 2026-12-28T16:55 |
 | 2026-12-12 | Merritt vs Mendocino | PARTIAL | only Mendocino posted stats; missing Merritt | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_lllc.xml | 3 | 2026-12-28T17:07 |
-| 2026-12-15 | Compton vs Southwestern | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 5 | 2026-12-28T17:12 |
+| 2026-12-15 | Compton vs Southwestern | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 6 | 2026-12-28T17:21 |
 | 2026-12-15 | Contra Costa vs Marin | PARTIAL | only Contra Costa posted stats; missing Marin | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_287y.xml | 6 | 2026-12-28T17:16 |
 | 2026-12-15 | Merritt vs Yuba | PARTIAL | only Yuba posted stats; missing Merritt | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_4zfy.xml | 5 | 2026-12-28T16:09 |
-| 2026-12-15 | Redwoods vs Simpson University JV | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 5 | 2026-12-28T17:12 |
+| 2026-12-15 | Redwoods vs Simpson University JV | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 6 | 2026-12-28T17:21 |
 | 2026-12-16 | Copper Mountain vs Desert | PARTIAL | only Copper Mountain posted stats; missing Desert | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_ge11.xml | 6 | 2026-12-28T17:15 |
 | 2026-12-16 | Palo Verde vs San Bernardino Valley | PARTIAL | only San Bernardino Valley posted stats; missing Palo Verde | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_y2vt.xml | 5 | 2026-12-28T17:16 |
 | 2026-12-16 | Palomar vs San Diego Mesa | PARTIAL | only San Diego Mesa posted stats; missing Palomar | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_feow.xml | 5 | 2026-12-28T17:09 |
@@ -56,7 +56,7 @@ Updated 2026-12-28T17:16:33
 | 2026-12-18 | San Diego Miramar vs Southwestern | PARTIAL | only San Diego Miramar posted stats; missing Southwestern | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261218_u2ob.xml | 6 | 2026-12-28T16:21 |
 | 2026-12-19 | Cuesta vs San Joaquin Delta Tournament | PARTIAL | only San Joaquin Delta posted stats; missing Cuesta | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_gysz.xml | 5 | 2026-12-28T16:11 |
 | 2026-12-19 | Lemoore vs Orange Coast | PARTIAL | only Orange Coast posted stats; missing Lemoore | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261219_5prr.xml | 5 | 2026-12-28T16:05 |
-| 2026-12-20 | Cuesta vs San Joaquin Delta Tournament | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 5 | 2026-12-28T17:06 |
+| 2026-12-20 | Cuesta vs San Joaquin Delta Tournament | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 6 | 2026-12-28T17:21 |
 | 2026-12-21 | Contra Costa vs Los Medanos | PARTIAL | only Contra Costa posted stats; missing Los Medanos | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261221_dl72.xml | 4 | 2026-12-28T16:16 |
 | 2026-12-21 | Diablo Valley vs San Jose | PARTIAL | only Diablo Valley posted stats; missing San Jose | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261221_1p1o.xml | 3 | 2026-12-28T16:13 |
 | 2026-12-22 | Redwoods vs Yuba | PARTIAL | only Yuba posted stats; missing Redwoods | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261222_r76d.xml | 3 | 2026-12-28T16:03 |
