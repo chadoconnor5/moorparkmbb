@@ -1242,3 +1242,10 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   Usg% for individual evaluation. Box scores' per-game "usg" (_BOX_STATS) is now Usg%, not %Poss.
   Labels (12/29, the user's call): Help off (under 16%) and Inefficient volume (gate 24%+, both its composite pool
   and the bench-chucker rule) run on Usg%; Go-to, Floor general, Glue guy, Efficient role player, Scorer stay on %Poss.
+- Scorer for low-info teams and 1st option (12/29). Checked 2016-27 on every team's leading scorer: Scorer had never gone to
+  a low-info team's player (it needs minutes; 27-43 low-info leading scorers a season had no label, top tenth 18.8+ pts/g),
+  and 17-28 real-minutes leading scorers a season had nothing (median 13.9 pts/g). COMPOSITES "scorer_box" (ppg 60,
+  true shot attempts a game 25, TS% 15; top 10% of the qualified players) makes a low-info player a Scorer: 16 on 12/29
+  (15.6-19.2 pts/g). "1st option": the leading scorer with no Star / Scorer / Go-to, 10+ pts/g and FIRST_OPT_GAP (1.5)
+  ahead of the #2, as 2nd option: 28 on 12/29 (18 real-minutes teams); 14 teams' top two are within 1.5 (none).
+  Box score only, by the user's rule: Synergy may sharpen a label, but every label's box-score rule covers everyone.

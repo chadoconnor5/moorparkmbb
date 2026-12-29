@@ -1433,7 +1433,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.29.7';
+const VERSION = 'v2026.12.29.8';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7797,12 +7797,13 @@ const LABEL_GUIDE = [
     ['Shot Hunter', 'Role player who hasn\'t scored 15+ yet but takes 5+ shots a game (or 6+ over his last 3). The shots are there: about 1 in 6 such nights. Not on an Inefficient volume or Help off player.']]],
   ['Role', [
     ['Star', 'The state\'s top 20, North and South together: PORPAGATU! (points over replacement per adjusted game), or for teams without reliable minutes, Game Score per game placed on the same list. Always shown first.'],
-    ['Scorer', 'Top 10% on points produced a game, points a game, %Poss and shot volume (SHOTS/100) plus TSAdd/100 together: the volume scoring threat, whatever his style. Not shown with Star.'],
+    ['Scorer', 'Top 10% on points produced a game, points a game, %Poss and shot volume (SHOTS/100) plus TSAdd/100 together: the volume scoring threat, whatever his style. Teams without reliable minutes: top 10% on points, shots a game and TS% (box score). Not shown with Star.'],
     ['Go-to', 'Uses over 28% of his team\'s possessions while on the floor (not shown with Star or Scorer).'],
     ['Sixth man', 'His team\'s best bench player: starts 35% or fewer of his games (and 3 or fewer of the last 10), plays 15+ minutes, and leads their bench on minutes, %Poss and points produced. When he checks in, he produces.'],
     ['Glue guy', 'Low %Poss (under 17%), low scoring, but does the dirty work: top 30% of the state in at least three of offensive rebounding, defensive rebounding, steals, blocks and assists.'],
     ['Help off', 'A starter who doesn\'t score: starts 60%+ of his games, under 5 points a game, under 16% usage (Usg%). Sag off him from the tip and key on their scorers. Never on an X Factor or Efficient role player; a Help off starter doesn\'t get Gone Off or Shot Hunter (under-5-point starters with those rarely burn).'],
     ['2nd option', 'His team\'s second-leading scorer: 10+ points a game and 1.5+ ahead of the #3 (a team whose #2 and #3 are even has none). Not shown with Star or Scorer.'],
+    ['1st option', 'His team\'s leading scorer without a Star, Scorer or Go-to label: 10+ points a game and 1.5+ ahead of their #2 (a team whose top two are even has none).'],
     ['Efficient role player', 'Under 20% %Poss; top 10% on a blend of ORtg within his %Poss band, TS%, TSAdd/100 (points above a league-average shooter per 100 possessions) and ball security.'],
     ['Inefficient volume', '24%+ usage (Usg%); bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers. Bench players with too few minutes to rank: 24%+ Usg% under 45% TS (25+ shots). We want him shooting: never also Shot Hunter.']]],
   ['How he scores', [
