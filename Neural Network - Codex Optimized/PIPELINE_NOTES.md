@@ -1074,6 +1074,8 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   now strips it (also fixed O/Q); the backtest rerun on merged names didn't change any result. Blowout 15+ games
   predict like close ones; early season (games 6-10) is weaker; vs Moorpark flagged 46% vs 18% (35 nights); the 4th
   scorer burns 25% and is mostly covered by Gone Off.
+- Help off yields (12/29): a player with X Factor, Gone Off, Shot Hunter or Efficient role player never shows Help off
+  (export_ratings.no_help_off / NOT_HELP_OFF, in team_file and the scouting reports). "Never sag off a threat."
 
 ## BPR Role filter in fifths (12/28/2026)
 - The BPR tab's Offensive Role slider (__bprFifths) steps through fifths of the season's players with a box BPR,

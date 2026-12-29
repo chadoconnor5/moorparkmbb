@@ -1152,8 +1152,18 @@ def team_records(team):
 STATUS_Q, STATUS_O = 2, 5
 # X Factor (backtested on every clean box 2016-27, PIPELINE_NOTES 12/29): 15+ points in 15%+ of his games (5+ games),
 # the share pulled toward the role-player average (6.9%) over 4 games. Opponent strength and TS% added nothing.
-# Gone Off: any 15+ game below that. Shot Hunter: no 15+ yet, but 5+ shots a game or 6+ over his last 3 (not Help off).
+# Gone Off: any 15+ game below that. Shot Hunter: no 15+ yet, but 5+ shots a game or 6+ over his last 3.
+# A player with any of these (or Efficient role player) is never Help off: see no_help_off.
 XF_PTS, XF_SHARE, XF_PRIOR, XF_K, XF_MIN_GP, XF_FGA, XF_FGA3 = 15, 0.15, 0.069, 4, 5, 5, 6
+
+
+NOT_HELP_OFF = {"X Factor", "Gone Off", "Shot Hunter", "Efficient role player"}
+
+
+def no_help_off(labels):
+    """Never sag off a player who could hurt us: Help off goes when he also has a threat label."""
+    names = {x["l"] if isinstance(x, dict) else x for x in labels}
+    return [x for x in labels if (x["l"] if isinstance(x, dict) else x) != "Help off"] if names & NOT_HELP_OFF else labels
 
 
 def status_labels(season, ratings, team, rows):
@@ -1226,7 +1236,6 @@ def status_labels(season, ratings, team, rows):
             last3 = sum(fga[-3:]) / 3 if len(fga) >= 3 else 0
             # Three labels, most likely first (12/29 backtest, role players on nights a star sat or they got extra
             # shots: burned for 15+ efficiently 34% / 22% / 17% of the time, 8% with none of them)
-            help_off = "Help off" in ((R.get("rank") or {}).get("roles") or [])
             if share >= XF_SHARE:
                 pts, d8, opp, st = big[0]
                 lab, why = "X Factor", f"Scored {XF_PTS}+ in {len(big)} of his {len(idx)} games (best: {pts} vs {opp} {md(d8)}). Most likely to go off if we take away their main guys."
@@ -1234,7 +1243,7 @@ def status_labels(season, ratings, team, rows):
                 lab = "Gone Off"
                 why = (f"Scored {XF_PTS}+ " + ("once" if len(big) == 1 else "twice" if len(big) == 2 else f"{len(big)} times") + f" in {len(idx)} games: "
                        + ", ".join(f"{p_} vs {o_} {md(d_)}" for p_, d_, o_, _ in sorted(big, key=lambda b: b[1], reverse=True)[:3]) + ". Could go off if we take away their main guys.")
-            elif not help_off and (sum(fga) / len(fga) >= XF_FGA or last3 >= XF_FGA3):   # never both Help off and Shot Hunter
+            elif sum(fga) / len(fga) >= XF_FGA or last3 >= XF_FGA3:
                 lab, why = "Shot Hunter", f"Takes {_fx(sum(fga) / len(fga), 1)} shots a game ({_fx(last3, 1)} over his last 3) but hasn't scored {XF_PTS}+ yet. The shots are there if we take away their main guys."
             else:
                 lab = None
@@ -1273,7 +1282,7 @@ def team_file(season, ratings, team):
             try:   # X Factor / Gone Off / Shot Hunter first (status_labels); O / Q are the leaderboard's icons, not tracker labels
                 stl = status_labels(season, ratings, team, body["table"]["rows"])
                 for row in body["table"]["rows"]:
-                    row["labels"] = [{"l": x["l"], "why": x["why"]} for x in stl.get(row.get("name"), []) if not x.get("st")] + row["labels"]
+                    row["labels"] = no_help_off([{"l": x["l"], "why": x["why"]} for x in stl.get(row.get("name"), []) if not x.get("st")] + row["labels"])
             except Exception as ex:
                 print(f"export_ratings: no status labels for {team}: {ex}")
     except Exception as ex:   # the table is extra: never lose the rest of the file over it
