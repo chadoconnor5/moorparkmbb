@@ -1178,7 +1178,8 @@ def status_labels(season, ratings, team, rows):
         pl = {}
         for r in (bs.get("teams") or {}).get(k) or []:
             st = r.get("stats") or {}
-            nm = re.sub(r"^#\S*\s+", "", r.get("name") or "").strip()
+            # "#3 Name" and "G 22 Name" (position + number, some boxes) are the same player as "Name"
+            nm = re.sub(r"^[A-Za-z]{1,2}\s+\d+\s+", "", re.sub(r"^#\S*\s+", "", r.get("name") or "").strip()).strip()
             if not nm or nm.upper().startswith("TM") or nm.lower() in ("team", "m team", team.lower()):
                 continue
             mn = st.get("MIN")
