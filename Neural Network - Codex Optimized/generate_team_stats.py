@@ -305,6 +305,24 @@ def blank_side(rows) -> bool:
                               for r in rows for k, v in (r.get("stats") or {}).items() if k != "MIN")
 
 
+def _box_poss(rows) -> float:
+    t = _sum_team_box(rows)
+    return t["FGA"] - t["OREB"] + t["TO"] + 0.475 * t["FTA"]
+
+
+def short_side(bs: dict, key: str | None) -> bool:
+    """A side whose box is missing rows: under 50 possessions while the other side has 15%+ more (12/29: 2026-27 Merced
+    10/31 36 to Skyline's 66, Southwestern 11/28, Chabot 12/11). A real slow game has both sides low (2024-25 LA Trade
+    Tech 40 / East LA 44). Kept for the players' lines; left out of the team's game stats (ratings, opponent totals)."""
+    T = bs.get("teams") or {}
+    rows = T.get(key) or [] if key else []
+    other = next((r for k, r in T.items() if k != key and r), None)
+    if not rows or not other or blank_side(rows) or blank_side(other):
+        return False
+    p, o = _box_poss(rows), _box_poss(other)
+    return p < 50 and o >= 1.15 * p
+
+
 def aggregate_opponent_stats(team_name: str, boxscores: list[dict]) -> dict:
     """Aggregate opponent totals across all games (what opponents did against this team)."""
     season = {
@@ -321,6 +339,8 @@ def aggregate_opponent_stats(team_name: str, boxscores: list[dict]) -> dict:
         # whose box score only the opponent posted (10/29 Reedley-Sierra) still shows what that opponent did
         team_key = _find_team_key(team_name, bs)
         if (not team_key or not bs["teams"].get(team_key)) and STATS_DIR != stats_dir(DEFAULT_SEASON):
+            continue
+        if short_side(bs, opp_key):   # rows missing: not what the opponent did
             continue
         game_totals = _sum_team_box(bs["teams"][opp_key])
         # Skip games where opponent reported no real stats (all zeroes)
@@ -528,9 +548,11 @@ def compute_game_log(team_name: str, boxscores: list[dict], schedule: dict) -> l
         # Per-game box score totals for team and opponent
         team_key = _find_team_key(team_name, bs)
         opp_key = _find_opponent_key(team_name, bs)
-        if team_key:
+        # a side with rows missing (short_side) is left out like a side never posted: the game is rated from the other
+        # side's possessions and the final score
+        if team_key and not short_side(bs, team_key):
             entry["team_stats"] = _sum_team_box(bs["teams"][team_key])
-        if opp_key:
+        if opp_key and not short_side(bs, opp_key):
             entry["opponent_stats"] = _sum_team_box(bs["teams"][opp_key])
 
         sched_team_score = sched_entry.get("team_score")
