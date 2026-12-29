@@ -1257,3 +1257,11 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   San Jose 12/18, Los Medanos 11/20, Palo Verde 11/21, Imperial Valley 11/6, Copper Mountain 12/12). Maximus Aceves
   (Hartnell) read 15 games at 9.1 pts; now 13 at 10.5. export_ratings.status_labels skips them too (X Factor, Gone Off).
 - Still counted: under-50-possession sides, points off the final score, no turnovers / rebounds.
+
+## Too-short box sides out of team game stats (12/29/2026)
+- generate_team_stats.short_side: a side under 50 possessions while the other side has 15%+ more (rows missing) is
+  left out of the game log's team_stats / opponent_stats (the game is rated from the other side's possessions and the
+  final score, as for a side never posted) and of the opponent totals. The players keep their lines. A real slow game
+  has both sides low (2024-25 LA Trade Tech 40 / East LA 44) and stays. 2026-27: Merced 10/31 (36 to Skyline's 66),
+  Southwestern 11/28 (44 to Barstow's 62), Chabot 12/11 (48 to San Jose's 69); those six teams' ORtg and DRtg each
+  fell about 1.5. Los Medanos 11/7 (49 to Contra Costa's 55) stays: a slow game, points match the score.
