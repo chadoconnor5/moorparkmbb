@@ -1230,3 +1230,9 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
 - Leaderboard conference dropdown (buildConfPanel) lists only the season's own conferences (from activeTeamData),
   rebuilt on every season switch: 2026-27 listed WSC East. Opening a team page hides Team Stats' Basic tables too
   (team-basic-view / team-basic-defense-view), and Back returns to them.
+- %Poss vs Usage % (12/29): usage_pct (%Poss) is Dean Oliver's possessions used (_compute_tot_poss: a made basket shared
+  with the passer, a rebounded miss not his; KenPom's %Poss), not plain usage. usg_pct (Usg%) is added next to it:
+  100 * (FGA + 0.44 FTA + TO) / ((MIN / team_min) * (team FGA + 0.44 FTA + TO)) (Basketball-Reference / Torvik). Both on
+  the leaderboard (column, chart, ADV_INFO) and the tracker's Team Stats. The labels still run on %Poss; the guide says
+  %Poss. Compared 12/29 (every label run both ways): median gap +0.3 points, 179 of 1,132 players 2+ apart; Help off
+  37 -> 38, Inefficient volume 37 -> 44 (lose 4, gain 11), Efficient role player 24 -> 21, Go-to 9 -> 15.

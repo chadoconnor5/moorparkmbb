@@ -1433,7 +1433,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.29.4';
+const VERSION = 'v2026.12.29.5';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -3563,7 +3563,7 @@ const TS_BANDS = [[28, 'Go-to Guys (>28% of possessions used)'], [24, 'Major Con
   [16, 'Role Players (16-20% of possessions used)'], [12, 'Limited Roles (12-16% of possessions used)'], [-1, 'Nearly Invisible (<12% of possessions used)']];
 const TS_BASIC = [['name', 'Player'], ['gp', 'G'], ['mpg', 'MPG'], ['ppg', 'PPG'], ['orpg', 'ORPG'], ['drpg', 'DRPG'], ['rpg', 'RPG'], ['apg', 'APG'], ['spg', 'SPG'], ['bpg', 'BPG'], ['topg', 'TOPG'],
   ['fgm', 'FGM-A'], ['fgp', 'FG%'], ['twom', '2PM-A'], ['twop', '2P%'], ['tpm', '3PM-A'], ['tpp', '3P%'], ['efg_pct', 'eFG%'], ['ftm', 'FTM-A'], ['ftp', 'FT%'], ['ts_pct', 'TS%']];
-const TS_ADV = ['ind_ortg', 'usage_pct', 'shot_pct', 'efg_pct', 'ts_pct', 'oreb_pct', 'dreb_pct', 'ast_rate', 'tov_pct', 'blk_pct', 'stl_pct', 'fc_per_40', 'fd_per_40', 'ft_rate'];
+const TS_ADV = ['ind_ortg', 'usage_pct', 'usg_pct', 'shot_pct', 'efg_pct', 'ts_pct', 'oreb_pct', 'dreb_pct', 'ast_rate', 'tov_pct', 'blk_pct', 'stl_pct', 'fc_per_40', 'fd_per_40', 'ft_rate'];
 const tsF = v => v == null || v === '' ? '—' : (+v).toFixed(1);
 /* ===== The leaderboard's box score, copied as is from its page (generate_leaderboard.py: __bxTeamTable, __bxWpChart,
    renderBoxScore...); only its data hooks point here: color scales, school colors (ratings.json box), the game's FanMatch
@@ -4189,7 +4189,7 @@ function teamStatsTable(name, mode) {
     TS_BANDS.forEach(([floor, l], i) => { const top = i ? TS_BANDS[i - 1][0] : Infinity, B = main.filter(r => (r.usage_pct || 0) > floor && (r.usage_pct || 0) <= top).sort((a, b) => (b.min_pct || 0) - (a.min_pct || 0)); if (B.length) body += band(l) + B.map(row).join(''); });
     if (bench.length) body += band('Benchwarmers (played in fewer than 10% of team\'s minutes)') + bench.map(row).join('');
   }
-  const head = ['Player', 'Ht', 'G', '%Min', 'ORtg', '%Poss', '%Shots', 'eFG%', 'TS%', 'OR%', 'DR%', 'ARate', 'TORate', 'Blk%', 'Stl%', 'FC/40', 'FD/40', 'FTRate', 'FTM-A', 'Pct', '2PM-A', 'Pct', '3PM-A', 'Pct'];
+  const head = ['Player', 'Ht', 'G', '%Min', 'ORtg', '%Poss', 'Usg%', '%Shots', 'eFG%', 'TS%', 'OR%', 'DR%', 'ARate', 'TORate', 'Blk%', 'Stl%', 'FC/40', 'FD/40', 'FTRate', 'FTM-A', 'Pct', '2PM-A', 'Pct', '3PM-A', 'Pct'];
   return `<div class="ts-wrap"><table class="ts-table ts-adv"><thead><tr>${head.map((h, i) => `<th class="${i ? '' : 'ts-l'}">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
     ${adv ? `<div class="tiny muted" style="margin-top:6px">State Rank: among qualified players in the state, by the leaderboard's own rules (30% of minutes; shooting stats by their leaderboard qualifications). ORtg is ranked within the player's %Poss band: a role player's efficiency is compared with other role players, not go-to guys.</div>` : '<div class="tiny muted" style="margin-top:6px">No advanced numbers for this team: its box scores don\'t have reliable minutes (same as the leaderboard).</div>'}`;
 }
@@ -7797,14 +7797,14 @@ const LABEL_GUIDE = [
     ['Shot Hunter', 'Role player who hasn\'t scored 15+ yet but takes 5+ shots a game (or 6+ over his last 3). The shots are there: about 1 in 6 such nights. Not on an Inefficient volume or Help off player.']]],
   ['Role', [
     ['Star', 'The state\'s top 20, North and South together: PORPAGATU! (points over replacement per adjusted game), or for teams without reliable minutes, Game Score per game placed on the same list. Always shown first.'],
-    ['Scorer', 'Top 10% on points produced a game, points a game, usage and shot volume (SHOTS/100) plus TSAdd/100 together: the volume scoring threat, whatever his style. Not shown with Star.'],
+    ['Scorer', 'Top 10% on points produced a game, points a game, %Poss and shot volume (SHOTS/100) plus TSAdd/100 together: the volume scoring threat, whatever his style. Not shown with Star.'],
     ['Go-to', 'Uses over 28% of his team\'s possessions while on the floor (not shown with Star or Scorer).'],
-    ['Sixth man', 'His team\'s best bench player: starts 35% or fewer of his games (and 3 or fewer of the last 10), plays 15+ minutes, and leads their bench on minutes, usage and points produced. When he checks in, he produces.'],
-    ['Glue guy', 'Low usage (under 17%), low scoring, but does the dirty work: top 30% of the state in at least three of offensive rebounding, defensive rebounding, steals, blocks and assists.'],
+    ['Sixth man', 'His team\'s best bench player: starts 35% or fewer of his games (and 3 or fewer of the last 10), plays 15+ minutes, and leads their bench on minutes, %Poss and points produced. When he checks in, he produces.'],
+    ['Glue guy', 'Low %Poss (under 17%), low scoring, but does the dirty work: top 30% of the state in at least three of offensive rebounding, defensive rebounding, steals, blocks and assists.'],
     ['Help off', 'A starter who doesn\'t score: starts 60%+ of his games, under 5 points a game, under 16% of possessions. Sag off him from the tip and key on their scorers. Never on an X Factor or Efficient role player; a Help off starter doesn\'t get Gone Off or Shot Hunter (under-5-point starters with those rarely burn).'],
     ['2nd option', 'His team\'s second-leading scorer: 10+ points a game and 1.5+ ahead of the #3 (a team whose #2 and #3 are even has none). Not shown with Star or Scorer.'],
-    ['Efficient role player', 'Under 20% usage; top 10% on a blend of ORtg within his %Poss band, TS%, TSAdd/100 (points above a league-average shooter per 100 possessions) and ball security.'],
-    ['Inefficient volume', 'Uses 24%+ of possessions; bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers. Bench players with too few minutes to rank: 24%+ usage under 45% TS (25+ shots). We want him shooting: never also Shot Hunter.']]],
+    ['Efficient role player', 'Under 20% %Poss; top 10% on a blend of ORtg within his %Poss band, TS%, TSAdd/100 (points above a league-average shooter per 100 possessions) and ball security.'],
+    ['Inefficient volume', 'Uses 24%+ of possessions; bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers. Bench players with too few minutes to rank: 24%+ %Poss under 45% TS (25+ shots). We want him shooting: never also Shot Hunter.']]],
   ['How he scores', [
     ['Interior scorer', 'Threes under 25% of his shots, 3+ 2PA a game; top 20% on 2P%, share of shots inside, FT rate, 2PA a game and OR% (plus Synergy finishing at the rim).'],
     ['Finisher', 'Scores at the rim: with Synergy (10+ shots there), half his shots at the rim made at the state rate or better; otherwise the play-by-play (40%+ of his shots layups, dunks, tip-ins), threes under 20% and TS 58%+ (not already an Interior scorer or Slasher).'],
@@ -7813,7 +7813,7 @@ const LABEL_GUIDE = [
     ['Elite shooter', 'A Shooter whose blend, weighted toward 3P%, is in the top 10%.'],
     ['Shooter', 'Close out. 10+ threes, est. 3P% 33.5%+, the state\'s top quarter (the state averages 32.4% = 0.97 points a three). Est. = his threes blended with 300 more at 32.4%, moved up or down by his FT% (the steadier sign of a shooter\'s touch), so a hot or cold stretch doesn\'t flip it. Not shown with All-Around (implied).'],
     ['Avg 3PT', 'Guard him straight: a three from him is about an average trip. 10+ threes, est. 3P% 30.9-33.5%.'],
-    ['Slasher', 'Non-shooting rim attacker: threes under 25% of his shots; top 25% on FT rate, fouls drawn, 2PA a game and usage (plus Synergy at the rim).'],
+    ['Slasher', 'Non-shooting rim attacker: threes under 25% of his shots; top 25% on FT rate, fouls drawn, 2PA a game and %Poss (plus Synergy at the rim).'],
     ['Draws fouls', 'Fouls drawn per 40 and FT rate together in the top 20%.'],
     ['Struggles inside', '3+ 2PA a game; 2P% (plus Synergy at the rim) in the bottom 20%.'],
     ['Non-shooter', 'Sag off him: he barely takes threes (under 15 by game 28, scaled to his games; or under 10% of his shots).'],
@@ -7824,7 +7824,7 @@ const LABEL_GUIDE = [
     ['Rebounder', 'Defensive rebound % top 20%.'],
     ['Off. rebounder', 'Offensive rebound % top 20%.']]],
   ['Ball', [
-    ['Floor general', 'Top 10% on assist rate, ball security and usage together (and a top-20% assist rate). With Synergy, ball security is its Ast/TO (not bottom 30%).'],
+    ['Floor general', 'Top 10% on assist rate, ball security and %Poss together (and a top-20% assist rate). With Synergy, ball security is its Ast/TO (not bottom 30%).'],
     ['Passer', 'Assist rate top 20%.'],
     ['Non-passer', 'Assist rate bottom 10%.'],
     ['TO-prone', 'Turnover rate bottom 20%.']]],

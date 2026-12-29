@@ -542,6 +542,22 @@ STAT_DEFINITIONS = {
             else 0.0
         ),
     },
+    "usg_pct": {   # 12/29: plain usage (Basketball-Reference / Torvik): shots, trips to the line and turnovers only.
+        # %Poss (usage_pct) is Dean Oliver's: a made basket shared with the passer, a rebounded miss not his.
+        "name": "Usage %",
+        "formula": "100 * (FGA + 0.44 FTA + TO) / ((MIN / team_min) * (team_fga + 0.44 team_fta + team_to))",
+        "compute": lambda t, ctx=None: (
+            round(
+                100 * (t["FGA"] + 0.44 * t["FTA"] + t["TO"]) / (
+                    (t["MIN"] / ctx["team_min"]) * (ctx["team_fga"] + 0.44 * ctx["team_fta"] + ctx["team_to"])
+                ), 1
+            )
+            if ctx and ctx.get("team_min", 0) > 0
+               and t.get("MIN", 0) > 0
+               and ctx.get("team_fga", 0) + ctx.get("team_to", 0) > 0
+            else 0.0
+        ),
+    },
     "shot_pct": {
         "name": "Shot %",
         "formula": "100 * FGA / ((MIN / team_min / 100) * team_fga)",
@@ -1119,7 +1135,7 @@ def update_team(team_name: str, prior: dict = None):
 
     # Minute-based rates over the games with kept minutes only (generate_team_stats min_totals), when the team has a
     # game without them: the per-minute keys are recomputed from those games' totals and context.
-    MIN_KEYS = ("oreb_pct", "dreb_pct", "usage_pct", "shot_pct", "ast_rate", "blk_pct", "stl_pct", "fc_per_40", "fd_per_40",
+    MIN_KEYS = ("oreb_pct", "dreb_pct", "usage_pct", "usg_pct", "shot_pct", "ast_rate", "blk_pct", "stl_pct", "fc_per_40", "fd_per_40",
                 "ind_ortg", "ind_drtg", "pprod", "scposs")
     ctx_min = None
     if summary.get("min_totals"):
