@@ -1433,7 +1433,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.29.3';
+const VERSION = 'v2026.12.29.4';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7793,18 +7793,18 @@ const LABEL_GUIDE = [
     ['Low-info teams', 'Teams whose box scores don\'t have reliable minutes get the scoring labels from rates that need no minutes (TS%, FT rate, shot diet, 3P%) and the rebounding, steal, block and assist labels from per-game numbers, judged against the same state cuts.']]],
   ['X Factor', [
     ['X Factor', 'Role player (not one of their top 3 scorers) most likely to go off if we take away their main guys: has scored 15+ in at least 15% of his games (5+ games; a short record is pulled toward the average). Tested on every box score since 2016-17: on nights a star sat or he got extra shots, he scored 15+ efficiently about 1 in 3 times (unlabeled role players: 1 in 12).'],
-    ['Gone Off', 'Role player who has scored 15+ this season, but not as often as an X Factor. Could go off: about 1 in 5 such nights.'],
-    ['Shot Hunter', 'Role player who hasn\'t scored 15+ yet but takes 5+ shots a game (or 6+ over his last 3). The shots are there: about 1 in 6 such nights.']]],
+    ['Gone Off', 'Role player who has scored 15+ this season, but not as often as an X Factor. Could go off: about 1 in 5 such nights. Not on a Help off starter.'],
+    ['Shot Hunter', 'Role player who hasn\'t scored 15+ yet but takes 5+ shots a game (or 6+ over his last 3). The shots are there: about 1 in 6 such nights. Not on an Inefficient volume or Help off player.']]],
   ['Role', [
     ['Star', 'The state\'s top 20, North and South together: PORPAGATU! (points over replacement per adjusted game), or for teams without reliable minutes, Game Score per game placed on the same list. Always shown first.'],
     ['Scorer', 'Top 10% on points produced a game, points a game, usage and shot volume (SHOTS/100) plus TSAdd/100 together: the volume scoring threat, whatever his style. Not shown with Star.'],
     ['Go-to', 'Uses over 28% of his team\'s possessions while on the floor (not shown with Star or Scorer).'],
     ['Sixth man', 'His team\'s best bench player: starts 35% or fewer of his games (and 3 or fewer of the last 10), plays 15+ minutes, and leads their bench on minutes, usage and points produced. When he checks in, he produces.'],
     ['Glue guy', 'Low usage (under 17%), low scoring, but does the dirty work: top 30% of the state in at least three of offensive rebounding, defensive rebounding, steals, blocks and assists.'],
-    ['Help off', 'A starter who doesn\'t score: starts 60%+ of his games, under 5 points a game, under 16% of possessions. Sag off him from the tip and key on their scorers. Never given to a player who is also an X Factor, Gone Off, Shot Hunter or Efficient role player.'],
+    ['Help off', 'A starter who doesn\'t score: starts 60%+ of his games, under 5 points a game, under 16% of possessions. Sag off him from the tip and key on their scorers. Never on an X Factor or Efficient role player; a Help off starter doesn\'t get Gone Off or Shot Hunter (under-5-point starters with those rarely burn).'],
     ['2nd option', 'His team\'s second-leading scorer: 10+ points a game and 1.5+ ahead of the #3 (a team whose #2 and #3 are even has none). Not shown with Star or Scorer.'],
     ['Efficient role player', 'Under 20% usage; top 10% on a blend of ORtg within his %Poss band, TS%, TSAdd/100 (points above a league-average shooter per 100 possessions) and ball security.'],
-    ['Inefficient volume', 'Uses 24%+ of possessions; bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers.']]],
+    ['Inefficient volume', 'Uses 24%+ of possessions; bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers. Bench players with too few minutes to rank: 24%+ usage under 45% TS (25+ shots). We want him shooting: never also Shot Hunter.']]],
   ['How he scores', [
     ['Interior scorer', 'Threes under 25% of his shots, 3+ 2PA a game; top 20% on 2P%, share of shots inside, FT rate, 2PA a game and OR% (plus Synergy finishing at the rim).'],
     ['Finisher', 'Scores at the rim: with Synergy (10+ shots there), half his shots at the rim made at the state rate or better; otherwise the play-by-play (40%+ of his shots layups, dunks, tip-ins), threes under 20% and TS 58%+ (not already an Interior scorer or Slasher).'],

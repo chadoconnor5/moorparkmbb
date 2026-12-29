@@ -1074,8 +1074,15 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   now strips it (also fixed O/Q); the backtest rerun on merged names didn't change any result. Blowout 15+ games
   predict like close ones; early season (games 6-10) is weaker; vs Moorpark flagged 46% vs 18% (35 nights); the 4th
   scorer burns 25% and is mostly covered by Gone Off.
-- Help off yields (12/29): a player with X Factor, Gone Off, Shot Hunter or Efficient role player never shows Help off
-  (export_ratings.no_help_off / NOT_HELP_OFF, in team_file and the scouting reports). "Never sag off a threat."
+- Labels that disagree (12/29, export_ratings.no_help_off, team_file and the scouting reports): X Factor or Efficient
+  role player -> no Help off; Help off -> no Gone Off / Shot Hunter (under-5-ppg starters with those burned 12-13% in
+  the backtest, near the 8% of no label; 6 players statewide on 12/29); Inefficient volume -> no Shot Hunter.
+- Inefficient volume for bench chuckers (12/29): players too low in minutes to be ranked (no ineff_vol composite) get
+  it at 24%+ usage, TS under 45% (IV_LOW_TS), 25+ true shot attempts, and count as "plays" for the labels even under
+  4 ppg. From Moorpark's 12/21 game: San Diego Miramar's Luca Anzaldu-Bertholdo (33% usage, 37% TS, 6 min) had no
+  label and went 2-9. Backtest (role players, 5+ shot nights, 2022-27): under-45% shooters shot 49-50% those nights,
+  0.7-0.9 points per 10 shots below an average shooter, 14-15% bad nights (8% for 60%+ shooters), half as likely to
+  score 15+. A bad night itself is mostly luck (best predictor AUC 0.58). 8 players added on 12/29.
 
 ## BPR Role filter in fifths (12/28/2026)
 - The BPR tab's Offensive Role slider (__bprFifths) steps through fifths of the season's players with a box BPR,
