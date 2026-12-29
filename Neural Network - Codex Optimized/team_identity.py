@@ -162,7 +162,8 @@ def _roles(players, T):
             if u is None or not (r.get('gp') or 0):
                 continue
             m = r.get('min_pct')
-            roster.append([r['name'], _tier(u, m), round(u, 1), round(o or 0, 1), round(pr, 2) if pr is not None else None, round(m, 1) if m is not None else None])
+            roster.append([r['name'], _tier(u, m), round(u, 1), round(o or 0, 1), round(pr, 2) if pr is not None else None, round(m, 1) if m is not None else None,
+                           None if est or r.get('usg_pct') is None else round(r['usg_pct'], 1)])
             if o is None or pr is None:
                 continue
             regular = (m or 0) >= 40 if not est else r in top7

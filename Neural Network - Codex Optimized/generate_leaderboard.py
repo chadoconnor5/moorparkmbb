@@ -4657,7 +4657,7 @@ def _box_game_key(date: str, team_a: str, team_b: str) -> str:
 # they depend on clearly wasn't tracked for that game — implausible minutes
 # totals, team turnovers of 0, or team fouls of 0. Basic stats always ship.
 _BOX_STATS = {"efg": "efg_pct", "ts": "ts_pct", "top": "tov_pct",
-              "ortg": "ind_ortg", "drtg": "ind_drtg", "usg": "usage_pct",
+              "ortg": "ind_ortg", "drtg": "ind_drtg", "usg": "usg_pct",   # 12/29: Usage %, not %Poss
               "orp": "oreb_pct", "drp": "dreb_pct", "ap": "ast_rate",
               "stp": "stl_pct", "blp": "blk_pct"}
 
@@ -8409,6 +8409,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
 <div id="ind-adv-tabs" style="display:none;margin-bottom:14px">
   <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:5px">
   <button class="adv-cat-btn active" data-cat="ind_ortg" onclick="switchIndCat('ind_ortg')">ORtg</button>
+  <button class="adv-cat-btn" data-cat="usg_pct" onclick="switchIndCat('usg_pct')">Usg%</button>
   <button class="adv-cat-btn" data-cat="ind_drtg" onclick="switchIndCat('ind_drtg')">DRtg</button>
   <button class="adv-cat-btn" data-cat="efg_pct" onclick="switchIndCat('efg_pct')">eFG%</button>
   <button class="adv-cat-btn" data-cat="ts_pct" onclick="switchIndCat('ts_pct')">TS%</button>
@@ -8416,7 +8417,6 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <button class="adv-cat-btn" data-cat="tsadd" onclick="switchIndCat('tsadd')">TSAdd/100</button>
   <button class="adv-cat-btn" data-cat="min_pct" onclick="switchIndCat('min_pct')">%Min</button>
   <button class="adv-cat-btn" data-cat="usage_pct" onclick="switchIndCat('usage_pct')">%Poss</button>
-  <button class="adv-cat-btn" data-cat="usg_pct" onclick="switchIndCat('usg_pct')">Usg%</button>
   <button class="adv-cat-btn" data-cat="shot_pct" onclick="switchIndCat('shot_pct')">%Shots</button>
   <button class="adv-cat-btn" data-cat="shots100" onclick="switchIndCat('shots100')">SHOTS/100</button>
   <button class="adv-cat-btn" data-cat="oreb_pct" onclick="switchIndCat('oreb_pct')">OREB%</button>
@@ -11633,6 +11633,7 @@ function onIndModeChange(mode) {{
 }}
 const ADV_CATS = [
   {{key:'ind_ortg',  label:'ORtg',   desc:'Individual Offensive Rating (pts per 100 poss used)',    asc:false, poss_buckets:true}},
+  {{key:'usg_pct',   label:'Usg%',   desc:'Usage % (Basketball-Reference, Torvik): (FGA + 0.44 FTA + TO) share of the team’s while on the floor. Assists and offensive rebounds don’t count.', asc:false}},
   {{key:'ind_drtg',  label:'DRtg',   desc:'Individual Defensive Rating (pts allowed per 100 poss)', asc:true}},
   {{key:'porp',      label:'PRPG!',  desc:'PORPAGATU! — points over replacement per game at that usage (Torvik 2019 formula, SOS-adjusted)', asc:false}},
   {{key:'pir',       label:'PIR',    desc:'Performance Index Rating — EuroLeague box formula, per game: (PTS + REB + AST + STL + BLK + fouls drawn) − (missed FG + missed FT + TO + fouls committed). Shots-rejected is not tracked; players with unreliable minutes excluded.', asc:false}},
@@ -11643,7 +11644,6 @@ const ADV_CATS = [
   {{key:'shots100',  label:'SHOTS/100', desc:'True shot attempts (FGA + 0.44 FTA) per 100 possessions on the floor', asc:false}},
   {{key:'min_pct',   label:'%Min',   desc:'Minutes played % \u2014 player MIN / (40 \u00d7 GP)',    asc:false}},
   {{key:'usage_pct', label:'%Poss',  desc:'Possessions % (Dean Oliver, KenPom): share of team possessions he uses while on the floor. A made basket is shared with the passer (assists count for him); a missed shot his team rebounds is not his.', asc:false}},
-  {{key:'usg_pct',   label:'Usg%',   desc:'Usage % (Basketball-Reference, Torvik): (FGA + 0.44 FTA + TO) share of the team’s while on the floor. Assists and offensive rebounds don’t count.', asc:false}},
   {{key:'shot_pct',  label:'%Shots', desc:'% of team field goal attempts taken',                    asc:false}},
   {{key:'oreb_pct',  label:'OREB%',  desc:'Offensive Rebound % (of available offensive boards)',    asc:false}},
   {{key:'dreb_pct',  label:'DREB%',  desc:'Defensive Rebound % (of available defensive boards)',    asc:false}},
@@ -13644,7 +13644,7 @@ function __tsRankRow(r, teamName, ranks) {{
 
 function __tsAdvTable(rows, advOk, teamName, ranks) {{
   const header = '<tr>'
-    + '<th class="ts-l">Player</th><th>Ht</th><th>G</th><th>%Min</th><th>ORtg</th><th>%Poss</th><th>%Shots</th>'
+    + '<th class="ts-l">Player</th><th>Ht</th><th>G</th><th>%Min</th><th>ORtg</th><th>Usg%</th><th>%Poss</th><th>%Shots</th>'
     + '<th>eFG%</th><th>TS%</th><th>OR%</th><th>DR%</th><th>ARate</th><th>TORate</th>'
     + '<th>Blk%</th><th>Stl%</th><th>FC/40</th><th>FD/40</th><th>FTRate</th>'
     + '<th>FTM-A</th><th>Pct</th><th>2PM-A</th><th>Pct</th><th>3PM-A</th><th>Pct</th></tr>';
@@ -13657,7 +13657,7 @@ function __tsAdvTable(rows, advOk, teamName, ranks) {{
     const ftr = r.ft_rate != null ? r.ft_rate : (r.twoa + r.tpa) > 0 ? 100 * r.fta / (r.twoa + r.tpa) : null;
     return '<td class="ts-l">' + playerLink(r.name, teamStatsReturnTeam) + '</td><td>' + (r.ht || '—') + '</td><td>' + r.gp + '</td>'
       + '<td>' + (advOk ? __tsF(r.min_pct) : '—') + '</td>'
-      + '<td><b>' + (advOk ? __tsF(r.ind_ortg) : r.ortg_est != null ? __tsF(r.ortg_est) + EST : '—') + '</b></td><td>' + (advOk ? __tsF(r.usage_pct) : r.usg_est != null ? '<span title="' + (r.role_est || '') + ' (est)">' + __tsF(r.usg_est) + EST + '</span>' : r.role_est ? r.role_est + EST : '—') + '</td><td>' + adv('shot_pct') + '</td>'
+      + '<td><b>' + (advOk ? __tsF(r.ind_ortg) : r.ortg_est != null ? __tsF(r.ortg_est) + EST : '—') + '</b></td><td>' + adv('usg_pct') + '</td><td>' + (advOk ? __tsF(r.usage_pct) : r.usg_est != null ? '<span title="' + (r.role_est || '') + ' (est)">' + __tsF(r.usg_est) + EST + '</span>' : r.role_est ? r.role_est + EST : '—') + '</td><td>' + adv('shot_pct') + '</td>'
       + '<td>' + exact('efg_pct') + '</td><td>' + exact('ts_pct') + '</td>'
       + '<td>' + adv('oreb_pct') + '</td><td>' + adv('dreb_pct') + '</td>'
       + '<td>' + adv('ast_rate') + '</td><td>' + (advOk ? __tsF(r.tov_pct) : r.tov_est != null ? __tsF(r.tov_est) : '—') + '</td>'
@@ -14731,6 +14731,7 @@ function __ppAdvLine(P, T, O, teamGames) {{
   r.gp = null; // filled by caller
   r.min_pct = teamGames > 0 ? Math.round(1000 * P.MIN / (40 * teamGames)) / 10 : null;
   r.ind_ortg = __ppOrtg(P, T, O);
+  r.usg_pct = (minFrac100 > 0 && (T.FGA + T.TO) > 0) ? Math.round(10 * (P.FGA + 0.44 * P.FTA + P.TO) / (minFrac100 * (T.FGA + 0.44 * T.FTA + T.TO))) / 10 : null;
   r.usage_pct = (minFrac100 > 0 && teamPoss > 0) ? Math.round(10 * __ppTotPoss(P, T, O) / (minFrac100 * teamPoss)) / 10 : null;
   r.shot_pct = (minFrac100 > 0 && T.FGA > 0) ? Math.round(10 * P.FGA / (minFrac100 * T.FGA)) / 10 : null;
   r.efg_pct = P.FGA > 0 ? Math.round(1000 * (P.FGM + 0.5 * P.TPM) / P.FGA) / 10 : null;
@@ -14812,7 +14813,7 @@ function __ppF(v, d) {{
 function __ppAdvRow(line, extraCls) {{
   return '<tr class="' + (extraCls || '') + '"><td class="pp-l">' + line.label + '</td>'
     + '<td>' + line.gp + '</td><td>' + __ppF(line.min_pct) + '</td>'
-    + '<td><b>' + __ppF(line.ind_ortg) + '</b></td><td>' + __ppF(line.usage_pct) + '</td><td>' + __ppF(line.shot_pct) + '</td>'
+    + '<td><b>' + __ppF(line.ind_ortg) + '</b></td><td>' + __ppF(line.usg_pct) + '</td><td>' + __ppF(line.usage_pct) + '</td><td>' + __ppF(line.shot_pct) + '</td>'
     + '<td>' + __ppF(line.efg_pct) + '</td><td>' + __ppF(line.ts_pct) + '</td>'
     + '<td>' + __ppF(line.oreb_pct) + '</td><td>' + __ppF(line.dreb_pct) + '</td>'
     + '<td>' + __ppF(line.ast_rate) + '</td><td>' + __ppF(line.tov_pct) + '</td>'
@@ -15251,7 +15252,7 @@ function renderPlayerProfile() {{
   let tierTable, basicTable;
   if (advOk) {{
     tierTable = '<table class="pp-table"><thead><tr>'
-      + '<th class="pp-l">Split</th><th>G</th><th>%Min</th><th>ORtg</th><th>%Poss</th><th>%Shots</th>'
+      + '<th class="pp-l">Split</th><th>G</th><th>%Min</th><th>ORtg</th><th>Usg%</th><th>%Poss</th><th>%Shots</th>'
       + '<th>eFG%</th><th>TS%</th><th>OR%</th><th>DR%</th><th>ARate</th><th>TORate</th>'
       + '<th>Blk%</th><th>Stl%</th><th>FC/40</th><th>FD/40</th><th>FTRate</th>'
       + '<th>FTM-A</th><th>Pct</th><th>2PM-A</th><th>Pct</th><th>3PM-A</th><th>Pct</th></tr></thead><tbody>'
@@ -15450,7 +15451,7 @@ function renderPlayerProfile() {{
     <table class="pp-table"><thead><tr>
       <th class="pp-l">Date</th><th>Rk</th><th class="pp-l">Opponent</th><th>Tier</th><th class="pp-l">Result</th>
       <th>Min</th><th>Pts</th><th>2P</th><th>3P</th><th>FT</th><th>OR-DR</th><th>A</th><th>TO</th><th>S</th><th>B</th><th>PF</th>
-      <th>ORtg</th><th>%Poss</th><th>BPM</th>
+      <th>ORtg</th><th>Usg%</th><th>BPM</th>
     </tr></thead><tbody id="pp-log">${{logRows}}</tbody></table>
     <div style="font-size:0.7rem;color:#888;margin-top:6px">Boxed minutes = started &nbsp;|&nbsp; * = conference game &nbsp;|&nbsp; click a result for the full box score</div>
   </div>`;
@@ -16979,8 +16980,8 @@ function __tdIdentityHtml(t) {{
         : mini('Size', '—', '', 'no roster heights', ''))
     + '</div>';
   const f = (v, d) => v == null ? '—' : (+v).toFixed(d);
-  const roles = ap && ap.roster.length ? '<div class="ti-roles"><div class="ti-lab">Roles' + (ap.est ? ' (estimated minutes)' : '') + '</div><table><thead><tr><th>Player</th><th>Role</th><th>%Poss</th><th>ORtg</th><th>PRPG!</th><th>%Min</th></tr></thead><tbody>'
-    + ap.roster.map(r => '<tr><td>' + e(r[0]) + '</td><td class="tr ti-sq ' + tc(r[1]) + '">' + r[1] + '</td><td><b>' + f(r[2], 1) + '</b></td><td>' + f(r[3], 1) + '</td><td>' + f(r[4], 2) + '</td><td>' + f(r[5], 1) + '</td></tr>').join('')
+  const roles = ap && ap.roster.length ? '<div class="ti-roles"><div class="ti-lab">Roles' + (ap.est ? ' (estimated minutes)' : '') + '</div><table><thead><tr><th>Player</th><th>Role</th><th>%Poss</th><th>ORtg</th><th>Usg%</th><th>PRPG!</th><th>%Min</th></tr></thead><tbody>'
+    + ap.roster.map(r => '<tr><td>' + e(r[0]) + '</td><td class="tr ti-sq ' + tc(r[1]) + '">' + r[1] + '</td><td><b>' + f(r[2], 1) + '</b></td><td>' + f(r[3], 1) + '</td><td>' + f(r[6], 1) + '</td><td>' + f(r[4], 2) + '</td><td>' + f(r[5], 1) + '</td></tr>').join('')
     + '</tbody></table></div>' : '';
   return '<div class="ti-wrap"><div class="ti-title">' + e(t.team) + ' Identity</div><div class="ti-body">' + strip + side('Offense', a.off) + side('Defense', a.def) + roles
     + '<div class="ti-foot">' + mini('Pace', a.pace[0], '', a.pace[1]) + mini('Rotation', a.rot[0], '', a.rot[1])

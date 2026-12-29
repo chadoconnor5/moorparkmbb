@@ -1236,3 +1236,7 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   the leaderboard (column, chart, ADV_INFO) and the tracker's Team Stats. The labels still run on %Poss; the guide says
   %Poss. Compared 12/29 (every label run both ways): median gap +0.3 points, 179 of 1,132 players 2+ apart; Help off
   37 -> 38, Inefficient volume 37 -> 44 (lose 4, gain 11), Efficient role player 24 -> 21, Go-to 9 -> 15.
+  Placement (12/29, the user's rule): Usg% is the column right after ORtg wherever a player's ORtg shows (leaderboard
+  player table and its buttons, team page Advanced table, Identity roles (team_identity roster[6]), player page splits
+  and game log, the tracker's Team Stats). %Poss is for offensive roles (how involved he is with the team around him),
+  Usg% for individual evaluation. Box scores' per-game "usg" (_BOX_STATS) is now Usg%, not %Poss.
