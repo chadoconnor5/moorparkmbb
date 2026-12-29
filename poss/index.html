@@ -1433,7 +1433,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.29.6';
+const VERSION = 'v2026.12.29.7';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7691,7 +7691,7 @@ function autoLabels(g, t, id) {
     return S.length >= 3 && S[1] === R && R.ppg >= 10 && R.ppg - S[2].ppg >= 1.5 ? S : null; })();
   if (second && !out.some(x => x.l === 'Star' || x.l === 'Scorer')) add('2nd option', `${f1(R.ppg)} pts/g (#1 ${second[0].name} ${f1(second[0].ppg)}, #3 ${f1(second[2].ppg)})`);
   if (!star && (hasC ? cut('eff_role') : usg != null && usg < 20 && bandTop(0.10))) add('Efficient role player', ortgWhy + (R.ts_pct != null ? ` · TS ${f1(R.ts_pct)}%` : '') + br('tsadd100', 'TSAdd/100', 1));
-  if (hasC ? cut('ineff_vol') : usg != null && usg >= 24 && bot('ts_pct', 0.30)) add('Inefficient volume', `TS ${f1(R.ts_pct)}% on ${f1(usg)}% of possessions${R.ind_ortg != null ? ` · ORtg ${f1(R.ind_ortg)}` : ''}${br('tsadd100', 'TSAdd/100', 1)}`);
+  if (hasC ? cut('ineff_vol') : R.usg_pct != null && R.usg_pct >= 24 && bot('ts_pct', 0.30)) add('Inefficient volume', `TS ${f1(R.ts_pct)}% on ${f1(R.usg_pct)}% usage${R.ind_ortg != null ? ` · ORtg ${f1(R.ind_ortg)}` : ''}${br('tsadd100', 'TSAdd/100', 1)}`);
   /* HOW HE SCORES. Interior scorer = 2P% top 20% on 4+ two-point tries a game, threes under 25% of his shots (25%+
      is already trending to the perimeter). All-Around / Shooter (Elite shooter = 3P% top 10%) / Slasher / Draws fouls (FD/40 top 20% or
      FT rate top 15%, when he isn't already a Slasher). */
@@ -7801,10 +7801,10 @@ const LABEL_GUIDE = [
     ['Go-to', 'Uses over 28% of his team\'s possessions while on the floor (not shown with Star or Scorer).'],
     ['Sixth man', 'His team\'s best bench player: starts 35% or fewer of his games (and 3 or fewer of the last 10), plays 15+ minutes, and leads their bench on minutes, %Poss and points produced. When he checks in, he produces.'],
     ['Glue guy', 'Low %Poss (under 17%), low scoring, but does the dirty work: top 30% of the state in at least three of offensive rebounding, defensive rebounding, steals, blocks and assists.'],
-    ['Help off', 'A starter who doesn\'t score: starts 60%+ of his games, under 5 points a game, under 16% of possessions. Sag off him from the tip and key on their scorers. Never on an X Factor or Efficient role player; a Help off starter doesn\'t get Gone Off or Shot Hunter (under-5-point starters with those rarely burn).'],
+    ['Help off', 'A starter who doesn\'t score: starts 60%+ of his games, under 5 points a game, under 16% usage (Usg%). Sag off him from the tip and key on their scorers. Never on an X Factor or Efficient role player; a Help off starter doesn\'t get Gone Off or Shot Hunter (under-5-point starters with those rarely burn).'],
     ['2nd option', 'His team\'s second-leading scorer: 10+ points a game and 1.5+ ahead of the #3 (a team whose #2 and #3 are even has none). Not shown with Star or Scorer.'],
     ['Efficient role player', 'Under 20% %Poss; top 10% on a blend of ORtg within his %Poss band, TS%, TSAdd/100 (points above a league-average shooter per 100 possessions) and ball security.'],
-    ['Inefficient volume', 'Uses 24%+ of possessions; bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers. Bench players with too few minutes to rank: 24%+ %Poss under 45% TS (25+ shots). We want him shooting: never also Shot Hunter.']]],
+    ['Inefficient volume', '24%+ usage (Usg%); bottom 30% on a blend of TS%, TSAdd/100, band ORtg and turnovers. Bench players with too few minutes to rank: 24%+ Usg% under 45% TS (25+ shots). We want him shooting: never also Shot Hunter.']]],
   ['How he scores', [
     ['Interior scorer', 'Threes under 25% of his shots, 3+ 2PA a game; top 20% on 2P%, share of shots inside, FT rate, 2PA a game and OR% (plus Synergy finishing at the rim).'],
     ['Finisher', 'Scores at the rim: with Synergy (10+ shots there), half his shots at the rim made at the state rate or better; otherwise the play-by-play (40%+ of his shots layups, dunks, tip-ins), threes under 20% and TS 58%+ (not already an Interior scorer or Slasher).'],

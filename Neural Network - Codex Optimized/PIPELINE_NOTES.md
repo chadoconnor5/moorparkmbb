@@ -1240,3 +1240,5 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   player table and its buttons, team page Advanced table, Identity roles (team_identity roster[6]), player page splits
   and game log, the tracker's Team Stats). %Poss is for offensive roles (how involved he is with the team around him),
   Usg% for individual evaluation. Box scores' per-game "usg" (_BOX_STATS) is now Usg%, not %Poss.
+  Labels (12/29, the user's call): Help off (under 16%) and Inefficient volume (gate 24%+, both its composite pool
+  and the bench-chucker rule) run on Usg%; Go-to, Floor general, Glue guy, Efficient role player, Scorer stay on %Poss.

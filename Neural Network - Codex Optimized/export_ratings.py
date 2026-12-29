@@ -223,7 +223,7 @@ COMPOSITES = {
     "struggles_in": (lambda p: _pg(p, "twoa") >= 3, {"twop": 100}, {"syn_rim": 40}, 0.20, True),
     # TSAdd/100 (box_rates) backs the efficiency roles: points above a league-average shooter, so volume counts too
     "eff_role": (lambda p: (p.get("usage_pct") or 99) < 20, {"ind_ortg": 45, "ts_pct": 25, "tsadd100": 15, "tov_pct": 15}, {}, 0.10, False),
-    "ineff_vol": (lambda p: (p.get("usage_pct") or 0) >= 24, {"ts_pct": 35, "tsadd100": 25, "ind_ortg": 25, "tov_pct": 15}, {}, 0.30, True),
+    "ineff_vol": (lambda p: (p.get("usg_pct") or 0) >= 24, {"ts_pct": 35, "tsadd100": 25, "ind_ortg": 25, "tov_pct": 15}, {}, 0.30, True),   # gate: Usg% (12/29)
     "floor_gen": (lambda p: True, {"ast_rate": 60, "tov_pct": 25, "usage_pct": 15}, {}, 0.10, False),
     "rim_prot": (lambda p: True, {"blk_pct": 60, "blk100": 15, "dreb_pct": 25}, {}, 0.15, False),
     "ball_hawk": (lambda p: True, {"stl_pct": 75, "stl100": 25}, {}, 0.20, False),
@@ -605,7 +605,7 @@ def ft_volume(pool, ranks):
 def help_off(pool, ranks):
     """Help off: a starter who doesn't score, so the defense can sag off him from the opening tip to key on their scorers.
     Started 60%+ of his games, in half or more of the team's games, under 5 points a game, and (where usage is known) under
-    16% of possessions."""
+    16% usage (Usg%, his own shots / free throws / turnovers: individual, not %Poss)."""
     games = {}
     for x in pool:
         if x.get("gp"):
@@ -613,7 +613,7 @@ def help_off(pool, ranks):
     for x in pool:
         if not x.get("gp") or x["gp"] < 0.5 * games[x["school"]] or (x.get("gs") or 0) < 0.6 * x["gp"]:
             continue
-        if (x.get("ppg") or 0) < 5 and (x.get("usage_pct") is None or x["usage_pct"] < 16):
+        if (x.get("ppg") or 0) < 5 and (x.get("usg_pct") is None or x["usg_pct"] < 16):   # Usg% (12/29)
             ranks.setdefault((x["name"], x["school"]), {}).setdefault("roles", []).append("Help off")
 
 
@@ -755,7 +755,7 @@ def auto_labels(R, table):
     # team: 11/11 Saddleback's Dylan Gomez, 6.4 pts/g at 29.0% of the minutes, shot 50% from three and had no labels)
     produces = (R.get("gp") or 0) >= minG and ((R.get("ppg") or 0) >= 4 or (R.get("rpg") or 0) >= 3)
     # ...or a chucker when he's in (Inefficient volume below; 12/29 Luca Anzaldu-Bertholdo, 3.6 pts/g on 33% usage)
-    chuck = ((R.get("gp") or 0) >= minG and (R.get("usage_pct") or 0) >= 24 and R.get("ts_pct") is not None
+    chuck = ((R.get("gp") or 0) >= minG and (R.get("usg_pct") or 0) >= 24 and R.get("ts_pct") is not None
              and R["ts_pct"] < IV_LOW_TS and (R.get("fga") or 0) + 0.44 * (R.get("fta") or 0) >= IV_LOW_TSA)
     plays = produces or chuck or (adv and (R.get("min_pct") or 0) >= 30)
     if not plays:
@@ -810,15 +810,16 @@ def auto_labels(R, table):
         add("2nd option", f"{f1(R['ppg'])} pts/g (#1 {regs[0]['name']} {f1(regs[0]['ppg'])}, #3 {f1(regs[2]['ppg'])})")
     if not star and (cut("eff_role") if hasC else usg is not None and usg < 20 and bandTop(0.10)):
         add("Efficient role player", ortgWhy + (f" · TS {f1(R['ts_pct'])}%" if R.get("ts_pct") is not None else "") + br("tsadd100", "TSAdd/100", True))
-    if cut("ineff_vol") if hasC else usg is not None and usg >= 24 and bot("ts_pct", 0.30):
-        add("Inefficient volume", f"TS {f1(R.get('ts_pct'))}% on {f1(usg)}% of possessions"
+    uv = R.get("usg_pct")   # Inefficient volume judges the player himself: Usg%, not %Poss (12/29)
+    if cut("ineff_vol") if hasC else uv is not None and uv >= 24 and bot("ts_pct", 0.30):
+        add("Inefficient volume", f"TS {f1(R.get('ts_pct'))}% on {f1(uv)}% usage"
             + (f" · ORtg {f1(R['ind_ortg'])}" if R.get("ind_ortg") is not None else "") + br("tsadd100", "TSAdd/100", True))
-    elif (C or {}).get("ineff_vol") is None and usg is not None and usg >= 24 and R.get("ts_pct") is not None \
+    elif (C or {}).get("ineff_vol") is None and uv is not None and uv >= 24 and R.get("ts_pct") is not None \
             and R["ts_pct"] < IV_LOW_TS and (R.get("gp") or 0) >= 5 and (R.get("fga") or 0) + 0.44 * (R.get("fta") or 0) >= IV_LOW_TSA:
         # Too few minutes to be ranked, but a chucker when he's in (12/29: San Diego Miramar's Luca Anzaldu-Bertholdo, 33%
         # usage at 37% TS in 6 minutes a game). Backtest: role players under 45% TS shoot ~49-50% on 5+ shot nights and
         # give back ~0.8 points per 10 shots; half as likely to score 15+.
-        add("Inefficient volume", f"TS {f1(R['ts_pct'])}% on {f1(usg)}% of possessions in {f1(R.get('mpg'))} min a game")
+        add("Inefficient volume", f"TS {f1(R['ts_pct'])}% on {f1(uv)}% usage in {f1(R.get('mpg'))} min a game")
     twoA = (R.get("twoa") or 0) / R["gp"] if R.get("gp") else 0
     interior = cut("interior") if hasC else top("twop", 0.20) and twoA >= 4 and rate is not None and rate < 25
     if interior:
