@@ -229,6 +229,9 @@ COMPOSITES = {
     "ball_hawk": (lambda p: True, {"stl_pct": 75, "stl100": 25}, {}, 0.20, False),
     # Scorer: the volume scoring threat, whatever the style (points produced a game leads; points a game and usage back it)
     "scorer": (lambda p: True, {"pprod_pg": 50, "ppg": 15, "usage_pct": 15, "shots100": 10, "tsadd100": 10}, {}, 0.10, False),
+    # Scorer for teams without reliable minutes (12/29): box score only (points, true shot attempts a game, TS%), the same
+    # top 10% of the qualified players. "scorer" needs minutes, so no low-info player had ever been a Scorer (2016-27).
+    "scorer_box": (lambda p: True, {"ppg": 60, "tsa_pg": 25, "ts_pct": 15}, {}, 0.10, False),
 }
 # rTS% and 3PR need no factor of their own: rTS% ranks players exactly as TS% does, 3PR is tpa_rate, and 3P rTS% is 3P%.
 BOX_RATES = ("tsadd100", "shots100", "stl100", "blk100")
@@ -380,7 +383,8 @@ def composites(pool, ranks, totals, syn, boards=None):
         return lambda x: None if x is None or not n else 100 * bisect.bisect_right(v, x) / n
     raw = {"usage_pct": lambda p: p.get("usage_pct"), "tpa_rate": _rate, "tpa_pg": lambda p: _pg(p, "tpa"),
            "twoa_pg": lambda p: _pg(p, "twoa"), "pprod_pg": lambda p: _pg(p, "pprod") if p.get("pprod") is not None else None,
-           "ppg": lambda p: p.get("ppg"), **{k: (lambda k: lambda p: p.get(k))(k) for k in BOX_RATES}}
+           "ppg": lambda p: p.get("ppg"),
+           "tsa_pg": lambda p: ((p.get("fga") or 0) + 0.44 * (p.get("fta") or 0)) / p["gp"] if p.get("gp") else None, **{k: (lambda k: lambda p: p.get(k))(k) for k in BOX_RATES}}
     pf = {k: pct_of([f(p) for p in qual if f(p) is not None]) for k, f in raw.items()}
     # Low-info players often miss the State Ranks' games bar for these (20 games): their value's percentile among the
     # qualified players stands in for the rank.
@@ -794,9 +798,11 @@ def auto_labels(R, table):
                     + (f"PORPAGATU! {f1(R['porp'])}" if R.get("porp") is not None else f"PORPAGATU! (est) {f1(rk['pest'])}"
                        if rk.get("pest") is not None else f"Game Score {f1(rk.get('gsc'))} a game")
                     + (f" · {f1(usg)}% of possessions" if usg is not None else ""))
-    scorer = not star and cut("scorer")
+    scorer = not star and (cut("scorer") or (not adv and cut("scorer_box")))
     if scorer:
-        add("Scorer", f"{f1(R.get('ppg'))} pts/g" + (f" · {f1(usg)}% of possessions" if usg is not None else "") + br("shots100", "SHOTS/100"))
+        add("Scorer", f"{f1(R.get('ppg'))} pts/g" + (f" · {f1(usg)}% of possessions" if usg is not None else
+                      f" · {f1(((R.get('fga') or 0) + 0.44 * (R.get('fta') or 0)) / R['gp'])} shots a game · TS {f1(R.get('ts_pct'))}%"
+                      if R.get("gp") else "") + br("shots100", "SHOTS/100"))
     if not star and not scorer and usg is not None and usg > 28 and (not adv or (R.get("min_pct") or 0) >= 30):   # a bench stint's usage isn't go-to
         add("Go-to", f"{f1(usg)}% of possessions" + (" · " + ortgWhy.split(",")[0] if ortgWhy else ""))
     if "Sixth man" in roles:
@@ -808,6 +814,11 @@ def auto_labels(R, table):
     if (len(regs) >= 3 and regs[1] is R and R["ppg"] >= 10 and R["ppg"] - regs[2]["ppg"] >= 1.5
             and not any(x["l"] in ("Star", "Scorer") for x in out)):
         add("2nd option", f"{f1(R['ppg'])} pts/g (#1 {regs[0]['name']} {f1(regs[0]['ppg'])}, #3 {f1(regs[2]['ppg'])})")
+    # 1st option (12/29): their leading scorer when he has no Star / Scorer / Go-to (2016-27: 17-28 real-minutes teams a
+    # season, mostly 12-17 pts/g). Mirrors 2nd option: 10+ pts/g and 1.5+ ahead of the #2.
+    if (len(regs) >= 2 and regs[0] is R and R["ppg"] >= 10 and R["ppg"] - regs[1]["ppg"] >= FIRST_OPT_GAP
+            and not any(x["l"] in ("Star", "Scorer", "Go-to") for x in out)):
+        add("1st option", f"{f1(R['ppg'])} pts/g, their leading scorer (#2 {regs[1]['name']} {f1(regs[1]['ppg'])})")
     if not star and (cut("eff_role") if hasC else usg is not None and usg < 20 and bandTop(0.10)):
         add("Efficient role player", ortgWhy + (f" · TS {f1(R['ts_pct'])}%" if R.get("ts_pct") is not None else "") + br("tsadd100", "TSAdd/100", True))
     uv = R.get("usg_pct")   # Inefficient volume judges the player himself: Usg%, not %Poss (12/29)
@@ -1168,6 +1179,7 @@ XF_PTS, XF_SHARE, XF_PRIOR, XF_K, XF_MIN_GP, XF_FGA, XF_FGA3 = 15, 0.15, 0.069, 
 
 
 NOT_HELP_OFF = {"X Factor", "Efficient role player"}
+FIRST_OPT_GAP = 1.5   # 1st option: points a game ahead of their #2 (auto_labels)
 IV_LOW_TS, IV_LOW_TSA = 45, 25   # Inefficient volume for players with too few minutes to be ranked (auto_labels)
 
 
