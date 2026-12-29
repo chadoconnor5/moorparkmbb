@@ -1054,12 +1054,18 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   a game; games with no usable box (fewer than 5 player rows for the team) don't count either way. Leaderboard only:
   p["st"] on the current season's players (generate_leaderboard.py, after attach_badges), shown as the first icon after
   the name (__stIcons in __bdgIcons), with a hover note that says to verify independently. Not on the tracker or reports.
-- X Factor (weighted, 12/28): not a top-3 scorer (players with half the team's games); TS 52%+ over 5+ games; and
-  15+ pts (6+ over his average) against a top-25 net team or one of the 3 best teams his team has played (not every
-  team plays a top-25 team), or games like that worth 2+ (top 25 / 3 toughest = 1.5, top 50 or better than his own
-  team = 1, the rest of the top 75 = 0.6). No minutes rule: the bench players who went off on Moorpark (Ngono, Coleman, MJ Smith, Aweyso, Darion
-  Mitchell) are the test cases. 41 players on 12/28 (was 195; 34 before the 3-toughest rule). Constants XF_* in export_ratings.py. A regular tracker
-  label (team files' row["labels"], first; plain gold like the rest) and in the scouting reports; in the Labels guide.
+- X Factor (12/29, backtested): not a top-3 scorer, 5+ games, and 15+ pts in at least 15% of his games, the share
+  pulled toward the role-player average (6.9%) over 4 games: (n15 + 4 x 0.069) / (games + 4) >= 0.15. Constants XF_*
+  in export_ratings.py. 62 players on 12/29. A regular tracker label (team files' row["labels"], first; plain gold)
+  and in the scouting reports; in the Labels guide.
+  Backtest (scratch scripts, not in the repo): every clean box 2016-17 to 2026-27 (12,013 games; dropped: <5 players
+  a side, <50 poss, made shots off the score by 4+, one team not CCC). Role player = not top 3 by ppg going in. Nights
+  = a top-3 scorer sat, or he took 1.5x his usual FGA (min 7). Burn = 15+ pts on TS 53%+. Built on 2016-22, tested
+  on 2022-27. Findings: role players get +0.8 FGA and lose ~1 TS point when a star sits; the share of 15+ games
+  predicts best (AUC 0.66; count 0.65, season TS 0.57, stats model 0.61); who the big games came against doesn't
+  matter (1 prior 15+ game vs good/middle/weak: 20.6/20.6/20.5%); adding a TS bar only trades size for accuracy.
+  Held out, star sat: flagged 24% burn vs 10% average (old weighted rule 19%); stars played: 51% vs 27% (old 42%).
+  The old rule (one big game vs a top-25 / 3-toughest team, TS 52%+) is gone.
 
 ## BPR Role filter in fifths (12/28/2026)
 - The BPR tab's Offensive Role slider (__bprFifths) steps through fifths of the season's players with a box BPR,

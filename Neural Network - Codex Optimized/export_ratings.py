@@ -1147,26 +1147,12 @@ def team_records(team):
 #   O  = hasn't played in the team's last 5+ games with a box score; Q = the last 2-4. Only players with a real role
 #        (12+ minutes or 5+ points a game when he plays). Box scores can't tell injury from a coach's decision, so the
 #        label always says to verify it independently.
-#   X Factor = not one of the team's top 3 scorers, with a standout game against a top-75 team by net rating: 15+
-#        points and 7+ over his average, or Game Score 14+ and 8+ over his average. A hidden option if we take away
-#        their main guys. Not given to a player who's O.
-STATUS_Q, STATUS_O, XF_TOP_NET = 2, 5, 75
-XF_PTS, XF_OVER, XF_W, XF_TS = 15, 6, 2.0, 52
-
-
-def _gmsc(st):
-    def n(k):
-        try:
-            return int(st.get(k) or 0)
-        except ValueError:
-            return 0
-    try:
-        fgm, fga = map(int, st.get("FGM-A", "0-0").split("-"))
-        ftm, fta = map(int, st.get("FTM-A", "0-0").split("-"))
-    except ValueError:
-        fgm = fga = ftm = fta = 0
-    return (n("PTS") + 0.4 * fgm - 0.7 * fga - 0.4 * (fta - ftm) + 0.7 * n("OREB") + 0.3 * n("DREB") + n("STL")
-            + 0.7 * n("AST") + 0.7 * n("BLK") - 0.4 * n("PF") - n("TO"))
+#   X Factor = not one of the team's top 3 scorers, and scores 15+ often (rule below). The one most likely to burn
+#        us if we take away their main guys. Not given to a player who's O.
+STATUS_Q, STATUS_O = 2, 5
+# X Factor (backtested on every clean box 2016-27, PIPELINE_NOTES 12/29): 15+ points in 15%+ of his games (5+ games),
+# the share pulled toward the role-player average (6.9%) over 4 games. Opponent strength and TS% added nothing.
+XF_PTS, XF_SHARE, XF_PRIOR, XF_K, XF_MIN_GP = 15, 0.15, 0.069, 4, 5
 
 
 def status_labels(season, ratings, team, rows):
@@ -1207,8 +1193,6 @@ def status_labels(season, ratings, team, rows):
         return {}
     low = lambda x: x.lower().strip()
     rowby = {low(r["name"]): r for r in rows if r.get("name")}
-    own = rank.get(gts._resolve_team_name(team)) or rank.get(team)
-    tough = set(sorted({rank[g[1]] for g in games if rank.get(g[1])})[:3])   # the 3 best teams this team has played
     md = lambda d8: f"{int(d8[4:6])}/{int(d8[6:8])}"
     out = {}
     top3 = {low(r["name"]) for r in sorted([r for r in rows if (r.get("gp") or 0) >= max(1, len(games) // 2)],
@@ -1229,37 +1213,17 @@ def status_labels(season, ratings, team, rows):
             else:
                 L.append({"l": f"Q · missed {miss}", "st": "Q",
                           "why": f"Missed the team's last {miss} games (last game {last}). From box scores only: verify independently before the game."})
-        if key not in top3 and not (L and L[0]["st"] == "O"):
+        if key not in top3 and not (L and L[0]["st"] == "O") and len(idx) >= XF_MIN_GP:
             mine = [(games[i], next(v for n, v in games[i][2].items() if low(n) == key)) for i in idx]
             n_ = lambda st, k: int(st.get(k) or 0) if str(st.get(k) or "0").lstrip("-").isdigit() else 0
-            sh = lambda st, k: tuple(int(x) for x in (st.get(k) or "0-0").split("-")) if re.fullmatch(r"\d+-\d+", st.get(k) or "") else (0, 0)
-            tp = sum(n_(st, "PTS") for _, st in mine)
-            tsa = sum(sh(st, "FGM-A")[1] + 0.44 * sh(st, "FTM-A")[1] for _, st in mine)
-            mins = sum(n_(st, "MIN") for _, st in mine)
-            ts = 100 * tp / (2 * tsa) if tsa else 0
-            p40 = 40 * tp / mins if mins >= 60 and mpg >= 5 else None   # boxes with real minutes only
-            # He has to be able to do it: 5+ games and TS 52%+ over the season (a hot night from a 40% shooter is luck).
-            # Minutes aren't required: bench players who went off on us (Ngono 7 mpg, Aweyso 11) are the point.
-            able = ts >= XF_TS and len(idx) >= 5
-            best, w = [], 0.0
-            for (d8, opp, _), st in mine:
+            big = sorted(((n_(st, "PTS"), d8, opp, st) for (d8, opp, _), st in mine if n_(st, "PTS") >= XF_PTS),
+                         key=lambda b: (-b[0], b[1]))
+            # share of his games with 15+, pulled toward the role-player average over 4 games (2 of 3 isn't 10 of 15)
+            share = (len(big) + XF_K * XF_PRIOR) / (len(idx) + XF_K)
+            if share >= XF_SHARE:
+                pts, d8, opp, st = big[0]
                 rk = rank.get(opp)
-                if not rk or (rk > XF_TOP_NET and not (own and rk < own)):
-                    continue
-                pts = n_(st, "PTS")
-                if pts >= max(XF_PTS, ppg + XF_OVER):
-                    big = rk <= 25 or rk in tough      # a top-25 team, or one of the 3 best his team has played
-                    best.append((pts, d8, opp, rk, st, big))
-                    # the better the defense, the more it counts: top 25 / his team's 3 toughest 1.5, top 50 or better
-                    # than his own team 1.0, the rest of the top 75 0.6
-                    w += 1.5 if big else 1.0 if rk <= 50 or (own and rk < own) else 0.6
-            # ...and has done it against a top-25 team or one of his team's 3 toughest opponents (not every team plays
-            # a top-25 team), or against good teams more than once (weight 2)
-            if able and best and (w >= XF_W or any(b[5] for b in best)):
-                best.sort(key=lambda b: (b[5], b[0]), reverse=True)
-                pts, d8, opp, rk, st, _ = best[0]
-                more = f"; {len(best)} games of {XF_PTS}+ vs the top {XF_TOP_NET}" if len(best) > 1 else ""
-                L.append({"l": "X Factor", "why": f"{pts} pts ({st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT) vs {opp} (#{rk} net{", one of their 3 toughest opponents" if rk > 25 and rk in tough else ""}) {md(d8)}{more}. Averages {_fx(float(ppg), 1)} pts" + (f", {_fx(p40, 1)} per 40" if p40 else "") + f", TS {_fx(ts, 1)}%. Not one of their top 3 scorers, but has gone off against good teams: an option if we take away their main guys."})
+                L.append({"l": "X Factor", "why": f"Scored {XF_PTS}+ in {len(big)} of his {len(idx)} games (best: {pts} pts, {st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT vs {opp}{f' (#{rk} net)' if rk else ''} {md(d8)}). Averages {_fx(float(ppg), 1)} pts. Not one of their top 3 scorers, but if we take away their main guys he's the one most likely to burn us: over 10 seasons, role players like this scored 15+ efficiently on about 1 in 4 nights a star sat and 1 in 2 nights they got extra shots."})
         if L:
             out[R["name"]] = L
     return out
