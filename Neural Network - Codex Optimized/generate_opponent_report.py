@@ -973,6 +973,9 @@ def load_labels(c, team, season):
         # X Factor / Gone Off / Shot Hunter (export_ratings.status_labels), with their why lines, kept apart (O / Q are leaderboard-only)
         import adjust_lineups as al
         c.status = {n: [x for x in L if not x.get("st")] for n, L in er.status_labels(season, al.load_ratings(season), team, table["rows"]).items()}
+        for n in c.labels:   # Help off never sits on a threat (export_ratings.no_help_off)
+            if (set(c.labels[n]) | {x["l"] for x in c.status.get(n, [])}) & er.NOT_HELP_OFF:
+                c.labels[n] = [l for l in c.labels[n] if l != "Help off"]
     except Exception as err:
         print(f'  note: no player labels ({err})')
 
