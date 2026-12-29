@@ -970,7 +970,7 @@ def load_labels(c, team, season):
             return
         table = {"adv": r["adv"], "rankOf": totals, "rows": [dict(p, rank=ranks.get((p["name"], team), {})) for p in r["players"]]}
         c.labels = {row["name"]: [x["l"] for x in er.auto_labels(row, table)] for row in table["rows"]}
-        # X Factor (export_ratings.status_labels), with its why line, kept apart (O / Q are leaderboard-only)
+        # X Factor / Gone Off / Shot Hunter (export_ratings.status_labels), with their why lines, kept apart (O / Q are leaderboard-only)
         import adjust_lineups as al
         c.status = {n: [x for x in L if not x.get("st")] for n, L in er.status_labels(season, al.load_ratings(season), team, table["rows"]).items()}
     except Exception as err:

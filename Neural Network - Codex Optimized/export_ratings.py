@@ -1147,16 +1147,17 @@ def team_records(team):
 #   O  = hasn't played in the team's last 5+ games with a box score; Q = the last 2-4. Only players with a real role
 #        (12+ minutes or 5+ points a game when he plays). Box scores can't tell injury from a coach's decision, so the
 #        label always says to verify it independently.
-#   X Factor = not one of the team's top 3 scorers, and scores 15+ often (rule below). The one most likely to burn
-#        us if we take away their main guys. Not given to a player who's O.
+#   X Factor / Gone Off / Shot Hunter = role players (not the team's top 3 scorers, 5+ games, not O) who could burn
+#        us if we take away their main guys: scores 15+ often / has scored 15+ / takes 5+ shots a game. Rules below.
 STATUS_Q, STATUS_O = 2, 5
 # X Factor (backtested on every clean box 2016-27, PIPELINE_NOTES 12/29): 15+ points in 15%+ of his games (5+ games),
 # the share pulled toward the role-player average (6.9%) over 4 games. Opponent strength and TS% added nothing.
-XF_PTS, XF_SHARE, XF_PRIOR, XF_K, XF_MIN_GP = 15, 0.15, 0.069, 4, 5
+# Gone Off: any 15+ game below that. Shot Hunter: no 15+ yet, but 5+ shots a game or 6+ over his last 3 (not Help off).
+XF_PTS, XF_SHARE, XF_PRIOR, XF_K, XF_MIN_GP, XF_FGA, XF_FGA3 = 15, 0.15, 0.069, 4, 5, 5, 6
 
 
 def status_labels(season, ratings, team, rows):
-    """{player name: [labels]} for O / Q / X Factor (rules above)."""
+    """{player name: [labels]} for O / Q / X Factor / Gone Off / Shot Hunter (rules above)."""
     import generate_team_stats as gts
     d = uaa.find_team_stats(team)
     sched = Path(str(d).replace(" Team Statistics", " Teams Schedules")) if d else None
@@ -1221,10 +1222,24 @@ def status_labels(season, ratings, team, rows):
                          key=lambda b: (-b[0], b[1]))
             # share of his games with 15+, pulled toward the role-player average over 4 games (2 of 3 isn't 10 of 15)
             share = (len(big) + XF_K * XF_PRIOR) / (len(idx) + XF_K)
+            fga = [int(st.get("FGM-A").split("-")[1]) if re.fullmatch(r"\d+-\d+", st.get("FGM-A") or "") else 0 for _, st in mine]
+            last3 = sum(fga[-3:]) / 3 if len(fga) >= 3 else 0
+            # Three labels, most likely first (12/29 backtest, role players on nights a star sat or they got extra
+            # shots: burned for 15+ efficiently 34% / 22% / 17% of the time, 8% with none of them)
+            help_off = "Help off" in ((R.get("rank") or {}).get("roles") or [])
             if share >= XF_SHARE:
                 pts, d8, opp, st = big[0]
-                rk = rank.get(opp)
-                L.append({"l": "X Factor", "why": f"Scored {XF_PTS}+ in {len(big)} of his {len(idx)} games (best: {pts} pts, {st.get('FGM-A')} FG, {st.get('3PM-A')} 3PT vs {opp}{f' (#{rk} net)' if rk else ''} {md(d8)}). Averages {_fx(float(ppg), 1)} pts. Not one of their top 3 scorers, but if we take away their main guys he's the one most likely to burn us: over 10 seasons, role players like this scored 15+ efficiently on about 1 in 4 nights a star sat and 1 in 2 nights they got extra shots."})
+                lab, why = "X Factor", f"Scored {XF_PTS}+ in {len(big)} of his {len(idx)} games (best: {pts} vs {opp} {md(d8)}). Most likely to go off if we take away their main guys."
+            elif big:
+                lab = "Gone Off"
+                why = (f"Scored {XF_PTS}+ " + ("once" if len(big) == 1 else "twice" if len(big) == 2 else f"{len(big)} times") + f" in {len(idx)} games: "
+                       + ", ".join(f"{p_} vs {o_} {md(d_)}" for p_, d_, o_, _ in sorted(big, key=lambda b: b[1], reverse=True)[:3]) + ". Could go off if we take away their main guys.")
+            elif not help_off and (sum(fga) / len(fga) >= XF_FGA or last3 >= XF_FGA3):   # never both Help off and Shot Hunter
+                lab, why = "Shot Hunter", f"Takes {_fx(sum(fga) / len(fga), 1)} shots a game ({_fx(last3, 1)} over his last 3) but hasn't scored {XF_PTS}+ yet. The shots are there if we take away their main guys."
+            else:
+                lab = None
+            if lab:
+                L.append({"l": lab, "why": why + f" Averages {_fx(float(ppg), 1)} pts; not one of their top 3 scorers."})
         if L:
             out[R["name"]] = L
     return out
@@ -1255,7 +1270,7 @@ def team_file(season, ratings, team):
                              "rows": [dict(p, rank=ranks.get((p["name"], team), {})) for p in r["players"]]}
             for row in body["table"]["rows"]:   # the labels, decided once here (auto_labels): the tracker and the reports
                 row["labels"] = auto_labels(row, body["table"])
-            try:   # X Factor first (status_labels); O / Q are the leaderboard's icons, not tracker labels
+            try:   # X Factor / Gone Off / Shot Hunter first (status_labels); O / Q are the leaderboard's icons, not tracker labels
                 stl = status_labels(season, ratings, team, body["table"]["rows"])
                 for row in body["table"]["rows"]:
                     row["labels"] = [{"l": x["l"], "why": x["why"]} for x in stl.get(row.get("name"), []) if not x.get("st")] + row["labels"]
