@@ -21,22 +21,6 @@
     "scposs": 478.68,
     "game_ff": [
       {
-        "date": "10/31/2026",
-        "opp": "Skyline",
-        "o": [
-          76.47,
-          19.18,
-          34.15,
-          58.82
-        ],
-        "d": [
-          43.27,
-          27.18,
-          28.12,
-          21.15
-        ]
-      },
-      {
         "date": "11/5/2026",
         "opp": "Butte",
         "o": [
@@ -229,11 +213,11 @@
         ]
       }
     ],
-    "possessions": 66.8,
-    "tempo": 66.8,
-    "ortg": 106.6,
-    "drtg": 104.0,
-    "net_rtg": 2.6,
+    "possessions": 67.9,
+    "tempo": 67.9,
+    "ortg": 104.9,
+    "drtg": 102.6,
+    "net_rtg": 2.3,
     "game_ratings": [
       {
         "date": "10/31/2026",
@@ -245,10 +229,10 @@
         "team_score": 64,
         "opponent_score": 53,
         "result": "W",
-        "ortg": 124.6,
-        "drtg": 103.2,
-        "possessions": 51.4,
-        "tempo": 51.4
+        "ortg": 96.6,
+        "drtg": 80.0,
+        "possessions": 66.2,
+        "tempo": 66.2
       },
       {
         "date": "11/5/2026",
@@ -450,23 +434,23 @@
     "opp_tov_pct": 21.0,
     "opp_ft_rate": 48.9,
     "opp_ts_pct": 53.2,
-    "opp_ortg": 100.0,
-    "opp_drtg": 100.9,
+    "opp_ortg": 99.9,
+    "opp_drtg": 100.8,
     "sos": -0.9,
     "ncsos": -0.9,
     "rsos": -5.9,
     "rsos_games": 14,
-    "opp_adjust": -0.213,
-    "pace_adjust": -0.515,
+    "opp_adjust": -0.214,
+    "pace_adjust": -0.469,
     "adj_ff": {
-      "efg_pct": 52.1,
-      "tov_pct": 18.5,
-      "oreb_pct": 32.0,
-      "ft_rate": 41.0,
-      "opp_efg_pct": 49.0,
-      "opp_tov_pct": 19.8,
+      "efg_pct": 51.0,
+      "tov_pct": 18.4,
+      "oreb_pct": 31.7,
+      "ft_rate": 40.2,
+      "opp_efg_pct": 49.3,
+      "opp_tov_pct": 19.4,
       "dreb_pct": 72.9,
-      "opp_ft_rate": 44.0
+      "opp_ft_rate": 44.8
     }
   },
   "players": [
@@ -995,21 +979,21 @@
       "ppg": 70.5,
       "oppg": 71.6,
       "margin": -1.1,
-      "ortg": 105.2,
-      "drtg": 106.9,
-      "net_rtg": -1.7,
-      "tempo": 67.0,
-      "efg_pct": 56.5,
-      "tov_pct": 15.2,
-      "oreb_pct": 61.9,
-      "ft_rate": 47.7,
-      "twop": 55.3,
-      "tpp": 40.6,
-      "tpa_pct": 35.3,
-      "ftp": 64.5,
-      "ast_pct": 60.5,
-      "blk_pct": 29.1,
-      "stl_pct": 1259.5
+      "ortg": 101.9,
+      "drtg": 103.5,
+      "net_rtg": -1.6,
+      "tempo": 69.2,
+      "efg_pct": 53.6,
+      "tov_pct": 15.4,
+      "oreb_pct": 62.0,
+      "ft_rate": 46.1,
+      "twop": 51.1,
+      "tpp": 39.7,
+      "tpa_pct": 31.5,
+      "ftp": 65.1,
+      "ast_pct": 61.6,
+      "blk_pct": 32.8,
+      "stl_pct": 1437.9
     },
     "Dec": {
       "gp": 6,
