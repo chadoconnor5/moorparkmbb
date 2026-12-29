@@ -298,6 +298,13 @@ def _sum_team_box(players: list[dict]) -> dict:
     return totals
 
 
+def blank_side(rows) -> bool:
+    """A side the site posted names only for: every stat but minutes empty or 0 (12/29: 8 sides in 2026-27, e.g. Hartnell
+    12/10 and 12/12). Not a game played for its players: counted, Maximus Aceves read 15 games at 9.1 pts (13, 10.5)."""
+    return bool(rows) and all(str(v).strip() in ("", "0", "0-0", "-", "--")
+                              for r in rows for k, v in (r.get("stats") or {}).items() if k != "MIN")
+
+
 def aggregate_opponent_stats(team_name: str, boxscores: list[dict]) -> dict:
     """Aggregate opponent totals across all games (what opponents did against this team)."""
     season = {
@@ -341,6 +348,8 @@ def aggregate_player_stats(team_name: str, boxscores: list[dict]) -> dict:
             continue
 
         rows = bs["teams"][team_key]
+        if blank_side(rows):   # names only: no game played (the score and W/L stay in the game log)
+            continue
         flagged = any("is_starter" in r for r in rows)   # the box's starter flags; else the first five listed started
         for idx, player in enumerate(rows):
             name = normalize_player_name(player["name"])
@@ -380,7 +389,7 @@ def aggregate_player_stats(team_name: str, boxscores: list[dict]) -> dict:
     return dict(players)
 
 
-def compute_team_totals(player_stats: dict, boxscores: list[dict] | None = None) -> dict:
+def compute_team_totals(player_stats: dict, boxscores: list[dict] | None = None, team_name: str = "") -> dict:
     """Sum all player stats into team totals.
 
     MIN is computed as actual game-clock minutes (40 + 5 per OT) rather
@@ -400,8 +409,9 @@ def compute_team_totals(player_stats: dict, boxscores: list[dict] | None = None)
                 totals[k] += p[k]
     totals["games"] = max_games
     # MIN = actual game-clock minutes (40 regular + 5 per OT)
-    if boxscores:
-        totals["MIN"] = sum(_game_minutes(bs) for bs in boxscores)
+    if boxscores:   # the games his players' totals cover (a side with names only isn't one)
+        totals["MIN"] = sum(_game_minutes(bs) for bs in boxscores
+                            if not (team_name and blank_side((bs.get("teams") or {}).get(_find_team_key(team_name, bs) or "") or [])))
     return totals
 
 
@@ -630,7 +640,7 @@ def generate_stats(team_name: str, conference: str = None):
         player_list.append(entry)
 
     # Team totals and averages
-    team_totals = compute_team_totals(player_stats, boxscores)
+    team_totals = compute_team_totals(player_stats, boxscores, team_name)
     team_averages = compute_averages(team_totals)
 
     # Minute-based rates (assist rate, usage, rebound %...) only over games where this team's minutes were kept: a
@@ -654,7 +664,7 @@ def generate_stats(team_name: str, conference: str = None):
             mt = mps.get(_player_merge_key(entry["name"]))
             if mt is not None or entry["totals"].get("MIN"):
                 entry["min_totals"] = mt or {k: 0 for k in entry["totals"]}
-        min_team_totals = compute_team_totals(mps, min_boxes)
+        min_team_totals = compute_team_totals(mps, min_boxes, team_name)
         min_opp_totals = aggregate_opponent_stats(team_name, min_boxes)
         min_opp_totals["MIN"] = min_team_totals["MIN"]
     else:
@@ -690,7 +700,7 @@ def generate_stats(team_name: str, conference: str = None):
     for name, totals in sorted(conf_player_stats.items(), key=lambda x: -x[1]["PTS"]):
         entry = {"name": name, "totals": totals, "averages": compute_averages(totals)}
         conf_player_list.append(entry)
-    conf_team_totals = compute_team_totals(conf_player_stats, conf_boxscores)
+    conf_team_totals = compute_team_totals(conf_player_stats, conf_boxscores, team_name)
     conf_team_averages = compute_averages(conf_team_totals)
     conf_opp_totals = aggregate_opponent_stats(team_name, conf_boxscores)
     if conf_opp_totals["games"] > 0:
