@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-28T17:01:10
+Updated 2026-12-28T17:21:53
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -12,7 +12,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Bakersfield | 8 | 2 | 3 | 0 |
 | Barstow | 10 | 4 | 0 | 0 |
 | Butte | 2 | 16 | 0 | 0 |
-| Cabrillo | 0 | 13 | 0 | 0 |
+| Cabrillo | 0 | 14 | 0 | 0 |
 | Canada | 0 | 12 | 0 | 0 |
 | Canyons | 8 | 3 | 0 | 0 |
 | Cerritos | 13 | 0 | 0 | 0 |
@@ -23,7 +23,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Coalinga | 3 | 10 | 0 | 0 |
 | College of Marin | 1 | 0 | 0 | 0 |
 | College of the Siskiyous | 1 | 0 | 0 | 0 |
-| Columbia | 1 | 11 | 0 | 0 |
+| Columbia | 1 | 12 | 0 | 0 |
 | Compton | 14 | 0 | 0 | 0 |
 | Contra Costa | 9 | 6 | 0 | 0 |
 | Copper Mountain | 10 | 5 | 0 | 0 |
@@ -60,7 +60,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Los Medanos | 0 | 9 | 0 | 0 |
 | MTSANANT | 1 | 0 | 0 | 0 |
 | Marin | 10 | 0 | 0 | 0 |
-| Mendocino | 2 | 10 | 0 | 0 |
+| Mendocino | 2 | 11 | 0 | 0 |
 | Merced | 0 | 14 | 0 | 0 |
 | Merritt | 0 | 7 | 1 | 0 |
 | MiraCosta | 13 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Santiago Canyon | 14 | 0 | 0 | 0 |
 | Sequoias | 13 | 0 | 0 | 0 |
 | Shasta | 1 | 15 | 0 | 0 |
-| Sierra | 0 | 12 | 0 | 0 |
+| Sierra | 0 | 13 | 0 | 0 |
 | Siskiyous | 0 | 14 | 0 | 0 |
 | Skyline | 0 | 13 | 0 | 0 |
 | Solano | 3 | 12 | 0 | 0 |
@@ -315,7 +315,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-01 | Hartnell vs Ohlone | Hartnell: PLACEHOLDER (11 min), Ohlone: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_koa7.xml |
 | 2026-12-01 | Napa Valley vs San Joaquin Delta | San Joaquin Delta: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_hys7.xml |
 | 2026-12-01 | San Mateo vs Santa Rosa | San Mateo: PLACEHOLDER (11 min), Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261201_ksuk.xml |
-| 2026-12-02 | American River vs Fresno | Fresno: PLACEHOLDER (12 min), American River: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_a1z9.xml |
+| 2026-12-02 | American River vs Fresno | American River: PLACEHOLDER (12 min), Fresno: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_a1z9.xml |
 | 2026-12-02 | Canada vs Marin | Canada: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_nqne.xml |
 | 2026-12-02 | Cerro Coso vs LA Southwest | Cerro Coso: PLACEHOLDER (11 min), LA Southwest: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_q4hs.xml |
 | 2026-12-02 | Coalinga vs Cuesta | Coalinga: PLACEHOLDER (11 min), Cuesta: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261202_t4xj.xml |
@@ -324,12 +324,12 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-03 | Cosumnes River vs Siskiyous | Cosumnes River: PLACEHOLDER (14 min), Siskiyous: PLACEHOLDER (16 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_c683.xml |
 | 2026-12-03 | Gavilan vs Skyline | Gavilan: PLACEHOLDER (9 min), Skyline: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_iz2v.xml |
 | 2026-12-03 | Hartnell vs Solano | Hartnell: PLACEHOLDER (12 min), Solano: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_ocek.xml |
-| 2026-12-03 | Irvine Valley vs Sierra | Sierra: PLACEHOLDER (10 min), Irvine Valley: PLACEHOLDER (14 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_ygp0.xml |
+| 2026-12-03 | Irvine Valley vs Sierra | Irvine Valley: PLACEHOLDER (14 min), Sierra: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_ygp0.xml |
 | 2026-12-03 | Las Positas vs Shasta | Shasta: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_y2kv.xml |
 | 2026-12-03 | Lassen vs Reedley | Lassen: PLACEHOLDER (14 min), Reedley: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_b7dw.xml |
 | 2026-12-03 | Mendocino vs Redwoods | Mendocino: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_mos8.xml |
 | 2026-12-03 | Monterey Peninsula vs Santa Barbara | Monterey Peninsula: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261203_l42f.xml |
-| 2026-12-04 | Merritt vs Butte | Merritt: PLACEHOLDER (8 min), Butte: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_82ne.xml |
+| 2026-12-04 | Merritt vs Butte | Butte: PLACEHOLDER (10 min), Merritt: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_82ne.xml |
 | 2026-12-04 | Columbia vs Cabrillo Tournament | Columbia: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_5dbo.xml |
 | 2026-12-04 | Foothill vs Cabrillo Tourney | Foothill: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_c4rh.xml |
 | 2026-12-04 | Folsom Lake vs Cabrillo | Cabrillo: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_eons.xml |
@@ -338,7 +338,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-04 | Hartnell vs Santa Barbara | Hartnell: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_5v07.xml |
 | 2026-12-04 | Irvine Valley vs Solano | Solano: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_o8ph.xml |
 | 2026-12-04 | Southerwestern Oregon vs Mendocino | Mendocino: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_wuce.xml |
-| 2026-12-04 | Monterey Peninsula vs Sierra | Sierra: PLACEHOLDER (11 min), Monterey Peninsula: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_6790.xml |
+| 2026-12-04 | Monterey Peninsula vs Sierra | Monterey Peninsula: PLACEHOLDER (11 min), Sierra: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_6790.xml |
 | 2026-12-04 | San Francisco vs Santa Rosa | San Francisco: PLACEHOLDER (13 min), Santa Rosa: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261204_znqc.xml |
 | 2026-12-05 | Allan Hancock vs Coalinga | Coalinga: PLACEHOLDER (7 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_wfb2.xml |
 | 2026-12-05 | Butte vs Cabrillo | Butte: PLACEHOLDER (11 min), Cabrillo: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261205_eaq0.xml |
@@ -359,12 +359,12 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-08 | Bakersfield vs Lemoore | Bakersfield: PLACEHOLDER (5 min), Lemoore: PLACEHOLDER (14 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261208_qbnl.xml |
 | 2026-12-08 | Desert vs West LA | Desert: PLACEHOLDER (11 min), West LA: PLACEHOLDER (16 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261208_kjdf.xml |
 | 2026-12-08 | Los Medanos vs West Valley | Los Medanos: PLACEHOLDER (12 min), West Valley: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261208_epv9.xml |
-| 2026-12-09 | American River vs Butte | Butte: PLACEHOLDER (11 min), American River: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ntfc.xml |
-| 2026-12-09 | Cuyamaca vs Long Beach | Long Beach: PLACEHOLDER (15 min), Cuyamaca: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ldvt.xml |
+| 2026-12-09 | American River vs Butte | American River: PLACEHOLDER (13 min), Butte: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ntfc.xml |
+| 2026-12-09 | Cuyamaca vs Long Beach | Cuyamaca: PLACEHOLDER (9 min), Long Beach: PLACEHOLDER (15 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ldvt.xml |
 | 2026-12-09 | Gavilan vs Porterville | Gavilan: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_b8po.xml |
 | 2026-12-09 | Las Positas vs Reedley | Reedley: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_jw8f.xml |
 | 2026-12-09 | Marin vs Skyline | Skyline: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_79k0.xml |
-| 2026-12-09 | Merced vs Ohlone | Ohlone: PLACEHOLDER (12 min), Merced: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_43xk.xml |
+| 2026-12-09 | Merced vs Ohlone | Merced: PLACEHOLDER (12 min), Ohlone: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_43xk.xml |
 | 2026-12-09 | Mt. San Jacinto vs San Diego Mesa | San Diego Mesa: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261209_ent6.xml |
 | 2026-12-10 | Allan Hancock vs Monterey Peninsula | Monterey Peninsula: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_l4hk.xml |
 | 2026-12-10 | Canyons vs Merritt | Canyons: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261210_3za0.xml |
@@ -412,11 +412,11 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-12 | Reedley vs Skyline | Reedley: PLACEHOLDER (10 min), Skyline: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_duns.xml |
 | 2026-12-12 | San Jose vs Sequoias | San Jose: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_1b3c.xml |
 | 2026-12-12 | Santa Rosa vs Shasta | Canyons: PLACEHOLDER (7 min), Santa Rosa: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261212_txvm.xml |
-| 2026-12-14 | Columbia vs Modesto | Modesto: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_a0e0.xml |
+| 2026-12-14 | Columbia vs Modesto | Columbia: PLACEHOLDER (9 min), Modesto: PLACEHOLDER (8 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261214_a0e0.xml |
 | 2026-12-15 | Bakersfield vs Cuesta | Bakersfield: WRONG_TOTAL (188 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml |
-| 2026-12-15 | Cabrillo vs Chabot | Chabot: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_0r6j.xml |
+| 2026-12-15 | Cabrillo vs Chabot | Cabrillo: PLACEHOLDER (12 min), Chabot: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_0r6j.xml |
 | 2026-12-15 | Merritt vs Yuba | Yuba: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_4zfy.xml |
-| 2026-12-15 | Monterey Peninsula vs San Mateo | San Mateo: PLACEHOLDER (11 min), Monterey Peninsula: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_6e1n.xml |
+| 2026-12-15 | Monterey Peninsula vs San Mateo | Monterey Peninsula: PLACEHOLDER (11 min), San Mateo: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261215_6e1n.xml |
 | 2026-12-16 | American River vs Feather River | American River: PLACEHOLDER (9 min), Feather River: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_ghjk.xml |
 | 2026-12-16 | Barstow vs Cerro Coso | Barstow: PLACEHOLDER (9 min), Cerro Coso: PLACEHOLDER (10 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_z8eb.xml |
 | 2026-12-16 | Butte vs Cosumnes River | Butte: PLACEHOLDER (11 min), Cosumnes River: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_w97d.xml |
@@ -426,8 +426,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-16 | Palomar vs San Diego Mesa | San Diego Mesa: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261216_feow.xml |
 | 2026-12-17 | Canada vs Sacramento City | Canada: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_xuwo.xml |
 | 2026-12-17 | Lemoore vs Skyline | Skyline: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_gkc4.xml |
-| 2026-12-17 | Mendocino vs Yuba | Yuba: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_0fbb.xml |
-| 2026-12-17 | Sierra vs San Francisco | San Francisco: PLACEHOLDER (13 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_hc0s.xml |
+| 2026-12-17 | Mendocino vs Yuba | Mendocino: PLACEHOLDER (11 min), Yuba: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_0fbb.xml |
+| 2026-12-17 | Sierra vs San Francisco | San Francisco: PLACEHOLDER (13 min), Sierra: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_hc0s.xml |
 | 2026-12-17 | San Mateo vs West Valley | San Mateo: PLACEHOLDER (10 min), West Valley: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261217_w9xz.xml |
 | 2026-12-18 | Cabrillo vs Merced | Cabrillo: PLACEHOLDER (9 min), Merced: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261218_pvht.xml |
 | 2026-12-18 | Modesto vs Chabot | Chabot: PLACEHOLDER (9 min), Modesto: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261218_wddi.xml |
