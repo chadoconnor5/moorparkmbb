@@ -1230,6 +1230,8 @@ def status_labels(season, ratings, team, rows):
             played = (mn not in (None, "", "0", "-", "--")) or any(st.get(x) not in (None, "", "0", "0-0") for x in ("FGM-A", "FTM-A", "PTS", "DREB", "OREB", "AST", "PF"))
             if played:
                 pl[nm] = st
+        if gts.blank_side((bs.get("teams") or {}).get(k) or []):
+            pl = {}               # names only (generate_team_stats.blank_side): no game played
         if len(pl) < 5:          # no usable box for us: doesn't count either way (like a game with no box)
             continue
         opp = next((gts._resolve_team_name(t) for t in (bs.get("teams") or {}) if t != k), "")

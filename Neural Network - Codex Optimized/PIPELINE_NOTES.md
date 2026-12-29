@@ -1249,3 +1249,11 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   (15.6-19.2 pts/g). "1st option": the leading scorer with no Star / Scorer / Go-to, 10+ pts/g and FIRST_OPT_GAP (1.5)
   ahead of the #2, as 2nd option: 28 on 12/29 (18 real-minutes teams); 14 teams' top two are within 1.5 (none).
   Box score only, by the user's rule: Synergy may sharpen a label, but every label's box-score rule covers everyone.
+
+## Blank box sides are not games played (12/29/2026)
+- A side the site posted names only for (every stat but minutes empty or 0: generate_team_stats.blank_side) no longer
+  counts as a game for its players or the team totals (games, MIN). The game stays in the game log with its score and
+  W/L; team ratings already skipped such sides. 2026-27: 8 sides on 7 teams (Hartnell 12/10 and 12/12, Bakersfield 12/8,
+  San Jose 12/18, Los Medanos 11/20, Palo Verde 11/21, Imperial Valley 11/6, Copper Mountain 12/12). Maximus Aceves
+  (Hartnell) read 15 games at 9.1 pts; now 13 at 10.5. export_ratings.status_labels skips them too (X Factor, Gone Off).
+- Still counted: under-50-possession sides, points off the final score, no turnovers / rebounds.
