@@ -429,6 +429,10 @@ function hmConfStrength(D) {
 // playoff round's average net (HOME_DATA.rounds, from the box scores): Title Favorites from the title game teams',
 // Final Four Potential from the Final Four teams', Hit-or-Miss from the Elite Eight teams', Happy To Be Here from the
 // playoff field's (Round 1, byes included), The Rest below.
+// the chart's text styles: the page's CSS and the downloaded image's (an SVG drawn to a canvas sees no page CSS)
+const HM_LS_CSS = ".hm-ls-n{font-size:17px;font-style:italic;font-weight:600;fill:#111;font-family:Georgia,'Times New Roman',serif}"
+  + '.hm-ls-s{font-size:10px;fill:#333;font-family:Inter,system-ui,Arial,sans-serif}.hm-ls-t{font-size:12px;fill:#6b7885;font-family:Inter,system-ui,Arial,sans-serif}'
+  + '.hm-ls-a{font-size:13px;font-weight:600;fill:#3d4a57;font-family:Inter,system-ui,Arial,sans-serif}';
 const HM_LS_AREAS = [
   ['The Rest', '', null, '#dbe8f6'],
   ['Happy To Be Here', 'Playoff-level. Just make the', 'Round 1', '#eef4fb', 'playoffs, then we\u2019ll see'],
@@ -440,11 +444,12 @@ function hmLandscape(D) {
   if (!T.length) return '<div class="hm-g">No ratings yet.</div>';
   const net = nm => { const r = RR.find(x => x[0] === nm); return r ? r[1] : null; };
   const A = HM_LS_AREAS.map(a => ({ name: a[0], s1: a[1], s2: a[4] || '', from: a[2] ? net(a[2]) : -999, fill: a[3] })).filter(a => a.from != null);
-  const X = t => 100 - t.drtg, Y = t => t.ortg - 100, W = 1100, H = 620, ml = 46, mr = 14, mt = 14, mb = 42;
-  const xs = T.map(X), ys = T.map(Y), x0 = Math.floor(Math.min(...xs) - 1.5), x1 = Math.ceil(Math.max(...xs) + 1.5),
-    y0 = Math.floor(Math.min(...ys) - 1.5), y1 = Math.ceil(Math.max(...ys) + 1.5);
+  // bottom left is 0, 0 (an average offense and defense); a team below average on one side sits on that edge
+  const X = t => 100 - t.drtg, Y = t => t.ortg - 100, W = 1100, H = 620, ml = 40, mr = 8, mt = 8, mb = 38;
+  const xs = T.map(X), ys = T.map(Y), x0 = 0, x1 = Math.max(...xs) + 1, y0 = 0, y1 = Math.max(...ys) + 1;
   const sx = v => ml + (v - x0) / (x1 - x0) * (W - ml - mr), sy = v => H - mb - (v - y0) / (y1 - y0) * (H - mt - mb);
   const P = (x, y) => sx(x).toFixed(1) + ',' + sy(y).toFixed(1);
+  const hmLsXY = t => [Math.max(ml + 15, Math.min(W - mr - 15, sx(X(t)))), Math.max(mt + 15, Math.min(H - mb - 15, sy(Y(t))))];
   const lo = x0 - 60, hi = x1 + 60, band = (a, b) => P(lo, a - lo) + ' ' + P(hi, a - hi) + ' ' + P(hi, b - hi) + ' ' + P(lo, b - lo);
   let g = '<defs><clipPath id="hm-ls-clip"><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '"/></clipPath></defs><g clip-path="url(#hm-ls-clip)">';
   A.forEach((a, i) => g += '<polygon points="' + band(a.from, i + 1 < A.length ? A[i + 1].from : 999) + '" fill="' + a.fill + '"/>');
@@ -452,24 +457,24 @@ function hmLandscape(D) {
   for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + sy(v) + '" y2="' + sy(v) + '" stroke="#000" stroke-opacity=".06"/>';
   A.slice(1).forEach(a => g += '<line x1="' + sx(lo) + '" y1="' + sy(a.from - lo) + '" x2="' + sx(hi) + '" y2="' + sy(a.from - hi) + '" stroke="#2b2b2b" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>');
   // each area's label: on the middle of its band, where it sits farthest from the logos
-  const pts = T.map(t => [sx(X(t)), sy(Y(t))]), bw = 236, bh = 56, cmin = Math.min(...T.map(t => X(t) + Y(t))) - 3;
+  const pts = T.map(t => hmLsXY(t)), bw = 196, bh = 48, cmin = Math.min(...T.map(t => X(t) + Y(t))) - 3;
   const placed = [];
   A.forEach((a, i) => {
     const top = i + 1 < A.length ? A[i + 1].from : Math.max(...T.map(t => X(t) + Y(t))) + 4, bot = i === 0 ? Math.max(cmin, x0 + y0) : a.from, mid = (bot + top) / 2;
     let best = null;
-    for (let k = 0; k <= 60; k++) {
-      const x = x0 + (x1 - x0) * k / 60, y = mid - x, cx = sx(x), cy = sy(y);
-      if (cx - bw / 2 < ml + 4 || cx + bw / 2 > W - mr - 4 || cy - bh / 2 < mt + 4 || cy + bh / 2 > H - mb - 4) continue;
+    for (let k = 0; k <= 60 * 5; k++) {
+      const m = bot + (top - bot) * (0.25 + 0.125 * (k % 5)), x = x0 + (x1 - x0) * Math.floor(k / 5) / 60, y = m - x, cx = sx(x), cy = sy(y);
+      if (cx - bw / 2 < ml + 2 || cx + bw / 2 > W - mr - 2 || cy - bh / 2 < mt + 2 || cy + bh / 2 > H - mb - 2) continue;
       const d = Math.min(...pts.map(([px, py]) => Math.max(Math.abs(px - cx) - bw / 2, Math.abs(py - cy) - bh / 2)),
         ...placed.map(([px, py]) => Math.max(Math.abs(px - cx) - bw, Math.abs(py - cy) - bh)));
       if (!best || d > best[2]) best = [cx, cy, d];
     }
     if (!best) return;
     placed.push(best);
-    const [cx, cy] = best, h = a.s1 ? bh : 34;
+    const [cx, cy] = best, h = a.s1 ? bh : 30;
     g += '<g class="hm-ls-area"><rect x="' + (cx - bw / 2) + '" y="' + (cy - h / 2) + '" width="' + bw + '" height="' + h + '" rx="' + (h / 2) + '" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/>'
-      + '<text x="' + cx + '" y="' + (cy - h / 2 + 22) + '" text-anchor="middle" class="hm-ls-n">' + a.name + '</text>'
-      + (a.s1 ? '<text x="' + cx + '" y="' + (cy - h / 2 + 37) + '" text-anchor="middle" class="hm-ls-s">' + a.s1 + '</text><text x="' + cx + '" y="' + (cy - h / 2 + 49) + '" text-anchor="middle" class="hm-ls-s">' + a.s2 + '</text>' : '') + '</g>';
+      + '<text x="' + cx + '" y="' + (cy - h / 2 + 19) + '" text-anchor="middle" class="hm-ls-n">' + a.name + '</text>'
+      + (a.s1 ? '<text x="' + cx + '" y="' + (cy - h / 2 + 32) + '" text-anchor="middle" class="hm-ls-s">' + a.s1 + '</text><text x="' + cx + '" y="' + (cy - h / 2 + 43) + '" text-anchor="middle" class="hm-ls-s">' + a.s2 + '</text>' : '') + '</g>';
   });
   g += '</g>';
   let ax = '';
@@ -478,7 +483,7 @@ function hmLandscape(D) {
   ax += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="hm-ls-a">Defense: points per 100 possessions better than average (100 &minus; DRtg) &rarr;</text>'
     + '<text transform="translate(13 ' + ((mt + H - mb) / 2) + ') rotate(-90)" text-anchor="middle" class="hm-ls-a">Offense: ORtg &minus; 100 &rarr;</text>';
   const dots = T.slice().sort((a, b) => a.net_rtg - b.net_rtg).map(t => {
-    const cx = sx(X(t)), cy = sy(Y(t)), s = 30, lg = TEAM_LOGOS[t.team];
+    const [cx, cy] = hmLsXY(t), s = 30, lg = TEAM_LOGOS[t.team];
     const tip = '<title>' + hmEsc(t.team) + ' (' + hmEsc(t.record || '') + '): ORtg ' + t.ortg.toFixed(1) + ', DRtg ' + t.drtg.toFixed(1) + ', net +' + t.net_rtg.toFixed(1) + '</title>';
     return '<g class="hm-ls-p" onclick="showTeamDetail(\'' + hmQ(t.team) + '\')">' + tip
       + (lg ? '<image href="' + lg + '" x="' + (cx - s / 2).toFixed(1) + '" y="' + (cy - s / 2).toFixed(1) + '" width="' + s + '" height="' + s + '" preserveAspectRatio="xMidYMid meet"/>'
@@ -486,10 +491,56 @@ function hmLandscape(D) {
   }).join('');
   const rs = ((HOME_DATA && HOME_DATA.rounds) || {}).seasons || [], yrs = rs.map(k => '20' + k.slice(0, 2) + '-' + k.slice(2));
   const cuts = A.slice(1).map(a => a.name + ' +' + a.from.toFixed(1)).join(', ');
-  return '<svg class="hm-ls" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' + g + ax + dots + '</svg>'
-    + '<div class="hm-note">Teams with a net rating of 0 or better. The areas start at the average net of past playoff teams: '
+  HM.lsAsOf = D.lastS || '';
+  return '<div class="hm-ls-bar"><button onclick="hmLsDownload(this)">Download image</button></div><svg class="hm-ls" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' + g + ax + dots + '</svg>'
+    + '<div class="hm-note">Teams with a net rating of 0 or better; 0, 0 is an average offense and defense, and a team below average on one side sits on that edge. The areas start at the average net of past playoff teams: '
     + 'Happy To Be Here at the playoff field\u2019s, Hit-or-Miss at the Elite Eight\u2019s, Final Four Potential at the Final Four\u2019s, Title Favorites at the title game\u2019s ('
     + cuts + (rs.length ? '; ' + rs.length + ' seasons, ' + yrs[0] + ' to ' + yrs[yrs.length - 1] + ', no 2019-20' : '') + '). Hover a logo for its ratings.</div>';
+}
+
+// Download image: the chart with a title and its note, as a PNG (2x). The logos are inlined as data URLs first, so the
+// canvas isn't tainted (same-site files; on file:// the browser refuses and the button says so)
+async function hmLsDownload(btn) {
+  const svg = document.querySelector('.hm-ls'); if (!svg) return;
+  const lab = btn.textContent; btn.textContent = 'Making image\u2026'; btn.disabled = true;
+  try {
+    const ns = 'http://www.w3.org/2000/svg', c = svg.cloneNode(true);
+    c.setAttribute('xmlns', ns); c.setAttribute('width', 1100); c.setAttribute('height', 620);
+    const st = document.createElementNS(ns, 'style'); st.textContent = HM_LS_CSS; c.insertBefore(st, c.firstChild);
+    c.querySelectorAll('title').forEach(t => t.remove());
+    await Promise.all([...c.querySelectorAll('image')].map(async im => {
+      const b = await (await fetch(im.getAttribute('href'))).blob();
+      im.setAttribute('href', await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); }));
+    }));
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: 'image/svg+xml;charset=utf-8' }));
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const S = 2, W = 1100, top = 96, note = ((svg.parentNode.querySelector('.hm-note') || {}).textContent || '').replace(/ Hover a logo for its ratings\.$/, '');
+    const cv = document.createElement('canvas'), x = cv.getContext('2d');
+    x.font = '13px Inter, system-ui, Arial, sans-serif';
+    const lines = [], words = note.split(' '); let ln = '';
+    words.forEach(w => { if (x.measureText(ln + w).width > W - 60) { lines.push(ln.trim()); ln = ''; } ln += w + ' '; });
+    if (ln.trim()) lines.push(ln.trim());
+    const H = top + 620 + 18 + lines.length * 18 + 16;
+    cv.width = W * S; cv.height = H * S; x.scale(S, S);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#111'; x.textAlign = 'center';
+    x.font = 'bold 34px Inter, system-ui, Arial, sans-serif'; x.fillText('California Community College Efficiency Landscape', W / 2, 44);
+    x.font = '15px Inter, system-ui, Arial, sans-serif'; x.fillStyle = '#444';
+    x.fillText('Offense and defense in points per 100 possessions above or below the average California community college team' + (HM.lsAsOf ? ', through ' + HM.lsAsOf : ''), W / 2, 72);
+    x.drawImage(img, 0, top, W, 620);
+    x.font = '13px Inter, system-ui, Arial, sans-serif'; x.fillStyle = '#6b7885'; x.textAlign = 'left';
+    lines.forEach((l, i) => x.fillText(l, 30, top + 620 + 22 + i * 18));
+    URL.revokeObjectURL(url);
+    const png = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(png);
+    a.download = 'efficiency-landscape-' + (HM.lsAsOf || '').replace(/\//g, '-') + '.png';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    btn.textContent = lab;
+  } catch (e) {
+    btn.textContent = 'Image needs the live site';
+    setTimeout(() => btn.textContent = lab, 3000);
+  }
+  btn.disabled = false;
 }
 
 function hmStrips(D) {
@@ -535,7 +586,8 @@ function renderHome() {
 @container (max-width:470px){.hm-tn{display:none}}
 .hm-sys td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}.hm-sys th{font-size:10px}.hm-rw td{white-space:normal}.hm-rw td:last-child{font-size:12px}
 .hm-lg{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:5px;display:inline-block}
-.hm-ls{width:100%;height:auto;display:block}.hm-ls-p{cursor:pointer}.hm-ls-p:hover image{filter:drop-shadow(0 0 3px #000)}.hm-ls-n{font-size:19px;font-style:italic;font-weight:600;fill:#111;font-family:Georgia,'Times New Roman',serif}.hm-ls-s{font-size:11px;fill:#333}.hm-ls-t{font-size:12px;fill:#6b7885}.hm-ls-a{font-size:13px;font-weight:600;fill:#3d4a57}
+.hm-ls{width:100%;height:auto;display:block}.hm-ls-p{cursor:pointer}.hm-ls-p:hover image{filter:drop-shadow(0 0 3px #000)}${HM_LS_CSS}
+.hm-ls-bar{display:flex;justify-content:flex-end;margin:-2px 0 6px}.hm-ls-bar button{font:600 12px inherit;font-family:inherit;padding:5px 12px;border:1px solid #c9d2dc;border-radius:4px;background:#f3f5f8;color:#242f3c;cursor:pointer}.hm-ls-bar button:hover{background:#e6ebf1}
 .hm-g{color:#7a8794;font-size:11px}.hm-note{color:#7a8794;font-size:11px;margin-top:6px}
 .hm-hi{background:#cdebd6}.hm-lo{background:#f6d2d2}
 .hm-srt{cursor:pointer;text-decoration:underline dotted}.hm-srt.on{color:#1d2733}

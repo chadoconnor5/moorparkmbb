@@ -1360,3 +1360,9 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   from Round 1 (+7.6), Hit-or-Miss from the Elite Eight (+16.0), Final Four Potential from the Final Four (+19.3),
   Title Favorites from the title game (+21.9), The Rest below. Each area's rounded label sits on its band's middle
   where it's farthest from the logos.
+- Efficiency Landscape, tighter (same day): the axes start at 0, 0 (an average offense and defense) and end just past
+  the best team; a team at or above 0.0 net that is below average on one side sits on that edge (hmLsXY). Each area's
+  label is placed anywhere in its band (5 offsets across it) where it's farthest from the logos.
+  Download image (hmLsDownload): the chart with a title, subtitle (through the last game date) and its note as a 2x PNG;
+  the logos are inlined as data URLs so the canvas isn't tainted (needs the live site, not file://). HM_LS_CSS is the
+  chart's text styles, shared by the page and the image.
