@@ -1,12 +1,12 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-28T23:04:28
+Updated 2026-12-29T22:27:21
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
 | Team | Real | Placeholder | Wrong total | None |
 |---|---|---|---|---|
-| Allan Hancock | 13 | 0 | 0 | 0 |
+| Allan Hancock | 14 | 0 | 0 | 0 |
 | American River | 0 | 12 | 0 | 0 |
 | Antelope Valley | 11 | 0 | 0 | 0 |
 | Bakersfield | 8 | 2 | 3 | 0 |
@@ -14,7 +14,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Butte | 2 | 16 | 0 | 0 |
 | Cabrillo | 0 | 14 | 0 | 0 |
 | Canada | 0 | 12 | 0 | 0 |
-| Canyons | 9 | 3 | 0 | 0 |
+| Canyons | 10 | 3 | 0 | 0 |
 | Cerritos | 13 | 0 | 0 | 0 |
 | Cerro Coso | 10 | 3 | 1 | 0 |
 | Chabot | 0 | 13 | 0 | 0 |
@@ -28,11 +28,11 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Contra Costa | 9 | 6 | 0 | 0 |
 | Copper Mountain | 10 | 5 | 0 | 0 |
 | Cosumnes River | 3 | 9 | 0 | 0 |
-| Cuesta | 7 | 3 | 1 | 0 |
+| Cuesta | 8 | 3 | 1 | 0 |
 | Cuyamaca | 6 | 6 | 0 | 0 |
 | Cypress | 12 | 2 | 0 | 0 |
 | De Anza | 3 | 10 | 0 | 0 |
-| Desert | 11 | 1 | 0 | 0 |
+| Desert | 12 | 1 | 0 | 0 |
 | Diablo Valley | 11 | 2 | 0 | 0 |
 | East Los Angeles | 13 | 0 | 0 | 0 |
 | El Camino | 13 | 1 | 0 | 0 |
@@ -43,7 +43,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Fullerton | 13 | 0 | 0 | 0 |
 | Gavilan | 2 | 13 | 0 | 0 |
 | Glendale | 13 | 0 | 0 | 0 |
-| Grossmont | 10 | 0 | 1 | 0 |
+| Grossmont | 11 | 0 | 1 | 0 |
 | Hartnell | 2 | 13 | 0 | 0 |
 | Imperial Valley | 4 | 6 | 0 | 0 |
 | Irvine Valley | 7 | 4 | 0 | 0 |
@@ -62,20 +62,20 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Marin | 10 | 0 | 0 | 0 |
 | Mendocino | 2 | 11 | 0 | 0 |
 | Merced | 0 | 14 | 0 | 0 |
-| Merritt | 0 | 7 | 1 | 0 |
+| Merritt | 1 | 7 | 1 | 0 |
 | MiraCosta | 13 | 0 | 0 | 0 |
 | Modesto | 3 | 10 | 0 | 0 |
 | Monterey Peninsula | 0 | 14 | 0 | 0 |
 | Moorpark | 15 | 0 | 0 | 0 |
-| Mt. San Antonio | 12 | 0 | 0 | 0 |
+| Mt. San Antonio | 13 | 0 | 0 | 0 |
 | Mt. San Jacinto | 15 | 0 | 0 | 0 |
 | Napa Valley | 15 | 0 | 0 | 0 |
 | New Mexico Military Academy | 1 | 0 | 0 | 0 |
 | New Mexico Military Institute | 0 | 0 | 1 | 0 |
 | Ohlone | 0 | 12 | 0 | 0 |
-| Orange Coast | 8 | 5 | 0 | 0 |
+| Orange Coast | 9 | 5 | 0 | 0 |
 | Oxnard | 13 | 2 | 0 | 0 |
-| Palo Verde | 8 | 1 | 0 | 0 |
+| Palo Verde | 9 | 1 | 0 | 0 |
 | Palomar | 13 | 0 | 0 | 0 |
 | Pasadena City | 13 | 1 | 0 | 0 |
 | Porterville | 10 | 0 | 0 | 0 |
@@ -93,8 +93,8 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | San Joaquin Delta | 3 | 8 | 1 | 0 |
 | San Jose | 5 | 10 | 0 | 0 |
 | San Mateo | 0 | 12 | 0 | 0 |
-| Santa Ana | 10 | 0 | 2 | 0 |
-| Santa Barbara | 15 | 0 | 0 | 0 |
+| Santa Ana | 11 | 0 | 2 | 0 |
+| Santa Barbara | 16 | 0 | 0 | 0 |
 | Santa Monica | 14 | 0 | 0 | 0 |
 | Santa Rosa | 1 | 11 | 0 | 0 |
 | Santiago Canyon | 14 | 0 | 0 | 0 |
@@ -108,7 +108,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Ventura | 12 | 2 | 1 | 0 |
 | Victor Valley | 11 | 3 | 0 | 0 |
 | West LA | 11 | 1 | 1 | 0 |
-| West Valley | 3 | 10 | 1 | 0 |
+| West Valley | 4 | 10 | 1 | 0 |
 | Yuba | 0 | 15 | 0 | 0 |
 
 ## Games without real minutes (342)

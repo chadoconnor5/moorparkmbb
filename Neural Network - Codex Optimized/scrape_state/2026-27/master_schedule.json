@@ -13,7 +13,8 @@
   "2026-12-21": "2026-12-26T15:30:58",
   "2026-12-22": "2026-12-28T16:03:02",
   "2026-12-23": "2026-12-28T16:01:52",
-  "2026-12-28": "2026-12-28T22:53:11"
+  "2026-12-28": "2026-12-28T22:53:11",
+  "2026-12-29": "2026-12-29T22:22:13"
  },
  "games": {
   "20261029|butte|yuba|1": {
@@ -18790,6 +18791,7 @@
    }
   },
   "20261229|allan_hancock|palo_verde|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_no53.xml",
    "date": "2026-12-29",
    "date_label": "Dec 29",
    "key": "20261229|allan_hancock|palo_verde|1",
@@ -18847,7 +18849,19 @@
     }
    }
   },
+  "20261229|canyons|mt__san_antonio|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_j2mu.xml",
+   "date": "2026-12-29",
+   "date_label": "Dec 29",
+   "key": "20261229|canyons|mt__san_antonio|1",
+   "names": [
+    "Mt. San Antonio",
+    "Canyons"
+   ],
+   "sides": {}
+  },
   "20261229|cuesta|santa_ana|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_do4v.xml",
    "date": "2026-12-29",
    "date_label": "Dec 29",
    "key": "20261229|cuesta|santa_ana|1",
@@ -18876,7 +18890,19 @@
     }
    }
   },
+  "20261229|desert|grossmont|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_3pm8.xml",
+   "date": "2026-12-29",
+   "date_label": "Dec 29",
+   "key": "20261229|desert|grossmont|1",
+   "names": [
+    "Desert",
+    "Grossmont"
+   ],
+   "sides": {}
+  },
   "20261229|east_los_angeles|san_diego_mesa|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_em4n.xml",
    "date": "2026-12-29",
    "date_label": "Dec 29",
    "key": "20261229|east_los_angeles|san_diego_mesa|1",
@@ -18935,6 +18961,7 @@
    }
   },
   "20261229|merritt|west_valley|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_i348.xml",
    "date": "2026-12-29",
    "date_label": "Dec 29",
    "key": "20261229|merritt|west_valley|1",
@@ -18962,6 +18989,17 @@
      "status": "5:30 PM PST ~"
     }
    }
+  },
+  "20261229|orange_coast|santa_barbara|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261229_i2uc.xml",
+   "date": "2026-12-29",
+   "date_label": "Dec 29",
+   "key": "20261229|orange_coast|santa_barbara|1",
+   "names": [
+    "Santa Barbara",
+    "Orange Coast"
+   ],
+   "sides": {}
   },
   "20261229|san_mateo|siskiyous|1": {
    "date": "2026-12-29",
@@ -39358,5 +39396,5 @@
    "synced": "2026-10-29T10:26:53"
   }
  },
- "updated": "2026-12-28T23:04:28"
+ "updated": "2026-12-29T22:27:21"
 }

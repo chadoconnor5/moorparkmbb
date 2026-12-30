@@ -1,6 +1,6 @@
 # Missing box scores — 2026-27
 
-Updated 2026-12-28T23:04:28
+Updated 2026-12-29T22:27:21
 
 | Date | Game | Status | Why | URL | Checks | Last checked |
 |---|---|---|---|---|---|---|
@@ -63,3 +63,7 @@ Updated 2026-12-28T23:04:28
 | 2026-12-23 | Chabot vs Merritt | PARTIAL | only Chabot posted stats; missing Merritt | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261223_8889.xml | 2 | 2026-12-28T16:02 |
 | 2026-12-23 | Diablo Valley vs Folsom Lake | PARTIAL | only Diablo Valley posted stats; missing Folsom Lake | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261223_zs20.xml | 3 | 2026-12-28T16:15 |
 | 2026-12-23 | Modesto vs Sacramento City | PARTIAL | only Modesto posted stats; missing Sacramento City | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261223_f3vs.xml | 2 | 2026-12-28T16:13 |
+| 2026-12-29 | Antelope Valley vs Cuyamaca | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-29T22:26 |
+| 2026-12-29 | East Los Angeles vs San Diego Mesa | NO_BOX | box score page has no stats yet | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261229_em4n.xml | 2 | 2026-12-29T22:27 |
+| 2026-12-29 | Lassen vs Ohlone | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-29T22:26 |
+| 2026-12-29 | San Mateo vs Siskiyous | NO_BOX | no result or box score posted | https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None, https://cccmbca.org/sports/mbkb/2026-27/schedule?teamId=None | 1 | 2026-12-29T22:26 |
