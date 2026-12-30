@@ -424,59 +424,72 @@ function hmConfStrength(D) {
       + '<td class="c">' + hmS(x[3], 1) + '</td><td class="c" style="font-weight:700;' + hmHeat((x[2] + 10) / 20, HM_C.p) + '">' + hmS(x[2], 1) + '</td></tr>').join('') + '</table>';
 }
 
-// Efficiency Landscape (EvanMiya's chart): every team at its offense (ORtg - 100) and defense (100 - DRtg), so a team's
-// net rating is the sum and each dashed line is offense + defense = the average net of the teams that reached that
-// playoff round (HOME_DATA.rounds, past seasons from the box scores)
+// Efficiency Landscape (EvanMiya's chart): every team with a net rating of 0 or better at its offense (ORtg - 100, up)
+// and defense (100 - DRtg, right), so net = the sum. EvanMiya's five areas, split where offense + defense = a past
+// playoff round's average net (HOME_DATA.rounds, from the box scores): Title Favorites from the title game teams',
+// Final Four Potential from the Final Four teams', Hit-or-Miss from the Elite Eight teams', Happy To Be Here from the
+// playoff field's (Round 1, byes included), The Rest below.
+const HM_LS_AREAS = [
+  ['The Rest', '', null, '#dbe8f6'],
+  ['Happy To Be Here', 'Playoff-level. Just make the', 'Round 1', '#eef4fb', 'playoffs, then we\u2019ll see'],
+  ['Hit-or-Miss', 'Elite Eight-level. Some make noise', 'Elite Eight', '#ffffff', 'in March, others flame out'],
+  ['Final Four Potential', 'Talented enough for a deep', 'Final Four', '#fbf4e8', 'run when playing well'],
+  ['Title Favorites', 'Net of the average team', 'Title game', '#f5e2c4', 'in the state title game']];
 function hmLandscape(D) {
-  const T = D.T.filter(t => t.ortg > 0 && t.drtg > 0), R = ((HOME_DATA && HOME_DATA.rounds) || {}).rows || [];
+  const T = D.T.filter(t => t.ortg > 0 && t.drtg > 0 && t.net_rtg >= 0), RR = ((HOME_DATA && HOME_DATA.rounds) || {}).rows || [];
   if (!T.length) return '<div class="hm-g">No ratings yet.</div>';
+  const net = nm => { const r = RR.find(x => x[0] === nm); return r ? r[1] : null; };
+  const A = HM_LS_AREAS.map(a => ({ name: a[0], s1: a[1], s2: a[4] || '', from: a[2] ? net(a[2]) : -999, fill: a[3] })).filter(a => a.from != null);
   const X = t => 100 - t.drtg, Y = t => t.ortg - 100, W = 1100, H = 620, ml = 46, mr = 14, mt = 14, mb = 42;
-  const xs = T.map(X), ys = T.map(Y), x0 = Math.floor(Math.min(...xs) - 2), x1 = Math.ceil(Math.max(...xs) + 2),
-    y0 = Math.floor(Math.min(...ys) - 2), y1 = Math.ceil(Math.max(...ys) + 2);
+  const xs = T.map(X), ys = T.map(Y), x0 = Math.floor(Math.min(...xs) - 1.5), x1 = Math.ceil(Math.max(...xs) + 1.5),
+    y0 = Math.floor(Math.min(...ys) - 1.5), y1 = Math.ceil(Math.max(...ys) + 1.5);
   const sx = v => ml + (v - x0) / (x1 - x0) * (W - ml - mr), sy = v => H - mb - (v - y0) / (y1 - y0) * (H - mt - mb);
   const P = (x, y) => sx(x).toFixed(1) + ',' + sy(y).toFixed(1);
-  const lo = x0 - 50, hi = x1 + 50, band = (a, b) => P(lo, a - lo) + ' ' + P(hi, a - hi) + ' ' + P(hi, b - hi) + ' ' + P(lo, b - lo);
-  const cols = ['#eaf2fb', '#f3f7fb', '#fbf6ee', '#fbf0e0', '#f9e7cf', '#f6dcbc', '#f2d0a6', '#eec491'];
-  const cut = [-999].concat(R.map(r => r[1])).concat([999]);
+  const lo = x0 - 60, hi = x1 + 60, band = (a, b) => P(lo, a - lo) + ' ' + P(hi, a - hi) + ' ' + P(hi, b - hi) + ' ' + P(lo, b - lo);
   let g = '<defs><clipPath id="hm-ls-clip"><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '"/></clipPath></defs><g clip-path="url(#hm-ls-clip)">';
-  for (let i = 0; i < cut.length - 1; i++) g += '<polygon points="' + band(cut[i], cut[i + 1]) + '" fill="' + cols[Math.min(i, cols.length - 1)] + '"/>';
+  A.forEach((a, i) => g += '<polygon points="' + band(a.from, i + 1 < A.length ? A[i + 1].from : 999) + '" fill="' + a.fill + '"/>');
   for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5) g += '<line x1="' + sx(v) + '" x2="' + sx(v) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="#000" stroke-opacity=".06"/>';
   for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + sy(v) + '" y2="' + sy(v) + '" stroke="#000" stroke-opacity=".06"/>';
-  // each round's line, labelled where it leaves the chart (top edge, else the right edge)
-  const ang = Math.atan2(sy(1) - sy(0), sx(-1) - sx(0)) * 180 / Math.PI;
-  let lab = '';
-  R.forEach((r, i) => {
-    const v = r[1];
-    g += '<line x1="' + sx(lo) + '" y1="' + sy(v - lo) + '" x2="' + sx(hi) + '" y2="' + sy(v - hi) + '" stroke="#5b4630" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="5 5"/>';
-    // alternate edges so neighbouring rounds' labels don't collide: even rounds at the top, odd at the right
-    const top = i % 2 === 0, ins = 1.2;
-    let lx = top ? v - (y1 - ins) : x1 - ins, ly = v - lx;
-    if (top && lx > x1 - ins) { lx = x1 - ins; ly = v - lx; }
-    if (!top && ly > y1 - ins) { ly = y1 - ins; lx = v - ly; }
-    if (lx < x0 || ly < y0) return;
-    const px = sx(lx), py = sy(ly);
-    lab += '<text x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" transform="rotate(' + (ang + 180).toFixed(1) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')" text-anchor="' + (top ? 'start' : 'end') + '" dy="-5" class="hm-ls-l">' + hmEsc(r[0]) + ' +' + v.toFixed(1) + '</text>';
+  A.slice(1).forEach(a => g += '<line x1="' + sx(lo) + '" y1="' + sy(a.from - lo) + '" x2="' + sx(hi) + '" y2="' + sy(a.from - hi) + '" stroke="#2b2b2b" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>');
+  // each area's label: on the middle of its band, where it sits farthest from the logos
+  const pts = T.map(t => [sx(X(t)), sy(Y(t))]), bw = 236, bh = 56, cmin = Math.min(...T.map(t => X(t) + Y(t))) - 3;
+  const placed = [];
+  A.forEach((a, i) => {
+    const top = i + 1 < A.length ? A[i + 1].from : Math.max(...T.map(t => X(t) + Y(t))) + 4, bot = i === 0 ? Math.max(cmin, x0 + y0) : a.from, mid = (bot + top) / 2;
+    let best = null;
+    for (let k = 0; k <= 60; k++) {
+      const x = x0 + (x1 - x0) * k / 60, y = mid - x, cx = sx(x), cy = sy(y);
+      if (cx - bw / 2 < ml + 4 || cx + bw / 2 > W - mr - 4 || cy - bh / 2 < mt + 4 || cy + bh / 2 > H - mb - 4) continue;
+      const d = Math.min(...pts.map(([px, py]) => Math.max(Math.abs(px - cx) - bw / 2, Math.abs(py - cy) - bh / 2)),
+        ...placed.map(([px, py]) => Math.max(Math.abs(px - cx) - bw, Math.abs(py - cy) - bh)));
+      if (!best || d > best[2]) best = [cx, cy, d];
+    }
+    if (!best) return;
+    placed.push(best);
+    const [cx, cy] = best, h = a.s1 ? bh : 34;
+    g += '<g class="hm-ls-area"><rect x="' + (cx - bw / 2) + '" y="' + (cy - h / 2) + '" width="' + bw + '" height="' + h + '" rx="' + (h / 2) + '" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/>'
+      + '<text x="' + cx + '" y="' + (cy - h / 2 + 22) + '" text-anchor="middle" class="hm-ls-n">' + a.name + '</text>'
+      + (a.s1 ? '<text x="' + cx + '" y="' + (cy - h / 2 + 37) + '" text-anchor="middle" class="hm-ls-s">' + a.s1 + '</text><text x="' + cx + '" y="' + (cy - h / 2 + 49) + '" text-anchor="middle" class="hm-ls-s">' + a.s2 + '</text>' : '') + '</g>';
   });
-  g += lab + '</g>';
-  // axes
+  g += '</g>';
   let ax = '';
   for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5) ax += '<text x="' + sx(v) + '" y="' + (H - mb + 15) + '" text-anchor="middle" class="hm-ls-t">' + (v > 0 ? '+' : '') + v + '</text>';
   for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) ax += '<text x="' + (ml - 6) + '" y="' + (sy(v) + 4) + '" text-anchor="end" class="hm-ls-t">' + (v > 0 ? '+' : '') + v + '</text>';
   ax += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="hm-ls-a">Defense: points per 100 possessions better than average (100 &minus; DRtg) &rarr;</text>'
     + '<text transform="translate(13 ' + ((mt + H - mb) / 2) + ') rotate(-90)" text-anchor="middle" class="hm-ls-a">Offense: ORtg &minus; 100 &rarr;</text>';
-  // teams: logos, the best last so they sit on top
   const dots = T.slice().sort((a, b) => a.net_rtg - b.net_rtg).map(t => {
-    const cx = sx(X(t)), cy = sy(Y(t)), s = 26, lg = TEAM_LOGOS[t.team];
-    const tip = '<title>' + hmEsc(t.team) + ' (' + hmEsc(t.record || '') + '): ORtg ' + t.ortg.toFixed(1) + ', DRtg ' + t.drtg.toFixed(1) + ', net ' + (t.net_rtg > 0 ? '+' : '') + t.net_rtg.toFixed(1) + '</title>';
+    const cx = sx(X(t)), cy = sy(Y(t)), s = 30, lg = TEAM_LOGOS[t.team];
+    const tip = '<title>' + hmEsc(t.team) + ' (' + hmEsc(t.record || '') + '): ORtg ' + t.ortg.toFixed(1) + ', DRtg ' + t.drtg.toFixed(1) + ', net +' + t.net_rtg.toFixed(1) + '</title>';
     return '<g class="hm-ls-p" onclick="showTeamDetail(\'' + hmQ(t.team) + '\')">' + tip
       + (lg ? '<image href="' + lg + '" x="' + (cx - s / 2).toFixed(1) + '" y="' + (cy - s / 2).toFixed(1) + '" width="' + s + '" height="' + s + '" preserveAspectRatio="xMidYMid meet"/>'
         : '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#4a86c8"/>') + '</g>';
   }).join('');
-  const rs = ((HOME_DATA && HOME_DATA.rounds) || {}).seasons || [];
-  const yrs = rs.map(k => '20' + k.slice(0, 2) + '-' + k.slice(2));
+  const rs = ((HOME_DATA && HOME_DATA.rounds) || {}).seasons || [], yrs = rs.map(k => '20' + k.slice(0, 2) + '-' + k.slice(2));
+  const cuts = A.slice(1).map(a => a.name + ' +' + a.from.toFixed(1)).join(', ');
   return '<svg class="hm-ls" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' + g + ax + dots + '</svg>'
-    + (R.length ? '<div class="hm-note">Dashed lines: the average net rating of the teams that reached each playoff round (Round 1 = the playoff field, byes included), '
-      + rs.length + ' seasons (' + yrs[0] + ' to ' + yrs[yrs.length - 1] + ', no 2019-20: no state tournament). A team on a line has that round\u2019s typical net. Hover a logo for its ratings.</div>' : '');
+    + '<div class="hm-note">Teams with a net rating of 0 or better. The areas start at the average net of past playoff teams: '
+    + 'Happy To Be Here at the playoff field\u2019s, Hit-or-Miss at the Elite Eight\u2019s, Final Four Potential at the Final Four\u2019s, Title Favorites at the title game\u2019s ('
+    + cuts + (rs.length ? '; ' + rs.length + ' seasons, ' + yrs[0] + ' to ' + yrs[yrs.length - 1] + ', no 2019-20' : '') + '). Hover a logo for its ratings.</div>';
 }
 
 function hmStrips(D) {
@@ -522,7 +535,7 @@ function renderHome() {
 @container (max-width:470px){.hm-tn{display:none}}
 .hm-sys td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}.hm-sys th{font-size:10px}.hm-rw td{white-space:normal}.hm-rw td:last-child{font-size:12px}
 .hm-lg{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:5px;display:inline-block}
-.hm-ls{width:100%;height:auto;display:block}.hm-ls-p{cursor:pointer}.hm-ls-p:hover image{filter:drop-shadow(0 0 3px #000)}.hm-ls-l{font-size:12px;font-weight:700;fill:#5b4630}.hm-ls-t{font-size:12px;fill:#6b7885}.hm-ls-a{font-size:13px;font-weight:600;fill:#3d4a57}
+.hm-ls{width:100%;height:auto;display:block}.hm-ls-p{cursor:pointer}.hm-ls-p:hover image{filter:drop-shadow(0 0 3px #000)}.hm-ls-n{font-size:19px;font-style:italic;font-weight:600;fill:#111;font-family:Georgia,'Times New Roman',serif}.hm-ls-s{font-size:11px;fill:#333}.hm-ls-t{font-size:12px;fill:#6b7885}.hm-ls-a{font-size:13px;font-weight:600;fill:#3d4a57}
 .hm-g{color:#7a8794;font-size:11px}.hm-note{color:#7a8794;font-size:11px;margin-top:6px}
 .hm-hi{background:#cdebd6}.hm-lo{background:#f6d2d2}
 .hm-srt{cursor:pointer;text-decoration:underline dotted}.hm-srt.on{color:#1d2733}

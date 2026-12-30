@@ -1355,3 +1355,8 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   game the day before); Round 1 = the playoff field with the byes; each season's average weighted the same; seasons
   without a full Elite Eight in the boxes and 2019-20 left out. 2016-17 to 2025-26 (8 seasons): Round 1 +7.6,
   Round 2 +10.2, Regional final +13.0, Elite Eight +16.0, Final Four +19.3, Title game +21.9, Champion +23.1.
+- Efficiency Landscape, same day (the user: EvanMiya's areas, not the rounds; nobody below 0.0 net): only teams with
+  net >= 0, the axes fit to them. EvanMiya's five areas (HM_LS_AREAS) split at past playoff averages: Happy To Be Here
+  from Round 1 (+7.6), Hit-or-Miss from the Elite Eight (+16.0), Final Four Potential from the Final Four (+19.3),
+  Title Favorites from the title game (+21.9), The Rest below. Each area's rounded label sits on its band's middle
+  where it's farthest from the logos.
