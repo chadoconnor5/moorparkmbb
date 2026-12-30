@@ -1433,7 +1433,7 @@ table.sumt{table-layout:fixed}table.sumt.runt{table-layout:auto}.sumt col.sumt-l
 <div id="toasts"></div>
 <script>
 'use strict';
-const VERSION = 'v2026.12.29.8';
+const VERSION = 'v2026.12.30.1';
 const LS_GAMES = 'pt2_games', LS_CUR = 'pt2_cur', LS_ROSTER = 'pl_roster';
 const FULL_TOS = 4, S30_TOS = 2;            // per team, per game (as the game tracker); +1 thirty-second per overtime
 
@@ -7605,6 +7605,26 @@ function editDist(a, b) {
   return prev[b.length];
 }
 const SH3 = { K: 300, LG: 32.4, FT_K: 30, FT_LG: 68.8, FT_W: 0.3, HI: 33.5, LO: 30.9, MIN_A: 15, FULL_G: 28, MIN_CALL: 10, FLOOR: 18 };   // export_ratings.SH3
+/* Floor general (12/30, export_ratings.floor_general_of): of the team's players over half its games (10 at most) with 20%+
+   %Poss, a 20+ assist rate and 1.2+ assists a turnover, the best floor-general score (rank.comp.floor_gen); without real
+   minutes, 20%+ estimated usage and 3.5+ apg, the most assists a game. Nobody passes: no floor general. */
+const __fgCache = new WeakMap();   // beside the table, never in it (team files are stored)
+function floorGeneralOf(table) {
+  if (__fgCache.has(table)) return __fgCache.get(table);
+  const rows = table.rows || [], games = Math.max(0, ...rows.map(r => r.gp || 0)), minG = Math.min(10, Math.max(3, Math.ceil(games / 2)));
+  const at = r => r.topg ? r.apg / r.topg : (r.apg ? 99 : 0);
+  const el = rows.filter(r => (r.gp || 0) >= minG && (r.apg || 0) > 0 && at(r) >= 1.2);
+  const comp = r => ((r.rank || {}).comp || {}).floor_gen;
+  const adv = el.filter(r => r.usage_pct != null && r.usage_pct >= 20 && (r.ast_rate || 0) >= 20 && comp(r) != null);
+  let pick = null;
+  if (adv.length) pick = adv.reduce((a, b) => comp(b) > comp(a) ? b : a);
+  else if (!el.some(r => r.usage_pct != null)) {
+    const low = el.filter(r => (r.usg_est || 0) >= 20 && r.apg >= 3.5);
+    if (low.length) pick = low.reduce((a, b) => b.apg > a.apg || (b.apg === a.apg && at(b) > at(a)) ? b : a);
+  }
+  __fgCache.set(table, pick);
+  return pick;
+}
 function autoLabels(g, t, id) {
   let q = null; try { q = flPlayer(g, t, id); } catch (e) {}
   const { R, F } = autoRow(g, t, id), tot = (F && F.table && F.table.rankOf) || {}, rk = (R && R.rank) || {};
@@ -7746,9 +7766,12 @@ function autoLabels(g, t, id) {
   // in the why line; the assist rate (per minute) still decides (export_ratings: the assist share is a style, not a level).
   const SA = R.sa, secure = SA ? SA.atp > 30 : null;
   const saW = SA ? ` · Synergy: assists ${f1(SA.ast)}% of his possessions + assists (${ordinal(SA.pct)} pctile), Ast/TO ${(+SA.at).toFixed(2)}` + (SA.asof ? ` · as of ${mdy(SA.asof)}` : '') : '';
-  if (hasC ? cut('floor_gen') && top('ast_rate', AUTO_CUT.top) && secure !== false : top('ast_rate', 0.10) && (SA ? secure : !bot('tov_pct', 0.30))) add('Floor general', `ARate ${f1(R.ast_rate)} · TORate ${f1(R.tov_pct)} · ${f1(usg)}% of possessions` + saW);
+  // Floor general (12/30, export_ratings.floor_general_of): one a team at most, its best playmaker of its 20%+ %Poss players
+  const fg = R && F && F.table ? floorGeneralOf(F.table) : null, atW = R && R.topg && R.apg != null ? ` · Ast/TO ${(R.apg / R.topg).toFixed(2)}` : '';
+  if (fg && fg === R) add('Floor general', R.ast_rate != null
+    ? `ARate ${f1(R.ast_rate)}${atW} · ${f1(R.usage_pct)}% of possessions · his team's best playmaker of its 20%+ %Poss players` + saW
+    : `${f1(R.apg)} apg${atW} · usage ${f1(R.usg_est)}% (est.) · his team's best playmaker of its 20%+ usage players` + saW);
   else if (top('ast_rate', AUTO_CUT.top)) add('Passer', `ARate ${f1(R.ast_rate)}` + saW);
-  else if (rk.ast_rate == null && bTop('apg', 0.10) && (SA ? secure : !bTop('tor', 0.30))) add('Floor general', `${f1(R.apg)} apg · ${f1(R.topg)} TO/g` + saW);
   else if (rk.ast_rate == null && bTop('apg', AUTO_CUT.top)) add('Passer', `${f1(R.apg)} apg` + saW);
   // DEFENSE.
   // Ball hawk: Stl% with STL/100 (the ball_hawk composite) when the file has it; else Stl% alone.
@@ -7825,7 +7848,7 @@ const LABEL_GUIDE = [
     ['Rebounder', 'Defensive rebound % top 20%.'],
     ['Off. rebounder', 'Offensive rebound % top 20%.']]],
   ['Ball', [
-    ['Floor general', 'Top 10% on assist rate, ball security and %Poss together (and a top-20% assist rate). With Synergy, ball security is its Ast/TO (not bottom 30%).'],
+    ['Floor general', 'One a team at most: of its players with 20%+ %Poss, a 20+ assist rate and 1.2+ assists a turnover (3.5+ apg where minutes aren\'t real), the best on assists, Ast/TO and %Poss together. Nobody qualifies: the team has none.'],
     ['Passer', 'Assist rate top 20%.'],
     ['Non-passer', 'Assist rate bottom 10%.'],
     ['TO-prone', 'Turnover rate bottom 20%.']]],

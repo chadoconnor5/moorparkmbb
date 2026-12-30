@@ -727,29 +727,35 @@ def _jround(x):   # JavaScript's Math.round (halves up), so the cuts land where 
     return math.floor(x + 0.5)
 
 
-FG_POSS = 20   # Floor general: 20%+ of his team's possessions (%Poss; the estimated usage where minutes aren't real)
+# Floor general (12/30, the user): 20%+ of his team's possessions (%Poss; the estimated usage where minutes aren't real),
+# a 20+ assist rate (3.5+ assists a game where minutes aren't real) and 1.2+ assists a turnover
+FG_POSS, FG_ARATE, FG_APG, FG_AT = 20, 20, 3.5, 1.2
+_FG_CACHE = {}
 
 
 def floor_general_of(table):
     """The team's floor general (12/30, the user): of its players with 20%+ %Poss over half its games (10 at most), the
     best floor-general score (COMPOSITES: assist rate, box Ast/TO, %Poss as state percentiles); on a team without real
-    minutes, the most assists a game of its 20%+ estimated-usage players (then Ast/TO). Nobody at 20%: no floor general."""
-    if "_fg" in table:
-        return table["_fg"]
+    minutes, the most assists a game of its 20%+ estimated-usage players (then Ast/TO). Each needs a 20+ assist rate
+    (3.5+ apg without minutes) and 1.2+ assists a turnover. Nobody passes: no floor general (a fact worth scouting)."""
+    hit = _FG_CACHE.get(id(table))
+    if hit and hit[0] is table:          # kept beside the table, never in it (the table is written to the team file)
+        return hit[1]
     rows = table.get("rows") or []
     games = max([r.get("gp") or 0 for r in rows] or [0])
     minG = min(10, max(3, math.ceil(games / 2)))
-    el = [r for r in rows if (r.get("gp") or 0) >= minG and (r.get("apg") or 0) > 0]
+    at = lambda r: r["apg"] / r["topg"] if r.get("topg") else (99 if r.get("apg") else 0)
+    el = [r for r in rows if (r.get("gp") or 0) >= minG and (r.get("apg") or 0) > 0 and at(r) >= FG_AT]
     pick = None
     adv = [r for r in el if r.get("usage_pct") is not None and r["usage_pct"] >= FG_POSS
-           and ((r.get("rank") or {}).get("comp") or {}).get("floor_gen") is not None]
+           and (r.get("ast_rate") or 0) >= FG_ARATE and ((r.get("rank") or {}).get("comp") or {}).get("floor_gen") is not None]
     if adv:
         pick = max(adv, key=lambda r: r["rank"]["comp"]["floor_gen"])
     elif not any(r.get("usage_pct") is not None for r in el):
-        low = [r for r in el if (r.get("usg_est") or 0) >= FG_POSS]
+        low = [r for r in el if (r.get("usg_est") or 0) >= FG_POSS and r["apg"] >= FG_APG]
         if low:
             pick = max(low, key=lambda r: (r["apg"], r["apg"] / max(r.get("topg") or 0, 0.3)))
-    table["_fg"] = pick
+    _FG_CACHE[id(table)] = (table, pick)
     return pick
 
 

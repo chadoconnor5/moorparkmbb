@@ -1395,3 +1395,10 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   12/30 also (the user): 12 more player chart suggestions: Box OBPR vs DBPR, AST% vs Usg%, OR% vs DR%, 3PA Rate vs
   FT Rate, STL% vs FC/40, ORtg vs DRtg, Min% vs Box BPR, Shot% vs AST%, BLK% vs DR%, FD/40 vs FT%, Pts/40 vs TS%,
   TO% vs Usg% (CHART_PRESETS; both option lists).
+- Floor general label (12/30/2026, the user): one a team at most (export_ratings.floor_general_of; the tracker's
+  floorGeneralOf, same rule). Of the team's players over half its games (10 at most) with 20%+ %Poss, a 20+ assist
+  rate and 1.2+ assists a turnover (box APG / TO/G), the best floor_gen composite (assist rate 45, box Ast/TO 25, %Poss
+  30, as state percentiles). Teams without real minutes: 20%+ estimated usage (usg_est) and 3.5+ apg, the most assists
+  a game. Nobody passes: the team has no floor general (12/30: 41 of 99 teams have one). Was: top 10% statewide on
+  assist rate 60 / TO rate 25 / %Poss 15, so 15%-usage passers got it and per-game assists alone decided low-info teams.
+  Passer is unchanged (top 20% assist rate). Tracker v2026.12.30.1.
