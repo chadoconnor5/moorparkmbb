@@ -554,10 +554,14 @@ function renderHome() {
   const el = document.getElementById('home-view'); if (!el) return;
   if (HM.built) { hmFitGames(); return; }
   let D; try { D = hmData(); } catch (e) { el.innerHTML = '<div class="hm-g" style="padding:20px">Home could not load: ' + hmEsc(e.message) + '</div>'; return; }
+  // the Efficiency Landscape is off Home (12/30): only at index.html#landscape, rebuilt with the page every build
+  if (location.hash === '#landscape') {
+    el.innerHTML = '<div class="hm-sec">' + hmCard('Efficiency Landscape', hmLandscape(D), "showView('team')", 'o') + '</div>';
+    return;
+  }
   const gw = hmGotw(D);
   const sec = (cls, ...c) => '<div class="hm-sec ' + cls + '">' + c.join('') + '</div>';
   el.innerHTML = sec('', hmCard('Top 10 Teams', hmTop10(D), "showView('team')", 'o'), hmCard('KenPom vs Torvik vs EvanMiya', hmSystems(D), hmMiscTab('trank', 'T-Rank'), 'o'), hmCard('Last Night', hmLastNight(D), "showView('fanmatch')", 't'))
-    + sec('', hmCard('Efficiency Landscape', hmLandscape(D), "showView('team')", 'o'))
     + hmTeamTiles(D) + hmStreaks(D) + gw.html + hmUpcoming(D, gw.id)
     + sec('hm-wide1', hmCard('Top 10 Players', hmPlayers(D), 'hmOpenAdv()', 'b'), hmCard('Regional Award Races', hmAwards(D), 'hmOpenAwards()', 'b'), hmCard('Conference Standings', hmStandings(D), hmMiscTab('conf', 'Conferences'), 'p'))
     + hmPlayerTiles(D) + hmStrips(D)

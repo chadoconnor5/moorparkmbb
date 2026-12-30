@@ -1371,3 +1371,6 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   team_metrics carries the advanced file's sos (HB: higher = tougher); the words by state rank: top 15% one of the
   toughest, 35% tougher-than-average, 65% average, 85% softer-than-average, else one of the softest. Left out when the
   team has no SOS yet (0).
+- Efficiency Landscape off Home (12/30/2026, the user): the card is gone from Home; the chart, its data
+  (HOME_DATA.rounds) and Download image stay, built into index.html every rebuild (so every scrape), at
+  index.html#landscape only (renderHome draws just that card for the hash; no link to it).
