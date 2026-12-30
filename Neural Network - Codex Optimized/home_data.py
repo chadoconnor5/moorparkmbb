@@ -138,11 +138,12 @@ def _record_watch(rb):
     alltime, now = rb["state"].get("all") or {}, rb["state"].get(cur) or {}
     out = []
     for k in RECW_CATS:
-        rows = now.get(k) or []
-        if not rows:
-            continue
         ind = k.startswith("i")
         si = 3 if ind else 2                    # the season's column in a row
+        # the leader must qualify for the all-time list (the season's own list pro-rates its minimums early on)
+        rows = [r for r in alltime.get(k) or [] if r[si] == cur] if k in alltime else now.get(k) or []
+        if not rows:
+            continue
         past = [r for r in alltime.get(k) or [] if r[si] != cur]
         if not past:
             continue

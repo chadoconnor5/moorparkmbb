@@ -1374,3 +1374,11 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
 - Efficiency Landscape off Home (12/30/2026, the user): the card is gone from Home; the chart, its data
   (HOME_DATA.rounds) and Download image stay, built into index.html every rebuild (so every scrape), at
   index.html#landscape only (renderHome draws just that card for the hash; no link to it).
+- Record Watch / record book shooting % (12/30/2026, the user: Ethan Wasem, 14-21 from three in 3 games, was "New #1"):
+  FG% / 3P% / FT% lists now also need half the team's games (like the per-game lists), and Home's Record Watch takes
+  its leader only from players who qualify for the all-time list (the season's own list pro-rates its minimums).
+- Box score header (12/30/2026, the user): each team's record going into the game and right after it, under its logo
+  (renderBoxScore: games before the box's date from __seasonGames, plus this result); frozen at that game.
+- Back buttons (12/30/2026, the user): the player page and team page go back to the page they were opened from,
+  Home / Charts / Keys / a player page included, at the same scroll spot (playerReturnViewId + playerReturnY;
+  prevView + prevY, tdBack()). The team page's "Back to Leaderboard" is now "Back".

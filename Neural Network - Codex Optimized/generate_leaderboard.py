@@ -9222,6 +9222,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     .bx-head {{ display:flex;align-items:center;justify-content:center;gap:24px; }}
     .bx-hmid {{ min-width:0; }}
     .bx-logo {{ width:64px;height:64px;object-fit:contain;flex:none; }}
+    .bx-side {{ display:flex;flex-direction:column;align-items:center;flex:none; }}
+    .bx-rec {{ font-size:0.72rem;color:#444;line-height:1.3;text-align:center;white-space:nowrap;margin-top:3px; }}
     @media (max-width:600px) {{ .bx-logo {{ width:40px;height:40px; }} .bx-head {{ gap:10px; }} }}
     .bx-label {{ text-align:center;font-size:0.8rem;font-weight:700;color:#000;margin-bottom:10px; }}
     .bx-table-wrap {{ overflow-x:auto;margin-bottom:14px; }}
@@ -9267,11 +9269,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   </style>
   <div class="bx-card">
     <div style="display:flex;justify-content:flex-end"><button class="bx-close" onclick="closeBoxScore()">&#x2715; Close</button></div>
-    <div class="bx-head"><img class="bx-logo" id="bx-logo-w" alt=""><div class="bx-hmid">
+    <div class="bx-head"><div class="bx-side"><img class="bx-logo" id="bx-logo-w" alt=""><div class="bx-rec" id="bx-rec-w"></div></div><div class="bx-hmid">
     <div class="bx-title" id="bx-title"></div>
     <div class="bx-date" id="bx-date"></div>
     <div class="bx-loc" id="bx-loc"></div>
-    </div><img class="bx-logo" id="bx-logo-l" alt=""></div>
+    </div><div class="bx-side"><img class="bx-logo" id="bx-logo-l" alt=""><div class="bx-rec" id="bx-rec-l"></div></div></div>
     <div class="bx-label">Advanced Stats Box Score</div>
     <div id="bx-content"></div>
     <div class="bx-poss" id="bx-poss"></div>
@@ -9946,6 +9948,18 @@ function renderBoxScore(g, keepPeriod) {{
     im.style.visibility = src ? 'visible' : 'hidden';
     if (src) im.src = src; else im.removeAttribute('src');
     im.onerror = () => {{ im.style.visibility = 'hidden'; }};
+  }});
+  // each team's record going into this game and right after it (frozen at this game, whenever it's opened)
+  const __dk = d => {{ const [m, dd, y] = String(d).split('/').map(Number); return (y || 0) * 10000 + (m || 0) * 100 + (dd || 0); }};
+  [['bx-rec-w', w, true], ['bx-rec-l', l, false]].forEach(([id, tm, won]) => {{
+    const el = document.getElementById(id), t = activeFullTeamData().find(d => d.team === tm);
+    if (!t || !g.d || sc[w] == null || sc[w] === sc[l]) {{ el.innerHTML = ''; return; }}
+    let W = 0, L = 0;
+    __seasonGames(t).forEach(gr => {{
+      if (__dk(gr.date) >= __dk(g.d)) return;
+      if (gr.result === 'W') W++; else if (gr.result === 'L') L++;
+    }});
+    el.innerHTML = 'Before: ' + W + '-' + L + '<br>After: ' + (W + (won ? 1 : 0)) + '-' + (L + (won ? 0 : 1));
   }});
   const __fmB = ((typeof activeStorylines === 'function' && activeStorylines()) || {{}}).fanmatch_games || [];
   const fmg = __fmB.find(x => x.date === g.d && ((x.winner === w && x.loser === l) || (x.winner === l && x.loser === w)));
@@ -13282,8 +13296,18 @@ document.addEventListener('click', function(e) {{
 }});
 
 // --- Team Detail View ---
-let prevView = 'individual';
+let prevView = 'individual', prevY = 0;
 let currentTeam = null;
+function tdBack() {{
+  const y = prevY || 0;
+  if (prevView === 'player' && playerProfileCtx) {{
+    document.getElementById('team-detail-view').style.display = 'none';
+    ensureRosters(activeSeason, () => ensureBoxes(activeSeason, () => {{ renderPlayerProfile(); window.scrollTo(0, y); }}));
+    return;
+  }}
+  showView(prevView === 'player' ? 'home' : prevView);
+  window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 60);
+}}
 
 function showTeamDetail(teamName) {{
   // Find team data
@@ -13299,8 +13323,14 @@ function showTeamDetail(teamName) {{
 }}
 
 function showTeamDetail_inner(t, teamName) {{
-  // Remember current view to return to
-  if (document.getElementById('individual-view').style.display !== 'none') prevView = 'individual';
+  // Remember the page to return to (12/30: Home, Charts, Keys and player pages too) and where it was scrolled
+  const __vis = id => {{ const e = document.getElementById(id); return e && e.style.display !== 'none'; }};
+  if (!__vis('team-detail-view')) prevY = window.scrollY || 0;
+  if (__vis('home-view')) prevView = 'home';
+  else if (__vis('player-view')) prevView = 'player';
+  else if (__vis('charts-view')) prevView = 'charts';
+  else if (__vis('keys-view')) prevView = 'keys';
+  else if (document.getElementById('individual-view').style.display !== 'none') prevView = 'individual';
   else if (
     document.getElementById('team-view').style.display !== 'none' ||
     document.getElementById('team-defense-view').style.display !== 'none' ||
@@ -13315,6 +13345,7 @@ function showTeamDetail_inner(t, teamName) {{
   else if (document.getElementById('fanmatch-view').style.display !== 'none') prevView = 'fanmatch';
 
   // Hide everything
+  ['home-view', 'player-view', 'charts-view', 'keys-view'].forEach(id => {{ const e = document.getElementById(id); if (e) e.style.display = 'none'; }});
   document.getElementById('individual-view').style.display = 'none';
   document.getElementById('team-view').style.display = 'none';
   document.getElementById('team-defense-view').style.display = 'none';
@@ -14622,10 +14653,10 @@ function renderLineups(teamName, keepView) {{
    from per-game box data and run through the same formulas the season
    pipeline uses (Oliver ORtg/DRtg, usage, rates), so a tier line is
    methodologically identical to a season line. */
-let playerReturnViewId = null;
+let playerReturnViewId = null, playerReturnY = 0;
 let playerProfileCtx = null;
 let playerTrendN = 5;
-const __PP_VIEWS = ['individual-view', 'team-view', 'charts-view', 'universe-view',
+const __PP_VIEWS = ['home-view', 'individual-view', 'team-view', 'charts-view', 'universe-view',
   'team-detail-view', 'storylines-view', 'fanmatch-view', 'gameplan-view',
   'minmatrix-view', 'teamstats-view', 'lineups-view', 'keys-view', 'team-defense-view', 'team-basic-view',
   'team-basic-defense-view', 'team-adv-offense-view', 'team-adv-defense-view'];
@@ -14645,7 +14676,7 @@ function showPlayerProfile(name, school) {{
     const el = document.getElementById(id);
     return el && el.style.display !== 'none';
   }});
-  if (visible) playerReturnViewId = visible;
+  if (visible) {{ playerReturnViewId = visible; playerReturnY = window.scrollY || 0; }}
   closeBoxScore();
   ensureRosters(activeSeason, () => ensureBoxes(activeSeason, () => renderPlayerProfile()));
 }}
@@ -14653,11 +14684,15 @@ function showPlayerProfile(name, school) {{
 function closePlayerProfile() {{
   document.getElementById('player-view').style.display = 'none';
   const back = playerReturnViewId || 'individual-view';
-  const el = document.getElementById(back);
-  if (el) el.style.display = 'block';
-  // One player, one season: the season toggle returns with the main views
-  document.getElementById('season-toggle').style.display =
-    (back === 'individual-view' || back === 'team-view') ? 'flex' : 'none';
+  if (back === 'home-view') showView('home');   // Home's own header state
+  else {{
+    const el = document.getElementById(back);
+    if (el) el.style.display = 'block';
+    // One player, one season: the season toggle returns with the main views
+    document.getElementById('season-toggle').style.display =
+      (back === 'individual-view' || back === 'team-view' || back === 'team-detail-view') ? 'flex' : 'none';
+  }}
+  const y = playerReturnY || 0; window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 60);
 }}
 
 function ppSetTrend(n) {{
@@ -16124,7 +16159,7 @@ function buildTeamDetail(t) {{
   const dataThruHtml = lastGameDate ? `<div style="text-align:center;color:#aaa;font-size:0.82rem;margin-top:8px">Data through games of ${{lastGameDate}}</div>` : '';
 
   return `
-    <span class="td-back" onclick="showView('${{prevView}}')">← Back to Leaderboard</span>
+    <span class="td-back" onclick="tdBack()">← Back</span>
     <div class="td-header">
       ${{teamLogoHtml(t.team)}}
       <div class="td-rank">#${{ranks.net_rtg}} NET RTG</div>

@@ -319,6 +319,8 @@ def build():
                 if not ps[a]:
                     continue
                 v, r2 = round(100 * ps[m] / ps[a], 1), row + [f"{ps[m]}-{ps[a]}"]
+                if not half:                               # half the team's games, like the per-game lists
+                    continue
                 if ps[a] >= max(need / 2, need * tg / FULL_G):
                     put("ipct_" + lab, tm, season, v, r2)
                 elif ps[a] >= max(10, need * tg / FULL_G):
