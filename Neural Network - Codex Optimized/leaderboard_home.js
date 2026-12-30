@@ -35,6 +35,42 @@ function hmTile(cls, icon, lab, inner, cycId) {
   return '<div class="hm-tile ' + cls + '"><div class="hm-ti">' + icon + '</div><div class="hm-tb"><div class="hm-hct">' + lab + '</div>' + inner + '</div>'
     + (cycId ? '<div class="hm-tcy" id="hm-' + cycId + '-c"><button onclick="hmStep(\'' + cycId + '\',-1)">&lsaquo;</button><button onclick="hmStep(\'' + cycId + '\',1)">&rsaquo;</button></div>' : '') + '</div>';
 }
+// See all -> Individual Stats, Advanced, on a stat (Stat Leaders' card), else the one Top 10 Players is sorted by
+function hmOpenAdv(cat) {
+  showView('individual');
+  const m = document.getElementById('ind-mode-select');
+  if (m) m.value = 'advanced';
+  onIndModeChange('advanced');
+  switchIndCat(cat || { porp: 'porp', bpm: 'bpm2', box_bpr: 'bpr' }[HM.pSort] || 'porp');
+  window.scrollTo(0, 0);
+}
+// See all -> Hall of Fame, Awards, this season's races (the frame loads its data first)
+function hmOpenAwards() {
+  openHof();
+  let n = 0;
+  const go = () => {
+    const f = document.getElementById('hof-frame'), d = f && f.contentDocument;
+    const b = d && d.querySelector('.vw button[data-v="awards"]');
+    if (!b || d.getElementById('hf-loading')) { if (++n < 100) setTimeout(go, 100); return; }
+    b.click();
+    const sel = d.getElementById('aseason'), want = activeSeason;
+    if (sel && [...sel.options].some(o => o.value === want)) { sel.value = want; sel.onchange && sel.onchange(); }
+  };
+  go();
+}
+// See all -> Team Stats on the table that has Team Leaders' stat, sorted so the card's #1 team is on top
+function hmOpenTeamStat() {
+  const [k, top] = HM.tl || [];
+  const mode = { tpa_pct: 'adv_offense', ast_pct: 'adv_offense', tempo: 'advanced', luck: 'advanced' }[k] || 'four_factors';
+  showView('team');
+  onTeamModeChange(mode);
+  window.scrollTo(0, 0);
+  const th = [...document.querySelectorAll('th[data-col="' + k + '"]')].find(t => t.offsetParent);
+  if (!th) return;
+  const first = () => { const b = th.closest('table').tBodies[0], r = b && b.rows[0]; return r ? r.textContent : ''; };
+  th.click();
+  if (top && !first().includes(top)) th.click();
+}
 function hmMiscTab(id, label) { return "showView('storylines');slSwitchTab('" + id + "','" + label + "')"; }
 function hmPosOpts() {
   return '<option value="">All positions</option><option value="G">Guards</option><option value="W">Wings</option><option value="B">Bigs</option><option disabled>──────</option>'
@@ -196,9 +232,9 @@ function hmPlayers(D) {
     const mx = r.length ? r[0][k] : 1, mn = r.length ? r[r.length - 1][k] : 0;
     const hd = (key, l) => '<th class="hm-srt' + (k === key ? ' on' : '') + '" onclick="HM.pSort=\'' + key + '\';hmStep(\'pl\',0)">' + l + (k === key ? ' &#9660;' : '') + '</th>';
     const cell = (p, key, d) => '<td class="c"' + (k === key ? ' style="' + hmHeat(mx === mn ? 1 : (p[key] - mn) / (mx - mn), HM_C.b) + ';font-weight:700"' : '') + '>' + hmF(p[key], d) + '</td>';
-    document.getElementById('hm-pt').innerHTML = r.length ? '<tr><th>#</th><th>Player</th><th>Pos</th><th>Team</th><th>%Poss</th>' + hd('porp', 'PRPG!') + hd('bpm', 'BPM') + hd('bpr', 'BPR') + '</tr>'
+    document.getElementById('hm-pt').innerHTML = r.length ? '<tr><th>#</th><th>Player</th><th>Pos</th><th>Team</th><th>%Poss</th>' + hd('porp', 'PRPG!') + hd('bpm', 'BPM') + hd('box_bpr', 'BPR') + '</tr>'
       + r.map((p, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + hmPlayer(p.name, p.school) + '</td><td class="c">' + hmEsc(p.pos || '') + '</td><td title="' + hmEsc(p.school) + '">' + hmLg(p.school) + '<span class="hm-tn">' + hmEsc(p.school) + '</span></td><td class="c">' + hmF(p.usage_pct, 1) + '</td>'
-        + cell(p, 'porp', 2) + cell(p, 'bpm', 1) + cell(p, 'bpr', 2) + '</tr>').join('') : '<tr><td class="hm-g">No qualified players.</td></tr>';
+        + cell(p, 'porp', 2) + cell(p, 'bpm', 1) + cell(p, 'box_bpr', 2) + '</tr>').join('') : '<tr><td class="hm-g">No qualified players.</td></tr>';
   });
   return '<div class="hm-flt">%Poss band: <select id="hm-pb" onchange="hmStep(\'pl\',0)">' + hmBandOpts() + '</select> Position: <select id="hm-pp" onchange="hmStep(\'pl\',0)">' + hmPosOpts() + '</select> <span class="hm-g">Click PRPG!, BPM or BPR to rank by it. 30%+ of minutes.</span></div><table class="hm-t" id="hm-pt"></table>';
 }
@@ -290,6 +326,7 @@ function hmStatLeaders(D) {
   hmCycler('sl', () => SC.length, i => {
     if (i < 0) return;
     const [t, k, lab, f, low, nt] = SC[i], b = +document.getElementById('hm-sb').value, ps = document.getElementById('hm-sp').value;
+    HM.sl = k;
     document.getElementById('hm-sl-h').textContent = t + ' (' + (i + 1) + '/' + SC.length + ')';
     const r = AP.filter(p => p[k] != null && (!f || f(p)) && hmPosOk(p, ps) && hmBandOk(p.usage_pct, b)).sort((x, y) => low ? x[k] - y[k] : y[k] - x[k]).slice(0, 10);
     document.getElementById('hm-sl-n').textContent = 'Qualifies: ' + (nt || '30%+ of minutes');
@@ -311,6 +348,7 @@ function hmTeamLeaders(D) {
     const [t, k, lab, low] = TC[i];
     document.getElementById('hm-tl-h').textContent = t + ' (' + (i + 1) + '/' + TC.length + ')';
     const r = D.T.filter(x => x[k] != null).sort((a, b) => low ? a[k] - b[k] : b[k] - a[k]).slice(0, 10), v = r.map(x => x[k]), mx = Math.max(...v), mn = Math.min(...v);
+    HM.tl = [k, r.length ? r[0].team : ''];
     document.getElementById('hm-tl-t').innerHTML = '<tr><th>#</th><th>Team</th><th>' + lab + '</th></tr>' + r.map((x, j) =>
       '<tr><td class="c">' + (j + 1) + '</td><td>' + hmTeam(x.team) + ' <span class="hm-g">' + hmEsc(x.record) + '</span></td><td class="c" style="font-weight:700;' + hmHeat(mx === mn ? 1 : (low ? mx - x[k] : x[k] - mn) / (mx - mn), HM_C.o) + '">'
       + (k === 'luck' ? hmS(x[k], 3) : hmF(x[k], 1)) + '</td></tr>').join('');
@@ -362,9 +400,9 @@ function renderHome() {
   const sec = (cls, ...c) => '<div class="hm-sec ' + cls + '">' + c.join('') + '</div>';
   el.innerHTML = sec('', hmCard('Top 10 Teams', hmTop10(D), "showView('team')", 'o'), hmCard('KenPom vs Torvik vs EvanMiya', hmSystems(D), hmMiscTab('trank', 'T-Rank'), 'o'), hmCard('Last Night', hmLastNight(D), "showView('fanmatch')", 't'))
     + hmTeamTiles(D) + hmStreaks(D) + gw.html + hmUpcoming(D, gw.id)
-    + sec('hm-wide1', hmCard('Top 10 Players', hmPlayers(D), "showView('individual')", 'b'), hmCard('Regional Award Races', hmAwards(D), "showView('individual')", 'b'), hmCard('Conference Standings', hmStandings(D), hmMiscTab('conf', 'Conferences'), 'p'))
+    + sec('hm-wide1', hmCard('Top 10 Players', hmPlayers(D), 'hmOpenAdv()', 'b'), hmCard('Regional Award Races', hmAwards(D), 'hmOpenAwards()', 'b'), hmCard('Conference Standings', hmStandings(D), hmMiscTab('conf', 'Conferences'), 'p'))
     + hmPlayerTiles(D) + hmStrips(D)
-    + sec('', hmCard('Stat Leaders', hmStatLeaders(D), "showView('individual')", 'b'), hmCard('Team Leaders', hmTeamLeaders(D), "showView('team')", 'o'), hmCard('Record Watch', hmRecordWatch(), hmMiscTab('records', 'Records'), 'g'))
+    + sec('', hmCard('Stat Leaders', hmStatLeaders(D), 'hmOpenAdv(HM.sl)', 'b'), hmCard('Team Leaders', hmTeamLeaders(D), 'hmOpenTeamStat()', 'o'), hmCard('Record Watch', hmRecordWatch(), hmMiscTab('records', 'Records'), 'g'))
     + sec('', hmCard('Top Resumes', hmResumes(D), hmMiscTab('wab', 'WAB'), 'g'), hmCard('Toughest Schedules', hmSchedules(D), "showView('team')", 'g'), hmCard('Conference Strength', hmConfStrength(D), hmMiscTab('conf', 'Conferences'), 'p'));
   Object.keys(HM.st).forEach(id => hmStep(id, 0));
   HM.built = true;
@@ -414,7 +452,7 @@ function renderHome() {
 .hm-skg{width:30px;height:30px;object-fit:contain;display:block;margin:0 auto 3px}
 .hm-fd{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 1px}.hm-fd.W{background:#3ca05f}.hm-fd.L{background:#d05050}
 .hm-gwb{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;padding:6px 8px;align-items:center}
-.hm-gws.r{text-align:right}.hm-gws.r .hm-gwr{justify-content:flex-end}
+.hm-gws{text-align:center}.hm-gws .hm-gwr{justify-content:center}.hm-gws .hm-gwl{display:block;margin:0 auto}
 .hm-gwl{width:56px;height:56px;object-fit:contain}.hm-gwn{font-size:22px;font-weight:800;margin:4px 0 2px}.hm-gwn a{color:inherit;text-decoration:none}
 .hm-gwr{display:flex;gap:12px;margin-top:6px;font-size:12px;color:#4a5866}.hm-gwp{margin-top:8px;font-size:12px}
 .hm-gwm{text-align:center}.hm-gwsc{display:flex;justify-content:center;align-items:center;gap:18px;font-size:40px;font-weight:800;margin:4px 0 8px}
@@ -430,7 +468,7 @@ function renderHome() {
 .hm-rk.one{background:#3ca05f;color:#fff;padding:1px 6px;border-radius:3px}
 .hm-strips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hm-strip{background:#242f3c;color:#fff;padding:10px 14px;border-left:6px solid #f0962f;border-radius:4px;font-size:13px}.hm-strip.s2{border-left-color:#3ca05f}
-@media (max-width:900px){.hm-skst,.hm-strips{grid-template-columns:1fr}.hm-gwb{grid-template-columns:1fr}.hm-gws.r{text-align:left}.hm-gws.r .hm-gwr{justify-content:flex-start}}
+@media (max-width:900px){.hm-skst,.hm-strips{grid-template-columns:1fr}.hm-gwb{grid-template-columns:1fr}}
 `;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 })();

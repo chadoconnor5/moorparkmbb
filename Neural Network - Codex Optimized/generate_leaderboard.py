@@ -6964,6 +6964,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
   }}
+  #btn-home        {{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></svg>'); }}
   #btn-team        {{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'); }}
   #btn-individual  {{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>'); }}
   #btn-charts      {{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M3 3v18h18"/><circle cx="9" cy="13" r="1.6"/><circle cx="14" cy="8" r="1.6"/><circle cx="18" cy="15" r="1.6"/></svg>'); }}
@@ -10497,6 +10498,13 @@ const CHART_METRICS = {{
   stl_pct: {{ label: 'Steal Percentage', short: 'Stl%', unit: '%', value: p => __cnum(p.stl_pct), tickStep: 2 }},
   blk_pct: {{ label: 'Block Percentage', short: 'Blk%', unit: '%', value: p => __cnum(p.blk_pct), tickStep: 2 }},
   bpm: {{ label: 'BPM 2.0', short: 'BPM', unit: '', value: p => __cnum(p.bpm), tickStep: 2 }},
+  obpm: {{ label: 'Offensive BPM', short: 'OBPM', unit: '', value: p => __cnum(p.obpm), tickStep: 2 }},
+  dbpm: {{ label: 'Defensive BPM', short: 'DBPM', unit: '', value: p => __cnum(p.dbpm), tickStep: 1 }},
+  vorp: {{ label: 'VORP', short: 'VORP', unit: '', value: p => __cnum(p.vorp), tickStep: 0.5 }},
+  box_bpr: {{ label: 'Box BPR', short: 'BPR', unit: '', value: p => __cnum(p.box_bpr), tickStep: 2 }},
+  box_obpr: {{ label: 'Box Offensive BPR', short: 'OBPR', unit: '', value: p => __cnum(p.box_obpr), tickStep: 2 }},
+  box_dbpr: {{ label: 'Box Defensive BPR', short: 'DBPR', unit: '', value: p => __cnum(p.box_dbpr), tickStep: 1 }},
+  pir: {{ label: 'Performance Index Rating', short: 'PIR', unit: '', value: p => {{ const v = pirValue(p); return v == null ? NaN : Number(v); }}, tickStep: 2 }},
   per: {{ label: 'Player Efficiency Rating', short: 'PER', unit: '', value: p => __cnum(p.per), tickStep: 5 }},
   ws: {{ label: 'Win Shares', short: 'WS', unit: '', value: p => __cnum(p.ws), tickStep: 2 }},
   ows: {{ label: 'Offensive Win Shares', short: 'OWS', unit: '', value: p => __cnum(p.ows), tickStep: 2 }},
@@ -10538,7 +10546,7 @@ function __per40(p, pgKey) {{
   if (Number(p.fm) !== 0) return NaN;
   return mpg > 0 ? Number(p[pgKey] || 0) * 40 / mpg : NaN;
 }}
-const CHART_METRIC_ORDER = ['tpp','tpa_rate','tp_rts','ts_pct','rts','tsadd','shots100','usage_pct','usg_pct','shot_pct','efg_pct','twop','ftp','ft_rate','ind_ortg','ind_drtg','porp','bpm','per','ws','ows','dws','ws40','min_pct','mpg','gs','ast_rate','tov_pct','oreb_pct','dreb_pct','stl_pct','blk_pct','stl100','blk100','ppg','rpg','orpg','drpg','apg','spg','bpg','topg','pts40','reb40','ast40','stl40','blk40','to40','ast_tov','stl_tov','fc_per_40','fd_per_40','opf40','dpf40','hakeem'];
+const CHART_METRIC_ORDER = ['tpp','tpa_rate','tp_rts','ts_pct','rts','tsadd','shots100','usage_pct','usg_pct','shot_pct','efg_pct','twop','ftp','ft_rate','ind_ortg','ind_drtg','porp','pir','bpm','obpm','dbpm','vorp','box_bpr','box_obpr','box_dbpr','per','ws','ows','dws','ws40','min_pct','mpg','gs','ast_rate','tov_pct','oreb_pct','dreb_pct','stl_pct','blk_pct','stl100','blk100','ppg','rpg','orpg','drpg','apg','spg','bpg','topg','pts40','reb40','ast40','stl40','blk40','to40','ast_tov','stl_tov','fc_per_40','fd_per_40','opf40','dpf40','hakeem'];
 const TEAM_CHART_METRICS = {{
   ortg: {{ label: 'Offensive Rating', short: 'ORtg', unit: '', value: t => Number(t.ortg), tickStep: 5 }},
   drtg: {{ label: 'Defensive Rating', short: 'DRtg', unit: '', value: t => Number(t.drtg), tickStep: 5, lowerBetter: true }},

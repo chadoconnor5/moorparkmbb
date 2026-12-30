@@ -1299,3 +1299,14 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   schedule-based label matching in generate_leaderboard (resolve_labels) now agree with the boxes.
 - Left as is (right winner, score 1-10 points off the box; which is right is unchecked): (Fresno-Shasta, Merced-Butte, Merced-Las Positas, San Mateo-MPC, West Valley-LA Trade Tech, Barstow-Imperial
   Valley, Irvine Valley-Cuyamaca, Santa Ana-SD Mesa), and tournament games missing from schedules (e.g. Yuba 12/10-12/12).
+
+## Charts: BPR, BPM parts and PIR; Home links (12/30/2026)
+- Charts metrics added: Box BPR, Box Offensive BPR, Box Defensive BPR (box_bpr / box_obpr / box_dbpr, the BPR tab's
+  numbers), Offensive BPM, Defensive BPM, VORP, PIR (pirValue). Indispensability and MVP Score are left out of Charts
+  on purpose.
+- Home: house icon on the sidebar's Home button; Game of the Week centers each team's block in its column.
+  Top 10 Players' BPR is Box BPR (box_bpr), the BPR tab's number (it read the play-by-play bpr, which only 338 players have).
+  See all: Top 10 Players -> Individual Stats Advanced on the stat it's sorted by (PRPG! / BPM 2.0 / BPR); Stat Leaders
+  -> Advanced on the card's stat; Team Leaders -> Team Stats on the table with that stat (Four Factors, Adv. Offense or
+  Advanced), sorted so the card's #1 is on top; Award Races -> Hall of Fame Awards, this season (the frame is read
+  once its data loads; same-origin, so it works on the site, not from a file:// page).
