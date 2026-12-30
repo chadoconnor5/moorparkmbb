@@ -1,9 +1,9 @@
 {
   "team_name": "Foothill",
-  "generated": "2026-12-30T01:35:33.131847",
+  "generated": "2026-12-30T02:04:34.040442",
   "games_played": 14,
   "record": {
-    "Overall (.714)": "10-4",
+    "Overall (.750)": "12-4",
     "Conference (.000)": "0-0"
   },
   "team_totals": {
@@ -1280,6 +1280,28 @@
         "PF": 19,
         "PTS": 87
       }
+    }
+  ],
+  "score_only": [
+    {
+      "date": "11/12/2026",
+      "opponent": "San Joaquin Delta",
+      "team_score": 109,
+      "opponent_score": 66,
+      "result": "W",
+      "is_conference": false,
+      "location": "Neutral",
+      "no_box": true
+    },
+    {
+      "date": "12/6/2026",
+      "opponent": "Cabrillo Tourney",
+      "team_score": 85,
+      "opponent_score": 77,
+      "result": "W",
+      "is_conference": false,
+      "location": "Away",
+      "no_box": true
     }
   ]
 }
