@@ -1382,3 +1382,7 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
 - Back buttons (12/30/2026, the user): the player page and team page go back to the page they were opened from,
   Home / Charts / Keys / a player page included, at the same scroll spot (playerReturnViewId + playerReturnY;
   prevView + prevY, tdBack()). The team page's "Back to Leaderboard" is now "Back".
+- Home streak news (12/30/2026, the user): two strips under the streaks for the latest game night: "Streaks continued"
+  (teams that played that night and are on a 3+ game streak, win or losing) and "Streaks snapped" (a 3+ game streak
+  the night's game ended, with the opponent). home_data._streaks rows add the last game's date, its opponent and the
+  streak it snapped (indexes 6-8); leaderboard_home.hmStreakNews.
