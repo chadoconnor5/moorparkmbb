@@ -1289,3 +1289,13 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
 - Found while building: 23 schedule.json results disagree with the box score on who won (Las Positas at Reedley 12/9:
   box 101-82 Las Positas, both schedules flipped), and some schedules miss tournament games the boxes have (Yuba
   12/10-12/12). Not changed.
+
+## Schedule results fixed to match the box scores (12/30/2026)
+- 28 schedule.json games in "2026-27 Teams Schedules" had a result that disagreed with the saved box score: a flipped
+  W/L (e.g. Las Positas at Reedley 12/9, box 101-82 Las Positas) or a placeholder ("L, 0-0", "W, 54-0"). Set to the
+  box score's winner and score (result, win_loss, team_score, opponent_score; both teams' copies). Forfeits
+  (ccc_config.FORFEITS) were left alone. The Schedule Screenshots copies have no results for these games, unchanged.
+- Records, ratings and WAB didn't move (they come from the box scores); the team pages' schedule lists and the
+  schedule-based label matching in generate_leaderboard (resolve_labels) now agree with the boxes.
+- Left as is (right winner, score 1-10 points off the box; which is right is unchecked): (Fresno-Shasta, Merced-Butte, Merced-Las Positas, San Mateo-MPC, West Valley-LA Trade Tech, Barstow-Imperial
+  Valley, Irvine Valley-Cuyamaca, Santa Ana-SD Mesa), and tournament games missing from schedules (e.g. Yuba 12/10-12/12).
