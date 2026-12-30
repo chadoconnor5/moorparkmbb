@@ -1333,3 +1333,9 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   has non-conference Record / Win% (CONF_FF nonconf) and T-3 Net (the three best teams' average net).
 - Known bad boxes (not edited): Santa Rosa/Shasta 12/12/2026 folders hold Santa Rosa 71-Canyons 62 (Canyons players);
   Santa Rosa/Shasta 12/10 folders hold Shasta 63-Contra Costa 68 (Contra Costa players).
+
+### 12/30/2026: scrape.py colors each team's box side
+- Each game's result line colors the two teams: green = that team's box side was already saved, orange = picked up by
+  this scrape, red = still missing (`side_posted`, `saved_sides`, `box_result_line`). Off when the output isn't a
+  terminal or NO_COLOR is set; then it prints [had] / [new] / [missing]. classify_box's logic is unchanged (all
+  4216 saved boxes classify the same).

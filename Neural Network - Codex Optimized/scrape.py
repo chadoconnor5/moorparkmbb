@@ -743,40 +743,72 @@ def page_facts(page: str, bs: dict) -> str:
     return "; ".join(parts)
 
 
+def side_posted(bs: dict, name: str):
+    """(posted, player points or None) for one side of a parsed box score: has the site posted that team's stats?"""
+    teams, score = bs.get("teams") or {}, bs.get("score") or {}
+    players = teams.get(name) or []
+    if name in (bs.get("hand_entered") or {}) and players:   # typed in by hand for good (our own charting): posted
+        return True, None
+    if name in (bs.get("provisional") or {}):                 # filled in from Synergy until the site posts it: missing
+        return False, None
+    pts = 0
+    for p in players:
+        try:
+            pts += int(p["stats"].get("PTS") or 0)
+        except (ValueError, TypeError):
+            pass
+    # A side with every stat 0 for every player (minutes aside) didn't post its stats, whatever the score line says
+    blank = all(str(v).strip() in ("", "0", "0-0", "-", "--") for p in players
+                for k, v in (p.get("stats") or {}).items() if k != "MIN")
+    # or whose players' points come to under half its score line: a stuck live-stats feed (11/6 Monterey Peninsula:
+    # 13 players, one with 6 points on "2-0" shooting, against its 73) didn't post either
+    if not players or blank or (pts == 0 and (score.get(name) or 0) > 0) or pts < (score.get(name) or 0) / 2:
+        return False, pts
+    return True, pts
+
+
+# Log colors for each side of a box score: green = already saved, orange = picked up this run, red = still missing.
+# Plain text when the output isn't a terminal (a log file) or NO_COLOR is set.
+_COLOR = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+if _COLOR and os.name == "nt":
+    os.system("")   # turns on ANSI colors in the Windows console
+_SIDE_COLOR = {"have": "\033[32m", "new": "\033[38;5;208m", "missing": "\033[31m"}
+
+
+def side_tag(name: str, kind: str) -> str:
+    """A team name in its side's color (kind: have / new / missing); without colors, a word after it."""
+    if _COLOR:
+        return f"{_SIDE_COLOR[kind]}{name}\033[0m"
+    return name + {"have": " [had]", "new": " [new]", "missing": " [missing]"}[kind]
+
+
+def saved_sides(state, g: dict) -> set:
+    """The sides already posted in the box score saved on disk for this game (any member team's copy)."""
+    for t in members_in(g):
+        if t not in state.teams:
+            continue
+        try:
+            old = json.load(open(box_path(state, t, g)))
+        except (OSError, ValueError):
+            continue
+        return {n for n in (old.get("visitor"), old.get("home")) if n and side_posted(old, n)[0]}
+    return set()
+
+
 def classify_box(bs: dict, g: dict):
     """(status, reason, note) for a parsed box score. Also marks each side's minutes (bs["minutes_quality"],
     saved with the box score and copied to the ledger entry)."""
     bs["minutes_quality"] = {name: minutes_quality((bs.get("teams") or {}).get(name))
                              for name in (bs.get("visitor"), bs.get("home")) if (bs.get("teams") or {}).get(name)}
-    teams = bs.get("teams", {})
     score = bs.get("score", {})
     present, missing, notes = [], [], []
-    prov = bs.get("provisional") or {}   # sides filled in from Synergy until the site posts them: still missing
-    hand = bs.get("hand_entered") or {}  # sides typed in by hand for good (our own charting): counted as posted
     for name in (bs.get("visitor"), bs.get("home")):
-        players = teams.get(name) or []
-        if name in hand and players:
-            present.append(name)
-            continue
-        if name in prov:
-            missing.append(name)
-            continue
-        pts = 0
-        for p in players:
-            try:
-                pts += int(p["stats"].get("PTS") or 0)
-            except (ValueError, TypeError):
-                pass
-        # A side with every stat 0 for every player (minutes aside) didn't post its stats, whatever the score line says
-        blank = all(str(v).strip() in ("", "0", "0-0", "-", "--") for p in players
-                    for k, v in (p.get("stats") or {}).items() if k != "MIN")
-        # or whose players' points come to under half its score line: a stuck live-stats feed (11/6 Monterey Peninsula:
-        # 13 players, one with 6 points on "2-0" shooting, against its 73) didn't post either
-        if not players or blank or (pts == 0 and (score.get(name) or 0) > 0) or pts < (score.get(name) or 0) / 2:
+        posted, pts = side_posted(bs, name)
+        if not posted:
             missing.append(name)
         else:
             present.append(name)
-            if score.get(name) is not None and pts != score[name]:
+            if pts is not None and score.get(name) is not None and pts != score[name]:
                 notes.append(f"{name} player points {pts} vs score {score[name]}")
     note = "; ".join(notes)
     if not present:
@@ -789,11 +821,16 @@ def classify_box(bs: dict, g: dict):
     return PARTIAL, f"only {', '.join(present)} posted stats; missing {', '.join(missing)}", note
 
 
-def box_result_line(bs: dict, status: str, reason: str) -> str:
+def box_result_line(bs: dict, status: str, reason: str, before: set = None) -> str:
     """The log line under "Box score:": the teams and score, full or partial (and who is missing), and each side's
-    minutes. Printing only: nothing here reads the site."""
+    minutes, each team in its color (side_tag) when `before` (the sides already saved) is given. Printing only:
+    nothing here reads the site."""
     v, h, sc = bs.get("visitor") or "?", bs.get("home") or "?", bs.get("score") or {}
     pts = lambda t: f" {sc[t]}" if sc.get(t) is not None else ""
+    if before is not None:
+        kind = lambda t: "have" if t in before else "new" if side_posted(bs, t)[0] else "missing"
+        return (f"    {side_tag(v + pts(v), kind(v))} at {side_tag(h + pts(h), kind(h))}: "
+                + box_result_line(bs, status, reason).split(": ", 1)[1])
     if status == COMPLETE:
         res = "FULL"
     elif status == PARTIAL:
@@ -1221,8 +1258,9 @@ class Run:
                 self.events.append(f"{label}: NO_BOX — box score link returned {err.code}\n    {url}")
                 self.record(e, g, NO_BOX, f"box score link returned {err.code}", "")
                 return
+        before = saved_sides(self.state, g)   # before this run's copy replaces it
         status, reason, note = classify_box(bs, g)
-        print(box_result_line(bs, status, reason))
+        print(box_result_line(bs, status, reason, before))
         fx = self.facts.get(url) or {}
         self.events.append(f"{label}: {status}{' — ' + reason if reason else ''}{' (second try at the end of the run)' if retry else ''}"
                            + (f"\n    {SITE + url if not url.startswith('http') else url}"
