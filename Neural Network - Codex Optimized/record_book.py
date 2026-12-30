@@ -397,6 +397,7 @@ def build():
 
 
 RECENT = []          # filled by write(): this season's single games that made an all-time top 10 (see recent())
+LAST_RB = None      # write()'s build, for the Home page's Record Watch (home_data.py)
 
 
 def _season_of(date):
@@ -435,7 +436,9 @@ def write():
     """{filename: js} for ../season_data: per scope (state, each team) two files, the current season's lists alone in
     records_<scope>_cur.js (rewritten every night) and everything else (all-time, past seasons) in records_<scope>.js,
     which changes only when a record falls, so a night's push stays small."""
+    global LAST_RB
     rb = build()
+    LAST_RB = rb                # the Home page's Record Watch reads it (home_data.py)
     RECENT[:] = recent(rb)
     cur = rb["periods"][-1]
     idx = {tm: slug(tm) for tm in rb["teams"]}

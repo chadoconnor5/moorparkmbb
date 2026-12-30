@@ -1265,3 +1265,27 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   has both sides low (2024-25 LA Trade Tech 40 / East LA 44) and stays. 2026-27: Merced 10/31 (36 to Skyline's 66),
   Southwestern 11/28 (44 to Barstow's 62), Chabot 12/11 (48 to San Jose's 69); those six teams' ORtg and DRtg each
   fell about 1.5. Los Medanos 11/7 (49 to Contra Costa's 55) stays: a slow game, points match the score.
+
+## Home page (12/30/2026)
+- The leaderboard opens on Home (sidebar first item; a refresh still returns to the last view). EvanMiya-style key
+  takeaways from every tab, the current season only (a past season switches back to 2026-27), nothing Moorpark-specific.
+  Code: leaderboard_home.js (inserted verbatim into index.html, like leaderboard_tracker_lineups.js; renderHome());
+  data from disk: home_data.py -> HOME_DATA (streaks from each team's game_log.json, box-score games only, so they match
+  the record shown; Hollinger game scores from the box files; Record Watch from record_book.LAST_RB, which write() now
+  keeps). Everything else comes from TEAM_DATA, DATA, REL_RATINGS, WAB_DATA and STORYLINES.
+- Cards: Top 10 Teams (net); KenPom vs Torvik vs EvanMiya (net rank, Barthag rank = the T-Rank formula, rank_rel; top 10
+  by the average); Last Night (6 games a page, biggest upsets first, box score links); tiles: hottest / coldest team
+  (Rate's 30-day change), last night's games in a season top 100 (Dominance, Upsets, ... cycle), best win (game net);
+  win / losing streak tiles (top 5 each); Game of the Week; Top Games Coming Up (full rows only, at most 2); Top 10 Players
+  (30%+ of minutes; %Poss band and position / Guards / Wings / Bigs filters; PRPG!, BPM or BPR); Regional Award Races
+  (the Hall of Fame's region rules on the season so far: POY, Offensive, Defensive, Sixth Man, Freshman, North / South);
+  Conference Standings (cycle; projected conference record from FanMatch odds); tiles: hottest / coldest player (game
+  score, last 30 days vs before, 4+ games each, 5+ before), last night's player games in the season top 100, line of the
+  night (FanMatch, cycles when there are more); strips: most disputed team among the top 40, undefeated teams; Stat
+  Leaders (11 stats, the same filters); Team Leaders (14: four factors, tempo, 3PA rate, assist rate, luck); Record
+  Watch (season leaders on an all-time top-10 pace); Top Resumes (WAB); Toughest Schedules; Conference Strength.
+- Watch score (Game of the Week, Top Games): FanMatch closeness x (1 - average of both teams' net ranks / teams), so a
+  coin flip between two bad teams doesn't beat #3 vs #6. The FanMatch tab keeps its Thrill (closeness only).
+- Found while building: 23 schedule.json results disagree with the box score on who won (Las Positas at Reedley 12/9:
+  box 101-82 Las Positas, both schedules flipped), and some schedules miss tournament games the boxes have (Yuba
+  12/10-12/12). Not changed.
