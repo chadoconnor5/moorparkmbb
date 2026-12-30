@@ -300,17 +300,25 @@ function hmPlayerTiles(D) {
     e.innerHTML = '<div class="hm-hcn">#' + x[0] + ' ' + pl(x[1], x[2]) + '</div><div class="hm-tl">' + x[5] + ' pts, ' + x[6] + ' reb, ' + x[7] + ' ast vs ' + hmEsc(x[3]) + ' &middot; game score ' + x[4] + ' &middot; ' + (i + 1) + ' of ' + top.length + '</div>' + hmBox(x[8], x[2], x[3], 'hm-bxb');
     cy.style.display = top.length > 1 ? 'flex' : 'none';
   });
-  const l1 = (D.sl.lines_of_night || {})[D.lastS], l2 = (D.sl.lines_of_night_2 || {})[D.lastS] || [];
-  const L = (l1 ? [l1] : []).concat(l2);
+  // Line of the week: the best Hollinger game scores of the 7 days ending last night (FanMatch's lines o' the night), top 5
+  const end = D.lastS ? hmDate(D.lastS) : null, L = [];
+  if (end) [D.sl.lines_of_night || {}, D.sl.lines_of_night_2 || {}].forEach((src, k) => Object.entries(src).forEach(([d, v]) => {
+    const age = (end - hmDate(d)) / 864e5;
+    if (age >= 0 && age < 7) (k ? v : [v]).forEach(x => x && L.push(Object.assign({ date: d }, x)));
+  }));
+  L.sort((a, b) => b.game_score - a.game_score).splice(5);
   hmCycler('lo', () => L.length, i => {
     const e = document.getElementById('hm-lo'), cy = document.getElementById('hm-lo-c');
     if (i < 0) { e.innerHTML = '<div class="hm-hcn">None</div>'; cy.style.display = 'none'; return; }
-    const x = L[i], g = D.last.find(g => g.winner === x.team || g.loser === x.team);
-    e.innerHTML = '<div class="hm-hcn">' + pl(x.name, x.team) + '</div><div class="hm-tl">' + x.pts + ' pts, ' + x.reb + ' reb, ' + x.ast + ' ast &middot; ' + hmEsc(x.team) + ' &middot; ' + (i + 1) + ' of ' + L.length + '</div>' + (g ? hmBox(g.date, g.winner, g.loser, 'hm-bxb') : '');
+    const x = L[i], g = D.fm.find(g => g.date === x.date && g.score && (g.winner === x.team || g.loser === x.team));
+    const opp = g ? (g.winner === x.team ? g.loser : g.winner) : '';
+    e.innerHTML = '<div class="hm-hcn">' + pl(x.name, x.team) + '</div><div class="hm-tl">' + x.pts + ' pts, ' + x.reb + ' reb, ' + x.ast + ' ast'
+      + (opp ? ' vs ' + hmEsc(opp) : '') + ' &middot; ' + hmMD(x.date) + ' &middot; game score ' + hmF(x.game_score, 1) + ' &middot; ' + (i + 1) + ' of ' + L.length + '</div>'
+      + (g ? hmBox(g.date, g.winner, g.loser, 'hm-bxb') : '');
     cy.style.display = L.length > 1 ? 'flex' : 'none';
   });
   return '<div class="hm-tiles">' + t1 + t2 + hmTile('hm-ups', '&#9889;', 'Last night &middot; season top 100 games', '<div id="hm-pg"></div>', 'pg')
-    + hmTile('hm-star', '&#11088;', 'Line of the night', '<div id="hm-lo"></div>', 'lo') + '</div>';
+    + hmTile('hm-star', '&#11088;', 'Line of the week', '<div id="hm-lo"></div>', 'lo') + '</div>';
 }
 
 // ---------- row 3: Stat Leaders, Team Leaders, Record Watch ----------

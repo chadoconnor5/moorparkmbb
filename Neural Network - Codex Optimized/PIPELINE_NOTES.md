@@ -1310,3 +1310,11 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   -> Advanced on the card's stat; Team Leaders -> Team Stats on the table with that stat (Four Factors, Adv. Offense or
   Advanced), sorted so the card's #1 is on top; Award Races -> Hall of Fame Awards, this season (the frame is read
   once its data loads; same-origin, so it works on the site, not from a file:// page).
+
+## Line of the Week, box score header, player split bands (12/30/2026)
+- Home's Line of the night tile is now Line of the week: the 5 best Hollinger game scores in FanMatch's lines o' the
+  night (lines_of_night + lines_of_night_2) over the 7 days ending last night, cycled, each with date, opponent and box.
+- Box score header: the winner's logo left, the loser's right, and a location line under the date: FanMatch's home
+  team ("at X"), its neutral-site host ("at X (neutral site)") or "Neutral site"; games FanMatch doesn't have (non-CCC
+  opponents) use the box's home team.
+- Player page Season & Split Stats, Advanced: the section bars span all 24 columns (colspan was 23).

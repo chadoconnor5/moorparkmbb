@@ -9216,7 +9216,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   <style>
     .bx-card {{ max-width:1180px;margin:28px auto;background:#fff;border-radius:8px;padding:16px 20px 20px;box-shadow:0 8px 40px rgba(0,0,0,0.5); }}
     .bx-title {{ text-align:center;font-size:1.35rem;font-weight:800;color:#1a3e8f;margin:2px 0 0; }}
-    .bx-date {{ text-align:center;font-size:0.95rem;font-weight:700;color:#1a3e8f;margin-bottom:8px; }}
+    .bx-date {{ text-align:center;font-size:0.95rem;font-weight:700;color:#1a3e8f; }}
+    .bx-loc {{ text-align:center;font-size:0.85rem;font-weight:600;color:#4a5866;margin-bottom:8px; }}
+    .bx-head {{ display:flex;align-items:center;justify-content:center;gap:24px; }}
+    .bx-hmid {{ min-width:0; }}
+    .bx-logo {{ width:64px;height:64px;object-fit:contain;flex:none; }}
+    @media (max-width:600px) {{ .bx-logo {{ width:40px;height:40px; }} .bx-head {{ gap:10px; }} }}
     .bx-label {{ text-align:center;font-size:0.8rem;font-weight:700;color:#000;margin-bottom:10px; }}
     .bx-table-wrap {{ overflow-x:auto;margin-bottom:14px; }}
     .bx-table {{ width:100%;border-collapse:collapse;font-size:0.74rem;white-space:nowrap;color:#000; }}
@@ -9261,8 +9266,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   </style>
   <div class="bx-card">
     <div style="display:flex;justify-content:flex-end"><button class="bx-close" onclick="closeBoxScore()">&#x2715; Close</button></div>
+    <div class="bx-head"><img class="bx-logo" id="bx-logo-w" alt=""><div class="bx-hmid">
     <div class="bx-title" id="bx-title"></div>
     <div class="bx-date" id="bx-date"></div>
+    <div class="bx-loc" id="bx-loc"></div>
+    </div><img class="bx-logo" id="bx-logo-l" alt=""></div>
     <div class="bx-label">Advanced Stats Box Score</div>
     <div id="bx-content"></div>
     <div class="bx-poss" id="bx-poss"></div>
@@ -9931,6 +9939,18 @@ function renderBoxScore(g, keepPeriod) {{
   const [w, l] = names;
   document.getElementById('bx-title').textContent = w + ' ' + (sc[w] != null ? sc[w] : '') + ', ' + l + ' ' + (sc[l] != null ? sc[l] : '');
   document.getElementById('bx-date').textContent = g.d || '';
+  // logos (winner left, loser right) and where it was played: FanMatch's home team or neutral-site host, else the box's home
+  [['bx-logo-w', w], ['bx-logo-l', l]].forEach(([id, t]) => {{
+    const im = document.getElementById(id), src = TEAM_LOGOS[t];
+    im.style.visibility = src ? 'visible' : 'hidden';
+    if (src) im.src = src; else im.removeAttribute('src');
+    im.onerror = () => {{ im.style.visibility = 'hidden'; }};
+  }});
+  const __fmB = ((typeof activeStorylines === 'function' && activeStorylines()) || {{}}).fanmatch_games || [];
+  const fmg = __fmB.find(x => x.date === g.d && ((x.winner === w && x.loser === l) || (x.winner === l && x.loser === w)));
+  document.getElementById('bx-loc').textContent = fmg
+    ? (fmg.home_team ? 'at ' + fmg.home_team : fmg.host ? 'at ' + fmg.host + ' (neutral site)' : 'Neutral site')
+    : (g.h ? 'at ' + g.h : '');
   const hv = g.hv || null, per = hv && __bxPer !== 'F' && hv[__bxPer] ? hv[__bxPer] : null;
   const T = per || g.t;
   const pName = k => k === '1' ? '1st Half' : k === '2' ? '2nd Half' : (+k === 3 ? 'OT' : (+k - 2) + 'OT');
@@ -15277,7 +15297,7 @@ function renderPlayerProfile() {{
       + '<th>eFG%</th><th>TS%</th><th>OR%</th><th>DR%</th><th>ARate</th><th>TORate</th>'
       + '<th>Blk%</th><th>Stl%</th><th>FC/40</th><th>FD/40</th><th>FTRate</th>'
       + '<th>FTM-A</th><th>Pct</th><th>2PM-A</th><th>Pct</th><th>3PM-A</th><th>Pct</th></tr></thead><tbody>'
-      + lines.map(l => l.band ? '<tr class="pp-band"><td colspan="23">' + l.band + '</td></tr>' : __ppAdvRow(l, l.label === 'Season' ? 'pp-season' : '')).join('')
+      + lines.map(l => l.band ? '<tr class="pp-band"><td colspan="24">' + l.band + '</td></tr>' : __ppAdvRow(l, l.label === 'Season' ? 'pp-season' : '')).join('')
       + '</tbody></table>';
   }}
   {{
