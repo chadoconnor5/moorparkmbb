@@ -33,6 +33,10 @@ def _streaks(season):
             games = json.load(open(f)).get("games") or []
         except (OSError, ValueError):
             continue
+        try:   # games with a posted score and no box score (generate_team_stats.score_only_games) count too
+            games = games + (json.load(open(os.path.join(os.path.dirname(f), "team_summary.json"))).get("score_only") or [])
+        except (OSError, ValueError):
+            pass
         r = []
         for g in games:
             if g.get("result") not in ("W", "L"):

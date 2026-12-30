@@ -1318,3 +1318,18 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   team ("at X"), its neutral-site host ("at X (neutral site)") or "Neutral site"; games FanMatch doesn't have (non-CCC
   opponents) use the box's home team.
 - Player page Season & Split Stats, Advanced: the section bars span all 24 columns (colspan was 23).
+
+### 12/30/2026: Score-only games, Home RSOS / regional WAB / conference columns
+- generate_team_stats.score_only_games: a past, non-scrimmage game in "2026-27 Teams Schedules" with a W/L and a score
+  (result "W, 85-77"; the site puts the winner's score first) and no box game that day (one game a day: a day with a
+  box game is that game, whatever the box calls the opponent) counts in the record (`_records_from(game_log +
+  score_only)`) and is saved as `score_only` in season_stats.json and team_summary.json. Current season only.
+  0-0 placeholders and forfeit 2-0 lines are skipped. A "Cabrillo Tourney" opponent stays as written.
+- generate_leaderboard passes it on as team `score_only`; `__seasonGames` fills the matching schedule row (or adds the
+  game), so the team page shows it green / red with W/L and score and no Box link (`gr.no_box`).
+  home_data._streaks counts them too.
+- Home: Conference Standings has RSOS with its state rank. Top Resumes is South WAB / North WAB (WAB_SIM_2627,
+  cycled) with Win Q, Loss Q and Exp. BW; See all opens the WAB tab on that region (hmOpenWab). Conference Strength
+  has non-conference Record / Win% (CONF_FF nonconf) and T-3 Net (the three best teams' average net).
+- Known bad boxes (not edited): Santa Rosa/Shasta 12/12/2026 folders hold Santa Rosa 71-Canyons 62 (Canyons players);
+  Santa Rosa/Shasta 12/10 folders hold Shasta 63-Contra Costa 68 (Contra Costa players).
