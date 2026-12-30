@@ -273,18 +273,20 @@ function hmStandings(D) {
   const cu = D.up.filter(g => g.conference);
   const pw = t => cu.reduce((s, g) => s + (g.winner === t ? g.pregame_model_wp_winner : g.loser === t ? 1 - g.pregame_model_wp_winner : 0), 0);
   const pg = t => cu.filter(g => g.winner === t || g.loser === t).length;
+  // RSOS (remaining strength of schedule) and its state rank, toughest first, as on Team Stats
+  const rr = {}; D.T.filter(t => t.rsos != null).sort((a, b) => b.rsos - a.rsos).forEach((t, i) => rr[t.team] = i + 1);
   const C = Object.keys(confs).sort().map(c => [c, confs[c].map(t => {
     const [w, l] = String(t.conf || '0-0').split('-').map(Number), x = pw(t.team);
-    return [t.team, t.conf || '0-0', t.record, D.kp[t.team], Math.round(w + x) + '-' + Math.round(l + pg(t.team) - x), w - l, w + x];
+    return [t.team, t.conf || '0-0', t.record, D.kp[t.team], Math.round(w + x) + '-' + Math.round(l + pg(t.team) - x), w - l, w + x, t.rsos, rr[t.team]];
   }).sort((a, b) => b[5] - a[5] || b[6] - a[6])]);
   hmCycler('cs', () => C.length, i => {
     if (i < 0) return;
     const [c, r] = C[i];
     document.getElementById('hm-cs-h').textContent = c + ' (' + (i + 1) + '/' + C.length + ')';
-    document.getElementById('hm-cs-t').innerHTML = '<tr><th>#</th><th>Team</th><th>Conf</th><th>Overall</th><th>Rank</th><th>Proj. conf</th></tr>' + r.map((x, j) =>
-      '<tr><td class="c">' + (j + 1) + '</td><td>' + hmTeam(x[0]) + '</td><td class="c"><b>' + x[1] + '</b></td><td class="c">' + hmEsc(x[2]) + '</td><td class="c">#' + x[3] + '</td><td class="c">' + x[4] + '</td></tr>').join('');
+    document.getElementById('hm-cs-t').innerHTML = '<tr><th>#</th><th>Team</th><th>Conf</th><th>Overall</th><th>Rank</th><th>RSOS</th><th title="Projected conference record">Proj.</th></tr>' + r.map((x, j) =>
+      '<tr><td class="c">' + (j + 1) + '</td><td>' + hmTeam(x[0]) + '</td><td class="c"><b>' + x[1] + '</b></td><td class="c">' + hmEsc(x[2]) + '</td><td class="c">#' + x[3] + '</td><td class="c">' + (x[7] != null ? hmF(x[7], 1) + '<span class="hm-rr">#' + x[8] + '</span>' : '&mdash;') + '</td><td class="c">' + x[4] + '</td></tr>').join('');
   });
-  return hmCyc('cs') + '<table class="hm-t" id="hm-cs-t"></table><div class="hm-note">Sorted by conference record, then projected conference record (FanMatch odds of the games left).</div>';
+  return hmCyc('cs') + '<table class="hm-t hm-cst" id="hm-cs-t"></table><div class="hm-note">Sorted by conference record, then projected conference record (FanMatch odds of the games left). RSOS: average net rating of the in-state opponents still to play, state rank (#1 = toughest).</div>';
 }
 
 // ---------- player tiles ----------
@@ -380,17 +382,46 @@ function hmRecordWatch() {
 
 // ---------- row 4: Resumes, Schedules, Conference Strength ----------
 function hmResumes(D) {
-  const r = (WAB_DATA || []).filter(w => w.wab != null && D.byT[w.team]).sort((a, b) => b.wab - a.wab).slice(0, 10), mx = r.length ? r[0].wab : 1;
-  return '<table class="hm-t"><tr><th>#</th><th>Team</th><th>WAB</th></tr>' + r.map((w, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + hmTeam(w.team) + ' <span class="hm-g">' + hmEsc(D.byT[w.team].record) + '</span></td><td class="c" style="' + hmHeat(w.wab / (mx || 1), HM_C.g) + '"><b>' + hmS(w.wab, 1) + '</b></td></tr>').join('') + '</table>';
+  // South WAB and North WAB (the WAB tab's regional resumes, bubble = #24): WAB, Win / Loss Quality, Exp. Bubble Wins
+  const W = (typeof WAB_SIM_2627 !== 'undefined' && WAB_SIM_2627) || {};
+  const R = [['South', W.south || []], ['North', W.north || []]].filter(x => x[1].length);
+  const sg = v => (v > 0 ? '+' : '') + Number(v).toFixed(2);
+  hmCycler('rs', () => R.length, i => {
+    if (i < 0) { document.getElementById('hm-rs-t').innerHTML = '<tr><td class="hm-g">No resumes yet.</td></tr>'; return; }
+    const [reg, rows] = R[i];
+    HM.rs = reg;
+    document.getElementById('hm-rs-h').textContent = reg + ' WAB (' + (i + 1) + '/' + R.length + ')';
+    const r = rows.filter(w => w.wab != null).sort((a, b) => b.wab - a.wab).slice(0, 10), mx = r.length ? r[0].wab : 1;
+    document.getElementById('hm-rs-t').innerHTML = '<tr><th>#</th><th>Team</th><th>WAB</th><th title="Win Quality: each win is worth 1 minus the bubble team\u2019s chance to win that game">Win Q</th>'
+      + '<th title="Loss Quality: each loss costs the bubble team\u2019s chance to win that game">Loss Q</th><th title="Expected Bubble Wins: wins a team right on the cutline (#24 in the region) would get against this schedule">Exp. BW</th></tr>'
+      + r.map((w, k) => '<tr><td class="c">' + (k + 1) + '</td><td>' + hmTeam(w.team) + ' <span class="hm-g">' + hmEsc(D.byT[w.team] ? D.byT[w.team].record : '') + '</span></td>'
+        + '<td class="c" style="font-weight:700;' + hmHeat(mx > 0 ? Math.max(0, w.wab) / mx : 0, HM_C.g) + '">' + hmS(w.wab, 1) + '</td>'
+        + (w.wq != null ? '<td class="c">' + sg(w.wq) + '</td><td class="c">' + sg(w.lq) + '</td><td class="c">' + Number(w.ebw).toFixed(2) + '</td>' : '<td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td>') + '</tr>').join('');
+  });
+  return hmCyc('rs') + '<table class="hm-t hm-cst" id="hm-rs-t"></table>';
+}
+// See all -> Misc, WAB, on the region the card shows
+function hmOpenWab() {
+  showView('storylines');
+  slSwitchTab('wab', 'WAB');
+  if (HM.rs && typeof slWabFilter === 'function') slWabFilter(HM.rs);
 }
 function hmSchedules(D) {
   const r = D.T.filter(t => t.sos != null).sort((a, b) => b.sos - a.sos).slice(0, 10), mx = r.length ? r[0].sos : 1;
   return '<table class="hm-t"><tr><th>#</th><th>Team</th><th>SOS</th><th>NCSOS</th></tr>' + r.map((t, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + hmTeam(t.team) + ' <span class="hm-g">' + hmEsc(t.record) + '</span></td><td class="c" style="' + hmHeat(t.sos / (mx || 1), HM_C.g) + '"><b>' + hmS(t.sos, 1) + '</b></td><td class="c">' + hmS(t.ncsos, 1) + '</td></tr>').join('') + '</table>';
 }
 function hmConfStrength(D) {
+  // Avg net and T-3 Net (the three best teams' average) from today's ratings; Record / Win%: non-conference games
+  // (the Conferences tab's default view, CONF_FF)
   const c = {}; D.T.forEach(t => (c[t.conference] = c[t.conference] || []).push(t.net_rtg));
-  const r = Object.keys(c).map(k => [k, c[k].length, c[k].reduce((a, b) => a + b, 0) / c[k].length]).sort((a, b) => b[2] - a[2]);
-  return '<table class="hm-t"><tr><th>#</th><th>Conference</th><th>Teams</th><th>Avg net</th></tr>' + r.map((x, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + hmEsc(x[0]) + '</td><td class="c">' + x[1] + '</td><td class="c" style="' + hmHeat((x[2] + 10) / 20, HM_C.p) + '"><b>' + hmS(x[2], 1) + '</b></td></tr>').join('') + '</table>';
+  const nc = {}; (((typeof CONF_FF !== 'undefined' && CONF_FF[activeSeason]) || {}).nonconf || []).forEach(r => nc[r.conf] = r);
+  const r = Object.keys(c).map(k => { const v = c[k].slice().sort((a, b) => b - a);
+    return [k, v.length, v.reduce((a, b) => a + b, 0) / v.length, v.slice(0, 3).reduce((a, b) => a + b, 0) / Math.min(3, v.length), nc[k]]; }).sort((a, b) => b[2] - a[2]);
+  return '<table class="hm-t hm-cst"><tr><th>#</th><th>Conference</th><th>Teams</th><th title="Non-conference record">Record</th><th title="Non-conference win %">Win%</th>'
+    + '<th title="Average net rating of the conference\u2019s three best teams">T-3 Net</th><th>Avg net</th></tr>'
+    + r.map((x, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + hmEsc(x[0]) + '</td><td class="c">' + x[1] + '</td>'
+      + '<td class="c">' + (x[4] ? x[4].w + '-' + x[4].l : '&mdash;') + '</td><td class="c">' + (x[4] && x[4].win_pct != null ? (x[4].win_pct * 100).toFixed(1) : '&mdash;') + '</td>'
+      + '<td class="c">' + hmS(x[3], 1) + '</td><td class="c" style="font-weight:700;' + hmHeat((x[2] + 10) / 20, HM_C.p) + '">' + hmS(x[2], 1) + '</td></tr>').join('') + '</table>';
 }
 
 function hmStrips(D) {
@@ -411,7 +442,7 @@ function renderHome() {
     + sec('hm-wide1', hmCard('Top 10 Players', hmPlayers(D), 'hmOpenAdv()', 'b'), hmCard('Regional Award Races', hmAwards(D), 'hmOpenAwards()', 'b'), hmCard('Conference Standings', hmStandings(D), hmMiscTab('conf', 'Conferences'), 'p'))
     + hmPlayerTiles(D) + hmStrips(D)
     + sec('', hmCard('Stat Leaders', hmStatLeaders(D), 'hmOpenAdv(HM.sl)', 'b'), hmCard('Team Leaders', hmTeamLeaders(D), 'hmOpenTeamStat()', 'o'), hmCard('Record Watch', hmRecordWatch(), hmMiscTab('records', 'Records'), 'g'))
-    + sec('', hmCard('Top Resumes', hmResumes(D), hmMiscTab('wab', 'WAB'), 'g'), hmCard('Toughest Schedules', hmSchedules(D), "showView('team')", 'g'), hmCard('Conference Strength', hmConfStrength(D), hmMiscTab('conf', 'Conferences'), 'p'));
+    + sec('', hmCard('Top Resumes', hmResumes(D), 'hmOpenWab()', 'g'), hmCard('Toughest Schedules', hmSchedules(D), "showView('team')", 'g'), hmCard('Conference Strength', hmConfStrength(D), hmMiscTab('conf', 'Conferences'), 'p'));
   Object.keys(HM.st).forEach(id => hmStep(id, 0));
   HM.built = true;
   hmFitGames();
@@ -474,6 +505,7 @@ function renderHome() {
 .hm-wpb{height:5px;background:#dfe5eb;border-radius:3px;margin-top:6px;overflow:hidden}.hm-wpb div{height:100%;background:#1e9696}
 .hm-wpl{display:flex;justify-content:space-between;font-size:10px;color:#7a8794}
 .hm-rk.one{background:#3ca05f;color:#fff;padding:1px 6px;border-radius:3px}
+.hm-rr{font-size:10px;color:#7a8794;margin-left:3px}.hm-cst td,.hm-cst th{padding-left:3px;padding-right:3px;white-space:nowrap}.hm-cst{font-size:12px}.hm-cst td:nth-child(2){white-space:normal}.hm-cst .hm-g{font-size:10px;white-space:nowrap}
 .hm-strips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hm-strip{background:#242f3c;color:#fff;padding:10px 14px;border-left:6px solid #f0962f;border-radius:4px;font-size:13px}.hm-strip.s2{border-left-color:#3ca05f}
 @media (max-width:900px){.hm-skst,.hm-strips{grid-template-columns:1fr}.hm-gwb{grid-template-columns:1fr}}

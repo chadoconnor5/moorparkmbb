@@ -2413,6 +2413,7 @@ def load_teams(stats_dir=None):
                 "conference": conf_name,
                 "record": overall,
                 "conf": conf,
+                **({"score_only": summary["score_only"]} if summary.get("score_only") else {}),
                 "gp": (int(overall.split('-')[0]) + int(overall.split('-')[1])) if overall and '-' in overall and len(overall.split('-')) == 2 and all(x.isdigit() for x in overall.split('-')) else summary.get("games_played", 0),
                 "ppg": avgs.get("PTS", 0),
                 "opp_ppg": opp_avgs.get("PTS", 0),
@@ -13434,6 +13435,16 @@ function __seasonGames(t) {{
     }});
     games = merged.concat(games.filter((g, k) => !used.has(k))).sort((a, b) => __dk(a.date) - __dk(b.date));
   }}
+  // a played game with a posted score and no box score (team_summary score_only): its result, no box link
+  if (t.score_only && t.score_only.length) {{
+    const left = t.score_only.slice();
+    games = games.map(g => {{
+      if (g.result === 'W' || g.result === 'L') return g;
+      const i = left.findIndex(s => s.date === g.date && s.opponent === (g.canonical_opponent || g.opponent));
+      return i < 0 ? g : Object.assign({{}}, g, left.splice(i, 1)[0], {{ canonical_opponent: g.canonical_opponent || g.opponent }});
+    }});
+    if (left.length) games = games.concat(left).sort((a, b) => __dk(a.date) - __dk(b.date));
+  }}
   return games;
 }}
 
@@ -16070,7 +16081,7 @@ function buildTeamDetail(t) {{
     else {{ rowBg = unplayedIdx % 2 === 0 ? 'background:#f5f5f5;' : 'background:#e8e8e8;'; unplayedIdx++; }}
 
     const cellBg = rowClass ? '' : rowBg;
-    const boxCell = (result === 'W' || result === 'L')
+    const boxCell = (result === 'W' || result === 'L') && !gr.no_box
       ? `<a href="#" class="box-link" onclick="openBoxScore('${{dateStr}}','${{t.team}}','${{opp}}');return false">Box</a>`
       : '';
     scheduleHtml += `<tr class="${{rowClass}}">

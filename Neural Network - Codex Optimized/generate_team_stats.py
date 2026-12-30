@@ -586,6 +586,41 @@ def compute_game_log(team_name: str, boxscores: list[dict], schedule: dict) -> l
     return game_log
 
 
+def score_only_games(team_name: str, schedule: dict, game_log: list, season_start: int) -> list:
+    """Played games whose score the site posted with no box score saved (schedule.json has the W/L and both scores,
+    and the game log has no game that day): they count in the record and show on the team page's
+    schedule (green / red, no box link), but there are no stats, so nothing else uses them."""
+    from assemble_schedules import is_scrimmage
+    months = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct",
+                                         "nov", "dec"], 1)}
+    have_dates = {g.get("date") for g in game_log}
+    out = []
+    for g in schedule.get("games", []):
+        mon, _, day = str(g.get("date", "")).partition(" ")
+        m = months.get(mon.lower()[:3])
+        wl = g.get("win_loss")
+        sc = re.match(r"[WL],?\s*(\d+)-(\d+)", str(g.get("result") or ""))
+        if not m or not day.isdigit() or is_scrimmage(g["date"]) or wl not in ("W", "L") or not sc:
+            continue
+        hi, lo = sorted((int(sc.group(1)), int(sc.group(2))), reverse=True)   # the site lists the winner's score first
+        if hi == lo or hi <= 2:
+            continue   # a 0-0 placeholder or a forfeit's 2-0
+        date = f"{m}/{int(day)}/{season_start if m >= 7 else season_start + 1}"
+        raw = (g.get("opponent") or "").strip()
+        # "Cabrillo Tourney": a game in that tournament, opponent not listed (not a game against the host)
+        opp = raw if re.search(r"tourn|classic", raw, re.I) else _resolve_team_name(raw)
+        # one game a day: a day that already has a box game is that game (the box can carry another opponent's name,
+        # e.g. Santa Rosa 12/12/2026: the "Canyons" box is the Shasta game, 71-62)
+        if date in have_dates:
+            continue
+        ha = g.get("home_away", "")
+        ts, os_ = (hi, lo) if wl == "W" else (lo, hi)
+        out.append({"date": date, "opponent": opp, "team_score": ts, "opponent_score": os_, "result": wl,
+                    "is_conference": bool(g.get("is_conference")),
+                    "location": "Home" if ha == "home" else "Away" if ha == "away" else "Neutral", "no_box": True})
+    return out
+
+
 def generate_stats(team_name: str, conference: str = None):
     """Generate all stats for a team and save to the stats directory."""
     if conference:
@@ -701,6 +736,10 @@ def generate_stats(team_name: str, conference: str = None):
 
     # Game log
     game_log = compute_game_log(team_name, boxscores, schedule)
+    _m = re.match(r"(\d{4})", Path(SCHEDULES_DIR).name)
+    # the current season only: past seasons' records are the site's, from the scraped schedule pages
+    score_only = (score_only_games(team_name, schedule, game_log, int(_m.group(1)))
+                  if _m and Path(SCHEDULES_DIR) == Path(schedule_dir(DEFAULT_SEASON)) else [])
 
     # --- Conference-only stats ---
     conf_boxscores = [bs for bs in boxscores if _is_conference_game(bs)]
@@ -735,8 +774,8 @@ def generate_stats(team_name: str, conference: str = None):
     records = schedule.get("records") or {}
     shown = next((v for k, v in records.items() if "overall" in k.lower()), "")
     m = re.match(r"(\d+)-(\d+)", shown or "")
-    if not m or int(m.group(1)) + int(m.group(2)) < sum(1 for g in game_log if g.get("result") in ("W", "L")):
-        records = _records_from(game_log)
+    if score_only or not m or int(m.group(1)) + int(m.group(2)) < sum(1 for g in game_log if g.get("result") in ("W", "L")):
+        records = _records_from(game_log + score_only)   # score-only games (no box) count in the record
 
     # Conference record from schedule
     conf_record = {}
@@ -756,6 +795,7 @@ def generate_stats(team_name: str, conference: str = None):
         "opponent_averages": opp_averages,
         "players": player_list,
         "game_log": game_log,
+        "score_only": score_only,
     }
 
     # Save
@@ -779,6 +819,7 @@ def generate_stats(team_name: str, conference: str = None):
         "averages": team_averages,
         "opponent_totals": opp_totals,
         "opponent_averages": opp_averages,
+        "score_only": score_only,
     }
     if min_team_totals:
         summary["min_totals"], summary["min_opponent_totals"] = min_team_totals, min_opp_totals
