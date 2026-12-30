@@ -606,12 +606,17 @@ def score_only_games(team_name: str, schedule: dict, game_log: list, season_star
         if hi == lo or hi <= 2:
             continue   # a 0-0 placeholder or a forfeit's 2-0
         date = f"{m}/{int(day)}/{season_start if m >= 7 else season_start + 1}"
+        date_key = f"{season_start if m >= 7 else season_start + 1}{m:02d}{int(day):02d}"
         raw = (g.get("opponent") or "").strip()
         # "Cabrillo Tourney": a game in that tournament, opponent not listed (not a game against the host)
         opp = raw if re.search(r"tourn|classic", raw, re.I) else _resolve_team_name(raw)
         # one game a day: a day that already has a box game is that game (the box can carry another opponent's name,
         # e.g. Santa Rosa 12/12/2026: the "Canyons" box is the Shasta game, 71-62)
         if date in have_dates:
+            continue
+        # the listed opponent has a box that day and this team doesn't: the opponent played someone else (the site's
+        # schedule page is wrong, e.g. Shasta 12/12/2026 "Santa Rosa L 71-62" was Santa Rosa-Canyons)
+        if opp in _canonical_teams() and any(Path(SCHEDULES_DIR).glob(f"*/{opp}/{date_key}_*/*.json")):
             continue
         ha = g.get("home_away", "")
         ts, os_ = (hi, lo) if wl == "W" else (lo, hi)

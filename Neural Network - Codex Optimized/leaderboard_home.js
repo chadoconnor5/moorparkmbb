@@ -424,6 +424,61 @@ function hmConfStrength(D) {
       + '<td class="c">' + hmS(x[3], 1) + '</td><td class="c" style="font-weight:700;' + hmHeat((x[2] + 10) / 20, HM_C.p) + '">' + hmS(x[2], 1) + '</td></tr>').join('') + '</table>';
 }
 
+// Efficiency Landscape (EvanMiya's chart): every team at its offense (ORtg - 100) and defense (100 - DRtg), so a team's
+// net rating is the sum and each dashed line is offense + defense = the average net of the teams that reached that
+// playoff round (HOME_DATA.rounds, past seasons from the box scores)
+function hmLandscape(D) {
+  const T = D.T.filter(t => t.ortg > 0 && t.drtg > 0), R = ((HOME_DATA && HOME_DATA.rounds) || {}).rows || [];
+  if (!T.length) return '<div class="hm-g">No ratings yet.</div>';
+  const X = t => 100 - t.drtg, Y = t => t.ortg - 100, W = 1100, H = 620, ml = 46, mr = 14, mt = 14, mb = 42;
+  const xs = T.map(X), ys = T.map(Y), x0 = Math.floor(Math.min(...xs) - 2), x1 = Math.ceil(Math.max(...xs) + 2),
+    y0 = Math.floor(Math.min(...ys) - 2), y1 = Math.ceil(Math.max(...ys) + 2);
+  const sx = v => ml + (v - x0) / (x1 - x0) * (W - ml - mr), sy = v => H - mb - (v - y0) / (y1 - y0) * (H - mt - mb);
+  const P = (x, y) => sx(x).toFixed(1) + ',' + sy(y).toFixed(1);
+  const lo = x0 - 50, hi = x1 + 50, band = (a, b) => P(lo, a - lo) + ' ' + P(hi, a - hi) + ' ' + P(hi, b - hi) + ' ' + P(lo, b - lo);
+  const cols = ['#eaf2fb', '#f3f7fb', '#fbf6ee', '#fbf0e0', '#f9e7cf', '#f6dcbc', '#f2d0a6', '#eec491'];
+  const cut = [-999].concat(R.map(r => r[1])).concat([999]);
+  let g = '<defs><clipPath id="hm-ls-clip"><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '"/></clipPath></defs><g clip-path="url(#hm-ls-clip)">';
+  for (let i = 0; i < cut.length - 1; i++) g += '<polygon points="' + band(cut[i], cut[i + 1]) + '" fill="' + cols[Math.min(i, cols.length - 1)] + '"/>';
+  for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5) g += '<line x1="' + sx(v) + '" x2="' + sx(v) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="#000" stroke-opacity=".06"/>';
+  for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + sy(v) + '" y2="' + sy(v) + '" stroke="#000" stroke-opacity=".06"/>';
+  // each round's line, labelled where it leaves the chart (top edge, else the right edge)
+  const ang = Math.atan2(sy(1) - sy(0), sx(-1) - sx(0)) * 180 / Math.PI;
+  let lab = '';
+  R.forEach((r, i) => {
+    const v = r[1];
+    g += '<line x1="' + sx(lo) + '" y1="' + sy(v - lo) + '" x2="' + sx(hi) + '" y2="' + sy(v - hi) + '" stroke="#5b4630" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="5 5"/>';
+    // alternate edges so neighbouring rounds' labels don't collide: even rounds at the top, odd at the right
+    const top = i % 2 === 0, ins = 1.2;
+    let lx = top ? v - (y1 - ins) : x1 - ins, ly = v - lx;
+    if (top && lx > x1 - ins) { lx = x1 - ins; ly = v - lx; }
+    if (!top && ly > y1 - ins) { ly = y1 - ins; lx = v - ly; }
+    if (lx < x0 || ly < y0) return;
+    const px = sx(lx), py = sy(ly);
+    lab += '<text x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" transform="rotate(' + (ang + 180).toFixed(1) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')" text-anchor="' + (top ? 'start' : 'end') + '" dy="-5" class="hm-ls-l">' + hmEsc(r[0]) + ' +' + v.toFixed(1) + '</text>';
+  });
+  g += lab + '</g>';
+  // axes
+  let ax = '';
+  for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5) ax += '<text x="' + sx(v) + '" y="' + (H - mb + 15) + '" text-anchor="middle" class="hm-ls-t">' + (v > 0 ? '+' : '') + v + '</text>';
+  for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) ax += '<text x="' + (ml - 6) + '" y="' + (sy(v) + 4) + '" text-anchor="end" class="hm-ls-t">' + (v > 0 ? '+' : '') + v + '</text>';
+  ax += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="hm-ls-a">Defense: points per 100 possessions better than average (100 &minus; DRtg) &rarr;</text>'
+    + '<text transform="translate(13 ' + ((mt + H - mb) / 2) + ') rotate(-90)" text-anchor="middle" class="hm-ls-a">Offense: ORtg &minus; 100 &rarr;</text>';
+  // teams: logos, the best last so they sit on top
+  const dots = T.slice().sort((a, b) => a.net_rtg - b.net_rtg).map(t => {
+    const cx = sx(X(t)), cy = sy(Y(t)), s = 26, lg = TEAM_LOGOS[t.team];
+    const tip = '<title>' + hmEsc(t.team) + ' (' + hmEsc(t.record || '') + '): ORtg ' + t.ortg.toFixed(1) + ', DRtg ' + t.drtg.toFixed(1) + ', net ' + (t.net_rtg > 0 ? '+' : '') + t.net_rtg.toFixed(1) + '</title>';
+    return '<g class="hm-ls-p" onclick="showTeamDetail(\'' + hmQ(t.team) + '\')">' + tip
+      + (lg ? '<image href="' + lg + '" x="' + (cx - s / 2).toFixed(1) + '" y="' + (cy - s / 2).toFixed(1) + '" width="' + s + '" height="' + s + '" preserveAspectRatio="xMidYMid meet"/>'
+        : '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#4a86c8"/>') + '</g>';
+  }).join('');
+  const rs = ((HOME_DATA && HOME_DATA.rounds) || {}).seasons || [];
+  const yrs = rs.map(k => '20' + k.slice(0, 2) + '-' + k.slice(2));
+  return '<svg class="hm-ls" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' + g + ax + dots + '</svg>'
+    + (R.length ? '<div class="hm-note">Dashed lines: the average net rating of the teams that reached each playoff round (Round 1 = the playoff field, byes included), '
+      + rs.length + ' seasons (' + yrs[0] + ' to ' + yrs[yrs.length - 1] + ', no 2019-20: no state tournament). A team on a line has that round\u2019s typical net. Hover a logo for its ratings.</div>' : '');
+}
+
 function hmStrips(D) {
   const avg = t => (D.kp[t] + (D.tv[t] || D.N) + (D.em[t] || D.N)) / 3, spread = t => Math.max(D.kp[t], D.tv[t] || 0, D.em[t] || 0) - Math.min(D.kp[t], D.tv[t] || D.N, D.em[t] || D.N);
   const top40 = D.T.map(t => t.team).sort((a, b) => avg(a) - avg(b)).slice(0, 40), dis = top40.sort((a, b) => spread(b) - spread(a))[0];
@@ -438,6 +493,7 @@ function renderHome() {
   const gw = hmGotw(D);
   const sec = (cls, ...c) => '<div class="hm-sec ' + cls + '">' + c.join('') + '</div>';
   el.innerHTML = sec('', hmCard('Top 10 Teams', hmTop10(D), "showView('team')", 'o'), hmCard('KenPom vs Torvik vs EvanMiya', hmSystems(D), hmMiscTab('trank', 'T-Rank'), 'o'), hmCard('Last Night', hmLastNight(D), "showView('fanmatch')", 't'))
+    + sec('', hmCard('Efficiency Landscape', hmLandscape(D), "showView('team')", 'o'))
     + hmTeamTiles(D) + hmStreaks(D) + gw.html + hmUpcoming(D, gw.id)
     + sec('hm-wide1', hmCard('Top 10 Players', hmPlayers(D), 'hmOpenAdv()', 'b'), hmCard('Regional Award Races', hmAwards(D), 'hmOpenAwards()', 'b'), hmCard('Conference Standings', hmStandings(D), hmMiscTab('conf', 'Conferences'), 'p'))
     + hmPlayerTiles(D) + hmStrips(D)
@@ -466,6 +522,7 @@ function renderHome() {
 @container (max-width:470px){.hm-tn{display:none}}
 .hm-sys td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}.hm-sys th{font-size:10px}.hm-rw td{white-space:normal}.hm-rw td:last-child{font-size:12px}
 .hm-lg{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:5px;display:inline-block}
+.hm-ls{width:100%;height:auto;display:block}.hm-ls-p{cursor:pointer}.hm-ls-p:hover image{filter:drop-shadow(0 0 3px #000)}.hm-ls-l{font-size:12px;font-weight:700;fill:#5b4630}.hm-ls-t{font-size:12px;fill:#6b7885}.hm-ls-a{font-size:13px;font-weight:600;fill:#3d4a57}
 .hm-g{color:#7a8794;font-size:11px}.hm-note{color:#7a8794;font-size:11px;margin-top:6px}
 .hm-hi{background:#cdebd6}.hm-lo{background:#f6d2d2}
 .hm-srt{cursor:pointer;text-decoration:underline dotted}.hm-srt.on{color:#1d2733}

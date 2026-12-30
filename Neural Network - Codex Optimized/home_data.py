@@ -6,6 +6,8 @@ STORYLINES). Built from disk only, no site requests:
   gs       Hollinger game scores from the box scores: the hottest / coldest player over 30 days and last night's
            games in the season's top 100
   recw     this season's leader in each season stat against the state's all-time list (record_book.build())
+  rounds   the Efficiency Landscape's lines: the average net rating of the teams that reached each playoff round, from
+           the first round to the champion, every past season with box scores (_playoff_rounds)
 """
 import datetime as D
 import glob
@@ -157,13 +159,70 @@ def _record_watch(rb):
     return out
 
 
-def build(season="2026-27"):
+ROUNDS = ["Round 1", "Round 2", "Regional final", "Elite Eight", "Final Four", "Title game", "Champion"]
+
+
+def _playoff_rounds(season_files):
+    """Each playoff round's average net rating (the season's final net_rtg) over the past seasons, each season weighted
+    the same. The rounds come from the box scores, counted back from the last game of the season like hall_of_fame's
+    state rounds: the title game, then each team's game before it (Final Four, Elite Eight); the regional rounds are
+    every game on the day before that (one statewide date a round). Round 1 = the playoff field: first-round games and
+    the teams with a bye (their first game is Round 2). 2019-20 is left out (the state tournament was canceled)."""
+    import hall_of_fame as H
+    out = defaultdict(list)
+    seasons = sorted(re.search(r"season_(\d+)", k).group(1) for k in season_files if re.fullmatch(r"season_\d+\.js", k))
+    used = []
+    for s in seasons:
+        if s in (H.CUR, "1920") or f"boxes_{s}.js" not in season_files:
+            continue
+        teams = H._first(H._obj(season_files[f"season_{s}.js"]), r"TEAM_DATA_\d+")
+        net = {t["team"]: t.get("net_rtg") for t in teams if (t.get("ortg") or 0) > 0 and t.get("net_rtg") is not None}
+        end, games = D.datetime(2000 + int(s[2:]), 3, 31), []
+        for g in H._obj(season_files[f"boxes_{s}.js"]).values():
+            sc = g.get("sc") or {}
+            if len(sc) != 2 or H._date(g["d"]) > end:
+                continue
+            a, b = list(sc)
+            games.append((H._date(g["d"]), a, b, a if sc[a] > sc[b] else b))
+        if not games:
+            continue
+        by = defaultdict(list)
+        for x in games:
+            by[x[0]].append(x)
+        on = lambda d: {t for x in by[d] for t in x[1:3]}
+        last = max(by)
+        R, cur, d = {"Champion": {x[3] for x in by[last]}, "Title game": on(last)}, on(last), last
+        for nm in ["Final Four", "Elite Eight", "Regional final", "Round 2", "Round 1"]:
+            pd = max([x[0] for x in games if (x[1] in cur or x[2] in cur) and x[0] < d], default=None)
+            if pd is None:
+                break
+            cur = ({t for x in by[pd] if x[1] in cur or x[2] in cur for t in x[1:3]} if nm in ("Final Four", "Elite Eight")
+                   else on(pd))
+            R[nm], d = cur, pd
+        R["Round 1"] = R.get("Round 1", set()) | R.get("Round 2", set())
+        if len(R.get("Elite Eight", ())) != 8:
+            continue   # not a full state tournament in the box scores
+        used.append(s)
+        for nm in ROUNDS:
+            v = [net[t] for t in R.get(nm, ()) if t in net]
+            if v:
+                out[nm].append(sum(v) / len(v))
+    return {"seasons": used, "rows": [[nm, round(sum(out[nm]) / len(out[nm]), 1), len(out[nm])] for nm in ROUNDS if out[nm]]}
+
+
+def build(season="2026-27", season_files=None):
     try:
         import record_book
         rb = getattr(record_book, "LAST_RB", None)
     except ImportError:
         rb = None
-    return {"streaks": _streaks(season), "gs": _gs_summary(_game_scores(season)), "recw": _record_watch(rb)}
+    try:
+        rounds = _playoff_rounds(season_files or {})
+    except Exception as e:   # the Landscape card then draws no round lines
+        print(f"  Warning: playoff rounds not built: {e}")
+        rounds = {"seasons": [], "rows": []}
+    return {"streaks": _streaks(season), "gs": _gs_summary(_game_scores(season)), "recw": _record_watch(rb),
+            "rounds": rounds}
 
 
 if __name__ == "__main__":
