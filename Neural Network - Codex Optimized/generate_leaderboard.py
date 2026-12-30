@@ -6589,7 +6589,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     home_json = '{"streaks":{},"gs":{},"recw":[]}'
     try:
         import home_data
-        home_json = json.dumps(home_data.build(), separators=(",", ":"))
+        home_json = json.dumps(home_data.build(season_files=season_files), separators=(",", ":"))
     except Exception as e:
         print(f"  Warning: Home data not built: {e}")
     # Misc -> Hall of Fame (hall_of_fame.py): the inductees and their plaques -> season_data/hof.js, shown by ../hof.html

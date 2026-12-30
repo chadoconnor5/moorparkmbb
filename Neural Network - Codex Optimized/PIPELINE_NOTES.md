@@ -1331,11 +1331,27 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
 - Home: Conference Standings has RSOS with its state rank. Top Resumes is South WAB / North WAB (WAB_SIM_2627,
   cycled) with Win Q, Loss Q and Exp. BW; See all opens the WAB tab on that region (hmOpenWab). Conference Strength
   has non-conference Record / Win% (CONF_FF nonconf) and T-3 Net (the three best teams' average net).
-- Known bad boxes (not edited): Santa Rosa/Shasta 12/12/2026 folders hold Santa Rosa 71-Canyons 62 (Canyons players);
-  Santa Rosa/Shasta 12/10 folders hold Shasta 63-Contra Costa 68 (Contra Costa players).
 
 ### 12/30/2026: scrape.py colors each team's box side
 - Each game's result line colors the two teams: green = that team's box side was already saved, orange = picked up by
   this scrape, red = still missing (`side_posted`, `saved_sides`, `box_result_line`). Off when the output isn't a
   terminal or NO_COLOR is set; then it prints [had] / [new] / [missing]. classify_box's logic is unchanged (all
   4216 saved boxes classify the same).
+
+### 12/30/2026: Mislabeled box folders fixed; Efficiency Landscape
+- The site linked three box scores under the wrong games; the players in each box (matched against the teams' other
+  boxes) say which teams played. Moved to the teams that played, both copies, and their schedule rows fixed (both copies):
+  - 12/12 Santa Rosa 71, Canyons 62 (link 20261212_txvm): Santa Rosa/20261212_canyons, Canyons/20261212_santa_rosa.
+  - 12/10 Contra Costa 68, Shasta 63 (20261210_5gza): Shasta/20261210_contra_costa, Contra Costa/20261210_shasta.
+  - 11/12 San Mateo 92, San Joaquin Delta 72 (20261112_q48a): San Joaquin Delta/20261112_san_mateo,
+    San Mateo/20261112_san_joaquin_delta (a San Mateo row added on Nov 12). Foothill's copy removed.
+  - Shasta 12/12 and Foothill 11/12 are TBA with no result: their pages' results were these other games.
+  The ledger keeps the old keys (COMPLETE), so nothing is fetched again. A team page re-read can put the site's rows
+  back; score_only_games then skips a row whose listed opponent has a box that day and this team doesn't.
+- Home -> Efficiency Landscape (EvanMiya's chart): every team's logo at offense ORtg - 100 (up) and defense 100 - DRtg
+  (right), so net = their sum. Each dashed line is offense + defense = the average net of the teams that reached that
+  playoff round (home_data._playoff_rounds, HOME_DATA.rounds): the rounds counted back from the season's last game in
+  the box scores (title game, Final Four, Elite Eight by each team's game before, then the regional rounds as every
+  game the day before); Round 1 = the playoff field with the byes; each season's average weighted the same; seasons
+  without a full Elite Eight in the boxes and 2019-20 left out. 2016-17 to 2025-26 (8 seasons): Round 1 +7.6,
+  Round 2 +10.2, Regional final +13.0, Elite Eight +16.0, Final Four +19.3, Title game +21.9, Champion +23.1.
