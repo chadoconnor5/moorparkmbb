@@ -374,7 +374,7 @@ def team_metrics(name, a, s):
             'opp_ts_pct': a.get('opp_ts_pct', 0), 'pace': a.get('possessions', 0), 'stl_pct': stl_pct, 'blk_pct': blk_pct,
             'hkm_pct': round(stl_pct + blk_pct, 1), 'stl_to': round(av.get('STL', 0) / max(ov.get('TO', 0.01), 0.01), 2),
             'pf_eff': round((stlt + blkt) / pf, 2), 'stl_pf': round(stlt / pf, 2), 'blk_pf': round(blkt / pf, 2),
-            'ast_rate': a.get('ast_rate', 0),
+            'ast_rate': a.get('ast_rate', 0), 'sos': a.get('sos', 0),
             'ast_ratio': round(100 * av.get('AST', 0) / max(av.get('FGA', 0) + 0.475 * av.get('FTA', 0) + av.get('AST', 0) + av.get('TO', 0), 1), 1),
             'ast_to': round(av.get('AST', 0) / max(av.get('TO', 0.01), 0.01), 2),
             'nst_pct': round(max(av.get('TO', 0) - ov.get('STL', 0), 0) / poss * 100, 1),
@@ -392,7 +392,7 @@ def team_metrics(name, a, s):
             'stl': av.get('STL', 0), 'blk': av.get('BLK', 0), 'ast': av.get('AST', 0), 'tov': av.get('TO', 0)}
 
 # ─── Ranks ────────────────────────────────────────────────────────────────────────────
-HB = {'net_rtg': True, 'ortg': True, 'drtg': False, 'efg_pct': True, 'opp_efg_pct': False, 'tov_pct': False,
+HB = {'sos': True, 'net_rtg': True, 'ortg': True, 'drtg': False, 'efg_pct': True, 'opp_efg_pct': False, 'tov_pct': False,
       'opp_tov_pct': True, 'oreb_pct': True, 'dreb_pct': True, 'ft_rate': True, 'opp_ft_rate': False, 'ts_pct': True,
       'opp_ts_pct': False, 'pace': True, 'stl_pct': True, 'blk_pct': True, 'hkm_pct': True, 'stl_to': True, 'pf_eff': True,
       'stl_pf': True, 'blk_pf': True, 'ast_rate': True, 'ast_ratio': True, 'ast_to': True, 'nst_pct': False,
@@ -575,8 +575,17 @@ def page_cover(c):
     elif drtg_r <= 35 and drtg_r + 20 < ortg_r: ident = f'a defense-first team — they win by holding opponents down, with an offense that is {o_t}'
     elif ortg_r > 65 and drtg_r > 65: ident = 'a team in the bottom third of the state at both ends'
     else: ident = f'a balanced team — {o_t} on offense and {d_t} on defense'
+    # SOS so far (the average net rating of the opponents played; higher = tougher): where the record came from
+    sos_txt = ''
+    if c.ta.get('sos'):
+        sos_r, sos_n = state_rank(c, 'sos')[:2]
+        pct = sos_r / max(sos_n, 1) * 100
+        sos_w = 'one of the toughest' if pct <= 15 else 'a tougher-than-average' if pct <= 35 else 'an average' if pct <= 65 \
+            else 'a softer-than-average' if pct <= 85 else 'one of the softest'
+        sos_txt = (f' against {sos_w} schedule{"s" if sos_w.startswith("one") else ""}: <b>SOS #{sos_r}/{sos_n}</b> '
+                   f'({sg(c.ta["sos"])}, the average net rating of the opponents they have played)')
     e.append(P(f'<b>Core Identity: {T} is {ident}.</b> {"They are " + c.rec_all + " so far" if c.ongoing else "They finished " + c.rec_all}, ranked <b>#{net_r}/{c.n} in Net Rating</b> '
-               f'({sg(c.ta["net_rtg"])} pts per 100 possessions). Offensive Rating: {c.ta["ortg"]:.1f} (#{ortg_r}/{c.n} statewide, state avg '
+               f'({sg(c.ta["net_rtg"])} pts per 100 possessions){sos_txt}. Offensive Rating: {c.ta["ortg"]:.1f} (#{ortg_r}/{c.n} statewide, state avg '
                f'{AVG(c, "ortg")}) — {o_t}. Defensive Rating: {c.ta["drtg"]:.1f} (#{drtg_r}/{c.n} statewide, state avg {AVG(c, "drtg")}) '
                f'— {d_t}. Point differential: {sg(c.avgs["PTS"] - c.opp_avgs["PTS"])} PPG ({c.avgs["PTS"]:.1f} scored, {c.opp_avgs["PTS"]:.1f} allowed).',
                S(9.5, space_after=8)))

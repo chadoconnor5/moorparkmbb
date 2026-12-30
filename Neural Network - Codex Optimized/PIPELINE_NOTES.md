@@ -1366,3 +1366,8 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   Download image (hmLsDownload): the chart with a title, subtitle (through the last game date) and its note as a 2x PNG;
   the logos are inlined as data URLs so the canvas isn't tainted (needs the live site, not file://). HM_LS_CSS is the
   chart's text styles, shared by the page and the image.
+- Scouting report Core Identity (12/30/2026, the user): after the Net Rating, the schedule it came against:
+  "against a softer-than-average schedule: SOS #67/99 (-2.8, the average net rating of the opponents they have played)".
+  team_metrics carries the advanced file's sos (HB: higher = tougher); the words by state rank: top 15% one of the
+  toughest, 35% tougher-than-average, 65% average, 85% softer-than-average, else one of the softest. Left out when the
+  team has no SOS yet (0).
