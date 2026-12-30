@@ -171,6 +171,21 @@ function hmStreaks(D) {
     + '<div class="hm-skh L"><div class="hm-skl">Losing streaks</div><div class="hm-skrow">' + chips(pick('L'), 'L') + '</div></div></div>';
 }
 
+// The latest game night's streak news (3+ games): streaks that went on, streaks that were snapped
+function hmStreakNews(D) {
+  const S = (HOME_DATA && HOME_DATA.streaks) || {}, ts = Object.keys(S).filter(t => D.byT[t] && S[t][6]);
+  if (!ts.length) return '';
+  const night = ts.map(t => S[t][6]).sort((a, b) => hmDate(b) - hmDate(a))[0], on = ts.filter(t => S[t][6] === night);
+  const lk = t => '<a href="#" onclick="showTeamDetail(\'' + hmQ(t) + '\');return false">' + hmEsc(t) + '</a>';
+  const cont = on.filter(t => S[t][1] >= 3).sort((a, b) => S[b][1] - S[a][1])
+    .map(t => lk(t) + ' ' + (S[t][0] === 'W' ? 'won' : 'lost') + ' ' + S[t][1] + ' straight');
+  const snap = on.filter(t => S[t][1] === 1 && S[t][8] >= 3).sort((a, b) => S[b][8] - S[a][8])
+    .map(t => S[t][0] === 'W' ? lk(t) + ' ended a ' + S[t][8] + '-game losing streak (beat ' + hmEsc(S[t][7]) + ')'
+                             : lk(t) + '\u2019s ' + S[t][8] + '-game win streak snapped (lost to ' + hmEsc(S[t][7]) + ')');
+  return '<div class="hm-strips hm-skn"><div class="hm-strip s2"><b>Streaks continued ' + hmMD(night) + ':</b> ' + (cont.join(', ') || 'none') + '</div>'
+    + '<div class="hm-strip s3"><b>Streaks snapped ' + hmMD(night) + ':</b> ' + (snap.join(', ') || 'none') + '</div></div>';
+}
+
 // ---------- Game of the Week + Top Games Coming Up ----------
 function hmStar(D, t) {
   const q = D.P.filter(p => p.school === t && p.q === 1);
@@ -562,7 +577,7 @@ function renderHome() {
   const gw = hmGotw(D);
   const sec = (cls, ...c) => '<div class="hm-sec ' + cls + '">' + c.join('') + '</div>';
   el.innerHTML = sec('', hmCard('Top 10 Teams', hmTop10(D), "showView('team')", 'o'), hmCard('KenPom vs Torvik vs EvanMiya', hmSystems(D), hmMiscTab('trank', 'T-Rank'), 'o'), hmCard('Last Night', hmLastNight(D), "showView('fanmatch')", 't'))
-    + hmTeamTiles(D) + hmStreaks(D) + gw.html + hmUpcoming(D, gw.id)
+    + hmTeamTiles(D) + hmStreaks(D) + hmStreakNews(D) + gw.html + hmUpcoming(D, gw.id)
     + sec('hm-wide1', hmCard('Top 10 Players', hmPlayers(D), 'hmOpenAdv()', 'b'), hmCard('Regional Award Races', hmAwards(D), 'hmOpenAwards()', 'b'), hmCard('Conference Standings', hmStandings(D), hmMiscTab('conf', 'Conferences'), 'p'))
     + hmPlayerTiles(D) + hmStrips(D)
     + sec('', hmCard('Stat Leaders', hmStatLeaders(D), 'hmOpenAdv(HM.sl)', 'b'), hmCard('Team Leaders', hmTeamLeaders(D), 'hmOpenTeamStat()', 'o'), hmCard('Record Watch', hmRecordWatch(), hmMiscTab('records', 'Records'), 'g'))
@@ -633,7 +648,7 @@ function renderHome() {
 .hm-rk.one{background:#3ca05f;color:#fff;padding:1px 6px;border-radius:3px}
 .hm-rr{font-size:10px;color:#7a8794;margin-left:3px}.hm-cst td,.hm-cst th{padding-left:3px;padding-right:3px;white-space:nowrap}.hm-cst{font-size:12px}.hm-cst td:nth-child(2){white-space:normal}.hm-cst .hm-g{font-size:10px;white-space:nowrap}
 .hm-strips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hm-strip{background:#242f3c;color:#fff;padding:10px 14px;border-left:6px solid #f0962f;border-radius:4px;font-size:13px}.hm-strip.s2{border-left-color:#3ca05f}
+.hm-strip{background:#242f3c;color:#fff;padding:10px 14px;border-left:6px solid #f0962f;border-radius:4px;font-size:13px}.hm-strip.s2{border-left-color:#3ca05f}.hm-strip.s3{border-left-color:#d94141}.hm-strip a{color:#fff}.hm-skn{margin-top:-4px}
 @media (max-width:900px){.hm-skst,.hm-strips{grid-template-columns:1fr}.hm-gwb{grid-template-columns:1fr}}
 `;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);

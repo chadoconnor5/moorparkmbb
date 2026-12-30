@@ -44,7 +44,7 @@ def _streaks(season):
             if g.get("result") not in ("W", "L"):
                 continue
             m, d, y = (int(x) for x in g["date"].split("/"))
-            r.append((D.date(y, m, d), g["result"]))
+            r.append((D.date(y, m, d), g["result"], g.get("opponent") or ""))
         r.sort(key=lambda x: x[0])
         seq = [x[1] for x in r]
         if not seq:
@@ -52,8 +52,13 @@ def _streaks(season):
         cur = 1
         while cur < len(seq) and seq[-cur - 1] == seq[-1]:
             cur += 1
+        prev = 0          # the run the last game ended (the other result), when it ended one
+        if cur == 1:
+            while prev + 1 < len(seq) and seq[-prev - 2] != seq[-1]:
+                prev += 1
+        # [result, streak, W, L, last 5, last 10, last game's date, its opponent, the streak it snapped]
         out[team] = [seq[-1], cur, seq.count("W"), seq.count("L"), "".join(seq[-5:]),
-                     f"{seq[-10:].count('W')}-{seq[-10:].count('L')}"]
+                     f"{seq[-10:].count('W')}-{seq[-10:].count('L')}", f"{r[-1][0].month}/{r[-1][0].day}/{r[-1][0].year}", r[-1][2], prev]
     return out
 
 
