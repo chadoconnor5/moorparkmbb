@@ -9223,7 +9223,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     .bx-hmid {{ min-width:0; }}
     .bx-logo {{ width:64px;height:64px;object-fit:contain;flex:none; }}
     .bx-side {{ display:flex;flex-direction:column;align-items:center;flex:none; }}
-    .bx-rec {{ font-size:0.72rem;color:#444;line-height:1.3;text-align:center;white-space:nowrap;margin-top:3px; }}
+    .bx-rec {{ font-size:0.8rem;font-weight:700;color:#444;line-height:1.3;text-align:center;white-space:nowrap;margin-top:3px; }}
     @media (max-width:600px) {{ .bx-logo {{ width:40px;height:40px; }} .bx-head {{ gap:10px; }} }}
     .bx-label {{ text-align:center;font-size:0.8rem;font-weight:700;color:#000;margin-bottom:10px; }}
     .bx-table-wrap {{ overflow-x:auto;margin-bottom:14px; }}
@@ -9949,7 +9949,7 @@ function renderBoxScore(g, keepPeriod) {{
     if (src) im.src = src; else im.removeAttribute('src');
     im.onerror = () => {{ im.style.visibility = 'hidden'; }};
   }});
-  // each team's record going into this game and right after it (frozen at this game, whenever it's opened)
+  // each team's record right after this game (frozen at this game, whenever it's opened)
   const __dk = d => {{ const [m, dd, y] = String(d).split('/').map(Number); return (y || 0) * 10000 + (m || 0) * 100 + (dd || 0); }};
   [['bx-rec-w', w, true], ['bx-rec-l', l, false]].forEach(([id, tm, won]) => {{
     const el = document.getElementById(id), t = activeFullTeamData().find(d => d.team === tm);
@@ -9959,7 +9959,7 @@ function renderBoxScore(g, keepPeriod) {{
       if (__dk(gr.date) >= __dk(g.d)) return;
       if (gr.result === 'W') W++; else if (gr.result === 'L') L++;
     }});
-    el.innerHTML = 'Before: ' + W + '-' + L + '<br>After: ' + (W + (won ? 1 : 0)) + '-' + (L + (won ? 0 : 1));
+    el.textContent = (W + (won ? 1 : 0)) + '-' + (L + (won ? 0 : 1));
   }});
   const __fmB = ((typeof activeStorylines === 'function' && activeStorylines()) || {{}}).fanmatch_games || [];
   const fmg = __fmB.find(x => x.date === g.d && ((x.winner === w && x.loser === l) || (x.winner === l && x.loser === w)));
