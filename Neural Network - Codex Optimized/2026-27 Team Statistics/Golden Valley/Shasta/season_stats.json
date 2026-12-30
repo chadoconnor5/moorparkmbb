@@ -1,9 +1,9 @@
 {
   "team_name": "Shasta",
-  "generated": "2026-12-30T02:09:48.006936",
+  "generated": "2026-12-30T02:44:39.739333",
   "games_played": 16,
   "record": {
-    "Overall (.059)": "1-16",
+    "Overall (.062)": "1-15",
     "Conference (.000)": "0-0"
   },
   "team_totals": {
@@ -1742,7 +1742,7 @@
       "date": "12/10/2026",
       "visitor": "Contra Costa",
       "home": "Shasta",
-      "location": "Home",
+      "location": "Neutral",
       "opponent": "Contra Costa",
       "team_score": 63,
       "opponent_score": 68,
@@ -1923,16 +1923,5 @@
       }
     }
   ],
-  "score_only": [
-    {
-      "date": "12/12/2026",
-      "opponent": "Santa Rosa",
-      "team_score": 62,
-      "opponent_score": 71,
-      "result": "L",
-      "is_conference": false,
-      "location": "Away",
-      "no_box": true
-    }
-  ]
+  "score_only": []
 }
