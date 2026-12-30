@@ -224,7 +224,9 @@ COMPOSITES = {
     # TSAdd/100 (box_rates) backs the efficiency roles: points above a league-average shooter, so volume counts too
     "eff_role": (lambda p: (p.get("usage_pct") or 99) < 20, {"ind_ortg": 45, "ts_pct": 25, "tsadd100": 15, "tov_pct": 15}, {}, 0.10, False),
     "ineff_vol": (lambda p: (p.get("usg_pct") or 0) >= 24, {"ts_pct": 35, "tsadd100": 25, "ind_ortg": 25, "tov_pct": 15}, {}, 0.30, True),   # gate: Usg% (12/29)
-    "floor_gen": (lambda p: True, {"ast_rate": 60, "tov_pct": 25, "usage_pct": 15}, {}, 0.10, False),
+    # Floor general (12/30, the user): one a team at most, the best of this score among his team's 20%+ %Poss players
+    # (auto_labels / floor_general_of); the score is assists, ball security (box Ast/TO) and how much he carries (%Poss)
+    "floor_gen": (lambda p: True, {"ast_rate": 45, "ast_tov": 25, "usage_pct": 30}, {}, 0.10, False),
     "rim_prot": (lambda p: True, {"blk_pct": 60, "blk100": 15, "dreb_pct": 25}, {}, 0.15, False),
     "ball_hawk": (lambda p: True, {"stl_pct": 75, "stl100": 25}, {}, 0.20, False),
     # Scorer: the volume scoring threat, whatever the style (points produced a game leads; points a game and usage back it)
@@ -383,7 +385,7 @@ def composites(pool, ranks, totals, syn, boards=None):
         return lambda x: None if x is None or not n else 100 * bisect.bisect_right(v, x) / n
     raw = {"usage_pct": lambda p: p.get("usage_pct"), "tpa_rate": _rate, "tpa_pg": lambda p: _pg(p, "tpa"),
            "twoa_pg": lambda p: _pg(p, "twoa"), "pprod_pg": lambda p: _pg(p, "pprod") if p.get("pprod") is not None else None,
-           "ppg": lambda p: p.get("ppg"),
+           "ppg": lambda p: p.get("ppg"), "ast_tov": lambda p: (p["apg"] / max(p.get("topg") or 0, 0.3)) if (p.get("apg") or 0) * (p.get("gp") or 0) >= 10 else None,
            "tsa_pg": lambda p: ((p.get("fga") or 0) + 0.44 * (p.get("fta") or 0)) / p["gp"] if p.get("gp") else None, **{k: (lambda k: lambda p: p.get(k))(k) for k in BOX_RATES}}
     pf = {k: pct_of([f(p) for p in qual if f(p) is not None]) for k, f in raw.items()}
     # Low-info players often miss the State Ranks' games bar for these (20 games): their value's percentile among the
@@ -725,6 +727,38 @@ def _jround(x):   # JavaScript's Math.round (halves up), so the cuts land where 
     return math.floor(x + 0.5)
 
 
+# Floor general (12/30, the user): 20%+ of his team's possessions (%Poss; the estimated usage where minutes aren't real),
+# a 20+ assist rate (3.5+ assists a game where minutes aren't real) and 1.2+ assists a turnover
+FG_POSS, FG_ARATE, FG_APG, FG_AT = 20, 20, 3.5, 1.2
+_FG_CACHE = {}
+
+
+def floor_general_of(table):
+    """The team's floor general (12/30, the user): of its players with 20%+ %Poss over half its games (10 at most), the
+    best floor-general score (COMPOSITES: assist rate, box Ast/TO, %Poss as state percentiles); on a team without real
+    minutes, the most assists a game of its 20%+ estimated-usage players (then Ast/TO). Each needs a 20+ assist rate
+    (3.5+ apg without minutes) and 1.2+ assists a turnover. Nobody passes: no floor general (a fact worth scouting)."""
+    hit = _FG_CACHE.get(id(table))
+    if hit and hit[0] is table:          # kept beside the table, never in it (the table is written to the team file)
+        return hit[1]
+    rows = table.get("rows") or []
+    games = max([r.get("gp") or 0 for r in rows] or [0])
+    minG = min(10, max(3, math.ceil(games / 2)))
+    at = lambda r: r["apg"] / r["topg"] if r.get("topg") else (99 if r.get("apg") else 0)
+    el = [r for r in rows if (r.get("gp") or 0) >= minG and (r.get("apg") or 0) > 0 and at(r) >= FG_AT]
+    pick = None
+    adv = [r for r in el if r.get("usage_pct") is not None and r["usage_pct"] >= FG_POSS
+           and (r.get("ast_rate") or 0) >= FG_ARATE and ((r.get("rank") or {}).get("comp") or {}).get("floor_gen") is not None]
+    if adv:
+        pick = max(adv, key=lambda r: r["rank"]["comp"]["floor_gen"])
+    elif not any(r.get("usage_pct") is not None for r in el):
+        low = [r for r in el if (r.get("usg_est") or 0) >= FG_POSS and r["apg"] >= FG_APG]
+        if low:
+            pick = max(low, key=lambda r: (r["apg"], r["apg"] / max(r.get("topg") or 0, 0.3)))
+    _FG_CACHE[id(table)] = (table, pick)
+    return pick
+
+
 def auto_labels(R, table):
     """[{"l": label, "why": the numbers behind it}] for one Team Stats row (R) of a team's table."""
     tot, rk = table.get("rankOf") or {}, R.get("rank") or {}
@@ -899,12 +933,16 @@ def auto_labels(R, table):
     saW = (f" · Synergy: assists {f1(SA['ast'])}% of his possessions + assists ({_ordinal(SA['pct'])} pctile), Ast/TO {_fx(SA['at'], 2)}"
            + (f" · as of {_mdy(SA['asof'])}" if SA.get("asof") else "")) if SA else ""
     secure = (SA["atp"] > 30) if SA else None
-    if (cut("floor_gen") and top("ast_rate", AUTO_CUT["top"]) and secure is not False) if hasC else (top("ast_rate", 0.10) and (secure if SA else not bot("tov_pct", 0.30))):
-        add("Floor general", f"ARate {f1(R.get('ast_rate'))} · TORate {f1(R.get('tov_pct'))} · {f1(usg)}% of possessions" + saW)
+    atW = f" · Ast/TO {_fx(R['apg'] / R['topg'], 2)}" if R.get("topg") and R.get("apg") is not None else ""
+    if floor_general_of(table) is R:
+        if R.get("ast_rate") is not None:
+            add("Floor general", f"ARate {f1(R.get('ast_rate'))}{atW} · {f1(R.get('usage_pct'))}% of possessions · his team's best "
+                                 "playmaker of its 20%+ %Poss players" + saW)
+        else:
+            add("Floor general", f"{f1(R.get('apg'))} apg{atW} · usage {f1(R.get('usg_est'))}% (est.) · his team's best "
+                                 "playmaker of its 20%+ usage players" + saW)
     elif top("ast_rate", AUTO_CUT["top"]):
         add("Passer", f"ARate {f1(R.get('ast_rate'))}" + saW)
-    elif rk.get("ast_rate") is None and bTop("apg", 0.10) and (secure if SA else not bTop("tor", 0.30)):
-        add("Floor general", f"{f1(R.get('apg'))} apg · {f1(R.get('topg'))} TO/g" + saW)
     elif rk.get("ast_rate") is None and bTop("apg", AUTO_CUT["top"]):
         add("Passer", f"{f1(R.get('apg'))} apg" + saW)
     hawk = (cut("ball_hawk") if hasC and C.get("ball_hawk") is not None else top("stl_pct", AUTO_CUT["top"])
