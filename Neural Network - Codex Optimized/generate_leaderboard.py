@@ -3213,8 +3213,17 @@ def _team_boxes(season, team):
 def load_subset_players(stats_dir=None, subset="last10"):
     """Box-derived player dataset over a game subset. Recomputes the
     minutes-independent box stats (per-game counting, shooting %s, eFG/TS/FT-rate,
-    ratios) from the subset's box scores. Model/minutes metrics (usage, BPM, PER,
-    WS) are intentionally absent here — they don't subset reliably over 5-10 games."""
+    ratios) from the subset's box scores. Model metrics (BPM, PER, WS) are absent: they don't subset reliably over
+    5-10 games. 12/30/2026: the box rate stats (Min%, %Poss / Usg%, Shot%, AST%, TO%, STL%, BLK%, OR% / DR%, fouls
+    per 40, ORtg / DRtg) are computed over the subset's games with the full season's formulas
+    (update_advanced_analytics.compute_player_analytics), so the charts' rate stats work in Last 5 / 10. Like the full
+    season's min_totals: over the window's games whose box has real minutes (the team's players 190-360), and mpg over
+    those games too; a team with minutes in under half the window's games gets fm = 1 (no rates, no per-40)."""
+    import update_advanced_analytics as _uaa
+    _AGG_KEYS = ["g", "MIN", "PTS", "REB", "OREB", "DREB", "AST", "STL", "BLK", "TO", "PF", "FGM", "FGA", "3PM", "3PA", "FTM", "FTA"]
+    _d8 = lambda d: (lambda p_: f"{int(p_[2]):04d}{int(p_[0]):02d}{int(p_[1]):02d}" if len(p_) == 3 else "")((d or "").split("/"))
+    _RATE_KEYS = ("usage_pct", "usg_pct", "shot_pct", "ast_rate", "tov_pct", "stl_pct", "blk_pct", "oreb_pct",
+                  "dreb_pct", "fc_per_40", "fd_per_40", "ind_ortg", "ind_drtg")
     if stats_dir is None:
         stats_dir = STATS_DIR
     import glob as _glob
@@ -3247,42 +3256,74 @@ def load_subset_players(stats_dir=None, subset="last10"):
                 continue
             # aggregate player box stats over the subset's box scores
             agg = {}
+            aggm, gmin = {}, set()          # the same, over the games with real minutes only
             for d8, box in _team_boxes(season, team):
                 if d8 not in want:
                     continue
                 roster = (box.get("teams") or {}).get(team)
                 if not isinstance(roster, list):
                     continue
+                try:
+                    has_min = 190 <= sum(float((pl.get("stats") or {}).get("MIN", 0) or 0) for pl in roster) <= 360
+                except Exception:
+                    has_min = False
+                if has_min:
+                    gmin.add(d8)
                 for pl in roster:
                     nm = re.sub(r'^#\d+\s+', '', pl.get("name", "")).strip()
                     if not nm:
                         continue
                     st = pl.get("stats", {}) or {}
-                    a = agg.setdefault(nm, {k: 0.0 for k in ["g", "MIN", "PTS", "REB", "OREB", "DREB", "AST", "STL", "BLK", "TO", "PF", "FGM", "FGA", "3PM", "3PA", "FTM", "FTA"]})
-                    a["g"] += 1
+                    inc = {"g": 1}
                     try:
-                        a["MIN"] += float(st.get("MIN", 0) or 0)
+                        inc["MIN"] = float(st.get("MIN", 0) or 0)
                     except Exception:
-                        pass
+                        inc["MIN"] = 0.0
                     for k in ["PTS", "REB", "OREB", "DREB", "AST", "STL", "BLK", "TO", "PF"]:
                         try:
-                            a[k] += float(st.get(k, 0) or 0)
+                            inc[k] = float(st.get(k, 0) or 0)
                         except Exception:
-                            pass
-                    fgm, fga = _parse_ma(st.get("FGM-A")); a["FGM"] += fgm; a["FGA"] += fga
-                    tpm, tpa = _parse_ma(st.get("3PM-A")); a["3PM"] += tpm; a["3PA"] += tpa
-                    ftm, fta = _parse_ma(st.get("FTM-A")); a["FTM"] += ftm; a["FTA"] += fta
+                            inc[k] = 0.0
+                    inc["FGM"], inc["FGA"] = _parse_ma(st.get("FGM-A"))
+                    inc["3PM"], inc["3PA"] = _parse_ma(st.get("3PM-A"))
+                    inc["FTM"], inc["FTA"] = _parse_ma(st.get("FTM-A"))
+                    for bag in ([agg, aggm] if has_min else [agg]):
+                        a = bag.setdefault(nm, {k: 0.0 for k in _AGG_KEYS})
+                        for k, v in inc.items():
+                            a[k] += v
             gp_sub = len(sub)
+            # minute-based stats over the window's games with real minutes (half the window at least)
+            mins_ok = len(gmin) >= max(1, -(-gp_sub // 2))
+            ctx = None
+            if mins_ok and aggm:
+                KS = ("FGM", "FGA", "3PM", "3PA", "FTM", "FTA", "OREB", "DREB", "AST", "STL", "BLK", "TO", "PF", "PTS")
+                subm = [g_ for g_ in sub if _d8(g_.get("date")) in gmin]
+                tt = {k: sum(a[k] for a in aggm.values()) for k in KS}
+                ot = {k: sum(float((g_.get("opponent_stats") or {}).get(k, 0) or 0) for g_ in subm) for k in KS}
+                ctx = {"team_min": sum(float(g_.get("MIN") or 40) for g_ in subm),
+                       **{"team_" + k.lower(): tt[k] for k in KS}, **{"opp_" + k.lower(): ot[k] for k in KS},
+                       "team_poss": tt["FGA"] - tt["OREB"] + tt["TO"] + 0.475 * tt["FTA"]}
+                if ctx["opp_dreb"] <= 0 and ctx["team_oreb"] > 0:
+                    ctx["opp_dreb"] = ctx["team_oreb"] * (1 - _uaa.ASSUMED_ORB) / _uaa.ASSUMED_ORB
             for nm, t in agg.items():
                 g = t["g"]
                 if g == 0:
                     continue
+                rates, tm_ = {}, aggm.get(nm)
+                if ctx and tm_ and tm_["MIN"] > 0:
+                    try:
+                        r_ = _uaa.compute_player_analytics(dict(tm_, REB=tm_["OREB"] + tm_["DREB"]), ctx)
+                        rates = {k: r_.get(k) for k in _RATE_KEYS}
+                    except Exception:
+                        rates = {}
+                    rates["min_pct"] = round(tm_["MIN"] / (40 * len(gmin)) * 100, 1)
+                    rates["mpg"] = round(tm_["MIN"] / tm_["g"], 1)
                 fga, fta = t["FGA"], t["FTA"]
                 pg = lambda v: round(v / g, 1)
                 players.append({
                     "name": _display_name(nm), "school": team, "region": region, "conference": conf_name,
                     "q": 1 if g >= max(1, gp_sub // 2) else 0,   # rotation player in the window
-                    "gp": int(g), "mpg": round(t["MIN"] / g, 1) if t["MIN"] else 0,
+                    "gp": int(g), "mpg": 0,
                     "ppg": pg(t["PTS"]), "rpg": pg(t["REB"]), "orpg": pg(t["OREB"]), "drpg": pg(t["DREB"]),
                     "apg": pg(t["AST"]), "spg": pg(t["STL"]), "bpg": pg(t["BLK"]), "topg": pg(t["TO"]),
                     "fgm": t["FGM"], "fga": fga,
@@ -3300,7 +3341,7 @@ def load_subset_players(stats_dir=None, subset="last10"):
                     "ast_tov": round(t["AST"] / t["TO"], 2) if t["TO"] else 0.0,
                     "stl_tov": round(t["STL"] / t["TO"], 2) if t["TO"] else 0.0,
                     "pts": t["PTS"], "reb": t["REB"], "ast": t["AST"],
-                    "pos": pos_map.get((team, nm), ""), "fm": 0,
+                    "pos": pos_map.get((team, nm), ""), "fm": 0 if mins_ok else 1, **rates,
                 })
     players.sort(key=lambda x: -x["ppg"])
     return players
@@ -8543,7 +8584,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
             <option value="shooting_3p">3P% vs 3PA Rate</option>
             <option value="ast_tov">AST Rate vs TOV%</option>
             <option value="stl_blk">Stl% vs Blk%</option>
-            <option value="usage_ts">Usage vs TS%</option>
+            <option value="usage_ts">Usg% vs TS%</option><option value="poss_ortg">%Poss vs ORtg</option><option value="bpr_2way">Box OBPR vs DBPR</option><option value="ast_usg">AST% vs Usg%</option><option value="reb_prof">OR% vs DR%</option><option value="shot_diet">3PA Rate vs FT Rate</option><option value="stl_fouls">STL% vs FC/40</option><option value="ortg_drtg">ORtg vs DRtg</option><option value="role_value">Min% vs Box BPR</option><option value="shot_ast">Shot% vs AST%</option><option value="rim_prot">BLK% vs DR%</option><option value="fd_ftp">FD/40 vs FT%</option><option value="vol_eff">Pts/40 vs TS%</option><option value="to_usg">TO% vs Usg%</option>
           </select>
         </div>
         <div class="charts-control-group">
@@ -10579,7 +10620,8 @@ function __per40(p, pgKey) {{
   // team (fewer than 18 clean box scores / fake minutes), where mpg is unreliable
   // and per-40 explodes (e.g. 20 pts in 1 min -> 800/40). Restrict those out.
   if (Number(p.fm) !== 0) return NaN;
-  return mpg > 0 ? Number(p[pgKey] || 0) * 40 / mpg : NaN;
+  // 12/30: and 10+ minutes a game (Last 5 / 10 especially: 20 points in a 1-minute cameo is not 800 per 40)
+  return mpg >= 10 ? Number(p[pgKey] || 0) * 40 / mpg : NaN;
 }}
 const CHART_METRIC_ORDER = ['tpp','tpa_rate','tp_rts','ts_pct','rts','tsadd','shots100','usage_pct','usg_pct','shot_pct','efg_pct','twop','ftp','ft_rate','ind_ortg','ind_drtg','porp','pir','bpm','obpm','dbpm','vorp','box_bpr','box_obpr','box_dbpr','per','ws','ows','dws','ws40','min_pct','mpg','gs','ast_rate','tov_pct','oreb_pct','dreb_pct','stl_pct','blk_pct','stl100','blk100','ppg','rpg','orpg','drpg','apg','spg','bpg','topg','pts40','reb40','ast40','stl40','blk40','to40','ast_tov','stl_tov','fc_per_40','fd_per_40','opf40','dpf40','hakeem'];
 const TEAM_CHART_METRICS = {{
@@ -10674,7 +10716,20 @@ const CHART_PRESETS = {{
   shooting_3p: {{ label: '3P% vs 3PA Rate', x: 'tpp', y: 'tpa_rate', qualifier: 'Minimum: 20 GP and 2.5 3PA/G' }},
   ast_tov: {{ label: 'AST Rate vs TOV%', x: 'ast_rate', y: 'tov_pct', qualifier: 'Minimum: Min% above 30%; missing Min% excluded' }},
   stl_blk: {{ label: 'Stl% vs Blk%', x: 'stl_pct', y: 'blk_pct' }},
-  usage_ts: {{ label: '%Poss vs TS%', x: 'usage_pct', y: 'ts_pct' }},
+  usage_ts: {{ label: 'Usg% vs TS%', x: 'usg_pct', y: 'ts_pct' }},
+  poss_ortg: {{ label: '%Poss vs ORtg', x: 'usage_pct', y: 'ind_ortg' }},   // Dean Oliver's usage vs efficiency
+  bpr_2way: {{ label: 'Box OBPR vs DBPR', x: 'box_obpr', y: 'box_dbpr' }},
+  ast_usg: {{ label: 'AST% vs Usg%', x: 'usg_pct', y: 'ast_rate' }},
+  reb_prof: {{ label: 'OR% vs DR%', x: 'oreb_pct', y: 'dreb_pct' }},
+  shot_diet: {{ label: '3PA Rate vs FT Rate', x: 'tpa_rate', y: 'ft_rate' }},
+  stl_fouls: {{ label: 'STL% vs FC/40', x: 'fc_per_40', y: 'stl_pct' }},
+  ortg_drtg: {{ label: 'ORtg vs DRtg', x: 'ind_ortg', y: 'ind_drtg' }},
+  role_value: {{ label: 'Min% vs Box BPR', x: 'min_pct', y: 'box_bpr' }},
+  shot_ast: {{ label: 'Shot% vs AST%', x: 'shot_pct', y: 'ast_rate' }},
+  rim_prot: {{ label: 'BLK% vs DR%', x: 'blk_pct', y: 'dreb_pct' }},
+  fd_ftp: {{ label: 'FD/40 vs FT%', x: 'fd_per_40', y: 'ftp' }},
+  vol_eff: {{ label: 'Pts/40 vs TS%', x: 'pts40', y: 'ts_pct' }},
+  to_usg: {{ label: 'TO% vs Usg%', x: 'usg_pct', y: 'tov_pct' }},
   team_ortg_drtg: {{ label: 'Team ORtg vs DRtg', x: 'ortg', y: 'drtg', mode: 'team', qualifier: 'All teams with ORtg and DRtg' }},
   team_2p_3p: {{ label: '2P% vs 3P%', x: 'twop', y: 'tpp', mode: 'team' }},
   team_3par_3p: {{ label: '3PA Rate vs 3P%', x: 'tpa_pct', y: 'tpp', mode: 'team' }},
@@ -10844,7 +10899,7 @@ function populateChartMetricSelects() {{
   if (presetSel) {{
     const presetHtml = chartMode === 'team'
       ? '<option value=""></option><option value="team_ortg_drtg">Team ORtg vs DRtg</option><option value="team_ff_efg">eFG% vs Opp eFG%</option><option value="team_ff_oreb">OREB% vs Opp OREB%</option><option value="team_ff_tov">TO% vs Opp TO%</option><option value="team_ff_ftr">FTR vs Opp FTR</option><option value="team_2p_3p">2P% vs 3P%</option><option value="team_3par_3p">3PA Rate vs 3P%</option><option value="team_ast_tov">AST% vs TOV%</option><option value="team_stl_blk">Stl% vs Blk%</option><option value="team_dreb_oreb">DREB% vs OREB%</option><option value="team_bench_usage_eff">Bench% vs Bench Pts/40</option><option value="team_bench_net">Bench% vs Net Rating</option>'
-      : '<option value=""></option><option value="shooting_3p">3P% vs 3PA Rate</option><option value="ast_tov">AST Rate vs TOV%</option><option value="stl_blk">Stl% vs Blk%</option><option value="usage_ts">Usage vs TS%</option>';
+      : '<option value=""></option><option value="shooting_3p">3P% vs 3PA Rate</option><option value="ast_tov">AST Rate vs TOV%</option><option value="stl_blk">Stl% vs Blk%</option><option value="usage_ts">Usg% vs TS%</option><option value="poss_ortg">%Poss vs ORtg</option><option value="bpr_2way">Box OBPR vs DBPR</option><option value="ast_usg">AST% vs Usg%</option><option value="reb_prof">OR% vs DR%</option><option value="shot_diet">3PA Rate vs FT Rate</option><option value="stl_fouls">STL% vs FC/40</option><option value="ortg_drtg">ORtg vs DRtg</option><option value="role_value">Min% vs Box BPR</option><option value="shot_ast">Shot% vs AST%</option><option value="rim_prot">BLK% vs DR%</option><option value="fd_ftp">FD/40 vs FT%</option><option value="vol_eff">Pts/40 vs TS%</option><option value="to_usg">TO% vs Usg%</option>';
     if (presetSel.dataset.lastModeHtml !== presetHtml) {{
       presetSel.innerHTML = presetHtml;
       presetSel.dataset.lastModeHtml = presetHtml;

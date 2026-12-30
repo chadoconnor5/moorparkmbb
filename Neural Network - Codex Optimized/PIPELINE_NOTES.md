@@ -1386,3 +1386,12 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   (teams that played that night and are on a 3+ game streak, win or losing) and "Streaks snapped" (a 3+ game streak
   the night's game ended, with the opponent). home_data._streaks rows add the last game's date, its opponent and the
   streak it snapped (indexes 6-8); leaderboard_home.hmStreakNews.
+- Charts' Last 5 / Last 10 (12/30/2026, the user: no players on rate charts; 800 points per 40): load_subset_players
+  now computes the box rate stats (Min%, %Poss, Usg%, Shot%, AST%, TO%, STL%, BLK%, OR% / DR%, fouls per 40, ORtg / DRtg) over the
+  window with the full season's formulas, over the window's games whose box has real minutes (the team's players
+  190-360), mpg over those games too; a team with minutes in under half the window is fm = 1 (no rates, no per-40).
+  The subset rows were all fm = 0 before, so a minutes-less box gave 800 per 40. Per-40 also needs 10+ mpg (every
+  scope). Usage vs TS% plots Usg% (usg_pct), not %Poss. New suggestion: %Poss vs ORtg (poss_ortg).
+  12/30 also (the user): 12 more player chart suggestions: Box OBPR vs DBPR, AST% vs Usg%, OR% vs DR%, 3PA Rate vs
+  FT Rate, STL% vs FC/40, ORtg vs DRtg, Min% vs Box BPR, Shot% vs AST%, BLK% vs DR%, FD/40 vs FT%, Pts/40 vs TS%,
+  TO% vs Usg% (CHART_PRESETS; both option lists).
