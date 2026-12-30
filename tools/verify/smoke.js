@@ -30,6 +30,23 @@ async function page(b, url, viewport) {
 async function leaderboard(b, base) {
   const { p, errs } = await page(b, base + '/index.html', { width: 1400, height: 900 });
   check('leaderboard: loads', await p.evaluate(() => typeof showView === 'function'));
+  // Home is the landing view: its cards render, every ‹ › steps, every See all opens a view (leaderboard_home.js)
+  {
+    const h = await p.evaluate(() => ({ on: getComputedStyle(document.getElementById('home-view')).display !== 'none',
+      cards: document.querySelectorAll('#home-view .hm-card').length, ids: Object.keys(HM.st) }));
+    check('leaderboard: Home opens first', h.on && h.cards >= 14, `${h.cards} cards`);
+    let n = errs.length;
+    await p.evaluate(ids => ids.forEach(id => { hmStep(id, 1); hmStep(id, -1); hmStep(id, -1); }), h.ids);
+    await p.evaluate(() => { for (const s of ['hm-pb', 'hm-pp', 'hm-sb', 'hm-sp']) { const e = document.getElementById(s); e.selectedIndex = e.options.length - 1; e.dispatchEvent(new Event('change')); } });
+    check('leaderboard: Home cyclers and filters', errs.length === n, errs.slice(n).join(' | '));
+    const arr = await p.evaluate(() => [...document.querySelectorAll('#home-view .hm-arr')].map(a => a.getAttribute('onclick')));
+    for (const a of [...new Set(arr)]) {
+      n = errs.length;
+      await p.evaluate(a => { new Function(a.replace(/;return false$/, ''))(); }, a); await p.waitForTimeout(500);
+      check(`leaderboard: Home See all ${a.split(';')[0]}`, errs.length === n, errs.slice(n).join(' | '));
+      await p.evaluate(() => showView('home')); await p.waitForTimeout(300);
+    }
+  }
   // conference dropdown: only the season's own conferences
   for (const [s, mustNot] of [['2627', 'WSC East'], ['2526', 'WSC East']]) {
     await p.evaluate(s => switchSeason(s), s); await p.waitForTimeout(4000);
@@ -38,7 +55,7 @@ async function leaderboard(b, base) {
   }
   await p.evaluate(() => switchSeason('2627')); await p.waitForTimeout(3000);
   // every main view opens
-  for (const v of ['individual', 'team', 'charts', 'universe', 'storylines', 'fanmatch', 'keys']) {
+  for (const v of ['home', 'individual', 'team', 'charts', 'universe', 'storylines', 'fanmatch', 'keys']) {
     const n = errs.length;
     await p.evaluate(v => showView(v), v); await p.waitForTimeout(800);
     check(`leaderboard: view ${v}`, errs.length === n, errs.slice(n).join(' | '));

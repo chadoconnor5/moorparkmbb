@@ -22,6 +22,7 @@ from compute_ccc_bpm import (
 from compute_moorpark_lineups import build_moorpark_lineups
 # Game-tracker lineup upload (opponent-adjusted; read in the browser, never published).
 _TRACKER_LU_JS = (Path(__file__).resolve().parent / "leaderboard_tracker_lineups.js").read_text()
+_HOME_JS = (Path(__file__).resolve().parent / "leaderboard_home.js").read_text()   # the Home view (home_data.py)
 from compute_team_keys import build_keys, load_all_games as load_all_games_keys, LAST_5 as LAST_5_KEYS
 import box_minutes
 
@@ -6583,6 +6584,13 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
                                      separators=(",", ":"))
     except Exception as e:
         print(f"  Warning: record book not built: {e}")
+    # Home (the landing view): streaks, game scores and Record Watch from disk (home_data.py; reads the record book above)
+    home_json = '{"streaks":{},"gs":{},"recw":[]}'
+    try:
+        import home_data
+        home_json = json.dumps(home_data.build(), separators=(",", ":"))
+    except Exception as e:
+        print(f"  Warning: Home data not built: {e}")
     # Misc -> Hall of Fame (hall_of_fame.py): the inductees and their plaques -> season_data/hof.js, shown by ../hof.html
     try:
         import hall_of_fame
@@ -8317,11 +8325,12 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
       </div>
     </div>
   </div>
-  <div id="mob-bar"><button aria-label="Menu" onclick="toggleNav()">&#9776;</button><span class="mob-title">WSC NORTH</span><span class="mob-view" id="mob-view">Team Stats</span></div>
+  <div id="mob-bar"><button aria-label="Menu" onclick="toggleNav()">&#9776;</button><span class="mob-title">WSC NORTH</span><span class="mob-view" id="mob-view">Home</span></div>
   <div id="mob-backdrop" onclick="toggleNav(false)"></div>
   <div class="toggle-center">
     <div class="toggle-wrap" style="margin-bottom:0">
-      <button id="btn-team" class="active" onclick="showView('team')">Team Stats</button>
+      <button id="btn-home" class="active" onclick="showView('home')">Home</button>
+      <button id="btn-team" onclick="showView('team')">Team Stats</button>
       <button id="btn-individual" onclick="showView('individual')">Individual Stats</button>
       <button id="btn-charts" onclick="showView('charts')">Charts</button>
       <button id="btn-keys" onclick="showView('keys')">Keys</button>
@@ -9179,6 +9188,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     </div>
 </div>
 
+<div id="home-view" style="display:none"></div>
+
 <div id="fanmatch-view" style="display:none;padding:16px 0 24px">
   <div class="sl-cal-nav">
     <button class="sl-cal-btn" id="sl-cal-prev" onclick="slCalStep(-1)">&#8592;</button>
@@ -9962,6 +9973,7 @@ const RUNS_DATA = __unpack({runs_data_json});
 // Records set this season (record_book.recent): a school record (set or tied) or a state all-time top 10, single games,
 // individual and team: [date, scope ('' = state), cat, rank, value, player, team, opponent, tied]
 const RECENT_RECORDS = {rec_recent_json};
+const HOME_DATA = {home_json};
 function __recEntries(keep) {{     // grouped per performance: one line with its school and state marks
   const by = new Map();
   (RECENT_RECORDS.rows || []).filter(keep).forEach(([d, sc, cat, rk, v, pl, tm, op, tied]) => {{
@@ -12252,14 +12264,14 @@ document.querySelectorAll('th[data-col]').forEach(th => {{
 
 // ── Keep your spot across a page refresh (view + scroll position) ──
 // All guarded: any failure falls back to the normal default view below.
-let __curView = 'team';
+let __curView = 'home';
 function __lbSnapshot() {{
   try {{
     const vis = (id) => {{ const e = document.getElementById(id); return e && e.style.display !== 'none'; }};
     let st;
     if (vis('lineups-view') && typeof lineupsReturnTeam !== 'undefined' && lineupsReturnTeam) st = {{ k: 'lineups', t: lineupsReturnTeam }};
     else if (vis('team-detail-view') && typeof currentTeam !== 'undefined' && currentTeam) st = {{ k: 'team', t: currentTeam.team }};
-    else st = {{ k: 'view', v: __curView || 'team' }};
+    else st = {{ k: 'view', v: __curView || 'home' }};
     st.y = window.scrollY || window.pageYOffset || 0;
     sessionStorage.setItem('lbNav', JSON.stringify(st));
   }} catch (e) {{}}
@@ -12294,13 +12306,13 @@ render(getFilteredPlayers());
 if (sessionStorage.getItem('lbNav')) {{
   const __doRestore = () => {{
     document.documentElement.classList.remove('lb-restoring');  // re-enable normal display, then restore
-    if (!__lbRestore()) showView('team');
+    if (!__lbRestore()) showView('home');
   }};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __doRestore);
   else __doRestore();
 }} else {{
   document.documentElement.classList.remove('lb-restoring');
-  showView('team');
+  showView('home');
 }}
 
 function getOppAdjMsg(team, val) {{
@@ -13814,6 +13826,7 @@ function closeLineups() {{
 }}
 const PBP_LU = {pbp_lu_json};
 {_TRACKER_LU_JS}
+{_HOME_JS}
 /* ═══ Keys to Victory ══════════════════════════════════════════════════
    EvanMiya-style "Keys to Victory Automated Team Report" (light theme).
    Three <select>s: Team, Seasons window (5yr / current), Number of Targets.
@@ -16185,6 +16198,8 @@ function showView(view) {{
   tdDiv.style.display = 'none';
   slDiv.style.display = 'none';
   fmDiv.style.display = 'none';
+  document.getElementById('home-view').style.display = 'none';
+  {{ const bh = document.getElementById('btn-home'); if (bh) bh.classList.remove('active'); }}
   document.getElementById('explorer-view').style.display = 'none';
   {{ const bx = document.getElementById('btn-explorer'); if (bx) bx.classList.remove('active'); }}
   document.getElementById('keys-view').style.display = 'none';
@@ -16211,7 +16226,21 @@ function showView(view) {{
   document.getElementById('conf-toggle-wrap').style.display = '';
   document.querySelector('.team-search-wrap').style.display = '';
 
-  if (view === 'team') {{
+  if (view === 'home') {{
+    // Home: the current season's takeaways (leaderboard_home.js); a past season switches back first
+    if (activeSeason !== '2627' && typeof switchSeason === 'function') switchSeason('2627');
+    document.getElementById('home-view').style.display = 'block';
+    document.getElementById('btn-home').classList.add('active');
+    filterBar.style.display = 'none';
+    document.getElementById('page-title').style.display = 'none';
+    document.getElementById('page-subtitle').style.display = 'none';
+    document.getElementById('page-info').style.display = 'none';
+    document.getElementById('conf-toggle-wrap').style.display = 'none';
+    document.querySelector('.team-search-wrap').style.display = 'none';
+    // the page calls this while it loads: wait for the rest of the script (STORYLINES and friends)
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderHome, {{ once: true }});
+    else renderHome();
+  }} else if (view === 'team') {{
     document.getElementById('sub-toggle').style.display = 'flex';
     const indMW2 = document.getElementById('ind-mode-wrap');
     if (indMW2) indMW2.style.display = 'none';
