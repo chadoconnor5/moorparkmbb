@@ -41,7 +41,7 @@ function hmOpenAdv(cat) {
   const m = document.getElementById('ind-mode-select');
   if (m) m.value = 'advanced';
   onIndModeChange('advanced');
-  switchIndCat(cat || { porp: 'porp', bpm: 'bpm2', bpr: 'bpr' }[HM.pSort] || 'porp');
+  switchIndCat(cat || { porp: 'porp', bpm: 'bpm2', box_bpr: 'bpr' }[HM.pSort] || 'porp');
   window.scrollTo(0, 0);
 }
 // See all -> Hall of Fame, Awards, this season's races (the frame loads its data first)
@@ -232,9 +232,9 @@ function hmPlayers(D) {
     const mx = r.length ? r[0][k] : 1, mn = r.length ? r[r.length - 1][k] : 0;
     const hd = (key, l) => '<th class="hm-srt' + (k === key ? ' on' : '') + '" onclick="HM.pSort=\'' + key + '\';hmStep(\'pl\',0)">' + l + (k === key ? ' &#9660;' : '') + '</th>';
     const cell = (p, key, d) => '<td class="c"' + (k === key ? ' style="' + hmHeat(mx === mn ? 1 : (p[key] - mn) / (mx - mn), HM_C.b) + ';font-weight:700"' : '') + '>' + hmF(p[key], d) + '</td>';
-    document.getElementById('hm-pt').innerHTML = r.length ? '<tr><th>#</th><th>Player</th><th>Pos</th><th>Team</th><th>%Poss</th>' + hd('porp', 'PRPG!') + hd('bpm', 'BPM') + hd('bpr', 'BPR') + '</tr>'
+    document.getElementById('hm-pt').innerHTML = r.length ? '<tr><th>#</th><th>Player</th><th>Pos</th><th>Team</th><th>%Poss</th>' + hd('porp', 'PRPG!') + hd('bpm', 'BPM') + hd('box_bpr', 'BPR') + '</tr>'
       + r.map((p, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + hmPlayer(p.name, p.school) + '</td><td class="c">' + hmEsc(p.pos || '') + '</td><td title="' + hmEsc(p.school) + '">' + hmLg(p.school) + '<span class="hm-tn">' + hmEsc(p.school) + '</span></td><td class="c">' + hmF(p.usage_pct, 1) + '</td>'
-        + cell(p, 'porp', 2) + cell(p, 'bpm', 1) + cell(p, 'bpr', 2) + '</tr>').join('') : '<tr><td class="hm-g">No qualified players.</td></tr>';
+        + cell(p, 'porp', 2) + cell(p, 'bpm', 1) + cell(p, 'box_bpr', 2) + '</tr>').join('') : '<tr><td class="hm-g">No qualified players.</td></tr>';
   });
   return '<div class="hm-flt">%Poss band: <select id="hm-pb" onchange="hmStep(\'pl\',0)">' + hmBandOpts() + '</select> Position: <select id="hm-pp" onchange="hmStep(\'pl\',0)">' + hmPosOpts() + '</select> <span class="hm-g">Click PRPG!, BPM or BPR to rank by it. 30%+ of minutes.</span></div><table class="hm-t" id="hm-pt"></table>';
 }
