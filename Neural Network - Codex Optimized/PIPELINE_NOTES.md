@@ -1408,3 +1408,13 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   teams without real minutes (fm): started half his games (Last 5 / 10 rows: his full-season starts). Shown in the
   chart's Minimum line. Full season 707 -> 469 players. Axis span floor is now 4 ticks for small-step stats
   (tickStep < 2.5; was always 10, so Stocks / BPG / Stl/40 ran to 10).
+- Misc -> Streaks (12/31/2026, the user; pbp_streaks.py, STREAKS_DATA in the page, stkRender), 2026-27 play-by-play
+  only (327 games 12/31; screenshot games have none). Teams / Players x Scoring / Make-Miss, top 20 each:
+  scoring runs (10+ points in a row; time from the run's first points to the other team's next; both teams' stats in
+  that time), droughts (4:00+ without a point, from the last points or the tip), player runs (8+ of his team's points
+  in a row; a teammate's points end it), make / miss streaks for 2s, 3s, FGs, FTs and assists (assists without a
+  turnover / turnovers without an assist), within one game and across games (active = still going). Member teams
+  only. A stretch with a 2:30+ hole in the play-by-play (no play logged) is left out. Players: the game's box score
+  name (compute_pbp_lineups.Roster). python3 pbp_streaks.py prints the top of each list.
+- Misc / Hall of Fame (12/31/2026): leaving the Hall for another page, then Miscellaneous, showed the Hall under the
+  season row and tabs (slActiveTab reset, the tab left on screen); the showView wrapper now switches to Dominance.
