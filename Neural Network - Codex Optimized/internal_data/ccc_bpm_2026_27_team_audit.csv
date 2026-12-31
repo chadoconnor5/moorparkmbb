@@ -1,84 +1,84 @@
 conference,team,games_checked,games_used,games_rejected,strict_possessions,strict_ortg,strict_drtg,strict_net,bpm_team_target,obpm_team_target,team_bpm_adjustment,team_obpm_adjustment,reject_reasons
-WSC North,Santa Barbara,16,16,0,1206.8,105.3,92.7,12.6,5.04,2.01,-4.421,-2.568,{}
-WSC North,Moorpark,15,15,0,1191.8,104.2,102.6,1.6,0.64,1.57,-6.852,-2.574,{}
-WSC North,LA Pierce,16,14,2,1108.9,99.7,95.8,4.0,1.59,-0.23,-7.62,-5.191,{'incomplete_minutes_total': 2}
-Bay Valley,Napa Valley,15,13,2,965.9,88.5,93.8,-5.3,-2.11,-4.71,-8.092,-7.439,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
-Inland Empire Athletic,Chaffey,14,13,1,1012.8,96.2,109.1,-12.9,-5.17,-1.65,-12.215,-5.22,{'incomplete_player_box': 1}
-Inland Empire Athletic,Mt. San Jacinto,15,13,2,1079.5,108.3,106.1,2.2,0.89,3.2,-6.593,-1.192,{'score_total_mismatch': 2}
-Orange Empire Athletic,Santiago Canyon,14,13,1,1004.3,117.9,93.7,24.2,9.68,7.04,0.373,1.683,{'score_total_mismatch': 1}
-Pacific Coast Athletic,MiraCosta,13,13,0,922.8,92.8,93.5,-0.8,-0.3,-3.02,-7.478,-6.823,{}
-Pacific Coast Athletic,San Diego City,13,13,0,957.3,118.4,95.6,22.8,9.11,7.22,0.124,2.162,{}
-South Coast-North,Los Angeles City,14,13,1,928.6,99.0,100.3,-1.3,-0.52,-0.53,-6.711,-3.638,{'incomplete_minutes_total': 1}
-South Coast-North,Mt. San Antonio,14,13,1,922.1,109.2,98.4,10.8,4.34,3.56,-3.025,-0.207,{'team_missing_from_box': 1}
-South Coast-North,Pasadena City,14,13,1,916.5,102.0,93.3,8.7,3.49,0.69,-4.092,-3.073,{'incomplete_minutes_total': 1}
-South Coast-North,Rio Hondo,15,13,2,1025.4,106.5,102.1,4.4,1.76,2.48,-5.568,-1.917,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 1}"
-South Coast-South,El Camino,14,13,1,953.6,97.4,95.2,2.2,0.88,-1.15,-6.592,-4.472,{'incomplete_minutes_total': 1}
-WSC North,Oxnard,15,13,2,1018.5,94.3,105.7,-11.5,-4.59,-2.42,-10.059,-5.308,"{'incomplete_player_box': 1, 'incomplete_minutes_total': 1}"
-WSC South,LA Valley,13,13,0,922.7,103.4,98.6,4.8,1.91,1.24,-5.076,-2.447,{}
-Central Valley,Sequoias,13,12,1,871.2,118.1,93.2,24.9,9.96,7.13,-0.053,1.247,{'incomplete_player_box': 1}
-Coast-North,Las Positas,14,12,2,908.0,107.7,80.0,27.8,11.1,2.96,1.754,-1.129,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
-Inland Empire Athletic,San Bernardino Valley,14,12,2,897.7,110.6,89.1,21.5,8.6,4.13,-0.956,-1.09,{'incomplete_player_box': 2}
-Orange Empire Athletic,Fullerton,13,12,1,841.6,115.3,97.2,18.1,7.22,5.98,-1.281,1.038,{'score_total_mismatch': 1}
-Orange Empire Athletic,Riverside,14,12,2,916.6,104.0,88.2,15.8,6.33,1.47,-0.746,-1.975,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
-Orange Empire Athletic,Saddleback,13,12,1,881.4,101.8,100.6,1.1,0.45,0.59,-5.374,-2.575,{'score_total_mismatch': 1}
-Pacific Coast Athletic,Palomar,14,12,2,1051.3,108.5,122.7,-14.2,-5.67,3.29,-11.925,-0.172,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
-South Coast-North,East Los Angeles,13,12,1,892.2,101.5,101.1,0.4,0.18,0.5,-5.608,-2.373,{'score_total_mismatch': 1}
-South Coast-South,Cerritos,13,12,1,874.3,101.1,94.8,6.3,2.52,0.32,-4.946,-3.552,{'score_total_mismatch': 1}
-WSC North,Allan Hancock,14,12,2,860.1,99.6,102.7,-3.0,-1.21,-0.27,-9.095,-4.511,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
-WSC North,Ventura,15,12,3,873.9,78.6,107.4,-28.8,-11.53,-8.68,-15.619,-10.388,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 1}"
-WSC South,Citrus,13,12,1,1011.8,113.6,98.9,14.6,5.85,5.3,-1.681,1.393,{'incomplete_minutes_total': 1}
-WSC South,Glendale,13,12,1,859.3,94.8,109.2,-14.3,-5.73,-2.18,-11.435,-5.477,{'score_total_mismatch': 1}
-WSC South,Santa Monica,14,12,2,1006.8,98.3,93.3,5.1,2.03,-0.79,-5.13,-4.032,{'score_total_mismatch': 2}
-Big Eight,Folsom Lake,12,11,1,846.2,94.7,92.6,2.0,0.8,-2.26,-7.64,-7.022,{'incomplete_player_box': 1}
-Inland Empire Athletic,Desert,15,11,4,881.0,95.0,99.4,-4.4,-1.77,-2.12,-9.237,-6.358,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 1, 'incomplete_player_box': 2}"
-Pacific Coast Athletic,Grossmont,13,11,2,874.2,92.2,114.3,-22.1,-8.83,-3.24,-14.527,-6.29,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 1}"
-South Coast-South,LA Harbor,13,11,2,890.6,104.2,92.1,12.1,4.85,1.56,-2.802,-1.83,"{'incomplete_minutes_total': 1, 'score_total_mismatch': 1}"
-South Coast-South,Long Beach,14,11,3,776.4,116.2,107.6,8.6,3.45,6.35,-4.301,2.532,"{'score_total_mismatch': 2, 'incomplete_minutes_total': 1}"
-Central Valley,Porterville,11,10,1,824.9,79.2,115.4,-36.2,-14.5,-8.46,-20.586,-11.346,{'incomplete_player_box': 1}
-Inland Empire Athletic,Cerro Coso,14,10,4,701.2,101.7,103.4,-1.7,-0.68,0.55,-6.851,-2.816,{'incomplete_minutes_total': 4}
-Orange Empire Athletic,Cypress,14,10,4,681.2,108.5,97.6,10.9,4.35,3.27,-3.796,-1.725,"{'score_total_mismatch': 2, 'incomplete_minutes_total': 2}"
-Orange Empire Athletic,Santa Ana,13,10,3,754.5,105.5,100.6,4.9,1.96,2.08,-7.235,-3.087,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 2}"
-Pacific Coast Athletic,Southwestern,12,10,2,758.7,99.4,106.5,-7.1,-2.85,-0.37,-8.08,-3.186,{'incomplete_player_box': 2}
-South Coast-North,LA Trade Tech,13,10,3,813.1,96.8,100.5,-3.7,-1.48,-1.41,-8.867,-4.9,{'incomplete_minutes_total': 3}
-South Coast-South,Compton,15,10,5,736.0,86.0,101.4,-15.4,-6.14,-5.72,-12.145,-8.396,"{'score_total_mismatch': 4, 'incomplete_player_box': 1}"
-WSC South,Antelope Valley,11,10,1,702.9,92.8,106.3,-13.5,-5.41,-3.02,-10.722,-5.428,{'score_total_mismatch': 1}
-WSC South,Bakersfield,13,10,3,775.2,98.0,94.4,3.6,1.44,-0.9,-5.258,-3.848,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 1}"
-WSC South,Canyons,12,10,2,790.5,103.2,91.0,12.3,4.91,1.17,-1.75,-2.11,"{'incomplete_player_box': 1, 'incomplete_minutes_total': 1}"
-WSC South,West LA,13,10,3,782.4,105.8,99.3,6.5,2.61,2.21,-4.435,-0.872,"{'incomplete_minutes_total': 2, 'score_total_mismatch': 1}"
-Big Eight,Diablo Valley,13,9,4,674.9,99.9,97.2,2.7,1.07,-0.17,-7.515,-5.536,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 3}"
-Golden Valley,Redwoods,16,9,7,663.0,96.5,99.1,-2.6,-1.03,-1.51,-7.552,-4.77,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 4, 'score_total_mismatch': 2}"
-Inland Empire Athletic,Barstow,14,9,5,597.6,101.6,98.7,2.8,1.14,0.51,-7.478,-4.497,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 2, 'score_total_mismatch': 1}"
-Inland Empire Athletic,Copper Mountain,15,9,6,643.9,89.0,98.2,-9.2,-3.67,-4.52,-9.787,-6.889,"{'incomplete_player_box': 3, 'incomplete_minutes_total': 2, 'score_total_mismatch': 1}"
-Inland Empire Athletic,Palo Verde,14,9,5,696.6,94.9,100.8,-5.9,-2.35,-2.17,-7.811,-4.42,{'incomplete_player_box': 5}
-Inland Empire Athletic,Victor Valley,14,9,5,713.1,96.1,90.9,5.2,2.08,-1.7,-3.036,-3.809,"{'score_total_mismatch': 2, 'incomplete_minutes_total': 3}"
-Orange Empire Athletic,Orange Coast,14,9,5,763.9,84.4,109.0,-24.6,-9.84,-6.35,-15.222,-8.31,"{'incomplete_minutes_total': 4, 'incomplete_player_box': 1}"
-Big Eight,Sacramento City,11,8,3,656.2,94.8,96.6,-1.8,-0.73,-2.2,-7.187,-5.584,{'incomplete_player_box': 3}
-Bay Valley,Marin,13,7,6,578.5,101.1,88.2,13.0,5.19,0.33,-2.824,-4.215,"{'team_missing_from_box': 1, 'score_total_mismatch': 3, 'incomplete_player_box': 2}"
-Central Valley,Fresno,13,7,6,559.1,95.5,98.4,-2.9,-1.14,-1.92,-6.627,-3.981,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 1}"
-Orange Empire Athletic,Irvine Valley,13,7,6,484.2,102.0,88.0,14.0,5.62,0.69,-1.407,-3.008,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 3}"
-South Coast-South,LA Southwest,14,7,7,569.0,100.3,105.4,-5.1,-2.04,0.02,-9.542,-3.735,"{'incomplete_minutes_total': 6, 'incomplete_player_box': 1}"
-WSC North,Cuesta,15,7,8,532.9,99.5,95.7,3.8,1.5,-0.34,-5.111,-4.472,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 4, 'score_total_mismatch': 1}"
-Pacific Coast Athletic,Cuyamaca,12,6,6,455.9,97.6,116.0,-18.4,-7.37,-1.08,-12.852,-3.725,{'incomplete_minutes_total': 6}
-Bay Valley,Contra Costa,14,5,9,371.3,91.6,99.7,-8.1,-3.23,-3.49,-8.621,-5.879,"{'incomplete_minutes_total': 6, 'incomplete_player_box': 3}"
-Pacific Coast Athletic,San Diego Mesa,11,5,6,357.3,97.1,101.9,-4.8,-1.9,-1.27,-9.899,-5.725,"{'incomplete_minutes_total': 3, 'score_total_mismatch': 1, 'incomplete_player_box': 2}"
-Pacific Coast Athletic,San Diego Miramar,13,5,8,374.7,104.9,99.8,5.1,2.03,1.84,-3.792,-1.211,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 2, 'score_total_mismatch': 1}"
-Coast-North,San Francisco,13,4,9,299.7,108.4,85.4,23.0,9.21,3.26,-1.524,-2.672,{'incomplete_minutes_total': 9}
-Coast-South,San Jose,16,4,12,287.4,112.4,106.8,5.6,2.23,4.84,-3.85,1.944,"{'incomplete_minutes_total': 8, 'score_total_mismatch': 1, 'incomplete_player_box': 3}"
-Coast-South,West Valley,15,4,11,311.1,113.5,81.0,32.5,12.99,5.27,3.049,0.54,"{'incomplete_minutes_total': 10, 'incomplete_player_box': 1}"
-Pacific Coast Athletic,Imperial Valley,10,4,6,310.9,67.9,124.2,-56.3,-22.52,-12.97,-26.617,-14.221,"{'incomplete_minutes_total': 4, 'incomplete_player_box': 2}"
-Bay Valley,Solano,15,3,12,243.1,103.2,88.4,14.8,5.92,1.18,-2.635,-3.494,"{'incomplete_minutes_total': 11, 'incomplete_player_box': 1}"
-Big Eight,Cosumnes River,12,3,9,225.2,94.6,102.1,-7.5,-3.02,-2.3,-8.514,-5.005,"{'incomplete_minutes_total': 8, 'incomplete_player_box': 1}"
-Big Eight,Modesto,13,3,10,231.8,92.3,106.6,-14.2,-5.7,-3.18,-9.279,-4.346,"{'incomplete_minutes_total': 8, 'incomplete_player_box': 2}"
-Central Valley,Coalinga,13,3,10,231.2,90.4,106.8,-16.4,-6.57,-3.96,-11.013,-5.223,{'incomplete_minutes_total': 10}
-Bay Valley,Mendocino,13,2,11,156.6,97.1,118.8,-21.7,-8.69,-1.29,-13.164,-4.121,"{'incomplete_minutes_total': 9, 'incomplete_player_box': 2}"
-Big Eight,San Joaquin Delta,11,2,9,154.6,87.9,106.7,-18.8,-7.5,-4.94,-13.721,-7.453,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 7, 'incomplete_player_box': 1}"
-Central Valley,Reedley,14,2,12,163.9,92.8,103.1,-10.4,-4.15,-3.02,-11.42,-6.477,{'incomplete_minutes_total': 12}
-Coast-North,De Anza,13,2,11,179.5,103.6,102.5,1.1,0.45,1.33,-9.375,-4.346,"{'incomplete_minutes_total': 9, 'score_total_mismatch': 1, 'incomplete_player_box': 1}"
-Coast-South,Gavilan,15,2,13,162.9,71.8,126.4,-54.6,-21.85,-11.4,-24.404,-12.849,"{'incomplete_minutes_total': 12, 'incomplete_player_box': 1}"
-Coast-South,Hartnell,15,2,13,147.3,85.5,85.5,0.0,0.0,-5.92,-7.105,-10.272,"{'incomplete_minutes_total': 11, 'incomplete_player_box': 2}"
-Golden Valley,Butte,17,2,15,160.3,86.1,105.4,-19.3,-7.74,-5.68,-14.163,-8.88,{'incomplete_minutes_total': 15}
-Bay Valley,Merritt,15,1,14,83.6,68.2,122.1,-53.9,-21.54,-12.84,-23.334,-13.862,"{'incomplete_minutes_total': 8, 'incomplete_player_box': 6}"
-Big Eight,Santa Rosa,12,1,11,64.6,116.1,105.3,10.8,4.34,6.34,-4.33,-0.069,{'incomplete_minutes_total': 11}
-Central Valley,Columbia,14,1,13,72.3,113.4,91.3,22.1,8.85,5.25,-2.225,-1.995,"{'incomplete_minutes_total': 12, 'incomplete_player_box': 1}"
-Golden Valley,Lassen,16,1,15,80.6,69.5,89.4,-19.9,-7.94,-12.32,-9.507,-11.015,"{'incomplete_minutes_total': 13, 'incomplete_player_box': 2}"
-Golden Valley,Shasta,16,1,15,68.9,95.8,119.1,-23.2,-9.29,-1.79,-17.049,-7.912,{'incomplete_minutes_total': 15}
+WSC North,Moorpark,16,16,0,1278.6,104.3,101.7,2.6,1.03,1.63,-6.54,-2.55,{}
+WSC North,Santa Barbara,16,16,0,1206.8,105.3,92.7,12.6,5.04,2.06,-4.421,-2.515,{}
+Inland Empire Athletic,Chaffey,15,14,1,1089.8,96.0,107.9,-11.9,-4.77,-1.67,-11.874,-5.211,{'incomplete_player_box': 1}
+Pacific Coast Athletic,San Diego City,14,14,0,1028.9,116.9,95.9,21.0,8.4,6.7,-0.284,1.845,{}
+South Coast-North,Los Angeles City,15,14,1,997.0,96.6,100.9,-4.3,-1.73,-1.43,-7.71,-4.376,{'incomplete_minutes_total': 1}
+WSC North,LA Pierce,16,14,2,1108.9,99.7,95.8,4.0,1.59,-0.17,-7.62,-5.138,{'incomplete_minutes_total': 2}
+Bay Valley,Napa Valley,15,13,2,965.9,88.5,93.8,-5.3,-2.11,-4.66,-8.092,-7.386,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+Inland Empire Athletic,Mt. San Jacinto,15,13,2,1079.5,108.3,106.1,2.2,0.89,3.25,-6.593,-1.139,{'score_total_mismatch': 2}
+Orange Empire Athletic,Fullerton,14,13,1,913.2,114.1,97.2,16.9,6.75,5.57,-1.687,0.765,{'score_total_mismatch': 1}
+Orange Empire Athletic,Santiago Canyon,14,13,1,1004.3,117.9,93.7,24.2,9.68,7.09,0.373,1.736,{'score_total_mismatch': 1}
+Pacific Coast Athletic,MiraCosta,13,13,0,922.8,92.8,93.5,-0.8,-0.3,-2.96,-7.478,-6.77,{}
+South Coast-North,Mt. San Antonio,14,13,1,922.1,109.2,98.4,10.8,4.34,3.61,-3.025,-0.155,{'team_missing_from_box': 1}
+South Coast-North,Pasadena City,14,13,1,916.5,102.0,93.3,8.7,3.49,0.74,-4.092,-3.02,{'incomplete_minutes_total': 1}
+South Coast-North,Rio Hondo,15,13,2,1025.4,106.5,102.1,4.4,1.76,2.53,-5.568,-1.864,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 1}"
+South Coast-South,Cerritos,14,13,1,954.1,101.6,95.6,6.0,2.39,0.56,-4.763,-3.151,{'score_total_mismatch': 1}
+South Coast-South,El Camino,14,13,1,953.6,97.4,95.2,2.2,0.88,-1.1,-6.592,-4.419,{'incomplete_minutes_total': 1}
+WSC North,Allan Hancock,15,13,2,931.9,98.7,100.7,-1.9,-0.77,-0.58,-8.72,-4.828,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+WSC North,Oxnard,15,13,2,1018.5,94.3,105.7,-11.5,-4.59,-2.37,-10.059,-5.256,"{'incomplete_player_box': 1, 'incomplete_minutes_total': 1}"
+WSC North,Ventura,16,13,3,943.2,78.2,109.0,-30.7,-12.3,-8.77,-16.539,-10.586,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 1}"
+WSC South,Glendale,14,13,1,936.2,94.6,107.9,-13.2,-5.3,-2.21,-11.25,-5.633,{'score_total_mismatch': 1}
+WSC South,LA Valley,13,13,0,922.7,103.4,98.6,4.8,1.91,1.29,-5.076,-2.395,{}
+Central Valley,Sequoias,13,12,1,871.2,118.1,93.2,24.9,9.96,7.18,-0.053,1.3,{'incomplete_player_box': 1}
+Coast-North,Las Positas,14,12,2,908.0,107.7,80.0,27.8,11.1,3.02,1.754,-1.076,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+Inland Empire Athletic,San Bernardino Valley,14,12,2,897.7,110.6,89.1,21.5,8.6,4.18,-0.956,-1.037,{'incomplete_player_box': 2}
+Orange Empire Athletic,Riverside,14,12,2,916.6,104.0,88.2,15.8,6.33,1.52,-0.746,-1.922,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+Orange Empire Athletic,Saddleback,13,12,1,881.4,101.8,100.6,1.1,0.45,0.64,-5.374,-2.522,{'score_total_mismatch': 1}
+Pacific Coast Athletic,Palomar,14,12,2,1051.3,108.5,122.7,-14.2,-5.67,3.34,-11.925,-0.119,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+South Coast-North,East Los Angeles,13,12,1,892.2,101.5,101.1,0.4,0.18,0.55,-5.608,-2.32,{'score_total_mismatch': 1}
+South Coast-South,LA Harbor,14,12,2,966.3,103.7,91.9,11.8,4.72,1.41,-3.049,-2.098,"{'incomplete_minutes_total': 1, 'score_total_mismatch': 1}"
+WSC South,Citrus,13,12,1,1011.8,113.6,98.9,14.6,5.85,5.36,-1.681,1.446,{'incomplete_minutes_total': 1}
+WSC South,Santa Monica,14,12,2,1006.8,98.3,93.3,5.1,2.03,-0.73,-5.13,-3.979,{'score_total_mismatch': 2}
+Big Eight,Folsom Lake,12,11,1,846.2,94.7,92.6,2.0,0.8,-2.21,-7.64,-6.969,{'incomplete_player_box': 1}
+Inland Empire Athletic,Desert,15,11,4,881.0,95.0,99.4,-4.4,-1.77,-2.06,-9.237,-6.305,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 1, 'incomplete_player_box': 2}"
+Orange Empire Athletic,Santa Ana,14,11,3,826.2,103.0,99.5,3.5,1.4,1.13,-7.299,-3.649,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 2}"
+Pacific Coast Athletic,Grossmont,14,11,3,874.2,92.2,114.3,-22.1,-8.83,-3.19,-14.527,-6.237,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 1, 'score_total_mismatch': 1}"
+Pacific Coast Athletic,Southwestern,13,11,2,834.5,98.5,105.7,-7.2,-2.88,-0.67,-8.157,-3.448,{'incomplete_player_box': 2}
+South Coast-North,LA Trade Tech,14,11,3,892.9,97.4,101.0,-3.6,-1.43,-1.09,-8.932,-4.662,{'incomplete_minutes_total': 3}
+South Coast-South,Long Beach,14,11,3,776.4,116.2,107.6,8.6,3.45,6.4,-4.301,2.585,"{'score_total_mismatch': 2, 'incomplete_minutes_total': 1}"
+WSC South,Bakersfield,14,11,3,862.0,97.1,95.5,1.6,0.65,-1.23,-5.816,-4.077,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 1}"
+WSC South,West LA,14,11,3,851.6,107.7,97.2,10.5,4.18,3.0,-3.361,-0.462,"{'incomplete_minutes_total': 2, 'score_total_mismatch': 1}"
+Central Valley,Porterville,11,10,1,824.9,79.2,115.4,-36.2,-14.5,-8.4,-20.586,-11.293,{'incomplete_player_box': 1}
+Inland Empire Athletic,Cerro Coso,14,10,4,701.2,101.7,103.4,-1.7,-0.68,0.6,-6.851,-2.763,{'incomplete_minutes_total': 4}
+Inland Empire Athletic,Palo Verde,15,10,5,770.4,95.2,99.7,-4.5,-1.82,-2.01,-7.608,-4.511,{'incomplete_player_box': 5}
+Orange Empire Athletic,Cypress,14,10,4,681.2,108.5,97.6,10.9,4.35,3.33,-3.796,-1.672,"{'score_total_mismatch': 2, 'incomplete_minutes_total': 2}"
+South Coast-South,Compton,15,10,5,736.0,86.0,101.4,-15.4,-6.14,-5.66,-12.145,-8.343,"{'score_total_mismatch': 4, 'incomplete_player_box': 1}"
+WSC South,Antelope Valley,12,10,2,702.9,92.8,106.3,-13.5,-5.41,-2.97,-10.722,-5.375,"{'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+WSC South,Canyons,12,10,2,790.5,103.2,91.0,12.3,4.91,1.22,-1.75,-2.057,"{'incomplete_player_box': 1, 'incomplete_minutes_total': 1}"
+Big Eight,Diablo Valley,13,9,4,674.9,99.9,97.2,2.7,1.07,-0.12,-7.515,-5.483,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 3}"
+Golden Valley,Redwoods,16,9,7,663.0,96.5,99.1,-2.6,-1.03,-1.46,-7.552,-4.717,"{'incomplete_minutes_total': 1, 'incomplete_player_box': 4, 'score_total_mismatch': 2}"
+Inland Empire Athletic,Barstow,15,9,6,597.6,101.6,98.7,2.8,1.14,0.56,-7.478,-4.444,"{'incomplete_minutes_total': 2, 'incomplete_player_box': 2, 'score_total_mismatch': 2}"
+Inland Empire Athletic,Copper Mountain,15,9,6,643.9,89.0,98.2,-9.2,-3.67,-4.47,-9.787,-6.836,"{'incomplete_player_box': 3, 'incomplete_minutes_total': 2, 'score_total_mismatch': 1}"
+Inland Empire Athletic,Victor Valley,14,9,5,713.1,96.1,90.9,5.2,2.08,-1.65,-3.036,-3.756,"{'score_total_mismatch': 2, 'incomplete_minutes_total': 3}"
+Orange Empire Athletic,Orange Coast,14,9,5,763.9,84.4,109.0,-24.6,-9.84,-6.29,-15.222,-8.257,"{'incomplete_minutes_total': 4, 'incomplete_player_box': 1}"
+Big Eight,Sacramento City,11,8,3,656.2,94.8,96.6,-1.8,-0.73,-2.15,-7.187,-5.531,{'incomplete_player_box': 3}
+Orange Empire Athletic,Irvine Valley,14,8,6,552.7,103.0,85.0,17.9,7.16,1.11,-0.427,-2.8,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 3}"
+WSC North,Cuesta,16,8,8,606.6,98.2,95.9,2.3,0.92,-0.77,-5.34,-4.549,"{'incomplete_minutes_total': 3, 'incomplete_player_box': 4, 'score_total_mismatch': 1}"
+Bay Valley,Marin,13,7,6,578.5,101.1,88.2,13.0,5.19,0.38,-2.824,-4.162,"{'team_missing_from_box': 1, 'score_total_mismatch': 3, 'incomplete_player_box': 2}"
+Central Valley,Fresno,13,7,6,559.1,95.5,98.4,-2.9,-1.14,-1.86,-6.627,-3.928,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 1}"
+South Coast-South,LA Southwest,14,7,7,569.0,100.3,105.4,-5.1,-2.04,0.07,-9.542,-3.682,"{'incomplete_minutes_total': 6, 'incomplete_player_box': 1}"
+Pacific Coast Athletic,Cuyamaca,13,6,7,455.9,97.6,116.0,-18.4,-7.37,-1.02,-12.852,-3.672,"{'incomplete_minutes_total': 6, 'incomplete_player_box': 1}"
+Bay Valley,Contra Costa,14,5,9,371.3,91.6,99.7,-8.1,-3.23,-3.44,-8.621,-5.826,"{'incomplete_minutes_total': 6, 'incomplete_player_box': 3}"
+Pacific Coast Athletic,San Diego Mesa,11,5,6,357.3,97.1,101.9,-4.8,-1.9,-1.22,-9.899,-5.672,"{'incomplete_minutes_total': 3, 'score_total_mismatch': 1, 'incomplete_player_box': 2}"
+Pacific Coast Athletic,San Diego Miramar,13,5,8,374.7,104.9,99.8,5.1,2.03,1.89,-3.792,-1.158,"{'incomplete_minutes_total': 5, 'incomplete_player_box': 2, 'score_total_mismatch': 1}"
+Coast-North,San Francisco,13,4,9,299.7,108.4,85.4,23.0,9.21,3.31,-1.524,-2.619,{'incomplete_minutes_total': 9}
+Coast-South,San Jose,16,4,12,287.4,112.4,106.8,5.6,2.23,4.89,-3.85,1.997,"{'incomplete_minutes_total': 8, 'score_total_mismatch': 1, 'incomplete_player_box': 3}"
+Coast-South,West Valley,15,4,11,311.1,113.5,81.0,32.5,12.99,5.32,3.049,0.593,"{'incomplete_minutes_total': 10, 'incomplete_player_box': 1}"
+Pacific Coast Athletic,Imperial Valley,10,4,6,310.9,67.9,124.2,-56.3,-22.52,-12.92,-26.617,-14.168,"{'incomplete_minutes_total': 4, 'incomplete_player_box': 2}"
+Bay Valley,Solano,15,3,12,243.1,103.2,88.4,14.8,5.92,1.23,-2.635,-3.441,"{'incomplete_minutes_total': 11, 'incomplete_player_box': 1}"
+Big Eight,Cosumnes River,12,3,9,225.2,94.6,102.1,-7.5,-3.02,-2.24,-8.514,-4.952,"{'incomplete_minutes_total': 8, 'incomplete_player_box': 1}"
+Big Eight,Modesto,13,3,10,231.8,92.3,106.6,-14.2,-5.7,-3.13,-9.279,-4.293,"{'incomplete_minutes_total': 8, 'incomplete_player_box': 2}"
+Central Valley,Coalinga,13,3,10,231.2,90.4,106.8,-16.4,-6.57,-3.91,-11.013,-5.17,{'incomplete_minutes_total': 10}
+Bay Valley,Mendocino,13,2,11,156.6,97.1,118.8,-21.7,-8.69,-1.24,-13.164,-4.068,"{'incomplete_minutes_total': 9, 'incomplete_player_box': 2}"
+Big Eight,San Joaquin Delta,11,2,9,154.6,87.9,106.7,-18.8,-7.5,-4.89,-13.721,-7.4,"{'score_total_mismatch': 1, 'incomplete_minutes_total': 7, 'incomplete_player_box': 1}"
+Central Valley,Reedley,14,2,12,163.9,92.8,103.1,-10.4,-4.15,-2.97,-11.42,-6.424,{'incomplete_minutes_total': 12}
+Coast-North,De Anza,13,2,11,179.5,103.6,102.5,1.1,0.45,1.39,-9.375,-4.293,"{'incomplete_minutes_total': 9, 'score_total_mismatch': 1, 'incomplete_player_box': 1}"
+Coast-South,Gavilan,15,2,13,162.9,71.8,126.4,-54.6,-21.85,-11.35,-24.404,-12.797,"{'incomplete_minutes_total': 12, 'incomplete_player_box': 1}"
+Coast-South,Hartnell,15,2,13,147.3,85.5,85.5,0.0,0.0,-5.86,-7.105,-10.219,"{'incomplete_minutes_total': 11, 'incomplete_player_box': 2}"
+Golden Valley,Butte,17,2,15,160.3,86.1,105.4,-19.3,-7.74,-5.63,-14.163,-8.827,{'incomplete_minutes_total': 15}
+Bay Valley,Merritt,15,1,14,83.6,68.2,122.1,-53.9,-21.54,-12.78,-23.334,-13.809,"{'incomplete_minutes_total': 8, 'incomplete_player_box': 6}"
+Big Eight,Santa Rosa,12,1,11,64.6,116.1,105.3,10.8,4.34,6.39,-4.33,-0.017,{'incomplete_minutes_total': 11}
+Central Valley,Columbia,14,1,13,72.3,113.4,91.3,22.1,8.85,5.3,-2.225,-1.942,"{'incomplete_minutes_total': 12, 'incomplete_player_box': 1}"
+Golden Valley,Lassen,17,1,16,80.6,69.5,89.4,-19.9,-7.94,-12.27,-9.507,-10.962,"{'incomplete_minutes_total': 13, 'incomplete_player_box': 3}"
+Golden Valley,Shasta,16,1,15,68.9,95.8,119.1,-23.2,-9.29,-1.74,-17.049,-7.859,{'incomplete_minutes_total': 15}
