@@ -1435,3 +1435,7 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   for every #home-view table.hm-t header. Numbers high-first, names A-Z, records by win share; DRtg and rank
   columns (KenPom, Torvik, EvanMiya, Avg) low-first; a second click flips; blanks last; # stays with its row. A
   table whose rows don't all match the header's cell count is left alone. Re-rendered (cycled) tables start unsorted.
+- Box fix (12/31/2026, the user): "#23 Issac Martin" was a San Bernardino Valley gameday addition that the state
+  box listed under Moorpark too (11/14/2026 at San Bernardino Valley; SBV's side has him as "#23 Isaac Marin").
+  Removed his empty Moorpark line (0 min, all zeros) from both box copies and both halves of the play-by-play file.
+  A forced rescrape of that game would bring it back.
