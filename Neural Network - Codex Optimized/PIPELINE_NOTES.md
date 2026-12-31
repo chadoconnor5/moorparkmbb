@@ -1404,3 +1404,7 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   Passer is unchanged (top 20% assist rate). Tracker v2026.12.30.1.
 - Stocks (12/31/2026, the user): steals + blocks per game, charts only (CHART_METRICS stocks / stocks40, after BPG and
   Blk/40): Stocks / Game (spg + bpg) and Stocks / 40 (the per-40 rule: real minutes, 10+ mpg). Every scope.
+- Charts, PPG and Stocks floor (12/31/2026, the user): either stat on an axis needs 40% Min% (CHART_MINPCT_FLOOR);
+  teams without real minutes (fm): started half his games (Last 5 / 10 rows: his full-season starts). Shown in the
+  chart's Minimum line. Full season 707 -> 469 players. Axis span floor is now 4 ticks for small-step stats
+  (tickStep < 2.5; was always 10, so Stocks / BPG / Stl/40 ran to 10).
