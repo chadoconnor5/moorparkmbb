@@ -8038,7 +8038,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   }}
   /* --- Charts --- */
   .charts-shell {{
-    max-width: 1180px;
+    max-width: 1600px;
     margin: 0;
     color: var(--ink);
   }}
@@ -8154,6 +8154,34 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
     background: #eef2f7;
     color: var(--ink);
   }}
+  .chart-filters {{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; font-size:0.8rem; }}
+  .chart-filters .chf-lab {{ font-weight:700; font-size:0.78rem; }}
+  .chart-filters .chf {{ display:inline-flex; align-items:stretch; border:1px solid #ced4da; border-radius:4px; background:var(--surface); overflow:hidden; }}
+  .chart-filters .chf select, .chart-filters .chf input {{ border:0; border-right:1px solid #e1e5ea; padding:5px 6px; font-size:0.8rem; background:transparent; color:var(--ink); }}
+  .chart-filters .chf select {{ max-width:170px; }}
+  .chart-filters .chf select.chf-op {{ width:42px; }}
+  .chart-filters .chf input {{ width:64px; }}
+  .chart-filters .chf-x {{ border:0; background:transparent; padding:0 8px; cursor:pointer; color:#a33; font-size:1rem; }}
+  .chart-filters .chf-btn {{ border:1px solid #ced4da; border-radius:4px; background:var(--surface); padding:5px 10px; font-size:0.78rem; cursor:pointer; }}
+  .charts-split {{ display:grid; grid-template-columns: minmax(330px, 400px) 1fr; gap:18px; align-items:start; }}
+  .chart-main {{ min-width:0; }}
+  .chart-list {{ font-size:0.78rem; }}
+  .chart-list .chl-title {{ font-size:0.92rem; margin:4px 0 6px; }}
+  .chart-list table.chl {{ width:100%; border-collapse:collapse; }}
+  .chart-list .chl th {{ background:var(--navy); color:#fff; font-weight:700; padding:6px 5px; text-align:left; cursor:pointer; white-space:nowrap; font-size:0.74rem; }}
+  .chart-list .chl th.on {{ text-decoration:underline; }}
+  .chart-list .chl td {{ padding:4px 5px; border-bottom:1px solid #eef0f3; white-space:nowrap; }}
+  .chart-list .chl td.pl {{ max-width:130px; overflow:hidden; text-overflow:ellipsis; font-weight:600; }}
+  .chart-list .chl .n {{ text-align:right; }}
+  .chart-list .chl tbody tr {{ cursor:pointer; }}
+  .chart-list .chl tbody tr:hover td {{ background:var(--hover-row); }}
+  .chart-list .chl tbody tr.pin td {{ background:#ffe599; }}
+  .chart-list .chl-logo {{ width:18px; height:18px; object-fit:contain; vertical-align:middle; margin-right:4px; }}
+  .chart-list .chl-pg {{ display:flex; gap:4px; align-items:center; justify-content:center; margin-top:8px; }}
+  .chart-list .chl-pg button {{ border:1px solid #ced4da; background:#fff; border-radius:3px; padding:2px 8px; cursor:pointer; }}
+  .chart-bubble.pin circle {{ stroke:#000 !important; stroke-width:4 !important; }}
+  .chart-bubble {{ cursor:pointer; }}
+  @media (max-width: 1100px) {{ .charts-split {{ grid-template-columns: 1fr; }} .chart-list {{ order:2; }} }}
   .charts-panel {{
     background: var(--surface);
     border: 1px solid var(--line);
@@ -8683,7 +8711,11 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         </div>
       </div>
     </div>
+    <div class="chart-filters" id="chart-filters"></div>
     <div class="charts-panel">
+     <div class="charts-split">
+      <div class="chart-list" id="chart-list"></div>
+      <div class="chart-main">
       <div class="chart-heading">3-Point Percentage vs Three Point Attempt Rate</div>
       <div class="chart-subheading" id="chart-subtitle">2026-27 Individual Players</div>
       <div class="chart-note" id="chart-note"></div>
@@ -8691,6 +8723,8 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         <svg id="charts-scatter" viewBox="0 0 980 620" role="img" aria-label="3-point percentage vs three point attempt rate scatter plot"></svg>
         <div class="chart-tooltip" id="chart-tooltip"></div>
       </div>
+      </div>
+     </div>
     </div>
   </div>
 </div>
@@ -10827,6 +10861,7 @@ function seasonGpMin(p, teams) {{
 function chartMinGp(p) {{ return seasonGpMin(p, chartTeamDataSource()); }}
 
 function chartQualifierLabel() {{
+  if (chartMode !== 'team') return chartFiltersLabel();
   const preset = CHART_PRESETS[chartPreset];
   if (chartPreset === 'ast_tov' || chartPreset === 'team_ortg_drtg') return preset.qualifier;
   if (chartMode === 'team') return 'All teams with plotted values';
@@ -10855,25 +10890,127 @@ function chartFmt(metricKey, value, digits=1) {{
 }}
 
 function chartQualifies(p) {{
+  return chartFilters.every(f => chartFilterPass(p, f));
+}}
+// ── Chart minimums (12/31, the user): every player chart qualifies players by a list of minimums the user can edit,
+// remove or add to (any stat). Each chart starts with its own defaults (games, and the attempt / Min% floor of each
+// plotted stat); changing the stats, scope or suggestion re-fills the defaults and keeps the ones the user added.
+let chartFilters = [], chartFiltersSig = '';
+const CHART_FILTER_BASE = {{
+  gp_pct:  {{ label: '% of Team Games', unit: '%' }},
+  gp:      {{ label: 'Games Played', value: p => Number(p.gp || 0) }},
+  mins:    {{ label: 'Minutes Played', value: p => Number(p.fm) ? NaN : Math.round(Number(p.mpg || 0) * Number(p.gp || 0)) }},
+  mpg:     {{ label: 'Minutes / Game', value: p => Number(p.fm) ? NaN : Number(p.mpg || 0) }},
+  min_pct: {{ label: 'Min%', unit: '%' }},
+  fga_pg:  {{ label: 'FGA / Game', value: p => attemptsPerGame(p, 'fga') }},
+  tpa_pg:  {{ label: '3PA / Game', value: p => attemptsPerGame(p, 'tpa') }},
+  twoa_pg: {{ label: '2PA / Game', value: p => attemptsPerGame(p, 'twoa') }},
+  fta_pg:  {{ label: 'FTA / Game', value: p => attemptsPerGame(p, 'fta') }},
+  tsa_pg:  {{ label: 'FGA + FTA / Game', value: p => attemptsPerGame(p, 'fga') + attemptsPerGame(p, 'fta') }},
+  fga:     {{ label: 'FGA (total)', value: p => Number(p.fga || 0) }},
+  tpa:     {{ label: '3PA (total)', value: p => Number(p.tpa || 0) }},
+  fta:     {{ label: 'FTA (total)', value: p => Number(p.fta || 0) }},
+}};
+function chartFilterField(k) {{ return CHART_FILTER_BASE[k] || CHART_METRICS[k] || null; }}
+function chartFilterTeamGames(p) {{
+  const t = (chartStatsScope === 'conference' ? activeConferenceTeamData() : chartTeamDataSource()).find(x => x.team === p.school);
+  return t ? Number(t.gp || 0) : 0;
+}}
+function chartFilterPass(p, f) {{
+  const v0 = Number(f.val);
+  if (!Number.isFinite(v0)) return true;
+  if (f.key === 'gp_pct') {{   // games: the share of the team's games, rounded up (20 of 28 = 71.4%)
+    const tg = chartFilterTeamGames(p), gp = Number(p.gp || 0);
+    if (gp <= 0) return false;
+    if (tg <= 0) return true;
+    let need = Math.ceil(tg * v0 / 100 - 1e-9);
+    if (chartStatsScope === 'full') need = Math.min(need, Math.ceil(28 * v0 / 100 - 1e-9));   // a full season is 28 games
+    return f.op === '<=' ? gp <= need : gp >= need;
+  }}
+  if (f.key === 'min_pct' && Number(p.fm)) return f.op === '<=' ? false : chartStarterShare(p) >= 0.5;   // no real minutes: started half his games
+  const fld = chartFilterField(f.key);
+  if (!fld) return true;
+  const v = f.key === 'min_pct' ? Number(p.min_pct) : Number(fld.value(p));
+  if (!Number.isFinite(v)) return false;
+  return f.op === '<=' ? v <= v0 : v >= v0;
+}}
+function chartDefaultFilters() {{
+  const out = [], add = (key, val) => {{ if (!out.some(f => f.key === key)) out.push({{ key, op: '>=', val, auto: true }}); }};
+  const sub = chartStatsScope === 'conference' || CHART_SUBSET_SCOPES[chartStatsScope];
   if (chartPreset === 'ast_tov') {{
-    // Minutes-dependent rate stats: require reliable minutes (Min% >= 30).
-    if (p.min_pct === null || p.min_pct === undefined || p.min_pct === '') return false;
-    if (!Number.isFinite(Number(p.min_pct)) || Number(p.min_pct) < 30) return false;
-    if (chartStatsScope !== 'conference') return true;
-    const team = activeConferenceTeamData().find(t => t.team === p.school);
-    const teamConfGames = team ? Number(team.gp || 0) : 0;
-    return teamConfGames > 0 ? Number(p.gp || 0) >= Math.ceil(teamConfGames * 0.75) : Number(p.gp || 0) > 0;
+    add('min_pct', 30);
+    if (chartStatsScope === 'conference') add('gp_pct', 75);
+    return out;
   }}
-  if (chartStatsScope === 'conference' || CHART_SUBSET_SCOPES[chartStatsScope]) {{
-    // Conference Only and the game subsets (Last 5 / 10, Playoffs, splits): 75% of the team's games in that scope
-    const team = (chartStatsScope === 'conference' ? activeConferenceTeamData() : chartTeamDataSource()).find(t => t.team === p.school);
-    const teamConfGames = team ? Number(team.gp || 0) : 0;
-    const playerGames = Number(p.gp || 0);
-    if (teamConfGames > 0 && playerGames < Math.ceil(teamConfGames * 0.75)) return false;
-    if (playerGames <= 0) return false;
-    return chartShootingMinsPass(p);
+  if (sub) add('gp_pct', 75);
+  else if (activeSeason === '2627') add('gp_pct', 71.4);   // 20 of 28 team games, pro-rated
+  else add('gp', 20);
+  const ATT = {{ tpp: ['tpa_pg', 2.5], tpa_rate: ['tpa_pg', 2.5], tp_rts: ['tpa_pg', 2.5], twop: ['twoa_pg', 2.5], ftp: ['fta_pg', 2.5],
+                efg_pct: ['fga_pg', EFG_FGA_PG_MIN], ts_pct: ['tsa_pg', TS_ATT_PG_MIN], rts: ['tsa_pg', TS_ATT_PG_MIN],
+                tsadd: ['tsa_pg', TS_ATT_PG_MIN], ppg: ['min_pct', CHART_MINPCT_FLOOR], stocks: ['min_pct', CHART_MINPCT_FLOOR] }};
+  [chartXMetric, chartYMetric].forEach(k => {{ if (ATT[k]) add(ATT[k][0], ATT[k][1]); }});
+  return out;
+}}
+function chartSyncFilters(force) {{
+  const sig = [chartMode, chartPreset, chartStatsScope, activeSeason, chartXMetric, chartYMetric].join('|');
+  if (force || sig !== chartFiltersSig) {{
+    chartFiltersSig = sig;
+    const mine = force ? [] : chartFilters.filter(f => !f.auto);
+    chartFilters = mine.concat(chartDefaultFilters().filter(f => !mine.some(m => m.key === f.key)));
   }}
-  return Number(p.gp || 0) >= chartMinGp(p) && chartShootingMinsPass(p);
+  renderChartFilters();
+}}
+function chartFilterOptions(sel) {{
+  const base = Object.keys(CHART_FILTER_BASE).map(k => [k, CHART_FILTER_BASE[k].label]);
+  const mets = CHART_METRIC_ORDER.filter(k => CHART_METRICS[k]).map(k => [k, CHART_METRICS[k].label]);
+  const o = l => l.map(([k, lab]) => `<option value="${{k}}"${{k === sel ? ' selected' : ''}}>${{lab}}</option>`).join('');
+  return `<optgroup label="Games, minutes, attempts">${{o(base)}}</optgroup><optgroup label="Stats">${{o(mets)}}</optgroup>`;
+}}
+function renderChartFilters() {{
+  const box = document.getElementById('chart-filters');
+  if (!box) return;
+  if (chartMode === 'team') {{ box.style.display = 'none'; return; }}
+  box.style.display = '';
+  const fmt = v => {{ const n = Number(v); return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : ''; }};
+  box.innerHTML = '<span class="chf-lab">Minimums:</span>' + chartFilters.map((f, i) =>
+    `<span class="chf"><select onchange="chartFilterEdit(${{i}},'key',this.value)">${{chartFilterOptions(f.key)}}</select>`
+    + `<select class="chf-op" onchange="chartFilterEdit(${{i}},'op',this.value)"><option value=">="${{f.op === '>=' ? ' selected' : ''}}>&ge;</option><option value="<="${{f.op === '<=' ? ' selected' : ''}}>&le;</option></select>`
+    + `<input type="number" step="any" value="${{fmt(f.val)}}" onchange="chartFilterEdit(${{i}},'val',this.value)">`
+    + `<button class="chf-x" title="Remove" onclick="chartFilterRemove(${{i}})">&times;</button></span>`).join('')
+    + '<button class="chf-btn" onclick="chartFilterAdd()">+ Add</button><button class="chf-btn" onclick="chartSyncFilters(true);renderCharts()">Reset</button><button class="chf-btn" onclick="chartFilters=[];renderCharts()">Clear</button>';
+}}
+function chartFilterEdit(i, field, v) {{
+  const f = chartFilters[i];
+  if (!f) return;
+  if (field === 'val') f.val = v === '' ? NaN : Number(v);
+  else f[field] = v;
+  if (field === 'key') f.val = chartFilterMedian(v);
+  f.auto = false;
+  renderCharts();
+}}
+function chartFilterRemove(i) {{ chartFilters.splice(i, 1); renderCharts(); }}
+function chartFilterAdd() {{
+  const k = 'mins';
+  chartFilters.push({{ key: k, op: '>=', val: chartFilterMedian(k), auto: false }});
+  renderCharts();
+}}
+// a new minimum starts at the middle player's value (the plotted pool before it)
+function chartFilterMedian(k) {{
+  if (k === 'gp_pct') return 50;
+  const fld = chartFilterField(k);
+  if (!fld) return 0;
+  const vals = chartPlayerDataSource().map(p => k === 'min_pct' ? Number(p.min_pct) : Number(fld.value(p))).filter(Number.isFinite).sort((a, b) => a - b);
+  if (!vals.length) return 0;
+  const m = vals[Math.floor(vals.length / 2)];
+  return Math.round(m * 10) / 10;
+}}
+function chartFiltersLabel() {{
+  if (!chartFilters.length) return 'No minimums';
+  const fmt = v => String(Math.round(Number(v) * 100) / 100);
+  return 'Minimums: ' + chartFilters.map(f => {{
+    const fld = chartFilterField(f.key) || {{ label: f.key }};
+    return fld.label + ' ' + (f.op === '<=' ? '\u2264 ' : '\u2265 ') + fmt(f.val) + (fld.unit === '%' ? '%' : '');
+  }}).join(', ') + (chartFilters.some(f => f.key === 'min_pct') ? ' (Min%: starters where minutes aren\u2019t real)' : '');
 }}
 
 function chartsTopFilteredPlayers() {{
@@ -11168,6 +11305,7 @@ function renderCharts() {{
   if (CHART_SPLIT_SCOPES[chartStatsScope] && !SPLIT_DATA[activeSeason]) {{ ensureSplits(activeSeason, renderCharts); return; }}
   const tooltip = document.getElementById('chart-tooltip');
   syncChartControls();
+  chartSyncFilters();
   const points = chartsPointData();
   const hasFocus = chartFocusConference !== 'All' || chartFocusTeam !== 'All';
   const plotPoints = points;
@@ -11405,6 +11543,78 @@ function renderCharts() {{
     if (!seen.has(key)) g.remove();
   }});
   chartAnimateNext = false;
+  bubbleLayer.querySelectorAll('.chart-bubble').forEach(g => {{ g.onclick = () => chartPin(g.dataset.key, true); }});
+  renderChartList(plotPoints, xMetric, yMetric);
+  chartApplyPin();
+}}
+
+// ── The list beside the chart: every plotted player (team), sortable, 20 a page; a row or a bubble pins it ──
+let chartListSort = null, chartListPage = 0, chartPinKey = null;
+const CHART_LIST_N = 20;
+function chartRowKey(d) {{
+  const row = chartMode === 'team' ? d.team : d.player;
+  return chartMode + '|' + String(chartMode === 'team' ? row.team : row.name || '') + '|' + String(chartMode === 'team' ? row.team : row.school || '');
+}}
+function renderChartList(points, xMetric, yMetric) {{
+  const box = document.getElementById('chart-list');
+  if (!box) return;
+  const ind = chartMode !== 'team';
+  const sig = chartMode + chartXMetric + chartYMetric;
+  if (!chartListSort || chartListSort.sig !== sig) chartListSort = {{ sig, key: 'y', desc: !yMetric.lowerBetter }};
+  const val = (d, k) => k === 'x' ? d.x : k === 'y' ? d.y : k === 'gp' ? Number((ind ? d.player : d.team).gp || 0)
+    : k === 'name' ? (ind ? d.player.name : d.team.team) : (ind ? d.player.school : d.team.team);
+  const rows = points.slice().sort((a, b) => {{
+    const va = val(a, chartListSort.key), vb = val(b, chartListSort.key);
+    const c = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
+    return chartListSort.desc ? -c : c;
+  }});
+  const pages = Math.max(1, Math.ceil(rows.length / CHART_LIST_N));
+  if (chartListPage >= pages) chartListPage = pages - 1;
+  const th = (k, lab, cls) => `<th class="${{cls || ''}}${{chartListSort.key === k ? ' on' : ''}}" onclick="chartListSortBy('${{k}}')">${{lab}}${{chartListSort.key === k ? (chartListSort.desc ? ' &#9660;' : ' &#9650;') : ''}}</th>`;
+  const logo = t => TEAM_LOGOS[t] ? `<img class="chl-logo" src="${{TEAM_LOGOS[t]}}" alt="">` : '';
+  const fx = (k, v) => chartFmt(k, v, 1);
+  const body = rows.slice(chartListPage * CHART_LIST_N, (chartListPage + 1) * CHART_LIST_N).map((d, i) => {{
+    const key = chartRowKey(d), r = ind ? d.player : d.team, team = ind ? r.school : r.team;
+    return `<tr data-key="${{key.replace(/"/g, '&quot;')}}" class="${{key === chartPinKey ? 'pin' : ''}}" onclick="chartPin(this.dataset.key)">`
+      + `<td class="n">${{chartListPage * CHART_LIST_N + i + 1}}</td>`
+      + `<td class="tm">${{logo(team)}}${{ind ? '' : team}}</td>`
+      + (ind ? `<td class="pl">${{r.name}}</td><td class="n">${{r.gp || 0}}</td>` : `<td class="n">${{r.gp || 0}}</td>`)
+      + `<td class="n">${{fx(chartXMetric, d.x)}}</td><td class="n">${{fx(chartYMetric, d.y)}}</td></tr>`;
+  }}).join('');
+  box.innerHTML = `<div class="chl-title"><b>${{rows.length}} ${{ind ? 'Players' : 'Teams'}}:</b> ${{xMetric.short || xMetric.label}} vs ${{yMetric.short || yMetric.label}}</div>`
+    + `<table class="chl"><thead><tr><th class="n">#</th>${{th('team', 'Team')}}${{ind ? th('name', 'Player') : ''}}${{th('gp', 'GP', 'n')}}${{th('x', xMetric.short || 'X', 'n')}}${{th('y', yMetric.short || 'Y', 'n')}}</tr></thead><tbody>${{body}}</tbody></table>`
+    + `<div class="chl-pg"><button onclick="chartListGo(0)">&laquo;</button><button onclick="chartListGo(${{chartListPage - 1}})">&lsaquo;</button>`
+    + `<span>Page ${{chartListPage + 1}} of ${{pages}}</span><button onclick="chartListGo(${{chartListPage + 1}})">&rsaquo;</button><button onclick="chartListGo(${{pages - 1}})">&raquo;</button></div>`;
+  box._rows = rows;
+}}
+function chartListSortBy(k) {{
+  if (chartListSort.key === k) chartListSort.desc = !chartListSort.desc;
+  else {{ chartListSort.key = k; chartListSort.desc = !(k === 'team' || k === 'name'); }}
+  chartListPage = 0;
+  renderCharts();
+}}
+function chartListGo(n) {{
+  const box = document.getElementById('chart-list');
+  const pages = Math.max(1, Math.ceil(((box && box._rows) || []).length / CHART_LIST_N));
+  chartListPage = Math.max(0, Math.min(pages - 1, n));
+  renderCharts();
+}}
+function chartPin(key, fromBubble) {{
+  chartPinKey = chartPinKey === key ? null : key;
+  if (fromBubble && chartPinKey) {{   // bubble -> the list turns to its page
+    const box = document.getElementById('chart-list');
+    const i = ((box && box._rows) || []).findIndex(d => chartRowKey(d) === key);
+    if (i >= 0) chartListPage = Math.floor(i / CHART_LIST_N);
+  }}
+  renderCharts();
+}}
+function chartApplyPin() {{
+  const layer = document.getElementById('charts-bubble-layer');
+  if (!layer) return;
+  layer.querySelectorAll('.chart-bubble.pin').forEach(g => g.classList.remove('pin'));
+  if (!chartPinKey) return;
+  const g = [...layer.querySelectorAll('.chart-bubble')].find(x => x.dataset.key === chartPinKey);
+  if (g) {{ g.classList.add('pin'); layer.appendChild(g); }}
 }}
 
 function applyFilters() {{
