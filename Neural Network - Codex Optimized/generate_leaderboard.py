@@ -10748,7 +10748,23 @@ const CHART_PRESETS = {{
 
 // Per-game attempt minimums per shooting metric (with 20 GP in full season).
 // eFG%/TS% use the multi-season average-player rates; the rest use 2.5/G.
+// 12/31 (the user): a Min% floor for PPG and Stocks, so the bench doesn't bury the chart. Teams without real minutes
+// (fm): started at least half his games instead.
+const CHART_MINPCT_FLOOR = 40;
+// (Last 5 / 10 rows carry no starts: his full-season starts decide.)
+const __chartGsFull = new WeakMap();
+function chartStarterShare(p) {{
+  if (p.gs != null) return Number(p.gp || 0) > 0 ? Number(p.gs) / Number(p.gp) : 0;
+  const full = activeFullPlayerData();
+  let m = __chartGsFull.get(full);
+  if (!m) {{ m = new Map(full.map(f => [f.name + '|' + f.school, f])); __chartGsFull.set(full, m); }}
+  const f = m.get(p.name + '|' + p.school);
+  return f && Number(f.gp || 0) > 0 ? Number(f.gs || 0) / Number(f.gp) : 0;
+}}
+const chartRotationPass = p => Number(p.fm) ? chartStarterShare(p) >= 0.5 : Number(p.min_pct || 0) >= CHART_MINPCT_FLOOR;
 const CHART_METRIC_ATTEMPT_MIN = {{
+  ppg:      chartRotationPass,
+  stocks:   chartRotationPass,
   tpp:      p => attemptsPerGame(p, 'tpa') >= 2.5,
   tpa_rate: p => attemptsPerGame(p, 'tpa') >= 2.5,
   twop:     p => attemptsPerGame(p, 'twoa') >= 2.5,
@@ -10763,6 +10779,7 @@ const CHART_METRIC_MIN_LABEL = {{
   tpp: '2.5 3PA/G', tpa_rate: '2.5 3PA/G', twop: '2.5 2PA/G', ftp: '2.5 FTA/G',
   efg_pct: EFG_FGA_PG_MIN + ' FGA/G', ts_pct: TS_ATT_PG_MIN + ' FGA+FTA/G', rts: TS_ATT_PG_MIN + ' FGA+FTA/G',
   tsadd: TS_ATT_PG_MIN + ' FGA+FTA/G', tp_rts: '2.5 3PA/G',
+  ppg: CHART_MINPCT_FLOOR + '% Min% (starters where minutes aren\u2019t real)', stocks: CHART_MINPCT_FLOOR + '% Min% (starters where minutes aren\u2019t real)',
 }};
 
 function chartShootingMinsPass(p) {{
@@ -11182,8 +11199,10 @@ function renderCharts() {{
   let yMax = roundUp(Math.max(...ys) + yStep * 0.5, yStep);
   if (Math.min(...xs) >= 0) xMin = Math.max(0, xMin);
   if (Math.min(...ys) >= 0) yMin = Math.max(0, yMin);
-  if (xMax - xMin < 10) xMax = xMin + 10;
-  if (yMax - yMin < 10) yMax = yMin + 10;
+  // a floor on the axis span, scaled to the stat (10 for %s / ratings; 4 ticks for small per-game stats like Stocks, BPG)
+  const xSpan = xStep >= 2.5 ? 10 : xStep * 4, ySpan = yStep >= 2.5 ? 10 : yStep * 4;
+  if (xMax - xMin < xSpan) xMax = xMin + xSpan;
+  if (yMax - yMin < ySpan) yMax = yMin + ySpan;
   const xLowerBetter = !!xMetric.lowerBetter;
   const yLowerBetter = !!yMetric.lowerBetter;
   const sx = v => xLowerBetter
