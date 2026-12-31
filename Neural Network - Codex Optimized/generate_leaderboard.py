@@ -8382,6 +8382,22 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   body.hof-on .top-bar > .filter-bar, body.hof-on .top-bar > .team-search-wrap {{ display: none !important; }}
   body.hof-on .top-bar {{ background: transparent !important; border: 0 !important; box-shadow: none !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }}
   @media (min-width: 1025px) {{ body.hof-on .top-bar {{ height: 0 !important; min-height: 0 !important; }} }}
+  /* 12/31 phones / iPads: no empty white bar where a page has no filters (Home, Misc...) */
+  body.tb-empty .top-bar {{ background: transparent !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-bottom: 4px !important; }}
+  @media (min-width: 1025px) {{ body.tb-empty .top-bar {{ height: 0 !important; }} }}
+  #chart-more {{ display: none; }}
+  @media (max-width: 700px) {{
+    /* season row: all ten seasons fit on a phone */
+    .season-toggle {{ gap: 0; justify-content: space-between; }}
+    .season-btn {{ padding: 2px 3px; font-size: 0.85rem; }}
+    /* charts: the chart has its own region / conference / team filters, so the page's are hidden; only scope and the
+       two stats show until More options */
+    body.charts-on .top-bar > .filter-bar, body.charts-on .top-bar > .team-search-wrap {{ display: none !important; }}
+    .charts-toolbar:not(.open) .charts-control-group:not(.ccg-keep) {{ display: none; }}
+    #chart-more {{ display: inline-block; }}
+    /* small print up to 11px */
+    .td-bar-m, .tsb-res, .pp-chip-opp, .og-r span, .og-r sup {{ font-size: 11px !important; }}
+  }}
 </style>
 </head>
 <body>
@@ -8636,7 +8652,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
             <option value="usage_ts">Usg% vs TS%</option><option value="poss_ortg">%Poss vs ORtg</option><option value="bpr_2way">Box OBPR vs DBPR</option><option value="ast_usg">AST% vs Usg%</option><option value="reb_prof">OR% vs DR%</option><option value="shot_diet">3PA Rate vs FT Rate</option><option value="stl_fouls">STL% vs FC/40</option><option value="ortg_drtg">ORtg vs DRtg</option><option value="role_value">Min% vs Box BPR</option><option value="shot_ast">Shot% vs AST%</option><option value="rim_prot">BLK% vs DR%</option><option value="fd_ftp">FD/40 vs FT%</option><option value="vol_eff">Pts/40 vs TS%</option><option value="to_usg">TO% vs Usg%</option>
           </select>
         </div>
-        <div class="charts-control-group">
+        <div class="charts-control-group ccg-keep">
           <label for="chart-stats-scope">Stats Scope:</label>
           <select id="chart-stats-scope" onchange="onChartControlsChange()">
             <option value="full">Full Season</option>
@@ -8689,7 +8705,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
           <label for="chart-focus-team">Focus Teams:</label>
           <select id="chart-focus-team" onchange="onChartControlsChange()"><option value="All">All</option></select>
         </div>
-        <div class="charts-control-group">
+        <div class="charts-control-group ccg-keep">
           <label>X-Axis Metric:</label>
           <div class="metric-combo">
             <input id="chart-x-input" class="metric-combo-input" type="text" placeholder="Select or type to filter…" autocomplete="off"
@@ -8697,7 +8713,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
             <div id="chart-x-list" class="metric-combo-list" style="display:none"></div>
           </div>
         </div>
-        <div class="charts-control-group">
+        <div class="charts-control-group ccg-keep">
           <label>Y-Axis Metric:</label>
           <div class="metric-combo">
             <input id="chart-y-input" class="metric-combo-input" type="text" placeholder="Select or type to filter…" autocomplete="off"
@@ -8706,6 +8722,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
           </div>
         </div>
         <div class="charts-action-row">
+          <button id="chart-more" onclick="var t=document.querySelector('.charts-toolbar');t.classList.toggle('open');this.textContent=t.classList.contains('open')?'Fewer options \u25B4':'More options \u25BE'">More options &#9662;</button>
           <button onclick="flipChartAxes()">Flip Axes</button>
           <button onclick="randomizeChartMetrics()">Randomize</button>
         </div>
@@ -17692,6 +17709,28 @@ function slSortRuns(key) {{
     const hd = document.getElementById('sl-tab-hof');
     if (v === 'storylines' && (slActiveTab === 'hof' || (hd && hd.style.display !== 'none'))) slSwitchTab('dominance', 'Dominance');
   }};
+}})();
+// 12/31: body.tb-empty when the top bar has nothing showing (no white strip), body.charts-on while Charts shows
+function __tbSync() {{
+  const vis = el => el && getComputedStyle(el).display !== 'none';
+  const cv = document.getElementById('charts-view');
+  document.body.classList.toggle('charts-on', !!cv && cv.style.display !== 'none' && cv.style.display !== '');
+  const tb = document.querySelector('.top-bar');
+  if (!tb) return;
+  const fb = tb.querySelector(':scope > .filter-bar'), ts = tb.querySelector(':scope > .team-search-wrap');
+  document.body.classList.toggle('tb-empty', !vis(fb) && !vis(ts));
+}}
+(function () {{
+  const go = () => requestAnimationFrame(__tbSync);
+  const mo = new MutationObserver(go);
+  const watch = () => {{
+    const tb = document.querySelector('.top-bar');
+    if (tb) mo.observe(tb, {{ attributes: true, attributeFilter: ['style', 'class'], subtree: true }});
+    document.querySelectorAll('div[id$="-view"]').forEach(v => mo.observe(v, {{ attributes: true, attributeFilter: ['style'] }}));
+    go();
+  }};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  window.addEventListener('resize', go);
 }})();
 // Sidebar -> Hall of Fame (its own entry under Miscellaneous; shown in the Misc view's hidden 'hof' tab)
 function openHof() {{
