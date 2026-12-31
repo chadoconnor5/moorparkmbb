@@ -1402,3 +1402,5 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   a game. Nobody passes: the team has no floor general (12/30: 41 of 99 teams have one). Was: top 10% statewide on
   assist rate 60 / TO rate 25 / %Poss 15, so 15%-usage passers got it and per-game assists alone decided low-info teams.
   Passer is unchanged (top 20% assist rate). Tracker v2026.12.30.1.
+- Stocks (12/31/2026, the user): steals + blocks per game, charts only (CHART_METRICS stocks / stocks40, after BPG and
+  Blk/40): Stocks / Game (spg + bpg) and Stocks / 40 (the per-40 rule: real minutes, 10+ mpg). Every scope.

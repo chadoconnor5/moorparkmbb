@@ -10604,6 +10604,8 @@ const CHART_METRICS = {{
   ast40: {{ label: 'Assists / 40', short: 'Ast/40', unit: '', value: p => __per40(p, 'apg'), tickStep: 1 }},
   stl40: {{ label: 'Steals / 40', short: 'Stl/40', unit: '', value: p => __per40(p, 'spg'), tickStep: 0.5 }},
   blk40: {{ label: 'Blocks / 40', short: 'Blk/40', unit: '', value: p => __per40(p, 'bpg'), tickStep: 0.5 }},
+  stocks: {{ label: 'Stocks / Game (steals + blocks)', short: 'Stocks', unit: '', value: p => __cnum(p.spg) + __cnum(p.bpg), tickStep: 0.5 }},
+  stocks40: {{ label: 'Stocks / 40 (steals + blocks)', short: 'Stocks/40', unit: '', value: p => __per40(p, 'spg') + __per40(p, 'bpg'), tickStep: 1 }},
   to40: {{ label: 'Turnovers / 40', short: 'TO/40', unit: '', value: p => __per40(p, 'topg'), tickStep: 1, lowerBetter: true }},
   // ── Ratios & fouls ──
   ast_tov: {{ label: 'Assist / Turnover Ratio', short: 'AST/TO', unit: '', value: p => {{ const t = Number(p.topg || 0); return t > 0 ? Number(p.apg || 0) / t : NaN; }}, tickStep: 0.5 }},
@@ -10623,7 +10625,7 @@ function __per40(p, pgKey) {{
   // 12/30: and 10+ minutes a game (Last 5 / 10 especially: 20 points in a 1-minute cameo is not 800 per 40)
   return mpg >= 10 ? Number(p[pgKey] || 0) * 40 / mpg : NaN;
 }}
-const CHART_METRIC_ORDER = ['tpp','tpa_rate','tp_rts','ts_pct','rts','tsadd','shots100','usage_pct','usg_pct','shot_pct','efg_pct','twop','ftp','ft_rate','ind_ortg','ind_drtg','porp','pir','bpm','obpm','dbpm','vorp','box_bpr','box_obpr','box_dbpr','per','ws','ows','dws','ws40','min_pct','mpg','gs','ast_rate','tov_pct','oreb_pct','dreb_pct','stl_pct','blk_pct','stl100','blk100','ppg','rpg','orpg','drpg','apg','spg','bpg','topg','pts40','reb40','ast40','stl40','blk40','to40','ast_tov','stl_tov','fc_per_40','fd_per_40','opf40','dpf40','hakeem'];
+const CHART_METRIC_ORDER = ['tpp','tpa_rate','tp_rts','ts_pct','rts','tsadd','shots100','usage_pct','usg_pct','shot_pct','efg_pct','twop','ftp','ft_rate','ind_ortg','ind_drtg','porp','pir','bpm','obpm','dbpm','vorp','box_bpr','box_obpr','box_dbpr','per','ws','ows','dws','ws40','min_pct','mpg','gs','ast_rate','tov_pct','oreb_pct','dreb_pct','stl_pct','blk_pct','stl100','blk100','ppg','rpg','orpg','drpg','apg','spg','bpg','stocks','topg','pts40','reb40','ast40','stl40','blk40','stocks40','to40','ast_tov','stl_tov','fc_per_40','fd_per_40','opf40','dpf40','hakeem'];
 const TEAM_CHART_METRICS = {{
   ortg: {{ label: 'Offensive Rating', short: 'ORtg', unit: '', value: t => Number(t.ortg), tickStep: 5 }},
   drtg: {{ label: 'Defensive Rating', short: 'DRtg', unit: '', value: t => Number(t.drtg), tickStep: 5, lowerBetter: true }},
