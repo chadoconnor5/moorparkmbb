@@ -1431,3 +1431,7 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   row fits (no gap, 3px padding; 17 and 27 were cut off), Charts hides the page's Region / Conference / Team (the
   chart has its own) and shows only Stats Scope and the two stats until "More options", and the 9.6-9.9px labels
   (game bars' W / L and margins, opponent chips, "of N in state") are 11px.
+- Home tables sort (12/31/2026, the user: "These are not sortable"): leaderboard_home.js ends with one click handler
+  for every #home-view table.hm-t header. Numbers high-first, names A-Z, records by win share; DRtg and rank
+  columns (KenPom, Torvik, EvanMiya, Avg) low-first; a second click flips; blanks last; # stays with its row. A
+  table whose rows don't all match the header's cell count is left alone. Re-rendered (cycled) tables start unsorted.

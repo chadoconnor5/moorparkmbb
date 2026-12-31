@@ -653,3 +653,47 @@ function renderHome() {
 `;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 })();
+
+// 12/31: every Home table sorts by a click on its header (numbers high-first, names A-Z; a second click flips).
+// Rows keep their own # (the card's ranking), like the full tables. A table with a merged row is left alone.
+(function () {
+  const val = td => {
+    const t = (td.textContent || '').trim().replace(/\u2212/g, '-');
+    let m = t.match(/^(\d+)-(\d+)(?:-(\d+))?$/);                       // a record: win share
+    if (m) { const w = +m[1], l = +m[2]; return w + l ? w / (w + l) + w / 1e4 : -1; }
+    m = t.match(/^[+-]?\$?\d[\d,]*\.?\d*%?$/);
+    if (m) return parseFloat(t.replace(/[,$%+]/g, ''));
+    return t ? t.toLowerCase() : null;
+  };
+  document.addEventListener('click', e => {
+    const th = e.target.closest && e.target.closest('#home-view table.hm-t th');
+    if (!th || e.target.closest('a,button,select,input')) return;
+    const hr = th.parentElement, tb = hr.closest('table');
+    const rows = [...tb.querySelectorAll('tr')].filter(r => r !== hr && r.querySelector('td'));
+    const n = hr.children.length;
+    if (rows.length < 2 || rows.some(r => r.children.length !== n)) return;
+    const ci = [...hr.children].indexOf(th);
+    const vs = rows.map(r => val(r.children[ci]));
+    const num = vs.every(v => v === null || typeof v === 'number');
+    const low = ci === 0 || /^(DRtg|Rk|Rank|KenPom|Torvik|EvanMiya|Avg|SOS Rk)$/i.test(th.textContent.trim());   // lower is better
+    const first = num && !low ? -1 : 1;                                  // numbers high-first, ranks / DRtg / names low-first
+    const dir = tb.dataset.sc === String(ci) ? -Number(tb.dataset.sd) : first;
+    tb.dataset.sc = ci; tb.dataset.sd = dir;
+    const idx = rows.map((r, i) => i).sort((a, b) => {
+      const x = vs[a], y = vs[b];
+      if (x === null || y === null) return x === y ? a - b : (x === null ? 1 : -1);   // blanks last
+      const c = num ? x - y : String(x).localeCompare(String(y));
+      return c ? c * dir : a - b;
+    });
+    const host = rows[0].parentElement;
+    idx.forEach(i => host.appendChild(rows[i]));
+    [...hr.children].forEach((h, i) => h.classList.toggle('hm-sorted', i === ci));
+    hr.dataset.dir = dir > 0 ? 'up' : 'down';
+  });
+  const s = document.createElement('style');
+  s.textContent = '#home-view table.hm-t th{cursor:pointer;user-select:none}#home-view table.hm-t th:hover{color:#1b2733}'
+    + '#home-view table.hm-t th.hm-sorted{color:#1b2733;text-decoration:underline;text-underline-offset:3px}'
+    + '#home-view table.hm-t tr[data-dir=up] th.hm-sorted::after{content:" \\25B2";font-size:9px}'
+    + '#home-view table.hm-t tr[data-dir=down] th.hm-sorted::after{content:" \\25BC";font-size:9px}';
+  document.head.appendChild(s);
+})();
