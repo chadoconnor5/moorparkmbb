@@ -23,6 +23,7 @@ from compute_moorpark_lineups import build_moorpark_lineups
 # Game-tracker lineup upload (opponent-adjusted; read in the browser, never published).
 _TRACKER_LU_JS = (Path(__file__).resolve().parent / "leaderboard_tracker_lineups.js").read_text()
 _HOME_JS = (Path(__file__).resolve().parent / "leaderboard_home.js").read_text()   # the Home view (home_data.py)
+_STREAKS_JS = (Path(__file__).resolve().parent / "leaderboard_streaks.js").read_text()   # Misc -> Streaks
 from compute_team_keys import build_keys, load_all_games as load_all_games_keys, LAST_5 as LAST_5_KEYS
 import box_minutes
 
@@ -7699,21 +7700,6 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
   .rb-groups {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }}
   .rb-groups button {{ border:1px solid #cdd2da; background:#fff; border-radius:16px; padding:5px 12px; font-size:0.8rem; cursor:pointer; }}
   .rb-groups button.on {{ background:#1a3a6b; color:#fff; border-color:#1a3a6b; }}
-  .stk-ctl {{ display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; justify-content:center; padding:4px 10px 10px; }}
-  .stk-ctl .stk-grp {{ display:flex; flex-direction:column; gap:3px; font-size:0.72rem; color:#666; text-align:center; }}
-  .stk-ctl .stk-seg {{ display:flex; }}
-  .stk-ctl .stk-seg button {{ border:1px solid #cdd2da; background:#fff; padding:5px 12px; font-size:0.82rem; cursor:pointer; margin-left:-1px; }}
-  .stk-ctl .stk-seg button:first-child {{ border-radius:4px 0 0 4px; margin-left:0; }}
-  .stk-ctl .stk-seg button:last-child {{ border-radius:0 4px 4px 0; }}
-  .stk-ctl .stk-seg button.on {{ background:#1a3a6b; color:#fff; border-color:#1a3a6b; position:relative; }}
-  .stk-ctl select {{ padding:5px 8px; border:1px solid #cdd2da; border-radius:4px; font-size:0.82rem; }}
-  .stk-logo {{ width:20px; height:20px; object-fit:contain; vertical-align:middle; margin-right:6px; }}
-  .stk-h {{ font-weight:700; font-size:0.95rem; margin:14px 0 4px; text-align:center; }}
-  .stk-h span {{ font-weight:400; color:#666; font-size:0.8rem; }}
-  #sl-tab-streaks .sl-table th, #sl-tab-streaks .sl-table td {{ padding:5px 7px; font-size:0.8rem; white-space:nowrap; }}
-  #sl-tab-streaks .sl-table th.stk-g {{ text-align:center; border-bottom:1px solid #d8dde4; font-size:0.72rem; color:#555; }}
-  #sl-tab-streaks .sl-table td.stk-l, #sl-tab-streaks .sl-table th.stk-l {{ border-left:1px solid #e3e7ec; }}
-  #sl-tab-streaks .sl-table td:not(.sl-th-r), #sl-tab-streaks .sl-table th:not(.sl-th-r):not(.stk-g) {{ text-align:left; }}
   .rb-body {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(520px,1fr)); gap:12px; padding:0 8px 16px; }}
   @media (max-width: 1024px) {{ .rb-body {{ grid-template-columns:1fr; }} .rb-card {{ overflow-x:auto; }} }}
   .rb-card {{ background:#fff; border:1px solid #e3e6ea; border-radius:8px; overflow:hidden; }}
@@ -9069,14 +9055,7 @@ def generate_html(players, teams, conf_players, conf_teams, teams_2024=None, con
         <th class="sl-th-r" style="cursor:pointer" onclick="slSortRuns('stop_pct')">Stop%</th>
       </tr></thead><tbody id="sl-body-runs"></tbody></table></div></div>
     </div>
-    <div id="sl-tab-streaks" class="sl-tab-content" style="display:none">
-      <div class="stk-ctl">
-        <div class="stk-grp">Teams or Players<div class="stk-seg" id="stk-who"></div></div>
-        <div class="stk-grp">Streak Type<div class="stk-seg" id="stk-type"></div></div>
-        <div class="stk-grp" id="stk-shoot-ctl">Stat<div class="stk-seg"><select id="stk-cat" onchange="stkRender()"><option value="3">3 Point</option><option value="2">2 Point</option><option value="fg">Field Goal</option><option value="ft">Free Throw</option><option value="ast">Assists</option></select>&nbsp;<select id="stk-mm" onchange="stkRender()"><option value="make">Makes</option><option value="miss">Misses</option></select></div></div>
-      </div>
-      <div id="stk-body"></div>
-    </div>
+    <div id="sl-tab-streaks" class="sl-tab-content" style="display:none"><div id="stk-root"></div></div>
     <div id="sl-tab-height" class="sl-tab-content" style="display:none">
       <div style="padding:6px 10px 10px;color:#aaa;font-size:0.75rem;text-align:center">Average roster height from stored 2025-26 roster-height data. Ranked by average inches.</div>
       <div class="sl-table-outer"><div class="sl-table-wrap"><table class="sl-table" id="height-table"><thead><tr>
@@ -14230,6 +14209,7 @@ function closeLineups() {{
 const PBP_LU = {pbp_lu_json};
 {_TRACKER_LU_JS}
 {_HOME_JS}
+{_STREAKS_JS}
 /* ═══ Keys to Victory ══════════════════════════════════════════════════
    EvanMiya-style "Keys to Victory Automated Team Report" (light theme).
    Three <select>s: Team, Seasons window (5yr / current), Number of Targets.
@@ -17538,7 +17518,7 @@ function slSwitchTab(tab, label) {{
       if (countEl) countEl.style.display = 'none';
       hofInit();
     }} else if (tab === 'streaks') {{
-      title.textContent = '2026-27 Streaks and Droughts';
+      title.textContent = '';   // the tab draws its own CBB-style title
       if (countEl) countEl.style.display = 'none';
       stkRender();
     }} else if (tab === 'runs') {{
@@ -17602,88 +17582,6 @@ function _parseRec(s) {{
   const m = s.match(/^(\\d+)-(\\d+)$/);
   if (!m) return {{ w: 0, l: 0, gp: 0 }};
   return {{ w: parseInt(m[1]), l: parseInt(m[2]), gp: parseInt(m[1]) + parseInt(m[2]) }};
-}}
-
-// Misc -> Streaks (pbp_streaks.py): scoring runs, droughts, player runs and make / miss streaks, games with play-by-play.
-let stkWho = 'team', stkType = 'scoring';
-function stkRender() {{
-  const S = STREAKS_DATA || {{}}, body = document.getElementById('stk-body');
-  if (!body) return;
-  const seg = (id, val, opts, set) => {{
-    document.getElementById(id).innerHTML = opts.map(([v, l]) => `<button class="${{v === val ? 'on' : ''}}" onclick="${{set}}='${{v}}';stkRender()">${{l}}</button>`).join('');
-  }};
-  seg('stk-who', stkWho, [['team', 'Teams'], ['player', 'Players']], 'stkWho');
-  seg('stk-type', stkType, [['scoring', 'Scoring Streaks'], ['shooting', 'Make / Miss Streaks']], 'stkType');
-  document.getElementById('stk-shoot-ctl').style.display = stkType === 'shooting' ? '' : 'none';
-  if (!S.games) {{ body.innerHTML = '<div style="text-align:center;color:#555;padding:24px">No play-by-play yet</div>'; return; }}
-  const bg = t => t === 'Moorpark' ? 'background:#ffe599;' : '';
-  const lg = t => TEAM_LOGOS[t] ? `<img class="stk-logo" src="${{TEAM_LOGOS[t]}}" alt="" title="${{t}}">` : '';
-  const tl = t => lg(t) + teamPageLink(t, 'color:#000;text-decoration:none;font-weight:600');
-  const pl = (n, t) => playerLink(n, t, 'color:#000;text-decoration:none;font-weight:600', '', true);
-  const box = (d, a, b) => `<a href="#" class="box-link" onclick="openBoxScore('${{d}}','${{__ppEsc(a)}}','${{__ppEsc(b)}}');return false">Box</a>`;
-  const ma = (m, a) => a ? m + '-' + a : '0-0';
-  const pct = (m, a) => a ? (100 * m / a).toFixed(0) + '%' : '—';
-  const secs = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
-  const sc = a => a[0] + '-' + a[1];
-  const wrap = (head, rows) => `<div class="sl-table-outer"><div class="sl-table-wrap"><table class="sl-table"><thead>${{head}}</thead><tbody>${{rows || '<tr><td colspan="30" style="text-align:center;color:#888;padding:14px">None</td></tr>'}}</tbody></table></div></div>`;
-  const R = (n, list) => (list || []).slice(0, 20);
-  let html = '';
-  const note = `<div style="padding:2px 10px 8px;color:#888;font-size:0.75rem;text-align:center">${{S.games}} games with play-by-play (games entered from screenshots have none). Stretches where the play-by-play has a hole (2:30+ with no play logged) are left out.</div>`;
-  if (stkType === 'scoring' && stkWho === 'team') {{
-    const runHead = (lbl, us, them) => `<tr><th colspan="5"></th><th class="stk-g stk-l" colspan="4">Streak</th><th class="stk-g stk-l" colspan="3">Clock</th><th class="stk-g stk-l" colspan="4">${{us}} Shooting</th><th class="stk-g stk-l" colspan="7">${{us}} Stats</th><th class="stk-g stk-l" colspan="4">${{them}}</th><th class="stk-g stk-l"></th></tr>`
-      + `<tr><th class="sl-th-r">#</th><th></th><th>Date</th><th>Team</th><th>Opp</th><th class="stk-l">Spot</th><th class="sl-th-r">${{lbl}}</th><th class="sl-th-r">Start</th><th class="sl-th-r">End</th>`
-      + `<th class="sl-th-r stk-l">Time</th><th>From</th><th>To</th><th class="sl-th-r stk-l">2PM-A</th><th class="sl-th-r">3PM-A</th><th class="sl-th-r">FG%</th><th class="sl-th-r">FTM-A</th>`
-      + `<th class="sl-th-r stk-l">AST</th><th class="sl-th-r">ORB</th><th class="sl-th-r">DRB</th><th class="sl-th-r">STL</th><th class="sl-th-r">BLK</th><th class="sl-th-r">TOV</th><th class="sl-th-r">PF</th>`
-      + `<th class="sl-th-r stk-l">FGM-A</th><th class="sl-th-r">ORB</th><th class="sl-th-r">STL</th><th class="sl-th-r">TOV</th><th class="stk-l">W/L</th></tr>`;
-    const runRow = (r, i, drought) => {{
-      const b = bg(r.team), s = r.st, o = r.ost, td = (v, c) => `<td class="${{c || 'sl-th-r'}}" style="${{b}}">${{v}}</td>`;
-      return `<tr>${{td(i + 1)}}${{td(box(r.date, r.team, r.opp), '')}}${{td(r.date, '')}}<td style="${{b}}">${{tl(r.team)}}</td><td style="${{b}}">${{tl(r.opp)}}</td>`
-        + td(r.spot, 'stk-l') + td('<b>' + (drought ? secs(r.secs) : r.size) + '</b>') + td(sc(r.start)) + td(sc(r.end))
-        + td(drought ? r.size + ' opp pts' : secs(r.secs), 'sl-th-r stk-l') + td(r.from, '') + td(r.to, '')
-        + td(ma(s['2m'], s['2a']), 'sl-th-r stk-l') + td(ma(s['3m'], s['3a'])) + td(pct(s['2m'] + s['3m'], s['2a'] + s['3a'])) + td(ma(s.ftm, s.fta))
-        + td(s.ast, 'sl-th-r stk-l') + td(s.orb) + td(s.drb) + td(s.stl) + td(s.blk) + td(s.to) + td(s.pf)
-        + td(ma(o['2m'] + o['3m'], o['2a'] + o['3a']), 'sl-th-r stk-l') + td(o.orb) + td(o.stl) + td(o.to)
-        + td(`${{r.wl}} ${{r.fin[0]}}-${{r.fin[1]}}`, 'stk-l') + '</tr>';
-    }};
-    html += note + `<div class="stk-h">Top 20 scoring runs <span>points in a row before the other team scores (time: from the run's first points to the other team's next)</span></div>`
-      + wrap(runHead('Size', 'Team', 'Opponent'), R(0, S.runs).map((r, i) => runRow(r, i, false)).join(''))
-      + `<div class="stk-h">Top 20 scoring droughts <span>longest time without a point (from the team's last points, or the tip, to its next)</span></div>`
-      + wrap(runHead('Time', 'Team', 'Opponent').replace('<th class="sl-th-r stk-l">Time</th>', '<th class="sl-th-r stk-l">Opp Pts</th>'), R(0, S.droughts).map((r, i) => runRow(r, i, true)).join(''));
-  }} else if (stkType === 'scoring') {{
-    const head = `<tr><th class="sl-th-r">#</th><th></th><th>Date</th><th>Player</th><th>Team</th><th>Opp</th><th class="stk-l">Spot</th><th class="sl-th-r">Size</th><th class="sl-th-r">Start</th>`
-      + `<th class="sl-th-r stk-l">2PM-A</th><th class="sl-th-r">3PM-A</th><th class="sl-th-r">FTM-A</th></tr>`;
-    html += note + `<div class="stk-h">Top 20 player scoring runs <span>a player's points in a row for his team (a teammate's points end it)</span></div>`
-      + wrap(head, R(0, S.pruns).map((r, i) => {{
-        const b = bg(r.team), s = r.st, td = (v, c) => `<td class="${{c || 'sl-th-r'}}" style="${{b}}">${{v}}</td>`;
-        return `<tr>${{td(i + 1)}}${{td(box(r.date, r.team, r.opp), '')}}${{td(r.date, '')}}<td style="${{b}}">${{pl(r.player, r.team)}}</td><td style="${{b}}">${{tl(r.team)}}</td><td style="${{b}}">${{tl(r.opp)}}</td>`
-          + td(r.spot, 'stk-l') + td('<b>' + r.size + '</b>') + td(sc(r.start)) + td(ma(s['2m'], s['2a']), 'sl-th-r stk-l') + td(ma(s['3m'], s['3a'])) + td(ma(s.ftm, s.fta)) + '</tr>';
-      }}).join(''));
-  }} else {{
-    const cat = document.getElementById('stk-cat').value, mm = document.getElementById('stk-mm').value;
-    const sc0 = stkWho === 'team' ? 't' : 'p';
-    const nm = {{ '3': '3-point', '2': '2-point', fg: 'field goal', ft: 'free throw' }}[cat];
-    const what = cat === 'ast' ? (mm === 'make' ? 'assists in a row without a turnover' : 'turnovers in a row without an assist')
-                               : `${{nm}} ${{mm === 'make' ? 'makes' : 'misses'}} in a row`;
-    const who = stkWho === 'team' ? 'by the team' : 'by the player';
-    const pc = stkWho === 'player' ? '<th>Player</th>' : '';
-    const multi = S[`${{sc0}}_${{cat}}_${{mm}}_multi`], game = S[`${{sc0}}_${{cat}}_${{mm}}_game`];
-    html += note + `<div class="stk-h">Across any number of games <span>top 20 streaks of ${{what}} ${{who}} (active: still going)</span></div>`
-      + wrap(`<tr><th class="sl-th-r">#</th><th>Game Dates</th><th>Opponents</th>${{pc}}<th>Team</th><th class="sl-th-r stk-l">Size</th><th>Active</th></tr>`,
-        R(0, multi).map((r, i) => {{
-          const b = bg(r.team), td = (v, c) => `<td class="${{c || 'sl-th-r'}}" style="${{b}}">${{v}}</td>`;
-          const dates = r.g > 1 ? `${{r.d0}} to ${{r.d1}} (${{r.g}} games)` : `${{r.d0}} (1 game)`;
-          return `<tr>${{td(i + 1)}}${{td(dates, '')}}<td style="${{b}};max-width:260px;white-space:normal">${{r.opps.map(o => lg(o) || o).join(' ')}}</td>${{stkWho === 'player' ? `<td style="${{b}}">${{pl(r.player, r.team)}}</td>` : ''}}<td style="${{b}}">${{tl(r.team)}}</td>`
-            + td('<b>' + r.n + '</b>', 'sl-th-r stk-l') + td(r.active ? '&#10003;' : '', '') + '</tr>';
-        }}).join(''))
-      + `<div class="stk-h">Within a single game <span>top 20 streaks of ${{what}} ${{who}} in one game</span></div>`
-      + wrap(`<tr><th class="sl-th-r">#</th><th></th><th>Date</th>${{pc}}<th>Team</th><th>Opp</th><th class="sl-th-r stk-l">Size</th></tr>`,
-        R(0, game).map((r, i) => {{
-          const b = bg(r.team), td = (v, c) => `<td class="${{c || 'sl-th-r'}}" style="${{b}}">${{v}}</td>`;
-          return `<tr>${{td(i + 1)}}${{td(box(r.date, r.team, r.opp), '')}}${{td(r.date, '')}}${{stkWho === 'player' ? `<td style="${{b}}">${{pl(r.player, r.team)}}</td>` : ''}}<td style="${{b}}">${{tl(r.team)}}</td><td style="${{b}}">${{tl(r.opp)}}</td>`
-            + td('<b>' + r.n + '</b>', 'sl-th-r stk-l') + '</tr>';
-        }}).join(''));
-  }}
-  body.innerHTML = html;
 }}
 
 // Misc -> Kills (pbp_runs.py): per team, games with play-by-play only.
