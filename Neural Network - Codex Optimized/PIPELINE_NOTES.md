@@ -1418,3 +1418,11 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   name (compute_pbp_lineups.Roster). python3 pbp_streaks.py prints the top of each list.
 - Misc / Hall of Fame (12/31/2026): leaving the Hall for another page, then Miscellaneous, showed the Hall under the
   season row and tabs (slActiveTab reset, the tab left on screen); the showView wrapper now switches to Dominance.
+- Charts, editable minimums and the player list (12/31/2026, the user): a player chart's qualification is now a list of
+  minimums (chartFilters) shown under the controls. Each chart starts with its defaults (chartDefaultFilters: % of team
+  games 71.4 = 20 of 28 pro-rated, 75 in Conference / subsets, 20 GP in past seasons; each plotted stat's attempt
+  floor, 3PA/G 2.5 etc.; Min% 40 for PPG / Stocks; AST Rate vs TOV%: Min% 30), the same players as before. The user can
+  edit any (stat, >= / <=, number), remove it, + Add one on any stat (starts at the middle player's value), Reset or
+  Clear. Changing the stats, scope or suggestion re-fills the defaults and keeps the ones the user added or edited.
+  Min% on a team without real minutes: started half his games. Beside the chart, a list of every plotted player (team):
+  Team, Player, GP, X, Y, sortable, 20 a page; a row or a bubble pins the player (gold row, black ring, on top).
