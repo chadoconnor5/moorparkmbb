@@ -1426,3 +1426,8 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   Clear. Changing the stats, scope or suggestion re-fills the defaults and keeps the ones the user added or edited.
   Min% on a team without real minutes: started half his games. Beside the chart, a list of every plotted player (team):
   Team, Player, GP, X, Y, sortable, 20 a page; a row or a bubble pins the player (gold row, black ring, on top).
+- Phones / iPads (12/31/2026, the user): body.tb-empty (__tbSync, a MutationObserver on the top bar and the views)
+  drops the empty white top bar on pages with no filters (Home, Misc, Charts on a phone). Under 700px: the season
+  row fits (no gap, 3px padding; 17 and 27 were cut off), Charts hides the page's Region / Conference / Team (the
+  chart has its own) and shows only Stats Scope and the two stats until "More options", and the 9.6-9.9px labels
+  (game bars' W / L and margins, opponent chips, "of N in state") are 11px.
