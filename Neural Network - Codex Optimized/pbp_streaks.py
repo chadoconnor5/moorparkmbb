@@ -22,7 +22,7 @@ from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOP = 25
+TOP = 50   # make / miss lists: each one's top 50
 RUN_MIN, DROUGHT_MIN, PLAYER_MIN = 10, 240, 8   # points, seconds, points
 GAP = 150     # seconds with no play logged at all: the play-by-play has a hole there, so no run / drought across it
 CATS = ("2", "3", "fg", "ft", "ast")
@@ -264,9 +264,10 @@ def season_streaks(season="2026-27"):
                         {"team": team, "player": who, "n": n, "date": f"{dd.month}/{dd.day}/{dd.year}", "opp": opp})
     top = lambda rows, key: sorted(rows, key=key)[:TOP]
     out = {"games": len(games),
-           "runs": top(runs, lambda r: (-r["size"], r["secs"])),
-           "droughts": top(droughts, lambda r: (-r["secs"], -r["size"])),
-           "pruns": top(pruns, lambda r: -r["size"])}
+           # 12/31: runs, droughts and player runs in full (the Streaks tab's team / opponent filters search them all)
+           "runs": sorted(runs, key=lambda r: (-r["size"], r["secs"])),
+           "droughts": sorted(droughts, key=lambda r: (-r["secs"], -r["size"])),
+           "pruns": sorted(pruns, key=lambda r: -r["size"])}
     for k, rows in mm.items():
         out[k] = top(rows, lambda r: (-r["n"], r.get("date") or r.get("d1")))
     return out

@@ -1439,3 +1439,11 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   box listed under Moorpark too (11/14/2026 at San Bernardino Valley; SBV's side has him as "#23 Isaac Marin").
   Removed his empty Moorpark line (0 min, all zeros) from both box copies and both halves of the play-by-play file.
   A forced rescrape of that game would bring it back.
+- Streaks tab redesign (12/31/2026, the user: "I don't like the look of it" -> CBB Analytics style): the tab is now
+  leaderboard_streaks.js (embedded like leaderboard_home.js; the old stkRender in generate_leaderboard is gone). A
+  CBB-style title, Teams / Players and Scoring / Shooting buttons, Team and Opponent conference + team filters,
+  "at least N points / M-minute drought", a Rows picker, white grouped headers (Streak Info, Streak Clock, Team
+  Shooting, Team Stats, Opponent Stats, Game), a Min / Search box under each column and click-to-sort headers.
+  pbp_streaks now keeps every run / drought / player run (about 370 KB; the filters search them all) and each make /
+  miss list's top 50 (TOP = 50). Out-of-state teams are left out ("Don't care about non-CA teams"): not on the filter
+  lists, rows against them dropped, their logos left out of a multi-game streak's Opponents.
