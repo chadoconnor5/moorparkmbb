@@ -1,6 +1,6 @@
 # Box score minutes — 2026-27
 
-Updated 2026-12-30T22:59:58
+Updated 2027-01-01T12:58:27
 
 REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minute · WRONG_TOTAL = minutes that don't add up (bench-at-0 boxes the play-by-play couldn't fix count here) · NONE = no minutes · minutes rebuilt from the play-by-play count as real
 
@@ -29,7 +29,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Copper Mountain | 10 | 5 | 0 | 0 |
 | Cosumnes River | 3 | 9 | 0 | 0 |
 | Cuesta | 9 | 3 | 1 | 0 |
-| Cuyamaca | 6 | 7 | 0 | 0 |
+| Cuyamaca | 6 | 8 | 0 | 0 |
 | Cypress | 12 | 2 | 0 | 0 |
 | De Anza | 3 | 10 | 0 | 0 |
 | Desert | 12 | 1 | 0 | 0 |
@@ -37,7 +37,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | East Los Angeles | 13 | 0 | 0 | 0 |
 | El Camino | 13 | 1 | 0 | 0 |
 | Feather River | 0 | 18 | 0 | 0 |
-| Folsom Lake | 11 | 0 | 0 | 0 |
+| Folsom Lake | 12 | 0 | 0 | 0 |
 | Foothill | 0 | 14 | 0 | 0 |
 | Fresno | 5 | 6 | 1 | 0 |
 | Fullerton | 14 | 0 | 0 | 0 |
@@ -60,7 +60,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Los Medanos | 0 | 9 | 0 | 0 |
 | MTSANANT | 1 | 0 | 0 | 0 |
 | Marin | 10 | 0 | 0 | 0 |
-| Mendocino | 2 | 11 | 0 | 0 |
+| Mendocino | 2 | 12 | 0 | 0 |
 | Merced | 0 | 14 | 0 | 0 |
 | Merritt | 1 | 7 | 1 | 0 |
 | MiraCosta | 13 | 0 | 0 | 0 |
@@ -96,7 +96,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | Santa Ana | 12 | 0 | 2 | 0 |
 | Santa Barbara | 16 | 0 | 0 | 0 |
 | Santa Monica | 14 | 0 | 0 | 0 |
-| Santa Rosa | 1 | 11 | 0 | 0 |
+| Santa Rosa | 1 | 12 | 0 | 0 |
 | Santiago Canyon | 14 | 0 | 0 | 0 |
 | Sequoias | 13 | 0 | 0 | 0 |
 | Shasta | 1 | 15 | 0 | 0 |
@@ -111,7 +111,7 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | West Valley | 4 | 10 | 1 | 0 |
 | Yuba | 0 | 15 | 0 | 0 |
 
-## Games without real minutes (344)
+## Games without real minutes (347)
 
 | Date | Game | Sides | URL |
 |---|---|---|---|
@@ -459,3 +459,6 @@ REAL = real minutes (team total 190-275) · PLACEHOLDER = every player at 1 minut
 | 2026-12-23 | Modesto vs Sacramento City | Modesto: PLACEHOLDER (12 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261223_f3vs.xml |
 | 2026-12-29 | Antelope Valley vs Cuyamaca | Cuyamaca: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261229_5n37.xml |
 | 2026-12-29 | Lassen vs Ohlone | Ohlone: PLACEHOLDER (11 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261229_ldo4.xml |
+| 2026-12-30 | San Diego Mesa vs Cuyamaca | Cuyamaca: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261230_lnx2.xml |
+| 2026-12-30 | Mendocino vs Shasta | Mendocino: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261230_dnq2.xml |
+| 2026-12-30 | Santa Rosa vs Sierra | Santa Rosa: PLACEHOLDER (9 min) | https://cccmbca.org/sports/mbkb/2026-27/boxscores/20261230_ymjh.xml |

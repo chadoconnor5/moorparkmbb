@@ -15,7 +15,8 @@
   "2026-12-23": "2026-12-28T16:01:52",
   "2026-12-28": "2026-12-28T22:53:11",
   "2026-12-29": "2026-12-30T22:56:39",
-  "2026-12-30": "2026-12-30T22:49:39"
+  "2026-12-30": "2027-01-01T12:55:58",
+  "2026-12-31": "2027-01-01T12:55:16"
  },
  "games": {
   "20261029|butte|yuba|1": {
@@ -19271,6 +19272,17 @@
     }
    }
   },
+  "20261230|cuyamaca|san_diego_mesa|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261230_lnx2.xml",
+   "date": "2026-12-30",
+   "date_label": "Dec 30",
+   "key": "20261230|cuyamaca|san_diego_mesa|1",
+   "names": [
+    "San Diego Mesa",
+    "Cuyamaca"
+   ],
+   "sides": {}
+  },
   "20261230|diablo_valley|modesto|1": {
    "date": "2026-12-30",
    "date_label": "Dec 30",
@@ -19330,6 +19342,7 @@
    }
   },
   "20261230|folsom_lake|sacramento_city|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261230_xkxu.xml",
    "date": "2026-12-30",
    "date_label": "Dec 30",
    "key": "20261230|folsom_lake|sacramento_city|1",
@@ -19507,6 +19520,7 @@
    }
   },
   "20261230|mendocino|shasta|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261230_dnq2.xml",
    "date": "2026-12-30",
    "date_label": "Dec 30",
    "key": "20261230|mendocino|shasta|1",
@@ -19565,6 +19579,7 @@
    }
   },
   "20261230|santa_rosa|sierra|1": {
+   "boxscore_url": "/sports/mbkb/2026-27/boxscores/20261230_ymjh.xml",
    "date": "2026-12-30",
    "date_label": "Dec 30",
    "key": "20261230|santa_rosa|sierra|1",
@@ -39409,5 +39424,5 @@
    "synced": "2026-10-29T10:26:53"
   }
  },
- "updated": "2026-12-30T22:59:58"
+ "updated": "2027-01-01T12:58:27"
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T21:34:09",
+  "generated": "2027-01-01T12:58:54",
   "season": "2026-27",
   "metric_name": "CCC BPM experimental",
   "strict_box_score_policy": {
@@ -30592,11 +30592,11 @@
     {
       "conference": "Big Eight",
       "team": "Folsom Lake",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 11,
-      "games_rejected": 1,
+      "games_rejected": 2,
       "reject_reasons": {
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 846.2,
       "strict_ortg": 94.7,
@@ -31009,11 +31009,11 @@
     {
       "conference": "Big Eight",
       "team": "Sacramento City",
-      "games_checked": 11,
+      "games_checked": 12,
       "games_used": 8,
-      "games_rejected": 3,
+      "games_rejected": 4,
       "reject_reasons": {
-        "incomplete_player_box": 3
+        "incomplete_player_box": 4
       },
       "strict_possessions": 656.2,
       "strict_ortg": 94.8,
@@ -31124,12 +31124,12 @@
     {
       "conference": "Pacific Coast Athletic",
       "team": "Cuyamaca",
-      "games_checked": 13,
+      "games_checked": 14,
       "games_used": 6,
-      "games_rejected": 7,
+      "games_rejected": 8,
       "reject_reasons": {
         "incomplete_minutes_total": 6,
-        "incomplete_player_box": 1
+        "incomplete_player_box": 2
       },
       "strict_possessions": 455.9,
       "strict_ortg": 97.6,
@@ -31162,13 +31162,13 @@
     {
       "conference": "Pacific Coast Athletic",
       "team": "San Diego Mesa",
-      "games_checked": 11,
+      "games_checked": 12,
       "games_used": 5,
-      "games_rejected": 6,
+      "games_rejected": 7,
       "reject_reasons": {
         "incomplete_minutes_total": 3,
         "score_total_mismatch": 1,
-        "incomplete_player_box": 2
+        "incomplete_player_box": 3
       },
       "strict_possessions": 357.3,
       "strict_ortg": 97.1,
@@ -31353,12 +31353,12 @@
     {
       "conference": "Bay Valley",
       "team": "Mendocino",
-      "games_checked": 13,
+      "games_checked": 14,
       "games_used": 2,
-      "games_rejected": 11,
+      "games_rejected": 12,
       "reject_reasons": {
         "incomplete_minutes_total": 9,
-        "incomplete_player_box": 2
+        "incomplete_player_box": 3
       },
       "strict_possessions": 156.6,
       "strict_ortg": 97.1,
@@ -31505,11 +31505,12 @@
     {
       "conference": "Big Eight",
       "team": "Santa Rosa",
-      "games_checked": 12,
+      "games_checked": 13,
       "games_used": 1,
-      "games_rejected": 11,
+      "games_rejected": 12,
       "reject_reasons": {
-        "incomplete_minutes_total": 11
+        "incomplete_minutes_total": 11,
+        "incomplete_player_box": 1
       },
       "strict_possessions": 64.6,
       "strict_ortg": 116.1,
@@ -31561,11 +31562,12 @@
     {
       "conference": "Golden Valley",
       "team": "Shasta",
-      "games_checked": 16,
+      "games_checked": 17,
       "games_used": 1,
-      "games_rejected": 15,
+      "games_rejected": 16,
       "reject_reasons": {
-        "incomplete_minutes_total": 15
+        "incomplete_minutes_total": 15,
+        "incomplete_player_box": 1
       },
       "strict_possessions": 68.9,
       "strict_ortg": 95.8,
