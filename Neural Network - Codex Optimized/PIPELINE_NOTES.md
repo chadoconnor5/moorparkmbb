@@ -1448,5 +1448,5 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   miss list's top 50 (TOP = 50). Out-of-state teams are left out ("Don't care about non-CA teams"): not on the filter
   lists, rows against them dropped, their logos left out of a multi-game streak's Opponents.
 - Schedule fix (1/1/2027, the user): De Anza vs Hartnell moved from Dec 31 3:00 PM to Jan 02 1:00 PM (De Anza's
-  own site). Both teams, both copies. The ledger still has the old key 20261231|de_anza|hartnell|1 ("no result or
-  box score posted"); left alone (stored game data).
+  own site). Both teams, both copies. The old key 20261231|de_anza|hartnell|1 was then removed from
+  scrape_state/2026-27/ledger.json and master_schedule.json (the user: "Remove old entry").
