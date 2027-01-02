@@ -1447,3 +1447,6 @@ A re-scrape of this PARTIAL game while the site still says 90-0 would put 0 back
   pbp_streaks now keeps every run / drought / player run (about 370 KB; the filters search them all) and each make /
   miss list's top 50 (TOP = 50). Out-of-state teams are left out ("Don't care about non-CA teams"): not on the filter
   lists, rows against them dropped, their logos left out of a multi-game streak's Opponents.
+- Schedule fix (1/1/2027, the user): De Anza vs Hartnell moved from Dec 31 3:00 PM to Jan 02 1:00 PM (De Anza's
+  own site). Both teams, both copies. The ledger still has the old key 20261231|de_anza|hartnell|1 ("no result or
+  box score posted"); left alone (stored game data).
